@@ -3,7 +3,6 @@
  * disposable database. Browser faults below exercise optional preview fallbacks. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
 const {chromium}=require('playwright-core');
-const {inspectUiPalette}=require('./ui-palette-metrics.cjs');
 const ROOT=path.resolve(__dirname,'..'),OUT=path.resolve(ROOT,process.env.NEWS_ENTRY_OUT||'design/previews/news-entry-20261112/web');
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'marathon-news-entry-'));
 Object.assign(process.env,{NODE_ENV:'test',BASE_PATH:'/marathon',PORT:'0',MARATHON_DB:path.join(temp,'app.sqlite'),MARATHON_MEDIA:path.join(temp,'media'),CONTENT_DATA_DIR:path.join(temp,'content'),ADMIN_TOKEN:crypto.randomBytes(24).toString('hex')});
@@ -23,16 +22,15 @@ async function checkRaceNews(width){
     if(queries.length===2)return route.fulfill({status:503,json:{error:'synthetic failure'}});
     return route.fulfill({json:{news:[raceNews],total:1,page:1,pages:1}});
   });
-  await ctx.route('**/api/news/912',route=>route.fulfill({json:{news:raceNews}}));
+  let detailRequests=0;
+  await ctx.route('**/api/news/912',route=>++detailRequests===1
+    ? route.fulfill({status:503,json:{error:'synthetic detail failure'}})
+    : route.fulfill({json:{news:raceNews}}));
   try{
     await page.goto(base+'/news?tab=race',{waitUntil:'networkidle'});
     assert.equal(await page.locator('.journal-row h3').innerText(),raceNews.title);
     const problems=[];
     const verify=async(name,run)=>{try{await run();}catch(error){problems.push(new Error(name+': '+error.message));}};
-    await verify('The feed hero uses a bright background and dark readable type',async()=>{
-      const {activityHero:hero}=await page.evaluate(inspectUiPalette,'.journal-intro');
-      assert.ok(hero?.brightReadableSurface, JSON.stringify(hero));
-    });
     const search=page.getByRole('search');
     await search.getByRole('textbox').fill('  领物与赛道&  ');
     await search.getByRole('button',{name:'搜索',exact:true}).click();
@@ -45,31 +43,39 @@ async function checkRaceNews(width){
       const applied=page.locator('.journal-query');
       assert.equal(await applied.count(),1);
       assert.match(await applied.innerText(),/领物与赛道&/);
-      await applied.getByRole('button',{name:'清除关键词'}).click();
+      const clear=applied.getByRole('button',{name:'清除关键词'});
+      const bounds=await clear.boundingBox();
+      assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x+bounds.width<=width);
+      await clear.click();
       await page.locator('.journal-row').first().waitFor();
       assert.equal(queries.at(-1),'');assert.match(page.url(),/tab=race$/);
     });
-    await verify('Service card groups accessible channels and search; race cards show their recorded association',async()=>{
-      const card=page.locator('.journal-service');assert.equal(await card.count(),1);
-      assert.equal(await card.locator('.journal-tabs a').count(),6);
-      assert.equal(await card.getByRole('search').count(),1);
+    await verify('The original header contains the search and the feed offers all channels and race associations',async()=>{
+      assert.equal(await page.locator('.journal-intro').getByRole('search').count(),1);
+      assert.equal(await page.locator('.journal-content .journal-tabs a').count(),6);
       assert.match(await page.locator('.journal-row .row-meta').innerText(),/合成超长赛事名称/);
-      const metrics=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,targets:[...document.querySelectorAll('.journal-service button,.journal-service a')].map(el=>[el.offsetWidth,el.offsetHeight])}));
-      assert.ok(metrics.scrollWidth<=width+1);assert.ok(metrics.targets.every(([w,h])=>w>=44&&h>=44));
+      const header=await page.locator('.journal-intro').evaluate(el=>getComputedStyle(el).backgroundImage);
+      assert.match(header,/rgb\(255, 240, 242\)/);
+      const searchTarget=await search.getByRole('button',{name:'搜索',exact:true}).boundingBox();
+      assert.ok(searchTarget.width>=44&&searchTarget.height>=44&&searchTarget.x+searchTarget.width<=width);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await page.screenshot({path:path.join(OUT,`race-feed-${width}.png`),fullPage:true});
     });
     await page.locator('.journal-row').first().click();await page.waitForURL('**/news/912');
+    const detailError=page.getByRole('alert');
+    await detailError.waitFor();
+    assert.match(await detailError.innerText(),/暂时无法加载资讯/);
+    await detailError.getByRole('button',{name:'重新加载'}).click();
     await page.locator('.news-body').waitFor();
+    assert.equal(detailRequests,2);
     await verify('Legacy detail keeps the recorded race and original reading channel',async()=>{
-      assert.equal(await page.locator('.race-news-service').count(),1);
-      assert.equal(await page.locator('.race-news-service a').getAttribute('href'),'/marathon/races/fixture-race?tab=news');
+      const raceLink=page.locator('.news-body .go');
+      assert.equal(await raceLink.count(),1);
+      assert.equal(await raceLink.getAttribute('href'),'/marathon/races/fixture-race?tab=news');
       assert.equal(await page.getByRole('link',{name:'返回资讯'}).getAttribute('href'),'/marathon/news?tab=race');
+      assert.equal(await page.locator('.news-page .topbar').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await page.screenshot({path:path.join(OUT,`race-detail-${width}.png`),fullPage:true});
-    });
-    await verify('The legacy article uses a bright background and dark readable type',async()=>{
-      const {activityHero:hero}=await page.evaluate(inspectUiPalette,'.race-news-heading');
-      assert.ok(hero?.brightReadableSurface, JSON.stringify(hero));
     });
     if(problems.length)throw new AggregateError(problems,problems.map(error=>error.message).join('\n'));
   }finally{await ctx.close();}

@@ -37,9 +37,9 @@ async function main() {
     await context.route('**/*', route => /^(https?:\/\/(127\.0\.0\.1|localhost)(:|\/)|data:|blob:)/.test(route.request().url()) ? route.continue() : route.abort());
     const page = await context.newPage(); page.on('pageerror', error => report.errors.push(error.message));
     const mine = () => page.locator('.my-clubs .my-club');
-    await check(width + 'px: default four memberships stack vertically with one service card creation entry', async () => {
+    await check(width + 'px: default four memberships stack vertically with one standalone creation card', async () => {
       await page.goto(base + '/clubs', { waitUntil: 'networkidle' }); await mine().first().waitFor(); assert.equal(await mine().count(), 4);
-      assert.equal(await page.locator('.club-services a[href$="/clubs/new"]').count(), 1); assert.equal(await page.locator('a[href$="/clubs/new"]').count(), 1);
+      assert.equal(await page.locator('.create-club:has(.create-icon)').count(), 1); assert.equal(await page.locator('a[href$="/clubs/new"]').count(), 1);
       const boxes = await mine().evaluateAll(rows => rows.map(row => { const r = row.getBoundingClientRect(); return { left: r.left, top: r.top, bottom: r.bottom }; })); assert.ok(boxes.every((r, i) => !i || r.top >= boxes[i - 1].bottom - 1 && Math.abs(r.left - boxes[0].left) < 2));
       const layout = await page.evaluate(() => { const search = document.querySelector('.search-row .club-search').getBoundingClientRect(), city = document.querySelector('.city-filter').getBoundingClientRect(); return { search: { top: search.top, bottom: search.bottom, width: search.width }, city: { top: city.top, bottom: city.bottom, width: city.width } }; }); assert.ok(layout.city.top >= layout.search.bottom - 1, 'City filter must have its own row');
       await screenshot(page, 'web-default');

@@ -8,8 +8,10 @@ const { test } = require('node:test');
 const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '..');
-const inactive = [81, 76, 88];
-const active = [85, 56, 140];
+const inactiveIcon = [115, 115, 115];
+const activeIcon = [225, 37, 27];
+const inactiveWebText = [119, 119, 119];
+const activeText = [255, 24, 56];
 const items = [
   ['赛事', '/', 'pages/races/races'],
   ['跑团', '/clubs', 'pages/clubs/clubs'],
@@ -45,7 +47,7 @@ async function iconRGB(page, sources) {
   }, sources);
 }
 
-test('Four Web and native tabs preserve destinations and share the selected and inactive palette', async t => {
+test('Four Web and native tabs preserve destinations and restore the original navigation colors', async t => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'marathon-bottom-nav-'));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const { createServer } = await import(pathToFileURL(path.join(root, 'web/node_modules/vite/dist/node/index.js')).href);
@@ -67,12 +69,12 @@ test('Four Web and native tabs preserve destinations and share the selected and 
   const mini = path.join(root, 'miniprogram');
   const { tabBar } = JSON.parse(fs.readFileSync(path.join(mini, 'app.json'), 'utf8'));
   assert.deepEqual(tabBar.list.map(item => [item.text, item.pagePath]), items.map(([label, , destination]) => [label, destination]));
-  await t.test('Native text and existing PNG icons use identical colors', async () => {
+  await t.test('Native text and existing PNG icons use the original colors', async () => {
     const sources = tabBar.list.flatMap(item => [item.iconPath, item.selectedIconPath]).map(file => 'data:image/png;base64,' + fs.readFileSync(path.join(mini, file), 'base64'));
     const iconColors = await iconRGB(page, sources);
     assert.deepEqual({ text: [tabBar.color, tabBar.selectedColor], icons: iconColors }, {
-      text: [colorHex(inactive), colorHex(active)],
-      icons: items.flatMap(() => [inactive, active])
+      text: [colorHex(inactiveIcon), colorHex(activeText)],
+      icons: items.flatMap(() => [inactiveIcon, activeIcon])
     });
   });
 
@@ -82,8 +84,9 @@ test('Four Web and native tabs preserve destinations and share the selected and 
       await page.waitForURL(base + items[current][1]);
       const labels = await links.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).color));
       const icons = await iconRGB(page, await links.evaluateAll(nodes => nodes.map(node => node.querySelector('img').src)));
-      const colors = items.map((_, index) => index === current ? active : inactive);
-      assert.deepEqual({ labels, icons }, { labels: colors.map(color => 'rgb(' + color.join(', ') + ')'), icons: colors });
+      const expectedLabels = items.map((_, index) => index === current ? activeText : inactiveWebText);
+      const expectedIcons = items.map((_, index) => index === current ? activeIcon : inactiveIcon);
+      assert.deepEqual({ labels, icons }, { labels: expectedLabels.map(color => 'rgb(' + color.join(', ') + ')'), icons: expectedIcons });
     }
   });
 });
