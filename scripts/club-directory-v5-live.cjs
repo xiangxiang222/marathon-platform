@@ -37,37 +37,32 @@ async function main() {
     await context.route('**/*', route => /^(https?:\/\/(127\.0\.0\.1|localhost)(:|\/)|data:|blob:)/.test(route.request().url()) ? route.continue() : route.abort());
     const page = await context.newPage(); page.on('pageerror', error => report.errors.push(error.message));
     const mine = () => page.locator('.my-clubs .my-club');
-    await check(width + 'px: the hero and overlapping service card lead to current memberships and creation', async () => {
+    await check(width + 'px: the compact directory header immediately introduces current memberships', async () => {
       await page.goto(base + '/clubs', { waitUntil: 'networkidle' });
       await mine().first().waitFor();
-      const services = page.getByRole('region', { name: '跑团服务', exact: true });
-      assert.equal(await services.count(), 1, 'loaded directory needs a visible service card');
-      assert.equal(await services.getByRole('link', { name: '查看我的跑团', exact: true }).getAttribute('href'), '#my-run-clubs');
-      assert.match(await services.innerText(), /已加入 10 个跑团/);
-      const hero = await page.locator('.club-hero').boundingBox(), card = await services.boundingBox();
-      assert.ok(hero.height > 80 && card.y < hero.y + hero.height && card.y > hero.y + 50);
-      await services.getByRole('link', { name: '查看我的跑团', exact: true }).click();
-      assert.equal(await page.locator('#my-run-clubs').isVisible(), true);
+      const header = page.locator('.page-header.compact .clubs-directory-heading');
+      assert.equal(await header.count(), 1, 'loaded memberships should follow the compact header');
+      assert.equal(await header.getByRole('heading', { name: '我的跑团', exact: true }).count(), 1);
+      assert.match(await header.innerText(), /已加入 10 个/);
+      assert.equal(await page.locator('.club-hero,.club-services').count(), 0);
     });
-    await check(width + 'px: memberships stack vertically with one creation entry in the service card', async () => {
+    await check(width + 'px: memberships stack vertically and one creation card separates them from discovery', async () => {
       await page.goto(base + '/clubs', { waitUntil: 'networkidle' }); await mine().first().waitFor(); assert.equal(await mine().count(), 4);
-      assert.equal(await page.locator('.club-services a[href$="/clubs/new"]').count(), 1); assert.equal(await page.locator('a[href$="/clubs/new"]').count(), 1);
+      assert.equal(await page.locator('.create-club:has(.create-icon)').count(), 1); assert.equal(await page.locator('a[href$="/clubs/new"]').count(), 1);
       const order = await page.evaluate(() => {
         const mine = document.querySelector('.my-clubs'), create = document.querySelector('.create-club'), discover = document.querySelector('.discover');
-        return { beforeMine: Boolean(create.compareDocumentPosition(mine) & Node.DOCUMENT_POSITION_FOLLOWING), beforeDiscovery: Boolean(create.compareDocumentPosition(discover) & Node.DOCUMENT_POSITION_FOLLOWING), separated: create.getBoundingClientRect().bottom <= discover.getBoundingClientRect().top };
+        return { afterMine: Boolean(mine.compareDocumentPosition(create) & Node.DOCUMENT_POSITION_FOLLOWING), beforeDiscovery: Boolean(create.compareDocumentPosition(discover) & Node.DOCUMENT_POSITION_FOLLOWING), separated: create.getBoundingClientRect().bottom <= discover.getBoundingClientRect().top };
       });
-      assert.deepEqual(order, { beforeMine: true, beforeDiscovery: true, separated: true });
+      assert.deepEqual(order, { afterMine: true, beforeDiscovery: true, separated: true });
       assert.equal(await page.locator('input[name="name"],.create-form').count(), 0, 'The directory should open a dedicated creation page');
       const boxes = await mine().evaluateAll(rows => rows.map(row => { const r = row.getBoundingClientRect(); return { left: r.left, top: r.top, bottom: r.bottom }; })); assert.ok(boxes.every((r, i) => !i || r.top >= boxes[i - 1].bottom - 1 && Math.abs(r.left - boxes[0].left) < 2));
       const layout = await page.evaluate(() => { const search = document.querySelector('.search-row .club-search').getBoundingClientRect(), city = document.querySelector('.city-filter').getBoundingClientRect(); return { search: { top: search.top, bottom: search.bottom, width: search.width }, city: { top: city.top, bottom: city.bottom, width: city.width } }; }); assert.ok(layout.city.top >= layout.search.bottom - 1, 'City filter must have its own row');
       const visual = await page.evaluate(() => {
-        const hero = getComputedStyle(document.querySelector('.club-hero'));
-        const stops = [...hero.backgroundImage.matchAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g)].map(match => match.slice(1, 4).map(Number));
-        const title = hero.color.match(/\d+/g).slice(0, 3).map(Number);
-        return { stops, title, background: getComputedStyle(document.querySelector('.club-services')).backgroundColor, buttonBorder: getComputedStyle(document.querySelector('.club-quick-actions a span')).borderTopWidth, target: document.querySelector('.club-quick-actions a').getBoundingClientRect().width, actionBackground: getComputedStyle(document.querySelector('.result-action')).backgroundColor };
+        const page = getComputedStyle(document.querySelector('.clubs-page'));
+        const tab = getComputedStyle(document.querySelector('.modes .on'));
+        return { accent: page.getPropertyValue('--accent').trim(), background: page.backgroundColor, tabBackground: tab.backgroundColor, buttonBorder: getComputedStyle(document.querySelector('.club-quick-actions a span')).borderTopWidth, target: document.querySelector('.club-quick-actions a').getBoundingClientRect().width, actionBackground: getComputedStyle(document.querySelector('.result-action')).backgroundColor };
       });
-      assert.ok(visual.stops.length >= 2 && visual.stops.every(stop => Math.min(...stop) >= 200) && Math.max(...visual.title) < 130, 'club header uses pale lavender and a dark title for contrast');
-      assert.equal(visual.background,'rgb(255, 255, 255)'); assert.equal(visual.buttonBorder,'1px'); assert.ok(visual.target>=44); assert.equal(visual.actionBackground,'rgba(0, 0, 0, 0)');
+      assert.equal(visual.accent,'#ff1838'); assert.equal(visual.background,'rgb(245, 245, 245)'); assert.equal(visual.tabBackground,'rgba(0, 0, 0, 0)'); assert.equal(visual.buttonBorder,'1px'); assert.ok(visual.target>=44); assert.equal(visual.actionBackground,'rgba(0, 0, 0, 0)');
       await screenshot(page, 'web-default');
     });
     await check(width + 'px: expand all memberships, search the complete list, and enter a joined club', async () => {
@@ -99,8 +94,7 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 390, height: 900 } }); const page = await context.newPage();
     page.on('pageerror', error => report.errors.push(error.message)); await page.goto(base + '/clubs', { waitUntil: 'networkidle' });
     const entry = page.locator('.create-club'); await entry.waitFor();
-    const services = page.getByRole('region', { name: '跑团服务', exact: true });
-    assert.equal(await services.getByRole('link', { name: '登录查看我的跑团', exact: true }).getAttribute('href'), '/marathon/mine');
+    assert.equal(await page.locator('.my-clubs .login-guide').getByRole('link', { name: '登录', exact: true }).getAttribute('href'), '/marathon/mine');
     const results = page.locator('.club-results');
     await results.getByRole('link', { name: /^查看介绍/ }).first().waitFor();
     assert.ok(await entry.evaluate(node => Boolean(node.compareDocumentPosition(document.querySelector('.discover')) & Node.DOCUMENT_POSITION_FOLLOWING)));

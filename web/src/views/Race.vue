@@ -208,20 +208,22 @@
       </section>
     </template>
     <template v-if="race && tab === 'news'">
-      <section v-if="race.liveSheet" class="block race-news-live">
-        <h2>赛事直播</h2>
+      <p v-if="!newsLoading && !newsError && !articles.length && !race.liveSheet && !alternatives.length" class="block quiet-state">还没有发布相关资讯</p>
+      <section v-if="newsLoading || newsError || articles.length" class="block" aria-labelledby="race-feed-title">
+        <h2 id="race-feed-title">相关资讯</h2>
+        <p v-if="newsLoading" class="src" role="status">正在加载赛事资讯…</p>
+        <div v-else-if="newsError" class="err" role="alert"><span>{{ newsError }}</span><button type="button" class="undo" @click="loadNews">重试</button></div>
+        <template v-else>
+          <router-link v-for="item in articles" :key="item.id" class="mate" :to="'/news/' + item.id">
+            <span>{{ item.title }}</span><b>{{ item.publishedAt }}</b>
+          </router-link>
+        </template>
+      </section>
+      <div v-if="race.liveSheet" class="block">
+        <h2>直播</h2>
         <p class="src">扫组委会的二维码。</p>
         <RaceMedia :src="sheetSrc(race.liveSheet.id)" alt="直播二维码" @open="openSheet(race.liveSheet.id)" />
-      </section>
-      <section class="block race-news-feed" aria-labelledby="race-feed-title">
-        <h2 id="race-feed-title">本场赛事资讯</h2>
-        <p v-if="newsLoading" class="src" role="status">正在加载赛事资讯…</p>
-        <div v-else-if="newsError" class="race-feed-error" role="alert"><span>{{ newsError }}</span><button type="button" @click="loadNews">重试</button></div>
-        <router-link v-for="item in articles" :key="item.id" class="race-feed-item" :to="'/news/' + item.id">
-          <span><strong>{{ item.title }}</strong><small>{{ [item.publishedAt, item.source].filter(Boolean).join(' · ') }}</small></span><span aria-hidden="true">›</span>
-        </router-link>
-        <p v-if="!newsLoading && !newsError && !articles.length" class="src">还没有发布相关资讯</p>
-      </section>
+      </div>
       <div v-if="alternatives.length" class="block">
         <h2>同期还开着</h2>
         <p class="src">{{ alternativeNote }}</p>
@@ -232,7 +234,7 @@
       </div>
     </template>
     <template v-if="race && tab === 'result'">
-      <section v-if="officialResultLink" class="block official-result" aria-label="官方成绩与证书"><div class="race-section-heading"><h2>官方成绩与证书</h2></div><a class="jump" :href="officialResultLink.url" target="_blank" rel="noopener">前往官方查询 <span aria-hidden="true">↗</span></a></section>
+      <section v-if="officialResultLink" class="block official-result" aria-label="官方成绩与证书"><div class="race-section-heading"><h2>官方成绩与证书</h2><span>组委会查询入口</span></div><a class="jump" :href="officialResultLink.url" target="_blank" rel="noopener">前往官方查询</a></section>
       <section v-if="!ready" class="block quiet-state"><h2>把这一程，留给自己</h2><p>登录后记录完赛成绩、证书与比赛感受。</p><button type="button" class="primary" @click="loginForResult">登录后记录成绩</button></section>
       <div v-if="drawText" class="block">
         <h2>中签卡片</h2>
@@ -244,8 +246,16 @@
         <p v-if="drawNote" class="note">{{ drawNote }}</p>
         <p v-if="drawError" class="err">{{ drawError }}</p>
       </div>
-      <section v-if="ready" class="block personal-result-card" aria-labelledby="personal-result-title">
+      <section v-if="ready" class="block" aria-labelledby="personal-result-title">
         <h2 id="personal-result-title">我的手记成绩</h2>
+        <p class="src">个人手记与官方查询分开。手记标为未核验，可附证书或奖牌照片。</p>
+        <template v-if="myResult">
+          <p class="src">{{ [myResult.distanceLabel, myResult.clock, myResult.pace && '配速 ' + myResult.pace, myResult.pb && 'PB', myResult.verifyLabel || '未核验'].filter(Boolean).join(' · ') }}</p>
+          <p v-if="myResult.story">{{ myResult.story }}</p>
+          <img v-if="myResult.hasProof" class="proof" :src="proofSrc" :alt="myResult.proofLabel || '个人成绩凭证'" />
+          <p v-if="myResult.proofLabel" class="src">{{ myResult.proofLabel }} · 未核验</p>
+        </template>
+        <p v-else class="src">当前项目还没有成绩</p>
         <div class="statuses result-projects" role="group" aria-label="成绩项目">
           <button
             v-for="project in resultProjects"
@@ -259,14 +269,6 @@
             {{ project.label }}
           </button>
         </div>
-        <div v-if="myResult" class="result-summary">
-          <strong>{{ myResult.clock }}</strong>
-          <p class="src">{{ [myResult.distanceLabel, myResult.pace && '配速 ' + myResult.pace, myResult.pb && 'PB', myResult.verifyLabel || '未核验'].filter(Boolean).join(' · ') }}</p>
-          <p v-if="myResult.story">{{ myResult.story }}</p>
-          <img v-if="myResult.hasProof" class="proof" :src="proofSrc" :alt="myResult.proofLabel || '个人成绩凭证'" />
-          <p v-if="myResult.proofLabel" class="src">{{ myResult.proofLabel }} · 未核验</p>
-        </div>
-        <p v-else class="result-summary src">当前项目还没有成绩</p>
         <form v-if="canRecordResult" class="result-form" @submit.prevent="saveResult">
           <label>完赛用时<input v-model="clock" aria-label="完赛用时" placeholder="3:29:59" inputmode="numeric" required /></label>
           <label>比赛手记<span>选填</span><input v-model="story" aria-label="比赛手记" maxlength="200" placeholder="这场想记的一句" /></label>

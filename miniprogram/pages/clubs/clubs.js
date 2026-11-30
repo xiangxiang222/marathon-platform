@@ -54,7 +54,6 @@ Page({
     const continuing = this._account === accountKey() && this.data.application;
     wx.navigateTo({ url: "/pages/club-create/club-create" + (continuing ? "?continue=1" : "") });
   },
-  openSection(e) { wx.pageScrollTo({ selector: "#" + e.currentTarget.dataset.id }); },
   openClub(e) {
     const id = Number(e.currentTarget.dataset.id);
     if (id) wx.navigateTo({ url: "/pages/club-intro/club-intro?id=" + id });

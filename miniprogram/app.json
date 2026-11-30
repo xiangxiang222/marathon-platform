@@ -44,8 +44,8 @@
     "backgroundColor": "#f5f5f5"
   },
   "tabBar": {
-    "color": "#514c58",
-    "selectedColor": "#55388c",
+    "color": "#737373",
+    "selectedColor": "#ff1838",
     "backgroundColor": "#ffffff",
     "list": [
       {

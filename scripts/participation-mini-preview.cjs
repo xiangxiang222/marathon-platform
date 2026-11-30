@@ -3,7 +3,6 @@
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { fixture, race, event, settle } = require('./participation-mini-regression.cjs');
-const { inspectUiPalette } = require('./ui-palette-metrics.cjs');
 const root = path.resolve(__dirname, '..');
 const cases = [
   ...['wish', 'signup', 'confirmed', 'finished', 'private', 'guest', 'error', 'native-buttons'].map(scenario => ({ route: 'pages/race/race', scenario })),
@@ -36,11 +35,7 @@ async function prepare(route, initial, scenario) {
 }
 async function audit({ page, route, scenario, width }) {
   const errors = [], text = await page.locator('body').innerText();
-  const hero = { race: '.race-hero', races: '.home-search-area', calendar: '.calendar-scene' }[route.split('/').at(-1)];
-  if (hero) {
-    const { activityHero } = await page.evaluate(inspectUiPalette, hero);
-    if (!activityHero?.brightReadableSurface) errors.push('Bright lavender with readable dark text required: ' + JSON.stringify(activityHero));
-  }
+  if (route === 'pages/races/races' && await page.locator('.home-scene-title').evaluate(title => getComputedStyle(title).color) !== 'rgb(255, 255, 255)') errors.push('The original finder header needs its white title');
   if (route === 'pages/race/race') {
     if (scenario !== 'guest') {
       if (await page.locator('.plan-stages .stage').count() !== 4) errors.push('Four participation stages must remain available');
@@ -53,7 +48,14 @@ async function audit({ page, route, scenario, width }) {
   }
   if (route === 'pages/races/races' && (!text.includes('已关注') || !(await page.locator('.race-personal .my-state').allTextContents()).some(value => value.trim() === '中签'))) errors.push('List must show independent follow and personal status');
   if (route === 'pages/mine/mine' && (!text.includes('关注的比赛') || !text.includes('我的参赛计划'))) errors.push('Personal hub must separate follows from plans');
-  if (route === 'pages/calendar/calendar' && (!text.includes('已关注') || !text.includes('我 · 确认参赛'))) errors.push('Calendar must retain personal status');
+  if (route === 'pages/calendar/calendar') {
+    if (!text.includes('已关注') || !text.includes('我 · 确认参赛') || !text.includes('回到今天')) errors.push('Calendar must retain personal status and return to today');
+    const cells = page.locator('.calendar-board .cell:not([disabled])');
+    if (!await cells.evaluateAll(items => items.length > 0 && items.every(item => {
+      const box = item.getBoundingClientRect();
+      return box.width >= 44 && box.height >= 44;
+    }))) errors.push('Calendar needs 44px date targets');
+  }
   return errors;
 }
 module.exports = { cases, prepare, audit };

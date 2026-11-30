@@ -2,7 +2,6 @@
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const { careerOf, trainingOf } = require('../../server/src/runner-center');
-const { sceneTone } = require('./mine-visual-v3-fixture.cjs');
 const out = process.env.MINE_VISUAL_OUT || path.join(__dirname, 'mine-visual-v3-20261111/web');
 const origin = process.env.MARATHON_PREVIEW_URL || 'http://127.0.0.1:5174/marathon';
 const raw = require('./achievement-poster-mini-fixture.cjs').runnerPayload(4).results;
@@ -30,31 +29,18 @@ const account = { user:{id:1,nickname:'参加城市马拉松与周末跑团训�
         try { await verify(); }
         catch (error) { report.errors.push(width + 'px ' + label + ': ' + error.message); }
       };
-      await check('bright identity and legible text', async () => {
-        const tone = await sceneTone(page, guest ? '.guest-scene' : '.identity-panel', guest ? '.guest-scene h2' : '.identity-panel .nick');
-        assert.ok(tone.luminance >= 0.50 && tone.contrast >= 4.5, JSON.stringify(tone));
-        if (guest) {
-          const cta = await sceneTone(page, '.guest-login-row .hero-login', '.guest-login-row .hero-login');
-          assert.ok(cta.contrast >= 4.5, JSON.stringify(cta));
-        }
-      });
-      if (guest) await check('public-only guest workspace', async () => {
-        assert.equal(await page.locator('.guest-hero .guest-scene h2').textContent({ timeout: 1500 }), '欢迎来到赛历');
-        assert.equal(await page.getByRole('navigation', { name: '个人中心' }).count(), 0);
-        assert.equal(await page.locator('.guest-public-links a[href$="/calendar"]').count(), 1);
+      if (guest) await check('guest can open login and browse events', async () => {
         assert.equal(await page.locator('.account-stats').count(), 0);
+        assert.match(await page.getByRole('link', { name: /去发现下一场比赛/ }).getAttribute('href'), /\/marathon\/$/);
         await page.getByRole('button', { name: '登录 / 注册', exact: true }).click();
         await page.getByRole('button', { name: '账号登录', exact: true }).waitFor({ timeout: 1500 });
         await page.getByRole('button', { name: '收起登录', exact: true }).click();
       });
-      else await check('member identity and contextual service card', async () => {
-        assert.equal(await page.locator('.member-services').count(), 1);
-        assert.equal(await page.locator('.member-services .account-stats > *').count(), 3);
-        const service = page.locator('.member-services');
-        const profile = page.locator('.identity-panel');
-        assert.ok((await service.boundingBox()).y < (await profile.boundingBox()).y + (await profile.boundingBox()).height);
+      else await check('member identity and account stats lead to their records', async () => {
+        const service = page.locator('.account-stats');
+        assert.equal(await service.locator('> *').count(), 3);
         assert.equal(await page.locator('.nick').textContent(), account.user.nickname);
-        assert.ok(await service.locator('.account-stats > *').evaluateAll(nodes => nodes.every(node => {
+        assert.ok(await service.locator('> *').evaluateAll(nodes => nodes.every(node => {
           const box = node.getBoundingClientRect();
           return box.height >= 44 && box.width >= 44 && node.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
         })));
@@ -67,13 +53,10 @@ const account = { user:{id:1,nickname:'参加城市马拉松与周末跑团训�
         if (scene==='settings') await page.getByRole('button',{name:'设置',exact:true}).click();
         if (scene==='results') {
           await page.getByRole('button',{name:'完赛记录',exact:true}).click();
-          await check('complete-records summary offers existing history destination', async () => {
-            const summary = page.locator('.results-overview');
-            assert.equal(await summary.getByRole('heading',{name:'完赛概览'}).count(), 1);
-            const history = summary.getByRole('link',{name:'我的跑史'});
-            assert.match(await history.getAttribute('href'), /\/history$/);
-            assert.ok((await history.boundingBox()).height >= 44);
-            assert.equal(await summary.locator('.career-summary > :not(.compact-poster)').count(), 3);
+          await check('complete-records summary offers verified fixture totals and poster link', async () => {
+            const summary = page.locator('.career-summary');
+            assert.equal(await summary.locator('> :not(.compact-poster)').count(), 3);
+            assert.match(await summary.getByRole('link',{name:/制作成绩海报/}).getAttribute('href'), /\/achievement-poster/);
           });
         }
         if (scene==='profile') await page.getByRole('button',{name:'个人资料',exact:true}).click();
@@ -82,13 +65,11 @@ const account = { user:{id:1,nickname:'参加城市马拉松与周末跑团训�
         const metrics = await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth,broken:[...document.images].filter(i=>i.getBoundingClientRect().width&&!i.naturalWidth).map(i=>i.src)}));
         report.scenes.push({scene,width,guest,file:name,...metrics,passed:metrics.scroll<=metrics.width&&!metrics.broken.length});
       }
-      if (!guest) await check('career summary has a light scene, accurate totals and visible services', async () => {
+      if (!guest) await check('career overview shows accurate totals and links to personal history', async () => {
         await page.goto(origin + '/runner?view=career');
         await page.locator('.career-count').waitFor();
-        const tone = await sceneTone(page, '.runner-header', '.runner-header h1');
-        assert.ok(tone.luminance >= 0.50 && tone.contrast >= 4.5, JSON.stringify(tone));
         assert.equal(await page.locator('.career-hero .career-count').innerText(), career.finished + '场');
-        const history = page.locator('.career-hero .history-entry');
+        const history = page.locator('.history-entry');
         assert.match(await history.getAttribute('href', { timeout: 1500 }), /\/history$/);
         assert.ok((await history.boundingBox()).height >= 44);
         assert.equal(await page.locator('.runner-achievement-entry a[href*="achievement-poster"]').count(), 1);

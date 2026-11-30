@@ -1,7 +1,6 @@
 {
   "navigationBarTitleText": "跑圈资讯",
-  "navigationBarBackgroundColor": "#e8def9",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#f8f5fc",
+  "navigationBarBackgroundColor": "#ffffff",
+  "backgroundColor": "#ffffff",
   "enablePullDownRefresh": true
 }

@@ -1,27 +1,26 @@
 <template>
-  <main class="journal-page journal-feed">
+  <main class="journal-page">
     <header class="journal-top"><router-link :to="clubId ? '/clubs/' + clubId : '/'" aria-label="返回">‹</router-link><span>{{ clubId ? '跑团资讯' : '跑圈资讯' }}</span><router-link v-if="clubId && canManage" :to="'/clubs/' + clubId + '/news/manage'" class="publish-link">发布</router-link><span v-else class="top-spacer" aria-hidden="true"></span></header>
-    <section class="journal-intro"><img class="journal-art" :src="newsArt" alt="" /><h1>{{ journalTitle }}</h1></section>
-    <section class="journal-service" aria-label="资讯检索">
-      <nav v-if="!clubId" class="journal-tabs" aria-label="资讯栏目"><router-link v-for="t in tabs" :key="t.id" :to="{path:'/news',query:{tab:t.id}}" :class="{selected:tab===t.id}" :aria-current="tab===t.id?'page':undefined">{{ t.label }}</router-link></nav>
-      <form class="journal-search" role="search" @submit.prevent="search"><span class="search-icon" aria-hidden="true"></span><input v-model="draftQuery" :aria-label="searchLabel" :placeholder="searchLabel" maxlength="80" /><button type="submit">搜索</button></form>
+    <section class="journal-intro"><h1>{{ clubId ? (clubName || '跑团资讯') : tab === 'athlete' ? '赛道人物' : '跑圈动态' }}</h1><p>{{ clubId ? '团练记录、赛事回顾和团友的故事' : tab === 'athlete' ? '从一场比赛，认识中国马拉松的40个人' : '关注赛道上的人，也关注跑圈新鲜事' }}</p><form class="journal-search" role="search" @submit.prevent="search"><span class="search-icon" aria-hidden="true"></span><input v-model="draftQuery" :aria-label="isProfile ? tab === 'pacer' ? '搜索赛事、配速组别或配速员' : '搜索运动员姓名' : '搜索资讯标题'" :placeholder="isProfile ? tab === 'pacer' ? '搜索赛事、配速组别或配速员' : '搜索运动员姓名' : '搜索资讯、赛事和跑团故事'" maxlength="80" /><button type="submit"><span>搜索</span></button></form>
       <div v-if="query" class="journal-query"><p>关键词<strong>{{ query }}</strong></p><button type="button" aria-label="清除关键词" @click="clearQuery">清除</button></div>
     </section>
     <section class="journal-content">
+      <nav v-if="!clubId" class="journal-tabs" aria-label="资讯栏目"><router-link v-for="t in tabs" :key="t.id" :to="{path:'/news',query:{tab:t.id}}" :class="{selected:tab===t.id}" :aria-current="tab===t.id?'page':undefined">{{ t.label }}</router-link></nav>
       <div v-if="!clubId && tab === 'all'" class="journal-shortcuts">
         <router-link v-for="entry in profileEntries" :key="entry.id" :to="'/news?tab=' + entry.id" class="profile-entry">
           <span class="shortcut-kicker">{{ entry.kicker }}</span><b>{{ entry.title }}</b><small>{{ entry.description }}</small>
           <span class="shortcut-footer">
             <span v-if="previewPhotos[entry.id].length" class="shortcut-portraits"><span v-for="person in previewPhotos[entry.id]" :key="person.id" class="shortcut-portrait"><img :src="person.image" :alt="person.name + '照片'" @error="hidePreviewImage(entry.id, person.id)" /></span></span>
             <span v-else-if="entry.id === 'pacer' && previewTarget" class="shortcut-pace"><strong>{{ previewTarget }}</strong><span>完赛目标</span></span>
+            <span v-else class="shortcut-wordmark">{{ entry.id === 'athlete' ? '42.195' : '稳稳领跑' }}<span v-if="entry.id === 'athlete'"> km</span></span>
             <span class="shortcut-arrow" aria-hidden="true">↗</span>
           </span><span v-if="previewLabels[entry.id]" class="shortcut-specific">{{ previewLabels[entry.id] }}</span>
         </router-link>
       </div>
       <div class="section-caption"><h2>{{ clubId ? '跑团资讯' : tabs.find(t=>t.id===tab)?.heading }}</h2><span v-if="ready && !message && total">{{ total }} {{ tab === 'pacer' ? '位官兔' : isProfile ? '位运动员' : '篇内容' }}</span></div>
       <p v-if="tab === 'athlete'" class="athlete-season">现役人物专题 · 全程马拉松 PB</p>
+      <p v-if="tab === 'athlete' && meta.rankingNotice" class="ranking-note">{{ meta.rankingNotice }}<br />{{ meta.activityRule }}</p>
       <div v-if="tab === 'athlete'" class="gender-tabs" aria-label="运动员性别"><button v-for="g in genders" :key="g.id" :class="{on:gender===g.id}" :aria-pressed="gender===g.id" type="button" @click="setGender(g.id)">{{ g.label }}</button></div>
-      <details v-if="tab === 'athlete' && meta.rankingNotice" class="ranking-note"><summary>榜单口径与资料范围</summary><p>{{ meta.rankingNotice }}<br />{{ meta.activityRule }}</p></details>
       <div v-if="tab === 'pacer'" class="pacer-race-filter"><label for="pacer-race">配速赛事</label><select id="pacer-race" v-model="raceId" @change="setRace"><option value="">全部赛事</option><option v-for="race in raceFilters" :key="race.id" :value="race.id">{{ race.name }} · {{ race.count }} 位</option></select><button v-if="raceId || query" type="button" @click="resetPacerFilters">重置</button></div>
       <div v-if="message" class="journal-state" role="alert"><span class="state-icon" aria-hidden="true">!</span><b>内容暂时无法加载</b><p>{{ message }}</p><button type="button" @click="load">重新加载</button></div>
       <div v-else-if="!ready" class="journal-state" role="status"><span class="loading-dot" aria-hidden="true"></span>正在加载内容…</div>
@@ -49,7 +48,6 @@ import {computed,onBeforeUnmount,ref,watch} from 'vue';
 import {useRoute} from 'vue-router';
 import {api} from '../api';
 import {contentDate} from '../content-date';
-import newsArt from '../assets/quick/news.svg';
 import Pager from '../components/Pager.vue';
 const route=useRoute();
 const currentYear=Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()));
@@ -81,8 +79,6 @@ const clubId=computed(()=>route.params.id||'');
 const tab=computed(()=>clubId.value?'club':tabs.some(t=>t.id===route.query.tab)?route.query.tab:'all');
 const isProfile=computed(()=>['athlete','pacer'].includes(tab.value));
 const rows=ref([]),page=ref(1),pages=ref(1),total=ref(0),ready=ref(false),message=ref(''),gender=ref('men'),draftQuery=ref(''),query=ref(''),meta=ref({}),clubName=ref(''),canManage=ref(false);
-const journalTitle=computed(()=>clubId.value ? clubName.value || '跑团资讯' : ({race:'赛事资讯',athlete:'赛道人物',pacer:'官兔档案'})[tab.value] || '跑圈动态');
-const searchLabel=computed(()=>({athlete:'搜索运动员姓名',pacer:'搜索赛事、配速组别或配速员'})[tab.value] || '搜索资讯标题');
 const raceId=ref(''),raceFilters=ref([]);
 let requestId=0;
 async function load(){const seq=++requestId;ready.value=false;message.value='';rows.value=[];meta.value={};try{let path;
@@ -111,32 +107,7 @@ if(clubId.value)api('/clubs/'+clubId.value).then(d=>{if(disposed)return;clubName
 <style scoped src="../journal.css"></style>
 
 <style scoped>
-.journal-feed{--journal-purple:#55388c;--journal-tint:#f3eefc;background:#f8f5fc;color:#22202a}
-.journal-feed .journal-top{border:0;background:#e8def9;color:#22202a}.journal-feed .publish-link{color:var(--journal-purple);padding-left:8px}
-.journal-feed .journal-intro{position:relative;isolation:isolate;padding:14px 20px 42px;color:#22202a;background:linear-gradient(115deg,#e8def9,#f8f5fc)}
-.journal-art{position:absolute;right:14px;bottom:6px;z-index:-1;width:82px;height:82px;object-fit:contain;opacity:.2}
-.journal-feed .journal-intro h1{margin:0;overflow-wrap:anywhere}
-.journal-service{position:relative;margin:-24px 16px 16px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 8px 25px #39276212}
-.journal-service .journal-tabs{display:grid;grid-template-columns:repeat(6,minmax(44px,1fr));gap:0;margin:0 0 8px;border:0;border-radius:12px;background:var(--journal-tint)}
-.journal-service .journal-tabs a{justify-content:center;min-height:44px;border-radius:12px;color:#514565;font-size:13px}
-.journal-service .journal-tabs .selected{background:#e8def9;color:var(--journal-purple)}.journal-service .journal-tabs .selected:after{display:none}
-.journal-service .journal-search{gap:8px;margin:0;padding:0 0 0 12px;border-radius:12px;background:#f8f5fc}
-.journal-service .journal-search button{align-self:stretch;border-radius:12px;background:linear-gradient(110deg,#7453b5,#55388c)}
-.journal-query{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0;padding-left:8px;color:var(--journal-purple)}
-.journal-query p{min-width:0;margin:0;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.journal-query strong{margin-left:6px;font-weight:600}
-.journal-query button{flex:none;min-width:44px;min-height:44px;padding:0 5px;color:var(--journal-purple);font-size:13px}
-.journal-feed .journal-content,.journal-feed .journal-list{background:transparent}
-.journal-feed .journal-list{display:grid;gap:8px;padding:0;border-radius:0}
-.journal-feed .journal-list:empty{display:none}
-.journal-feed .journal-row{padding:13px 14px;border:1px solid #eae5f0;border-radius:16px;background:#fff}
-.journal-feed .journal-row h3{display:block;overflow:visible;font-size:16px;font-weight:600}
-.journal-feed :is(.row-kicker,.row-meta,.journal-row p,.section-caption>span,.shortcut-specific){color:#514565}
-.journal-feed .row-meta>span{white-space:normal;overflow-wrap:anywhere}.journal-feed .row-kicker i{background:var(--journal-tint);color:var(--journal-purple)}
-.journal-feed .profile-entry{min-height:146px;border:1px solid #eae5f0}.journal-feed .shortcut-kicker,.journal-feed .shortcut-arrow{color:var(--journal-purple)}.journal-feed .shortcut-kicker:before{background:var(--journal-purple)}
-.journal-feed .journal-state{border-radius:16px;background:#fff}.journal-feed .journal-state :is(a,button){color:var(--journal-purple)}
-.journal-feed .ranking-note{margin:0 0 8px;padding:0 12px;border:0;border-radius:12px;color:var(--journal-purple)}
-.journal-feed .ranking-note summary{min-height:44px;line-height:44px;cursor:pointer}.journal-feed .ranking-note p{margin:0;padding-bottom:10px;overflow-wrap:anywhere}
-.journal-feed :is(a,button):focus-visible,.journal-feed .journal-search:focus-within{outline:2px solid var(--journal-purple);outline-offset:2px}
-@media(max-width:319px){.journal-service .journal-tabs{grid-template-columns:repeat(3,minmax(44px,1fr))}}
-
+.journal-query{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:13px}
+.journal-query p{min-width:0;margin:0;overflow-wrap:anywhere}.journal-query strong{margin-left:6px;font-weight:600}
+.journal-query button{flex:none;min-width:44px;min-height:44px;padding:0;color:var(--accent);font:inherit}
 </style>
