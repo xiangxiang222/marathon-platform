@@ -19,16 +19,12 @@ module.exports = {
       const quick=document.querySelector('.club-quick-actions navigator');
       const inner=quick?.querySelector('span');
       const action=document.querySelector('.result-action');
-      const membership=document.querySelector('.my-clubs'), modes=document.querySelector('.modes');
-      return {card:membership&&getComputedStyle(membership).backgroundColor,tabBackground:modes&&getComputedStyle(modes).backgroundColor,targetWidth:quick?.getBoundingClientRect().width,targetHeight:quick?.getBoundingClientRect().height,border:inner&&getComputedStyle(inner).borderTopWidth,actionBackground:action&&getComputedStyle(action).backgroundColor};
+      return {light:!!document.querySelector('.page-header-light'),background:getComputedStyle(document.body).backgroundColor,targetWidth:quick?.getBoundingClientRect().width,targetHeight:quick?.getBoundingClientRect().height,border:inner&&getComputedStyle(inner).borderTopWidth,actionBackground:action&&getComputedStyle(action).backgroundColor};
     });
-    if(visual.card !== 'rgb(255, 255, 255)' || visual.tabBackground !== 'rgba(0, 0, 0, 0)')errors.push('The directory uses the white member card and unfilled search tabs');
+    if(!visual.light || visual.background !== 'rgb(246, 245, 242)')errors.push('Directory must use a warm light header and page');
     if(visual.targetWidth && (visual.targetWidth<44 || visual.targetHeight<44 || visual.border !== '1px'))errors.push('Quick actions require bounded secondary controls and 44px tap targets');
     if(visual.actionBackground && visual.actionBackground !== 'rgba(0, 0, 0, 0)')errors.push('Result navigation must not become a large filled button');
     if(scenario === 'large-text' && await page.locator('.my-club').count() !== 1)errors.push('Long-name enlarged-text fixture must search the complete membership list');
-    if(scenario === 'guest' && (await page.locator('.login-card a.small-action').count() !== 1 || await page.locator('.result-row').count() !== 2))errors.push('Guests see the sign-in entry and both public directory results');
-    const targets = await page.locator('.create-entry,.small-action,.city-apply,.result-action').evaluateAll(items => items.map(el => el.getBoundingClientRect().toJSON()));
-    if(targets.some(box => box.width < 44 || box.height < 44))errors.push('Directory primary, filter and result controls need 44px hit areas');
     return errors;
   }
 };

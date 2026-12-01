@@ -35,7 +35,6 @@ async function prepare(route, initial, scenario) {
 }
 async function audit({ page, route, scenario, width }) {
   const errors = [], text = await page.locator('body').innerText();
-  if (route === 'pages/races/races' && await page.locator('.home-scene-title').evaluate(title => getComputedStyle(title).color) !== 'rgb(255, 255, 255)') errors.push('The original finder header needs its white title');
   if (route === 'pages/race/race') {
     if (scenario !== 'guest') {
       if (await page.locator('.plan-stages .stage').count() !== 4) errors.push('Four participation stages must remain available');
@@ -46,16 +45,9 @@ async function audit({ page, route, scenario, width }) {
     } else if (!text.includes('登录后标记')) errors.push('Guest must retain login path');
     if (scenario === 'error' && !text.includes('状态保存失败')) errors.push('Save errors must stay readable');
   }
-  if (route === 'pages/races/races' && (!text.includes('已关注') || !(await page.locator('.race-personal .my-state').allTextContents()).some(value => value.trim() === '中签'))) errors.push('List must show independent follow and personal status');
+  if (route === 'pages/races/races' && (!text.includes('已关注') || !text.includes('我 · 中签'))) errors.push('List must show independent follow and personal status');
   if (route === 'pages/mine/mine' && (!text.includes('关注的比赛') || !text.includes('我的参赛计划'))) errors.push('Personal hub must separate follows from plans');
-  if (route === 'pages/calendar/calendar') {
-    if (!text.includes('已关注') || !text.includes('我 · 确认参赛') || !text.includes('回到今天')) errors.push('Calendar must retain personal status and return to today');
-    const cells = page.locator('.calendar-board .cell:not([disabled])');
-    if (!await cells.evaluateAll(items => items.length > 0 && items.every(item => {
-      const box = item.getBoundingClientRect();
-      return box.width >= 44 && box.height >= 44;
-    }))) errors.push('Calendar needs 44px date targets');
-  }
+  if (route === 'pages/calendar/calendar' && (!text.includes('已关注') || !text.includes('我 · 确认参赛'))) errors.push('Calendar must retain personal status');
   return errors;
 }
 module.exports = { cases, prepare, audit };

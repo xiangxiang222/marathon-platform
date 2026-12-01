@@ -1,9 +1,7 @@
 <template>
   <main class="journal-page">
     <header class="journal-top"><router-link :to="clubId ? '/clubs/' + clubId : '/'" aria-label="返回">‹</router-link><span>{{ clubId ? '跑团资讯' : '跑圈资讯' }}</span><router-link v-if="clubId && canManage" :to="'/clubs/' + clubId + '/news/manage'" class="publish-link">发布</router-link><span v-else class="top-spacer" aria-hidden="true"></span></header>
-    <section class="journal-intro"><h1>{{ clubId ? (clubName || '跑团资讯') : tab === 'athlete' ? '赛道人物' : '跑圈动态' }}</h1><p>{{ clubId ? '团练记录、赛事回顾和团友的故事' : tab === 'athlete' ? '从一场比赛，认识中国马拉松的40个人' : '关注赛道上的人，也关注跑圈新鲜事' }}</p><form class="journal-search" role="search" @submit.prevent="search"><span class="search-icon" aria-hidden="true"></span><input v-model="draftQuery" :aria-label="isProfile ? tab === 'pacer' ? '搜索赛事、配速组别或配速员' : '搜索运动员姓名' : '搜索资讯标题'" :placeholder="isProfile ? tab === 'pacer' ? '搜索赛事、配速组别或配速员' : '搜索运动员姓名' : '搜索资讯、赛事和跑团故事'" maxlength="80" /><button type="submit"><span>搜索</span></button></form>
-      <div v-if="query" class="journal-query"><p>关键词<strong>{{ query }}</strong></p><button type="button" aria-label="清除关键词" @click="clearQuery">清除</button></div>
-    </section>
+    <section class="journal-intro"><h1>{{ clubId ? (clubName || '跑团资讯') : tab === 'athlete' ? '赛道人物' : '跑圈动态' }}</h1><p>{{ clubId ? '团练记录、赛事回顾和团友的故事' : tab === 'athlete' ? '从一场比赛，认识中国马拉松的40个人' : '关注赛道上的人，也关注跑圈新鲜事' }}</p><form class="journal-search" role="search" @submit.prevent="search"><span class="search-icon" aria-hidden="true"></span><input v-model="draftQuery" :aria-label="isProfile ? tab === 'pacer' ? '搜索赛事、配速组别或配速员' : '搜索运动员姓名' : '搜索资讯标题'" :placeholder="isProfile ? tab === 'pacer' ? '搜索赛事、配速组别或配速员' : '搜索运动员姓名' : '搜索资讯、赛事和跑团故事'" maxlength="80" /><button type="submit"><span>搜索</span></button></form></section>
     <section class="journal-content">
       <nav v-if="!clubId" class="journal-tabs" aria-label="资讯栏目"><router-link v-for="t in tabs" :key="t.id" :to="{path:'/news',query:{tab:t.id}}" :class="{selected:tab===t.id}" :aria-current="tab===t.id?'page':undefined">{{ t.label }}</router-link></nav>
       <div v-if="!clubId && tab === 'all'" class="journal-shortcuts">
@@ -33,7 +31,7 @@
             <div class="person-copy"><span class="row-kicker">{{ tab === 'pacer' ? (row.gender==='women'?'女子 · ':row.gender==='men'?'男子 · ':'')+'官方配速员' : (row.gender==='women'?'女子':'男子')+' · '+(row.editorialOrigin === 'manual' ? '运动员档案' : row.feature ? '人物专题 · PB榜' : (row.seasonYear || meta.seasonYear || currentYear)+'赛季') }}</span><h3>{{ row.name }}</h3><p v-if="tab !== 'pacer'" :class="{'feature-theme':row.feature}">{{ row.feature?.theme || row.seasonEventName || row.eventName || row.bio }}</p><template v-else><div v-if="row.raceBadges?.length" class="race-badges"><span v-for="(badge,bindex) in row.raceBadges" :key="badge.raceId + '-' + bindex" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '已确认' }}</span></div><p v-else>{{ pacerRaceLabel(row) }}</p><p v-if="row.verifiedPacerRaceNames?.length" class="verified-race-label">曾任官兔 · {{ row.verifiedPacerRaceNames.join('、') }}</p></template></div>
             <div class="person-time"><b>{{ tab === 'pacer' ? row.primaryTargetTime || row.targetTimes?.[0] || '查看履历' : row.feature ? row.personalBest : row.seasonBest || row.personalBestDisplay || row.personalBest }}</b><small>{{ tab === 'pacer' ? '完赛目标' : row.feature ? '全马 PB' : row.seasonBest ? '赛季最佳' : '全马 PB' }}</small></div><span class="row-arrow" aria-hidden="true">›</span>
           </template>
-          <template v-else><div class="article-copy"><span class="row-kicker">{{ row.raceName ? '赛事资讯' : categoryName(row.category) }}<i v-if="row.featured">精选</i></span><h3>{{ row.title }}</h3><p v-if="row.summary">{{ row.summary }}</p><div class="row-meta"><span>{{ row.raceName || authorLabel(row) }}</span><time>{{ contentDate(row.publishedAt) }}</time></div></div><img v-if="row.coverUrl" class="article-photo" :src="row.coverUrl" alt="" loading="lazy" @error="$event.target.hidden = true" /></template>
+          <template v-else><div class="article-copy"><span class="row-kicker">{{ row.raceName ? '赛事资讯' : categoryName(row.category) }}<i v-if="row.featured">精选</i></span><h3>{{ row.title }}</h3><p v-if="row.summary">{{ row.summary }}</p><div class="row-meta"><span>{{ authorLabel(row) }}</span><time>{{ contentDate(row.publishedAt) }}</time></div></div><img v-if="row.coverUrl" class="article-photo" :src="row.coverUrl" alt="" loading="lazy" @error="$event.target.hidden = true" /></template>
         </router-link>
         </div>
         <div v-if="!rows.length" class="journal-state"><span class="state-icon" aria-hidden="true">＋</span><b>{{ query ? '还没找到相关内容' : clubId ? '还没有发布跑团资讯' : isProfile ? '人物资料正在整理' : '这个栏目还没有新内容' }}</b><p>{{ query ? '换一个关键词试试。' : clubId ? '分享团练心得、赛事回顾或公众号好文。' : '稍后再来看看，或先逛逛其他栏目。' }}</p><router-link v-if="clubId && canManage" :to="'/clubs/'+clubId+'/news/manage'">发布第一篇</router-link><router-link v-else-if="!isProfile && !clubId" to="/news?tab=athlete">浏览运动员档案</router-link></div>
@@ -89,7 +87,6 @@ const d=await api(path+(path.endsWith('?')?'':'&')+'page='+page.value+'&pageSize
 rows.value=d.profiles||d.articles||d.news||[];total.value=d.total||0;pages.value=d.pages||1;page.value=d.page||1;meta.value=d.meta||{};if(tab.value==='pacer'&&Array.isArray(d.meta?.raceFilters))raceFilters.value=d.meta.raceFilters;
 }catch(e){if(seq===requestId)message.value='请稍后再试，或切换其他栏目继续浏览。';}finally{if(seq===requestId)ready.value=true;}}
 function search(){query.value=draftQuery.value.trim();page.value=1;load();}
-function clearQuery(){draftQuery.value='';search();}
 function turnPage(n){page.value=n;load();}
 function setGender(v){gender.value=v;page.value=1;load();}
 function setRace(){page.value=1;load();}
@@ -105,9 +102,3 @@ if(clubId.value)api('/clubs/'+clubId.value).then(d=>{if(disposed)return;clubName
 </script>
 
 <style scoped src="../journal.css"></style>
-
-<style scoped>
-.journal-query{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ink);font-size:13px}
-.journal-query p{min-width:0;margin:0;overflow-wrap:anywhere}.journal-query strong{margin-left:6px;font-weight:600}
-.journal-query button{flex:none;min-width:44px;min-height:44px;padding:0;color:var(--accent);font:inherit}
-</style>

@@ -3,8 +3,7 @@
     <PageHeader title="跑团" compact><div class="clubs-directory-heading"><h1>我的跑团</h1><span v-if="ready && mineLoaded">已加入 {{ clubs.length }} 个</span></div></PageHeader>
 
     <section class="my-clubs service-group">
-      <div v-if="ready && mineError" class="directory-message error" role="status"><p>{{ mineError }}</p><button type="button" @click="loadMine">重新加载</button></div>
-      <p v-else-if="ready && !mineLoaded" class="loading-state" role="status">正在载入跑团…</p>
+      <p v-if="loading && !clubs.length" class="loading-state" role="status">正在载入跑团…</p>
       <div v-if="!ready" class="login-guide">
         <span class="club-letter" aria-hidden="true">团</span>
         <div><h3>登录后查看我的跑团</h3><p>团练、赛事与跑步记录都在这里</p></div>
@@ -26,7 +25,7 @@
         <p v-if="searchingMine && !matchingMyClubs.length" class="my-search-empty">没有匹配的跑团，试试名称、城市或团号。</p>
         <button v-if="clubs.length > 4 && !searchingMine" class="my-clubs-toggle" type="button" :aria-expanded="mineExpanded" aria-controls="my-club-list" @click="mineExpanded = !mineExpanded">{{ mineExpanded ? '收起跑团' : '展开其余 ' + (clubs.length - 4) + ' 个跑团' }}<span aria-hidden="true">{{ mineExpanded ? '⌃' : '⌄' }}</span></button>
       </div>
-      <div v-else-if="mineLoaded && !mineError" class="no-club"><div><strong>还没有加入跑团</strong><span>搜索跑团或输入朋友分享的口令</span></div><a href="#discover-clubs" class="text-link">去发现 ›</a></div>
+      <div v-else-if="ready && !loading && !loadFailed" class="no-club"><div><strong>还没有加入跑团</strong><span>搜索跑团或输入朋友分享的口令</span></div><a href="#discover-clubs" class="text-link">去发现 ›</a></div>
     </section>
 
     <router-link class="create-club" to="/clubs/new" :aria-label="application ? '继续创建跑团，打开填写页' : '创建跑团，打开填写页'"><img class="create-icon" :src="createClubIcon" alt="" /><span class="create-copy"><strong>{{ application ? '继续创建跑团' : '创建跑团' }}</strong><small>{{ application ? '继续之前未完成的申请' : '邀请跑友，一起训练参赛' }}</small></span><span class="create-arrow" aria-hidden="true"><RunnerIcon name="arrow" /></span></router-link>
@@ -51,20 +50,17 @@
             <input v-model="query" aria-label="搜索跑团" placeholder="跑团名称、负责人或团号" @input="onQuery" @keyup.enter="search" />
             <button type="button" @click="search"><span>搜索</span></button>
           </div>
-          <div class="city-row"><label class="city-filter"><span class="city-pin" aria-hidden="true"></span><span>活动城市</span><input v-model="city" aria-label="筛选活动城市" maxlength="30" placeholder="不限城市" @keyup.enter="search" /></label><button v-if="city.trim()" class="city-reset" type="button" aria-label="清除城市筛选" @click="clearCity">不限</button><button class="city-apply" type="button" aria-label="应用城市筛选" @click="search">筛选<span aria-hidden="true">⌄</span></button></div>
+          <div class="city-row"><label class="city-filter"><span class="city-pin" aria-hidden="true"></span><span>活动城市</span><input v-model="city" aria-label="筛选活动城市" maxlength="30" placeholder="不限城市" @input="onQuery" @keyup.enter="search" /></label><button v-if="city.trim()" class="city-reset" type="button" aria-label="清除城市筛选" @click="clearCity">不限</button><button class="city-apply" type="button" aria-label="应用城市筛选" @click="search">筛选<span aria-hidden="true">⌄</span></button></div>
         </div>
         <p v-if="mode === 'code'" class="hint">输入口令查看跑团介绍，再申请加入。</p>
-        <p v-if="mode === 'code' && message" class="directory-message" role="status">{{ message }}</p>
+        <div v-if="message" class="directory-message" :class="{ error: loadFailed }" role="status"><p>{{ message }}</p><button v-if="loadFailed" type="button" @click="search">重新加载</button></div>
         <div v-if="mode === 'search'" class="club-results">
-          <p v-if="directoryContext" class="directory-context">{{ directoryContext }}<template v-if="!loading && !directoryError"> · {{ directoryTotal }} 个跑团</template></p>
-          <div v-if="directoryError" class="directory-message error" role="status"><p>{{ directoryError }}</p><button type="button" @click="retrySearch">重新加载</button></div>
-          <p v-if="loading && !openClubs.length" class="hint" role="status">正在查找跑团…</p>
           <div v-for="club in shownClubs" :key="club.id" class="club-hit">
             <ClubLogo class="club-letter result-letter" :src="club.logo" :name="club.name" />
             <div class="club-copy"><router-link class="result-identity" :to="club.joined ? '/clubs/' + club.id : '/clubs/' + club.id + '/public'"><strong>{{ club.name }}</strong><small>{{ club.city || "城市待补充" }}<template v-if="club.members !== undefined"> · {{ club.members }} 位成员</template></small></router-link><ClubVerificationBadge :club="club" /></div>
             <router-link class="result-action" :class="{ pending: club.pending && !club.joined, joined: club.joined }" :aria-label="club.joined ? '进入' + club.name : club.pending ? club.name + '审核中' : '查看介绍：' + club.name" :to="club.joined ? '/clubs/' + club.id : '/clubs/' + club.id + '/public'"><span>{{ club.joined ? '进入' : club.pending ? '审核中' : '查看' }}</span><RunnerIcon v-if="!club.pending || club.joined" name="arrow" /></router-link>
           </div>
-          <p v-if="!loading && !directoryError && !openClubs.length" class="hint empty-directory">{{ directoryContext ? '没有找到符合条件的跑团' : '暂无公开跑团，可以用口令查看跑团介绍。' }}</p>
+          <p v-if="!loading && !loadFailed && !query.trim() && !openClubs.length" class="hint empty-directory">暂时没有其他跑团，试试朋友分享的口令。</p>
         </div>
         <button v-if="mode === 'search' && (moreCount || page < pages)" class="more" type="button" :disabled="loading" @click="more">{{ loading ? "正在加载…" : moreCount ? "查看其余 " + moreCount + " 个跑团" : "加载更多跑团" }}</button>
       </div>
@@ -84,10 +80,10 @@ import RunnerIcon from "../components/RunnerIcon.vue";
 import ClubVerificationBadge from "../components/ClubVerificationBadge.vue";
 const createClubIcon = import.meta.env.BASE_URL + "images/club-create.svg";
 const router = useRouter();
-const loading = ref(false), directoryError = ref(""), application = ref(null), code = ref(""), query = ref(""), city = ref(""), showAll = ref(false), mode = ref("search"), clubs = ref([]), openClubs = ref([]), listedQuery = ref(""), listedCity = ref(""), message = ref(""), page = ref(1), pages = ref(1), directoryTotal = ref(0);
-const mineQuery = ref(""), mineExpanded = ref(false), mineLoaded = ref(false), mineError = ref("");
-let queryTimer, loadSeq = 0, mineSeq = 0, retryAppend = false;
-function reset() { loadSeq++; mineSeq++; clearTimeout(queryTimer); code.value = ""; query.value = ""; city.value = ""; mineQuery.value = ""; mineExpanded.value = false; mineLoaded.value = false; mineError.value = ""; showAll.value = false; mode.value = "search"; listedQuery.value = ""; listedCity.value = ""; page.value = 1; pages.value = 1; directoryTotal.value = 0; clubs.value = []; openClubs.value = []; application.value = null; message.value = ""; loading.value = false; directoryError.value = ""; }
+const loading = ref(false), loadFailed = ref(false), application = ref(null), code = ref(""), query = ref(""), city = ref(""), showAll = ref(false), mode = ref("search"), clubs = ref([]), openClubs = ref([]), listedQuery = ref(""), listedCity = ref(""), message = ref(""), page = ref(1), pages = ref(1);
+const mineQuery = ref(""), mineExpanded = ref(false), mineLoaded = ref(false);
+let queryTimer, loadSeq = 0;
+function reset() { loadSeq++; clearTimeout(queryTimer); code.value = ""; query.value = ""; city.value = ""; mineQuery.value = ""; mineExpanded.value = false; mineLoaded.value = false; showAll.value = false; mode.value = "search"; listedQuery.value = ""; listedCity.value = ""; page.value = 1; pages.value = 1; clubs.value = []; openClubs.value = []; application.value = null; message.value = ""; loading.value = false; loadFailed.value = false; }
 const { token, request, capture, current } = useClubSession(reset);
 const ready = computed(() => Boolean(token.value));
 const searchingMine = computed(() => Boolean(mineQuery.value.trim()));
@@ -97,46 +93,32 @@ const matchingMyClubs = computed(() => {
 });
 const shownMyClubs = computed(() => searchingMine.value ? matchingMyClubs.value : mineExpanded.value ? clubs.value : clubs.value.slice(0, 4));
 const pendingClubs = computed(() => openClubs.value.filter(club => club.pending && !club.joined));
-const shownClubs = computed(() => showAll.value ? openClubs.value : openClubs.value.slice(0, 6));
+const shownClubs = computed(() => query.value.trim() !== listedQuery.value || city.value.trim() !== listedCity.value ? [] : showAll.value ? openClubs.value : openClubs.value.slice(0, 6));
 const moreCount = computed(() => showAll.value ? 0 : Math.max(0, openClubs.value.length - 6));
-const directoryContext = computed(() => [listedQuery.value && '关键词「' + listedQuery.value + '」', listedCity.value].filter(Boolean).join(' · '));
-async function loadMine() {
-  if (!ready.value) return;
-  const seq = ++mineSeq, stamp = capture();
-  mineError.value = "";
+async function load(append = false) {
+  const seq = ++loadSeq, stamp = capture(), q = query.value.trim(), location = city.value.trim(), nextPage = append ? page.value + 1 : 1;
+  loading.value = true; loadFailed.value = false;
   try {
-    const me = await request('/me');
-    if (seq !== mineSeq || !current(stamp)) return;
-    clubs.value = (me.clubs || []).map(club => ({ ...club, members: club.members ?? club.memberCount }));
-    mineLoaded.value = true;
-    application.value = me.applications?.[0] || null;
-  } catch (err) {
-    if (seq === mineSeq && !err.stale && current(stamp)) mineError.value = err.message;
-  }
-}
-async function load(append = false, q = query.value.trim(), location = city.value.trim()) {
-  const seq = ++loadSeq, stamp = capture(), nextPage = append ? page.value + 1 : 1;
-  loading.value = true; directoryError.value = ""; retryAppend = append;
-  listedQuery.value = q; listedCity.value = location;
-  if (!append) { openClubs.value = []; page.value = 1; pages.value = 1; directoryTotal.value = 0; }
-  try {
-    const directory = await request('/clubs/directory?' + new URLSearchParams({ q, city: location, page: String(nextPage), pageSize: '20' }));
+    const jobs = [request('/clubs/directory?' + new URLSearchParams({ q, city: location, page: String(nextPage), pageSize: '20' }))];
+    if (ready.value && !append) jobs.push(request('/me'));
+    const [directory, me] = await Promise.all(jobs);
     if (seq !== loadSeq || !current(stamp)) return;
-    const rows = directory.clubs || [];
-    openClubs.value = append ? [...openClubs.value, ...rows.filter(club => !openClubs.value.some(item => item.id === club.id))] : rows;
+    listedQuery.value = q; listedCity.value = location;
+    if (me) { clubs.value = (me.clubs || []).map(club => ({ ...club, members: club.members ?? club.memberCount ?? directory.clubs?.find(item => item.id === club.id)?.members })); mineLoaded.value = true; application.value = me.applications?.[0] || null; }
+    if (!ready.value) clubs.value = [];
+    openClubs.value = append ? [...openClubs.value, ...(directory.clubs || [])].filter((club, index, rows) => rows.findIndex(item => item.id === club.id) === index) : directory.clubs || [];
     page.value = directory.page || 1; pages.value = directory.pages || 1;
-    directoryTotal.value = directory.total ?? openClubs.value.length;
-  } catch (err) { if (!err.stale && seq === loadSeq && current(stamp)) directoryError.value = err.message; }
+    if (!openClubs.value.length && q) message.value = '没有找到这个跑团';
+  } catch (err) { if (!err.stale && seq === loadSeq && current(stamp)) { loadFailed.value = true; message.value = err.message; } }
   finally { if (seq === loadSeq && current(stamp)) loading.value = false; }
 }
 function pick(next) { mode.value = next; message.value = ""; }
 function onQuery() { showAll.value = false; message.value = ""; loadSeq++; clearTimeout(queryTimer); queryTimer = setTimeout(search, query.value.trim() ? 250 : 0); }
 function search() { clearTimeout(queryTimer); message.value = ""; showAll.value = false; return load(); }
 function clearCity() { city.value = ""; return search(); }
-function retrySearch() { return load(retryAppend, listedQuery.value, listedCity.value); }
-function more() { if (moreCount.value) { showAll.value = true; return; } if (!loading.value && page.value < pages.value) { showAll.value = true; load(true, listedQuery.value, listedCity.value); } }
+function more() { if (moreCount.value) { showAll.value = true; return; } if (!loading.value && page.value < pages.value) { showAll.value = true; load(true); } }
 function join() { message.value = ""; if (!code.value.trim()) { message.value = '填写群里的跑团口令'; return; } router.push('/clubs/invite/' + encodeURIComponent(code.value.trim())); }
-watch(token, () => { loadMine(); load(); }, { immediate: true });
+watch(token, () => load(), { immediate: true });
 onBeforeUnmount(() => { clearTimeout(queryTimer); loadSeq++; });
 </script>
 
@@ -153,6 +135,4 @@ onBeforeUnmount(() => { clearTimeout(queryTimer); loadSeq++; });
 .discover{margin:0 16px 12px}.directory-tools{padding:0 16px 4px;border:0;border-radius:12px;background:#fff}.modes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:12px;border-bottom:1px solid var(--line)}.modes button{position:relative;min-height:48px;padding:0 8px;background:transparent;border:0;border-radius:0;color:var(--muted);font-size:14px}.modes button.on{color:var(--accent)}.modes button.on:after{position:absolute;bottom:0;left:calc(50% - 12px);height:2px;width:24px;background:var(--accent);content:''}.search-row{display:flex;flex-direction:column;gap:4px}.club-search button{display:flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:44px;padding:0;background:transparent;color:#fff;font-size:14px}.club-search button>span{display:flex;align-items:center;justify-content:center;width:56px;height:34px;background:var(--accent);border-radius:8px}.city-row{display:flex;align-items:center;gap:6px;min-height:44px;border-bottom:1px solid var(--line)}.city-filter{display:flex;align-items:center;flex:1;gap:8px;min-width:0;min-height:44px;color:var(--muted);font-size:12px}.city-filter>span{flex:none;white-space:nowrap}.city-filter input{flex:1;width:0;min-width:0;height:42px;padding:0;border:0;background:transparent;color:var(--ink);font-size:12px}.city-pin{width:10px;height:12px;border:1px solid #999;border-radius:7px 7px 7px 0;transform:rotate(-45deg)}.city-reset,.city-apply{display:flex;align-items:center;justify-content:center;flex:none;min-width:44px;gap:3px;padding:0;color:var(--accent);font-size:12px}.city-reset{color:var(--muted)}.club-hit{position:relative;display:flex;align-items:center;gap:10px;min-height:76px;padding:8px 0}.result-letter{width:40px;height:40px}.result-action{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:none;min-width:44px;min-height:44px;color:var(--muted);background:transparent;font-size:12px}.result-action svg{width:13px;height:13px}.result-action.joined{color:var(--accent)}.result-action.pending span{padding:4px 6px;border-radius:5px;background:var(--field-bg);font-size:12px}.directory-message{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.directory-message p{flex:1;line-height:1.7}.directory-message.error,.directory-message button{color:var(--accent)}.directory-message button{font-size:12px}.identity-badge{min-height:44px!important;padding:0!important;font-size:12px!important}.my-reports-link{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--muted);font-size:12px}
 @media(min-width:760px){.my-clubs,.pending-clubs{margin:0 24px 12px}.create-club{margin:0 24px 12px}.discover{margin:0 24px 12px}.my-club{min-height:72px}.club-quick-actions{gap:8px}}
 @media(max-width:350px){.club-main{gap:8px}.club-quick-actions{gap:2px}.club-quick-actions a>span{width:40px}}
-.directory-context{margin:10px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-.club-copy h3,.club-copy strong{white-space:normal;overflow-wrap:anywhere}
 </style>
