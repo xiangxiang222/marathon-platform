@@ -63,8 +63,8 @@ Page({
     if (!this.data.id || (this.data.detail && this.data.detail.publicShare)) wx.showShareMenu({ menus: ["shareAppMessage", "shareTimeline"] });
     else wx.hideShareMenu({ menus: ["shareAppMessage", "shareTimeline"] });
   },
-  onShareAppMessage() { const item = this.data.detail; return item && item.publicShare ? { title: item.title + " · 一起完善赛历", path: "/pages/feedback/feedback?id=" + item.id } : { title: "好想法，一起跑出来 · 赛历共创建议", path: "/pages/feedback/feedback" }; },
-  onShareTimeline() { const item = this.data.detail; return item && item.publicShare ? { title: item.title + " · 赛历共创建议", query: "id=" + item.id } : { title: "好想法，一起跑出来 · 赛历共创建议", query: "" }; },
+  onShareAppMessage() { const item = this.data.detail; return item && item.publicShare ? { title: item.title + " · 一起完善同跑", path: "/pages/feedback/feedback?id=" + item.id } : { title: "好想法，一起跑出来 · 同跑共创建议", path: "/pages/feedback/feedback" }; },
+  onShareTimeline() { const item = this.data.detail; return item && item.publicShare ? { title: item.title + " · 同跑共创建议", query: "id=" + item.id } : { title: "好想法，一起跑出来 · 同跑共创建议", query: "" }; },
   login(action) {
     const suffix = action === "compose" ? "?compose=1" : action === "mine" ? "?mine=1" : this.data.id ? "?id=" + this.data.id : "";
     wx.setStorageSync("marathon_return_after_login", "/pages/feedback/feedback" + suffix);

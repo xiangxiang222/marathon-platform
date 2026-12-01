@@ -2,7 +2,8 @@
   <view class="home-navigation">
     <view style="height: {{statusBarHeight}}px;"></view>
     <view class="home-nav" style="height: {{navHeight}}px; padding-right: {{headerRight}}px;">
-      <navigator class="home-calendar-link" url="/pages/calendar/calendar"><view class="calendar-mark"></view><text>{{todayLabel}}</text><text aria-hidden="true">›</text></navigator>
+      <view class="tongpao tongpao-inverse"><view class="tongpao-mark" aria-hidden="true"></view><text>同跑</text></view>
+      <navigator class="home-calendar-link" url="/pages/calendar/calendar" aria-label="{{todayLabel + '，查看赛事日历'}}"><view class="calendar-mark"></view><text>{{todayLabel}}</text><text aria-hidden="true">›</text></navigator>
     </view>
   </view>
   <view class="home-header">
