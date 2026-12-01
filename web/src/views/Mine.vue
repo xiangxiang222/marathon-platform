@@ -2,6 +2,13 @@
   <main class="mine">
     <PageHeader :title="section === 'settings' ? '设置' : '我的'" :compact="section !== 'settings'" :subtitle="section === 'settings' ? '管理账号与使用偏好' : ''">
       <button v-if="section === 'settings'" class="header-settings" type="button" aria-label="返回我的" @click="closeSettings">‹ 返回</button>
+      <div v-else class="mine-nav">
+        <BrandWordmark />
+        <button class="header-settings" type="button" @click="openSettings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.7 2.1-1.9 1.1L4.2 6l-2 3.5 1.3 1.8v2.2L2.2 15l2 3.5 2.2-.2 1.9 1.1L9 21h4l.7-1.6 1.9-1.1 2.2.2 2-3.5-1.3-1.8v-2.2l1.3-1.5-2-3.5-2.2.2-1.9-1.1L13 3Z"/><circle cx="11" cy="12" r="3"/></svg>
+          设置
+        </button>
+      </div>
     </PageHeader>
     <section v-if="section === 'settings'" class="sheet account-settings" aria-label="账号设置">
       <h2>账号与隐私</h2>
@@ -21,16 +28,15 @@
             <div class="who-main"><h2 class="nick">{{ nickname }}</h2><p class="club-line">{{ clubs.length ? clubs[0].name + (clubs.length > 1 ? ` 等 ${clubs.length} 个跑团` : '') : '尚未加入跑团' }}</p><span v-if="leader" class="role">建团资格</span></div>
           </div>
         </div>
-        <button class="header-settings identity-settings" type="button" aria-label="设置" @click="openSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.7 2.1-1.9 1.1L4.2 6l-2 3.5 1.3 1.8v2.2L2.2 15l2 3.5 2.2-.2 1.9 1.1L9 21h4l.7-1.6 1.9-1.1 2.2.2 2-3.5-1.3-1.5v-2.2l1.3-1.8-2-3.5-2.2.2-1.9-1.1L13 3Z"/><circle cx="11" cy="12" r="3"/></svg></button>
       </div>
       <div class="account-stats"><button type="button" @click="section = 'plans'"><b>{{ plans.length }}</b><span>已标记赛事</span></button><button type="button" @click="section = 'results'"><b>{{ finished }}</b><span>已完赛</span></button><router-link to="/clubs"><b>{{ clubs.length }}</b><span>已加入跑团</span></router-link></div>
     </section>
     <section v-else class="account-hero guest-hero identity-summary">
-      <div class="guest-actions guest-login-row"><button class="primary hero-login" type="button" :aria-expanded="authOpen" @click="openAuth">{{ authOpen ? '收起登录' : '登录 / 注册' }}</button><button class="header-settings identity-settings" type="button" aria-label="设置" @click="openSettings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.7 2.1-1.9 1.1L4.2 6l-2 3.5 1.3 1.8v2.2L2.2 15l2 3.5 2.2-.2 1.9 1.1L9 21h4l.7-1.6 1.9-1.1 2.2.2 2-3.5-1.3-1.5v-2.2l1.3-1.8-2-3.5-2.2.2-1.9-1.1L13 3Z"/><circle cx="11" cy="12" r="3"/></svg></button></div>
+      <div class="guest-actions guest-login-row"><button class="primary hero-login" type="button" :aria-expanded="authOpen" @click="openAuth">{{ authOpen ? '收起登录' : '登录 / 注册' }}</button></div>
     </section>
     <section v-if="!nickname && authOpen" class="sheet auth">
       <nav class="subtabs"><button type="button" :class="{ on: authTab === 'login' }" @click="setTab('login')">账号登录</button><button type="button" :class="{ on: authTab === 'register' }" @click="setTab('register')">注册账号</button></nav>
-      <p class="hint">{{ authTab === 'login' ? '使用已注册的昵称和密码登录。' : '首次使用请设置昵称和密码。旧账号请使用原密码登录。' }}</p>
+      <p class="hint">{{ authTab === 'login' ? '用小程序里同一个账号的昵称和密码登录，即可查看原有记录。' : '首次使用请设置昵称和密码。旧账号请使用原密码登录。' }}</p>
       <form class="auth-form" @submit.prevent="submitAuth">
         <input v-model="draft" autocomplete="username" placeholder="昵称" aria-label="昵称" />
         <input v-model="password" type="password" :autocomplete="authTab === 'login' ? 'current-password' : 'new-password'" placeholder="密码，至少 8 位" />
@@ -38,7 +44,7 @@
         <template v-if="authTab === 'login'"><button type="button" class="captcha" @click="loadCaptcha"><img v-if="captchaImage" :src="captchaImage" alt="验证码" /><span v-else>{{ captchaLoading ? '加载中…' : '点击获取验证码' }}</span></button><input v-model="captcha" autocomplete="off" maxlength="4" placeholder="上图字符" /></template>
         <div class="auth-legal"><label><input v-model="legalAccepted" type="checkbox" /><span>我已阅读并同意用户协议，并已阅读隐私政策</span></label><p><router-link to="/legal/terms" target="_blank" rel="noopener noreferrer">《用户协议》</router-link><router-link to="/legal/privacy" target="_blank" rel="noopener noreferrer">《隐私政策》</router-link></p><small>账号服务暂面向已满14周岁的用户。运动资料、文件与领奖地址等可选信息，将在使用对应功能时另行说明。</small></div>
         <button class="primary" type="submit">{{ authTab === 'login' ? '登录' : '注册' }}</button>
-      </form><p v-if="authTab === 'login'" class="hint">旧账号未设置密码或无法登录？请联系平台管理员核验身份后恢复账号。</p><p v-if="message" :class="ok ? 'success' : 'err'">{{ message }}</p>
+      </form><p v-if="authTab === 'login'" class="hint">只用微信登录过？可在小程序「我的 → 个人资料」设置登录密码。仍无法登录时，请联系平台管理员。</p><p v-if="message" :class="ok ? 'success' : 'err'">{{ message }}</p>
     </section>
     <nav class="main-tabs" aria-label="个人中心"><button type="button" :class="{ on: section === 'overview' }" @click="section = 'overview'">总览</button><button type="button" :class="{ on: section === 'plans' }" @click="section = 'plans'">我的赛事</button><button type="button" :class="{ on: section === 'results' }" @click="section = 'results'">完赛记录</button><button type="button" :class="{ on: section === 'profile' }" @click="section = 'profile'">个人资料</button></nav>
     <RunnerDashboard v-if="section === 'overview' && nickname" :data="runnerData" :plans="plans" :loading="runnerLoading" :error="runnerError" @retry="loadRunner"><template #career-actions><div class="compact-poster"><span>{{ posterAvailable ? '已收录自己的完赛成绩' : '记录完赛后可制作成绩海报' }}</span><router-link v-if="posterAvailable" :to="posterRoute">制作成绩海报 <i aria-hidden="true">↗</i></router-link><button v-else type="button" @click="section = 'results'">去记录成绩 ›</button></div></template></RunnerDashboard>
@@ -95,6 +101,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { api, resultProofSrc } from "../api";
 import PageHeader from "../components/PageHeader.vue";
+import BrandWordmark from "../components/BrandWordmark.vue";
 import RunnerDashboard from "../components/RunnerDashboard.vue";
 import RaceCard from '../components/RaceCard.vue';
 import { normalizeResults } from "../achievement-model";
@@ -595,13 +602,13 @@ h3 { margin: 0; font-size:16px; line-height: 24px; font-weight: 600; }.hint, .em
 <style scoped src="../personal-ui.css"></style>
 
 <style scoped>
-/* Root identity starts with account information and tools. */
+.mine-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px}
+.mine-nav .header-settings{padding-inline:8px 0;color:var(--muted);background:transparent}
 .mine .identity-summary{margin:0 -16px 12px;padding:0 16px;border-radius:0;background:linear-gradient(115deg,#fff5f6,#fff 85%)}
 .mine .identity-summary .identity-panel{display:flex;align-items:center;gap:12px;padding:14px 0 12px}
 .mine .identity-summary .identity-copy{flex:1;min-width:0}
 .mine .identity-summary .who-top{gap:12px}
 .mine .identity-summary .nick{font-size:20px;line-height:1.35}
-.mine .identity-settings{display:flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:0;color:#555;background:transparent;border:0;border-radius:50%}
 .mine .identity-summary .account-stats{padding:10px 0 14px;background:transparent}
 .mine .identity-summary .account-stats b{font-size:22px}
 .mine .identity-summary .account-stats>*{border-right:0}

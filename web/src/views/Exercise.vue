@@ -45,7 +45,31 @@
       <p class="manual-note">支持手动记录与 FIT / TCX 文件导入</p>
       <section v-if="recordOpen" class="surface editor"><div class="section-heading"><h2>记录一次跑步</h2></div><form class="stack" @submit.prevent="create"><div class="choices"><button type="button" :class="{ on: form.type === 'run' }" @click="form.type = 'run'">跑步</button><button type="button" :class="{ on: form.type === 'trail' }" @click="form.type = 'trail'">越野</button></div><label>开始时间<input v-model="form.startedAt" placeholder="例如 2026-10-27 06:30" /></label><div class="field-pair"><label>距离（公里）<input v-model="form.distanceKm" inputmode="decimal" placeholder="例如 10" /></label><label>用时<input v-model="form.duration" placeholder="例如 0:50:00" /></label></div><div class="field-pair"><label>爬升（米）<input v-model="form.climb" inputmode="numeric" placeholder="可填 0" /></label><label>城市<input v-model="form.city" maxlength="20" placeholder="选填" /></label></div><label class="file-pick">{{ shot ? '已选择运动截图' : '添加运动截图（选填）' }}<input type="file" accept="image/jpeg,image/png,image/webp" @change="pickShot" /></label><button class="primary" type="submit">保存记录</button></form></section>
       <div class="section-heading records-heading"><h2>运动记录</h2><span>{{ data.runs.length }} 条</span></div>
-      <article v-for="item in data.runs" :key="item.id" class="surface run-record"><div class="section-heading"><h3>{{ item.typeLabel }}</h3><button class="text-button" type="button" :aria-expanded="expandedRun === item.id" @click="expandedRun = expandedRun === item.id ? null : item.id">{{ expandedRun === item.id ? '收起' : '详情 / 编辑' }}</button></div><p class="run-date">{{ item.startedAt }}<template v-if="item.city"> · {{ item.city }}</template></p><div class="record-data"><div><b>{{ item.distanceKm }}</b><span>公里</span></div><div><b>{{ item.durationLabel }}</b><span>用时</span></div><div><b>{{ item.paceLabel || '—' }}</b><span>配速</span></div></div><div v-if="expandedRun === item.id" class="record-details"><p class="hint">{{ item.sourceLabel }} · 跑量 {{ item.volumeKm }} 公里 · 爬升 {{ item.climb == null ? '未提供' : item.climb + ' 米' }}</p><p v-if="item.note" class="hint">{{ item.note }}</p><p v-for="club in item.clubs" :key="club.name" class="hint">{{ club.counted ? '计入' : '未计入' }} {{ club.name }}</p><img v-if="item.shot" class="shot" :src="shotSrc(item.id)" alt="运动记录截图"/></div><form v-if="expandedRun === item.id" class="stack record-editor" @submit.prevent="saveRow(item)"><div class="field-pair"><label>运动类型<select v-model="item.editRunMode"><option v-for="mode in runModes" :key="mode.value" :value="mode.value">{{ mode.label }}</option></select></label><label>城市<input v-model="item.city" maxlength="20" placeholder="城市" /></label></div><label>累计爬升（米）<input v-model="item.editClimb" inputmode="numeric" placeholder="未提供，可按设备记录补填" /></label><p class="hint">类型待确认时暂不计入跑团 PK；越野还需提供爬升。室内、操场与虚拟跑仅计个人运动。</p><button class="primary" type="submit">保存修改</button><button class="delete-button" type="button" @click="remove(item)">删除这条记录</button></form></article>
+      <article v-for="item in data.runs" :key="item.id" class="surface run-record">
+        <div class="section-heading"><h3>{{ item.typeLabel }}</h3><button class="text-button" type="button" :aria-expanded="expandedRun === item.id" @click="expandedRun = expandedRun === item.id ? null : item.id">{{ expandedRun === item.id ? '收起' : '详情 / 编辑' }}</button></div>
+        <p class="run-date">{{ item.startedAt }}<template v-if="item.city"> · {{ item.city }}</template></p>
+        <div class="record-data"><div><b>{{ item.distanceKm }}</b><span>公里</span></div><div><b>{{ item.durationLabel }}</b><span>用时</span></div><div><b>{{ item.paceLabel || '—' }}</b><span>配速</span></div></div>
+        <template v-if="expandedRun === item.id">
+          <div class="record-details">
+            <p class="hint">{{ item.sourceLabel }} · 跑量 {{ item.volumeKm }} 公里 · 爬升 {{ item.climb == null ? '未提供' : item.climb + ' 米' }}</p>
+            <p v-if="item.note" class="hint">{{ item.note }}</p>
+            <p v-for="club in item.clubs" :key="club.name" class="hint">{{ club.counted ? '计入' : '未计入' }} {{ club.name }}</p>
+            <img v-if="hasShot(item)" class="shot" :src="shotSrc(item.id)" alt="运动记录截图" />
+          </div>
+          <form class="stack record-editor" @submit.prevent="saveRow(item)">
+            <div class="field-pair"><label>运动类型<select v-model="item.editRunMode"><option v-for="mode in runModes" :key="mode.value" :value="mode.value">{{ mode.label }}</option></select></label><label>城市<input v-model="item.city" maxlength="20" placeholder="城市" /></label></div>
+            <label>累计爬升（米）<input v-model="item.editClimb" inputmode="numeric" placeholder="未提供，可按设备记录补填" /></label>
+            <p class="hint">类型待确认时暂不计入跑团 PK；越野还需提供爬升。室内、操场与虚拟跑仅计个人运动。</p>
+            <button class="primary" type="submit">保存修改</button>
+            <label v-if="item.source === 'manual'" class="file-pick">
+              {{ shotUploads[item.id]?.pending ? '正在上传截图…' : hasShot(item) ? '更换运动截图' : '添加运动截图' }}
+              <input type="file" accept="image/jpeg,image/png,image/webp" :disabled="shotUploads[item.id]?.pending" @change="uploadRowShot(item, $event)" />
+            </label>
+            <p v-if="shotUploads[item.id]?.message" class="hint" role="status">{{ shotUploads[item.id].message }}</p>
+            <button class="delete-button" type="button" :disabled="shotUploads[item.id]?.pending" @click="remove(item)">删除这条记录</button>
+          </form>
+        </template>
+      </article>
       <section v-if="!data.runs.length" class="surface empty-state"><h3>从今天的一次跑步开始</h3><p>点击“记录跑步”，保存距离、用时和路线城市。</p></section>
       <p class="year-note">今年 {{ data.year.km }} 公里 · 累计 {{ data.total.km }} 公里，{{ data.total.count }} 次</p>
     </template>
@@ -113,10 +137,32 @@ const month = ref(new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 
 const gender = ref("");
 const target = ref("");
 const shot = ref(null);
+const shotUploads = ref({});
+const shotViewVersion = Date.now();
 const form = ref({ type: "run", startedAt: "", distanceKm: "", duration: "", climb: "0", city: "" });
 
+function hasShot(item) {
+  return item.shot || !!shotUploads.value[item.id]?.version;
+}
+
 function shotSrc(id) {
-  return runShotSrc(id);
+  return runShotSrc(id) + "&v=" + (shotUploads.value[id]?.version || shotViewVersion);
+}
+
+async function uploadRowShot(item, event) {
+  const input = event.target;
+  const file = input.files?.[0];
+  input.value = "";
+  const id = item.id;
+  const previous = shotUploads.value[id];
+  if (!file || item.source !== "manual" || previous?.pending) return;
+  shotUploads.value[id] = { version: previous?.version, pending: true, message: "" };
+  try {
+    await upload("/runs/" + id + "/shot", file);
+    shotUploads.value[id] = { version: Date.now(), pending: false, message: "运动截图已保存" };
+  } catch (err) {
+    shotUploads.value[id] = { version: previous?.version, pending: false, message: err.message };
+  }
 }
 
 function shiftMonth(offset) {
@@ -310,6 +356,7 @@ onMounted(() => {
 .close-button { padding: 0 8px; color: var(--muted); font-size:12px; }
 .stack .file-pick { position: relative; display: grid; place-items: center; min-height: 44px; overflow: hidden; background: #f5f5f5; color: var(--ink-secondary); font-size:13px; }
 .file-pick input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.file-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .record-editor { margin-top: 14px; border-top: 1px solid var(--line); }
 .delete-button { color: var(--muted); font-size:13px; }
 .shot { display: block; width: 100%; margin-top: 12px; border-radius:8px; }
