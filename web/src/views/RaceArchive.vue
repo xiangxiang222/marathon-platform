@@ -18,13 +18,28 @@
           <p class="intro-text">{{ archive.intro || race.summary || race.tagline }}</p>
           <p v-if="archive.profile?.positioning" class="archive-prose">{{ archive.profile.positioning }}</p>
           <div class="identity-facts"><div v-if="foundingYear"><b>{{ foundingYear }}</b><span>创办年份</span></div><div><b>42.195</b><span>全程公里</span></div><div><b>{{ race.city }}</b><span>举办城市</span></div></div>
+          <section v-if="latest" class="overview-edition" aria-labelledby="overview-edition-title">
+            <header class="overview-edition-header">
+              <h3 id="overview-edition-title">{{ latest.year }} 年赛事</h3>
+              <time v-if="latest.date" :datetime="latest.date">{{ latest.date }}</time>
+              <p v-if="latest.participation?.planned || latest.distance">{{ latest.participation?.planned || latest.distance }}</p>
+            </header>
+            <nav class="latest-actions" :aria-label="latest.year + ' 年赛事资料'">
+              <button class="overview-route" type="button" aria-labelledby="overview-route-label" :aria-describedby="latest.route?.start && latest.route?.finish ? 'overview-route-stops' : undefined" @click="openLatest('route')">
+                <span>
+                  <strong id="overview-route-label">赛道图</strong>
+                  <span v-if="latest.route?.start && latest.route?.finish" id="overview-route-stops" class="overview-route-stops">
+                    <span><span>起点</span><span>{{ latest.route.start }}</span></span>
+                    <span><span>终点</span><span>{{ latest.route.finish }}</span></span>
+                  </span>
+                </span>
+                <span aria-hidden="true" class="overview-arrow">›</span>
+              </button>
+              <button type="button" @click="openLatest('gallery')">奖牌与参赛服 <span aria-hidden="true" class="overview-arrow">›</span></button>
+              <button type="button" @click="openLatest('updates')">赛事动态 <span aria-hidden="true" class="overview-arrow">›</span></button>
+            </nav>
+          </section>
           <section v-if="history.length" class="section history-section"><h3 class="minor-heading">赛事足迹</h3><ol class="archive-history"><li v-for="(item,index) in visibleHistory" :key="index"><time>{{ item.date || item.year || '历史节点' }}</time><div><h4>{{ item.title }}</h4><p>{{ item.body }}</p></div></li></ol><button v-if="history.length>5" class="tiny-link" type="button" :aria-expanded="historyExpanded" @click="historyExpanded=!historyExpanded">{{ historyExpanded ? '收起历史' : '展开其余 '+(history.length-5)+' 个节点' }}</button></section>
-          <div v-if="latest" class="latest-strip"><div><h3>最近收录 · {{ latest.year }}</h3><p>{{ latest.participation?.planned || latest.distance || '全程马拉松' }}</p></div><div class="date">{{ latest.date || latest.year }}</div></div>
-          <nav v-if="latest" class="latest-actions" :aria-label="latest.year + ' 年赛事资料'">
-            <button type="button" @click="openLatest('route')">赛道图 <span aria-hidden="true">›</span></button>
-            <button type="button" @click="openLatest('gallery')">奖牌与参赛服 <span aria-hidden="true">›</span></button>
-            <button type="button" @click="openLatest('updates')">赛事动态 <span aria-hidden="true">›</span></button>
-          </nav>
           <div class="story-rows"><button v-for="(item,index) in (archive.highlights||[]).slice(0,3)" :key="index" class="story-row" type="button" @click="openReader(item)"><span class="num">0{{ index+1 }}</span><span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></span></button></div>
           <section class="section"><div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>留下的，不止成绩</h2></div><button class="tiny-link" @click="setTab('gallery')">进入图鉴 →</button></div><div class="category-tiles"><button v-for="g in galleryTypes.slice(0,3)" :key="g.id" class="category-tile" type="button" @click="gallery=g.id;setTab('gallery')"><span class="tile-mark">{{ g.mark }}</span><h3>{{ g.label }}</h3><p>按年份浏览 →</p></button></div></section>
         </template>
@@ -507,29 +522,104 @@ watch(()=>route.params.id,load,{immediate:true});watch(()=>route.query,()=>{if(!
   color: #a81733;
   font-size: 13px;
 }
-.latest-strip {
-  margin-bottom: 12px;
+.overview-edition {
+  margin: 28px 0;
+  border: 1px solid #f1dce0;
+  border-radius: 16px;
+  background: #fff;
+}
+.overview-edition-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 10px;
+  padding: 18px clamp(14px, 3vw, 24px);
+  border-radius: 15px 15px 0 0;
+  background: #fff3f5;
+}
+.overview-edition-header h3 {
+  font-size: clamp(20px, 3vw, 25px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.overview-edition-header p {
+  grid-column: 1 / -1;
+  color: #645359;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.overview-edition-header time {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: #9d243c;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .latest-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 22px;
+  padding: 12px clamp(12px, 2.5vw, 18px);
 }
 .latest-actions button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
+  min-width: 0;
   min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid #ede5e7;
+  border-radius: 10px;
   background: #fff;
   text-align: left;
   font-size: 14px;
+  font-weight: 600;
 }
-.latest-actions span {
-  color: #a81733;
+.latest-actions .overview-route {
+  grid-column: 1 / -1;
+  min-height: 62px;
+  padding: 10px 12px;
+  border-color: #f2dce0;
+  background: #fff8f9;
+}
+.overview-route strong {
+  color: #9d243c;
+  font-size: 16px;
+}
+.overview-route-stops {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.overview-route-stops > span {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 7px;
+}
+.overview-route-stops > span > span:first-child {
+  color: #645359;
+}
+.overview-arrow {
+  flex: none;
+  color: #9d243c;
+  font-size: 20px;
+  line-height: 1;
+}
+@media (min-width: 760px) {
+  .latest-actions {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  }
+  .latest-actions .overview-route {
+    grid-column: auto;
+  }
 }
 .archive-road-reading {
   margin-bottom: 12px;
