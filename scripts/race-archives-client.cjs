@@ -19,7 +19,14 @@ fs.existsSync = file => path.resolve(String(file)) === path.join(ROOT, '.env') ?
 let app;
 try { ({ app } = require('../server/src/index')); } finally { fs.existsSync = exists; }
 const db = require('../server/src/db').getDb();
-const report = { startedAt: new Date().toISOString(), isolation: 'Actual local Express API and Vue with versioned event archives; temporary registration rows/SQLite/media; .env hidden; external browser traffic blocked.', checks: [], views: [], errors: [], passed: false, limitations: ['Chromium viewports are not a WeChat or mobile device test.', '503 responses are injected only for the explicit failure/retry check.', 'Remote images are blocked to verify readable fallback; local archive assets are served by Vite.'] };
+const report = { startedAt: new Date().toISOString(), isolation: 'Actual local Express API and Vue with versioned event archives; temporary registration rows/SQLite/media; .env hidden; external browser traffic isolated.', checks: [], views: [], errors: [], passed: false, limitations: ['Chromium viewports are not a WeChat or mobile device test.', '503 responses are injected only for the explicit failure/retry check.', 'Remote images are served by a browser fixture, other remote traffic is blocked, and local archive assets are served by Vite.'] };
+const placeholderImage = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100"><rect width="160" height="100" fill="#be2543"/></svg>';
+const inlineUrls = (edition, category) => [...new Set((edition.officialResources || []).filter(item => item.category === category && item.inlineImage === true).map(item => item.url))];
+async function includesImages(locator, expected) {
+  const actual = await locator.evaluateAll(images => images.map(image => image.getAttribute('src')));
+  for (const url of expected) assert.equal(actual.filter(src => src === url).length, 1, 'Expected one inline image: ' + url);
+  return actual;
+}
 let server, vite, browser;
 async function check(name, run) { await run(); report.checks.push(name); }
 async function snapshot(page, name, width) {
@@ -85,7 +92,8 @@ async function main() {
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     page.on('pageerror', error => report.errors.push({ width, error: error.message }));
-    await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() :
+      route.request().resourceType() === 'image' ? route.fulfill({ status: 200, contentType: 'image/svg+xml', body: placeholderImage }) : route.abort());
     await check('home archive cards and directory entry at ' + width, async () => {
       await page.goto(origin + '/marathon/', { waitUntil: 'networkidle' });
       await page.locator('.catalog-race').first().waitFor();
@@ -200,9 +208,9 @@ async function main() {
             const routeText=await page.locator('.road-order').innerText();
             for(const stage of stages)assert.ok(routeText.includes(stage),race.id+' '+year+' correct route');
           }
-          for(const item of (edition.officialResources||[]).filter(item=>item.category==='route-map')) {
-            assert.equal(await page.getByRole('link',{name:item.title+' ↗',exact:true}).getAttribute('href'),item.url);
-          }
+          const routeImages = await includesImages(page.locator('.route-photo-group img'), inlineUrls(edition, 'route-map'));
+          assert.ok(routeImages.every(src => !/-course\.png(?:$|[?#])/.test(src)), 'Do not render editorial course schematics as official maps');
+          assert.equal(await page.locator('.page-content a.official-resource').count(), 0, 'Keep image-only route assets out of outbound links');
         }
         await page.getByRole('button', { name: '成绩', exact: true }).click();
         const selectedYear = String(data.years.at(-1));
@@ -216,14 +224,16 @@ async function main() {
         assert.equal(await page.getByLabel('选择图鉴年份').inputValue(), '', 'Gallery defaults to all years');
         for (const category of ['参赛服','奖牌','参赛包','完赛包']) {
           await page.getByRole('button', { name: category, exact:true }).click();
-          const resourceCategory = {'参赛服':'shirt','奖牌':'medal'}[category];
-          const groups = data.archive.editions.map(edition => ({items:(edition.gear||[]).filter(item=>item.category===category), resources:(edition.officialResources||[]).filter(item=>item.category===resourceCategory)})).filter(group=>group.items.length || group.resources.length);
+          const resourceCategory = {'参赛服':'shirt','奖牌':'medal','参赛包':'race-kit','完赛包':'finish-kit'}[category];
+          const groups = data.archive.editions.map(edition => ({items:(edition.gear||[]).filter(item=>item.category===category), images:inlineUrls(edition, resourceCategory)})).filter(group=>group.items.length || group.images.length);
           assert.equal(await page.locator('.collection-year').count(), groups.length);
           const text = await page.locator('.page-content').innerText();
           for (const group of groups) {
             for (const item of group.items) if(item.description) assert.ok(text.includes(item.description), category + ': preserved description');
-            for (const item of group.resources) assert.ok(text.includes(item.title), category + ': preserved official source link');
           }
+          const galleryImages = await page.locator('.collection-year .gallery-picture img').evaluateAll(images => images.map(image => image.getAttribute('src')));
+          for (const url of groups.flatMap(group => group.images)) assert.ok(galleryImages.includes(url), category + ': preserved inline official image');
+          assert.equal(await page.locator('.collection-year a.official-resource').count(), 0, 'Show verified gallery images inline');
         }
         await page.getByRole('button', { name: '官方图集', exact:true }).click();
         assert.equal(await page.locator('.album-card').count(), data.archive.photoAlbums?.length || 0);
@@ -253,7 +263,7 @@ async function main() {
       assert.equal(await page.getByLabel('选择参赛年份').inputValue(), '2025', 'Registration entry selects its matching year inside the participant category');
     });
     await check('explicit presentation fixture for long history, missing art, record evidence and HTTP sources at ' + width,async()=>{
-      const edition={year:'2025',date:'2025-03-23',editionName:'2025本地展示夹具',status:'completed',route:{summary:'测试起点 → 测试地标 → 测试终点'},registration:{method:'仅用于测试的2025规则',sourceIds:['fixture-source']},participation:{},results:[],gear:[],logistics:{tips:[{title:'测试建议',body:'2025届指南的本地展示测试',kind:'editorial-advice'}]},events:[{project:'马拉松',plannedParticipants:12345,sourceIds:['fixture-source']}]};
+      const edition={year:'2025',date:'2025-03-23',editionName:'2025本地展示夹具',status:'completed',route:{summary:'测试起点 → 测试地标 → 测试终点'},registration:{closes:'2025-02-28 18:00',fee:'200 元',plannedQuota:'12,345 人',lotteryRate:'25%',method:'仅用于测试的2025规则',sourceIds:['fixture-source']},participation:{},results:[],gear:[],logistics:{collection:{place:'测试展馆二楼'},tips:[{title:'测试建议',body:'2025届指南的本地展示测试',kind:'editorial-advice'}]},events:[{project:'马拉松',plannedParticipants:12345,sourceIds:['fixture-source']}]};
       const fixture={race:{id:'fixture-city',name:'本地展示夹具赛事',city:'测试城市'},archive:{intro:'仅用于浏览器验收的本地夹具，不写入档案数据。',profile:{foundingYear:'2014',entryNotes:['2025届测试报名特点']},history:Array.from({length:7},(_,i)=>({date:String(2014+i),title:'测试历史节点'+i,body:'较长的历史说明用于窄屏排版验证。'})),records:[{group:'男子赛会纪录',athlete:'Test Runner',time:'02:08:01',editionId:'fixture-2025',verifiedThroughEditionId:'fixture-2025',verifiedAt:'2026-11-18'}],editions:[edition],sources:[{id:'fixture-source',title:'本地HTTP来源夹具',publisher:'测试发布者',url:'http://official.example/notice',applicableYears:['2025'],verifiedAt:'2026-11-18'}],gaps:[{reason:'仅用于测试的待补充说明'}]},years:['2025'],defaultYear:'2025'};
       const fixtureRoute=route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)});
       await page.route('**/marathon/api/race-catalog/wuxi',fixtureRoute);
@@ -262,12 +272,74 @@ async function main() {
       assert.equal(await page.locator('.archive-history li').count(),5);await page.locator('.history-section button').click();assert.equal(await page.locator('.archive-history li').count(),7);await snapshot(page,'fixture-history',width);
       await page.getByRole('button',{name:'成绩',exact:true}).click();assert.equal(await page.locator('.archive-record strong').innerText(),'02:08:01');await snapshot(page,'fixture-record',width);
       await page.getByRole('button',{name:'参赛',exact:true}).click();assert.ok((await page.locator('.page-content').innerText()).includes('12345'));
+      assert.deepEqual(await page.locator('.entry-summary dt').allTextContents(),['报名截止','报名费用','计划名额']);
+      assert.deepEqual(await page.locator('.entry-summary dd').allTextContents(),['2025-02-28 18:00','200 元','12,345 人']);
+      assert.match(await page.locator('.entry-details').innerText(),/仅用于测试的2025规则/);
+      await snapshot(page,'fixture-entry-summary',width);
+      await page.getByText('查看历年报名与中签',{exact:true}).click();
+      assert.match(await page.getByRole('table').innerText(),/2025.*25%/s);
       await page.getByText('2025 年报名与抽签来源',{exact:true}).click();
       assert.equal(await page.getByRole('link',{name:'本地HTTP来源夹具 ↗',exact:true}).getAttribute('href'),'http://official.example/notice');
       await snapshot(page,'fixture-evidence',width);
-      await page.getByRole('button',{name:'参赛指南',exact:true}).click();assert.ok((await page.locator('.page-content').innerText()).includes('2025届指南的本地展示测试'));
+      await page.getByRole('button',{name:'参赛指南',exact:true}).click();
+      assert.deepEqual(await page.locator('.archive-entry h3').allTextContents(),['领物安排','参赛提醒']);
+      assert.match(await page.locator('.entry-details').innerText(),/测试展馆二楼/);
+      assert.ok((await page.locator('.page-content').innerText()).includes('2025届指南的本地展示测试'));
       assert.equal(await page.getByText(/逐届资料与缺项|资料来源与核验|收录说明与待补充|仅用于测试的待补充说明/).count(), 0);
+      await snapshot(page,'fixture-entry-guide',width);
       await page.unroute('**/marathon/api/race-catalog/wuxi',fixtureRoute);
+    });
+    await check('verified maps and gallery photos open inline without link or schematic fallbacks at ' + width, async () => {
+      const official = 'https://official.example/';
+      const uploaded = '/marathon/api/race-archive-media/wuxi/' + 'a'.repeat(64) + '.jpg';
+      const classed = (category, name, inlineImage = true) => ({ category, title: name, url: official + name, inlineImage });
+      const fixture = {
+        race: { id: 'wuxi', name: '本地图片验收赛事', city: '无锡' },
+        archive: { intro: '本地图片验收', editions: [{
+          year: '2025', route: { summary: '起点 → 城市地标 → 终点',
+            mapUrl: '/marathon/images/race-archives/beijing-2025-course.png',
+            images: [{ url: uploaded, caption: '已授权上传路线图' }] },
+          gear: [{ category: '参赛服', name: '比赛背心', description: '正面为赛事标志。' }],
+          officialResources: [
+            classed('route-map', 'route.png'), classed('route-map', 'notice.html', false),
+            classed('shirt', 'shirt.png'), classed('shirt', 'shirt.png'), classed('medal', 'medal.png'),
+            classed('race-kit', 'race-kit.png'), classed('finish-kit', 'finish-kit.png'), classed('medal', 'guessed-photo.jpg', false)
+          ]
+        }] },
+        defaultYear: '2025'
+      };
+      const fixtureRoute = route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) });
+      const uploadedRoute = route => route.fulfill({ status: 200, contentType: 'image/svg+xml', body: placeholderImage });
+      await page.route('**/marathon/api/race-catalog/wuxi', fixtureRoute);
+      await page.route('**' + uploaded, uploadedRoute);
+      await page.goto(origin + '/marathon/race-catalog/wuxi?tab=route');
+      const maps = page.locator('.route-photo-group img');
+      await maps.first().waitFor();
+      assert.deepEqual((await includesImages(maps, [uploaded, official + 'route.png'])).sort(), [uploaded, official + 'route.png'].sort());
+      assert.equal(await page.locator('.page-content a.official-resource').count(), 0);
+      await snapshot(page, 'fixture-inline-route', width);
+      const openMap = page.locator('.route-photo-group button').filter({ has: page.locator('img[src="' + official + 'route.png"]') });
+      await openMap.click();
+      await page.locator('dialog[open]').waitFor();
+      assert.equal(await page.locator('dialog img').getAttribute('src'), official + 'route.png');
+      assert.ok(await page.locator('dialog img').evaluate(async image => { await image.decode(); return image.naturalWidth > 1; }));
+      await page.getByRole('button', { name: '关闭', exact: true }).click();
+      await page.getByRole('button', { name: '图鉴', exact: true }).click();
+      for (const [name, image] of [['参赛服','shirt.png'],['奖牌','medal.png'],['参赛包','race-kit.png'],['完赛包','finish-kit.png']]) {
+        await page.getByRole('button', { name, exact: true }).click();
+        const pictures = page.locator('.collection-year .gallery-picture img');
+        assert.deepEqual(await includesImages(pictures, [official + image]), [official + image]);
+        assert.equal(await page.locator('.collection-year a.official-resource').count(), 0);
+      }
+      await page.getByRole('button', { name: '参赛服', exact: true }).click();
+      assert.match(await page.locator('.collection-year').innerText(), /正面为赛事标志/);
+      await snapshot(page, 'fixture-inline-gear', width);
+      await page.locator('.collection-year .gallery-picture').click();
+      await page.locator('dialog[open]').waitFor();
+      assert.equal(await page.locator('dialog img').getAttribute('src'), official + 'shirt.png');
+      await page.getByRole('button', { name: '关闭', exact: true }).click();
+      await page.unroute('**/marathon/api/race-catalog/wuxi', fixtureRoute);
+      await page.unroute('**' + uploaded, uploadedRoute);
     });
     await check('injected 503 retry and actual API 404 at ' + width, async () => {
       let unavailable = true;

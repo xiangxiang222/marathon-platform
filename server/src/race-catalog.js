@@ -1,7 +1,7 @@
 const catalog = require('../../shared/race-catalog.json');
 const archives = Object.fromEntries(catalog.races.map(race => [race.id, require('../../shared/race-archives/' + race.id + '.json')]));
 const { readArchiveEdit } = require('./race-archive-editor');
-const { mergeArchiveRecord, OFFICIAL_RESOURCE_CATEGORIES, officialResourceUrl } = require('./race-archive-schema');
+const { mergeArchiveRecord, OFFICIAL_RESOURCE_CATEGORIES, OFFICIAL_IMAGE_CATEGORIES, officialResourceUrl } = require('./race-archive-schema');
 const previousSeeds = require('./race-archive-previous-seed.json');
 
 function archiveBaseline(id) {
@@ -109,7 +109,8 @@ function publicEdition(edition, archive) {
     if (!url || !item.title || !OFFICIAL_RESOURCE_CATEGORIES.has(item.category)) return [];
     if (!Array.isArray(item.sourceIds) || !item.sourceIds.length || !item.sourceIds.every(id => knownSources.has(id))) return [];
     if (!item.sourceIds.some(id => knownSources.get(id).applicableYears?.some(year => String(year) === String(edition.year)))) return [];
-    return [{ category: item.category, title: item.title, url, sourceIds: item.sourceIds }];
+    return [{ category: item.category, title: item.title, url, sourceIds: item.sourceIds,
+      ...(item.inlineImage === true && OFFICIAL_IMAGE_CATEGORIES.has(item.category) && url.startsWith('https:') ? { inlineImage: true } : {}) }];
   });
   const visible = { ...edition, route, gear, officialResources };
   return { ...visible, coverage: editionCoverage(visible, archive) };

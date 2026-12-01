@@ -256,6 +256,15 @@
           "sourceIds": [
             "sz-regulations-2026"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026 深马官方赛道图",
+          "url": "https://pub.mararun.com/cms/pic/shenzhenMarathon/b6e02c55d21303c01d6e5a314aa168ff.png",
+          "sourceIds": [
+            "sz-map-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -485,7 +494,8 @@
           "url": "https://pub.mararun.com/cms/pic/shenzhenMarathon/1c72ee70d96972d0a0f079c467df8d58.png",
           "sourceIds": [
             "sz-medal-2025"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "results",
@@ -518,6 +528,15 @@
           "sourceIds": [
             "sz-shirt-sznews-2025"
           ]
+        },
+        {
+          "category": "shirt",
+          "title": "2025 深马参赛服实穿",
+          "url": "https://news.sznews.com/pic/2025-11/28/31788231_2a53ebb6-7630-49dc-9aa0-927255ccbdba.jpeg",
+          "sourceIds": [
+            "sz-shirt-sznews-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },

@@ -486,7 +486,8 @@
           "url": "https://image.spoorts.cn/196_0_340377_09105709669435577.jpg",
           "sourceIds": [
             "lz-course-original-2026"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "results",
@@ -519,6 +520,42 @@
           "sourceIds": [
             "lz26-shirts-gsjb"
           ]
+        },
+        {
+          "category": "medal",
+          "title": "2026 兰马完赛奖牌款式一",
+          "url": "https://pic.gansudaily.com.cn/003/021/830/00302183077_71954130.jpg",
+          "sourceIds": [
+            "lz26-shirts-gsjb"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2026 兰马完赛奖牌款式二",
+          "url": "https://pic.gansudaily.com.cn/003/021/830/00302183078_f1c3fa97.jpg",
+          "sourceIds": [
+            "lz26-shirts-gsjb"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2026 兰马橙色参赛短袖",
+          "url": "https://pic.gansudaily.com.cn/003/021/830/00302183079_a59d60ae.jpg",
+          "sourceIds": [
+            "lz26-shirts-gsjb"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2026 兰马橙色参赛背心",
+          "url": "https://pic.gansudaily.com.cn/003/021/830/00302183080_6020d452.jpg",
+          "sourceIds": [
+            "lz26-shirts-gsjb"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -909,6 +946,33 @@
           "sourceIds": [
             "lz25-course-reprint"
           ]
+        },
+        {
+          "category": "medal",
+          "title": "2025 兰马完赛奖牌正反面",
+          "url": "https://xgs.newgscloud.com/upload/news/image/2025/04/02/1743591726432075672.jpg?h=900&w=1600",
+          "sourceIds": [
+            "lz25-kit-gscn"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "全程参赛背心",
+          "url": "https://xgs.newgscloud.com/upload/news/image/2025/04/02/1743591755885074588.jpg?h=900&w=1600",
+          "sourceIds": [
+            "lz25-kit-gscn"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "红色参赛短袖",
+          "url": "https://xgs.newgscloud.com/upload/news/image/2025/04/02/1743591801095076279.jpg?h=900&w=1600",
+          "sourceIds": [
+            "lz25-kit-gscn"
+          ],
+          "inlineImage": true
         }
       ]
     },

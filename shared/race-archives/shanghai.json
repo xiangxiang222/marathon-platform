@@ -207,7 +207,8 @@
           "url": "https://media.shang-ma.com/bms/5Inp4haCyXKZme35.jpg",
           "sourceIds": [
             "sh-map-2026-cn"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "route-map",
@@ -520,7 +521,8 @@
           "url": "https://english.shanghai.gov.cn/cmsres/5a/5a5fb96be0964cc0bbda5399a8b81537/f3eba255cfbbcb11b8ea087c999d3b1d.jpg",
           "sourceIds": [
             "sh-2025-guide-en"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "results",
@@ -552,7 +554,8 @@
           "url": "https://n.sinaimg.cn/sinakd20111/429/w690h539/20251126/55d3-8403d365d7e1665391824b59a2353191.jpg",
           "sourceIds": [
             "sh-kit-sina-2025"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "medal",
@@ -569,7 +572,8 @@
           "sourceIds": [
             "sh-2025-preview",
             "sh-medal-sohu-2025"
-          ]
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -834,7 +838,8 @@
           "url": "https://tyj.sh.gov.cn/cmsres/ce/ceeec722b2d740ce966efbc5d2a82a60/a7487c448c1cc0921b1f5bc6d0e84862.jpg",
           "sourceIds": [
             "sh-2024-preview-gallery"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "medal",
@@ -842,7 +847,8 @@
           "url": "https://tyj.sh.gov.cn/cmsres/9c/9c1eacd9afed4e2fb89553b7b9e518d6/16f4bc02a4c81534c8a20ee5ecb06b7a.jpg",
           "sourceIds": [
             "sh-2024-preview-gallery"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "shirt",
@@ -867,6 +873,24 @@
           "sourceIds": [
             "sh-2024-kit-en"
           ]
+        },
+        {
+          "category": "shirt",
+          "title": "2024上马荧光黄参赛T恤",
+          "url": "https://english.shanghai.gov.cn/cmsres/80/80d2e667879640ec950abb04e9537367/a69f849eb14f60185791c9731279555e.jpg",
+          "sourceIds": [
+            "sh-2024-kit-en"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "2024上马参赛包物品",
+          "url": "https://english.shanghai.gov.cn/cmsres/80/80d2e667879640ec950abb04e9537367/a69f849eb14f60185791c9731279555e.jpg",
+          "sourceIds": [
+            "sh-2024-kit-en"
+          ],
+          "inlineImage": true
         }
       ]
     }

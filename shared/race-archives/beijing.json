@@ -297,7 +297,8 @@
           "url": "https://pub.mararun.com/cms/pic/BJCN/28c34fc407162d6aafa06ce2a015384c.jpg",
           "sourceIds": [
             "bj-map-2026"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "shirt",
@@ -321,7 +322,8 @@
           "url": "https://dingyue.ws.126.net/2026/0928/2b11eb81j00tm2fkc000zd000hs00a0g.jpg",
           "sourceIds": [
             "bj-bjy-release-2026"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "medal",
@@ -329,7 +331,8 @@
           "url": "https://dingyue.ws.126.net/2026/0928/fb7889d0j00tm2fkc0010d000hs009zg.jpg",
           "sourceIds": [
             "bj-bjy-release-2026"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "results",
@@ -668,7 +671,8 @@
           "category": "route-map",
           "title": "2025北马全程赛道图原图（含补给点与高程示意）",
           "url": "https://p2.ssl.cdn.btime.com/t11a477708f9fe4af8f4a446a3b.jpg?size=1132x1600",
-          "sourceIds": ["bj-btime-release-2025"]
+          "sourceIds": ["bj-btime-release-2025"],
+          "inlineImage": true
         },
         {
           "category": "shirt",
@@ -684,7 +688,8 @@
           "url": "https://p2.ssl.cdn.btime.com/t11a477708fab7b6b88ca04932c.jpg?size=1080x606",
           "sourceIds": [
             "bj-btime-release-2025"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "medal",
@@ -700,7 +705,8 @@
           "url": "https://p4.ssl.cdn.btime.com/t11a477708fc01621dc80ef2c00.jpg?size=1080x606",
           "sourceIds": [
             "bj-btime-release-2025"
-          ]
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -986,7 +992,8 @@
           "category": "route-map",
           "title": "2024北马全程赛道图原图（含公里标与补给点）",
           "url": "https://dingyue.ws.126.net/2024/1029/0f42a043j00sm4fqg002md000hs00r5g.jpg",
-          "sourceIds": ["bj-map-media-2024"]
+          "sourceIds": ["bj-map-media-2024"],
+          "inlineImage": true
         },
         {
           "category": "shirt",
@@ -1002,7 +1009,8 @@
           "url": "https://q9.itc.cn/q_70/images03/20241024/ef2a385310b94e4e97f83c68d354db4b.jpeg",
           "sourceIds": [
             "bj-shirt-media-2024"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "medal",
@@ -1010,7 +1018,8 @@
           "url": "https://tyj.beijing.gov.cn/bjsports/gzdt84/jtdt/543439442/2024102510164491048.jpg",
           "sourceIds": [
             "bj-release-2024"
-          ]
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -1246,7 +1255,8 @@
           "category": "route-map",
           "title": "2023北马全程赛道图原图（含补给点与高程示意）",
           "url": "https://rs-channel.huanqiucdn.cn/imageDir/92a0df031f60c9f855aa623fc4fefc84.png",
-          "sourceIds": ["bj-map-notice-2023"]
+          "sourceIds": ["bj-map-notice-2023"],
+          "inlineImage": true
         },
         {
           "category": "medal",
@@ -1262,7 +1272,8 @@
           "url": "https://bmtest.chinarun.com/upload/site/1132/img/art/20231026/6383395114450912721722732.jpeg",
           "sourceIds": [
             "bj-release-2023"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "results",
@@ -1286,7 +1297,8 @@
           "url": "https://p6.itc.cn/q_70/images03/20231012/f00473bcaddb42f68911fbd6483e7759.jpeg",
           "sourceIds": [
             "bj-shirt-media-2023"
-          ]
+          ],
+          "inlineImage": true
         }
       ]
     }

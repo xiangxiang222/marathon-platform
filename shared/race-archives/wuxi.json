@@ -835,6 +835,24 @@
           "sourceIds": [
             "wx25-medal-city"
           ]
+        },
+        {
+          "category": "medal",
+          "title": "2025锡马全马、半马及欢乐跑完赛奖牌",
+          "url": "https://imagepphcloud.thepaper.cn/pph/image/343/835/458.jpg",
+          "sourceIds": [
+            "wx25-medal-city"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "route-map",
+          "title": "2025锡马全程及半程赛道图",
+          "url": "https://q9.itc.cn/q_70/images03/20241227/0c6e5e431a9041128b2de8de04b3524e.jpeg",
+          "sourceIds": [
+            "wx25-route-press"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -1055,6 +1073,42 @@
           "sourceIds": [
             "wx-map-2024-traffic"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2024锡马全马、半马及欢乐跑赛道图",
+          "url": "https://www.wxrb.com/uploadfiles/202403/20/2024032013304062463590.jpg",
+          "sourceIds": [
+            "wx-map-2024-traffic"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024锡马「步步高」全马完赛奖牌",
+          "url": "https://q7.itc.cn/q_70/images03/20240323/f4134677328d490d849cc7165133a974.jpeg",
+          "sourceIds": [
+            "wx24-medal-press"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024锡马「步步高」半马完赛奖牌",
+          "url": "https://q7.itc.cn/q_70/images03/20240323/5104a5e6f4eb48cfac7a6a0be688c177.jpeg",
+          "sourceIds": [
+            "wx24-medal-press"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024锡马「步步高」欢乐跑完赛奖牌",
+          "url": "https://q0.itc.cn/q_70/images03/20240323/6f2051bd2efe4f7eadb3de106c7c2a1f.jpeg",
+          "sourceIds": [
+            "wx24-medal-press"
+          ],
+          "inlineImage": true
         }
       ]
     }

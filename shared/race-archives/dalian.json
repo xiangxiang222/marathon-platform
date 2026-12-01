@@ -488,19 +488,30 @@
         },
         {
           "category": "medal",
-          "title": "2026大连马拉松完赛奖牌发布图",
-          "url": "https://media.bjnews.com.cn/xn/2026/04/16/69e042ac80e4a10001269e042ac80e49.png",
+          "title": "2026大连马拉松全马与半马完赛奖牌发布现场",
+          "url": "https://media.bjnews.com.cn/xn/2026/04/16/69e042ac80e4a10001269e042ac80e49.png?x-oss-process=image/resize,m_lfit,w_800",
           "sourceIds": [
             "dl-gear-release-2026"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "shirt",
-          "title": "2026大连马拉松两款参赛服发布图",
-          "url": "https://media.bjnews.com.cn/xn/2026/04/16/69e042ae53ed210001469e042ae53ecf.png",
+          "title": "2026大连马拉松全马背心与半马短袖发布现场",
+          "url": "https://media.bjnews.com.cn/xn/2026/04/16/69e042ae53ed210001469e042ae53ecf.png?x-oss-process=image/resize,m_lfit,w_800",
           "sourceIds": [
             "dl-gear-release-2026"
-          ]
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "route-map",
+          "title": "2026大连马拉松全程与半程赛道图",
+          "url": "https://inews.gtimg.com/om_bt/OK5wHDPV_k7zxg5lHDa0-0L38bXRVVts4fM2ZtimlcNKYAA/641",
+          "sourceIds": [
+            "dl-route-map-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -672,6 +683,15 @@
           "sourceIds": [
             "dl25-results-stdaily"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025第35届大连马拉松全马、半马、欢乐跑赛道图",
+          "url": "https://imgbdb4.bendibao.com/dlbdb/xiuxian/20253/10/2025310105543_78310.jpg",
+          "sourceIds": [
+            "dl25-course-reprint"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -887,6 +907,33 @@
           "sourceIds": [
             "dl24-chinanews-results"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2024第34届大连马拉松赛道原图",
+          "url": "https://q2.itc.cn/q_70/images03/20241012/5cd6dddaf2a6437fbeff65b82540e9be.png",
+          "sourceIds": [
+            "dl24-course-and-kit-press"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2024第34届大连马拉松蓝色参赛服正背面",
+          "url": "https://q5.itc.cn/q_70/images03/20241012/6f9bdf5433d54e268ac65acc0eed5cde.png",
+          "sourceIds": [
+            "dl24-course-and-kit-press"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024第34届大连马拉松三款完赛奖牌实物",
+          "url": "https://q8.itc.cn/q_70/images03/20241012/3cd5901e418942b8afc5cf4294508171.png",
+          "sourceIds": [
+            "dl24-course-and-kit-press"
+          ],
+          "inlineImage": true
         }
       ]
     }

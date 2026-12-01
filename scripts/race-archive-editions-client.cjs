@@ -14,21 +14,29 @@ async function links(locator, urls) {
   const actual = await locator.evaluateAll(elements => elements.map(element => element.href));
   for (const url of urls) assert.ok(actual.includes(url), 'missing ' + url);
 }
+async function images(locator, edition, category) {
+  const expected = [...new Set(edition.officialResources.filter(item => item.category === category && item.inlineImage === true).map(item => item.url))];
+  const actual = await locator.evaluateAll(elements => elements.map(element => element.getAttribute('src')));
+  for (const url of expected) assert.equal(actual.filter(src => src === url).length, 1, 'expected inline image: ' + url);
+  return actual;
+}
 async function checkEntryControls(page) {
   const switcher = page.getByRole('navigation', { name: '参赛资料' });
   const geometry = await switcher.evaluate(element => {
     const rect = element.getBoundingClientRect();
     const year = document.querySelector('[aria-label="选择参赛年份"]').getBoundingClientRect();
+    const heading = document.querySelector('.entry-heading').getBoundingClientRect();
     const buttons = [...element.querySelectorAll('button')].map(button => button.getBoundingClientRect());
     return {
-      left: rect.left, right: rect.right, top: rect.top, yearBottom: year.bottom,
+      left: rect.left, right: rect.right, top: rect.top, headingBottom: heading.bottom,
       fits: element.scrollWidth <= element.clientWidth && buttons.every(button => button.left >= rect.left && button.right <= rect.right && button.height >= 44),
       equal: Math.abs(buttons[0].width - buttons[1].width) < 1,
+      yearFits: year.left >= heading.left && year.right <= heading.right && year.height >= 44,
       viewport: document.documentElement.clientWidth
     };
   });
   assert.ok(geometry.fits && geometry.left >= 0 && geometry.right <= geometry.viewport, 'Entry controls fit on screen without scrolling');
-  assert.ok(geometry.equal && geometry.top - geometry.yearBottom < 32, 'Both controls sit directly below the year on one row');
+  assert.ok(geometry.equal && geometry.yearFits && geometry.top - geometry.headingBottom < 24, 'Both controls sit directly below the year header on one row');
 }
 async function run() {
   const browser = await chromium.launch(chrome ? { executablePath: chrome, headless: true } : { headless: true });
@@ -36,6 +44,9 @@ async function run() {
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
     page.on('pageerror', err => errors.push(err.message));
+    await page.route('**/*', route => new URL(route.request().url()).origin === new URL(origin).origin ? route.continue() :
+      route.request().resourceType() === 'image' ? route.fulfill({ contentType: 'image/svg+xml',
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100"><rect width="160" height="100" fill="#be2543"/></svg>' }) : route.abort());
     const catalog = await get('');
     for (const race of catalog.races) {
       const { archive } = await get('/' + race.id);
@@ -57,7 +68,7 @@ async function run() {
           if (tab === 'entry') {
             await page.getByRole('button', { name: '报名中签', exact: true }).click();
             assert.ok(await page.getByRole('heading', { name: edition.year + ' 报名安排', exact: true }).isVisible());
-            if (edition.registration.opens) assert.ok((await page.locator('.timeline').innerText()).includes(edition.registration.opens));
+            if (edition.registration.opens) assert.ok((await page.locator('.entry-overview').first().innerText()).includes(edition.registration.opens));
             await page.getByRole('button', { name: '参赛指南', exact: true }).click();
             await links(page.locator('.section a.official-resource'), resources('guide'));
           } else if (tab === 'results') {
@@ -69,9 +80,10 @@ async function run() {
             const displayed = await page.locator('.champion,.result-row').allTextContents();
             for (const row of edition.results) assert.ok(displayed.some(text => text.includes(row.athlete) && (!row.timing || text.includes(row.timing))));
           } else if (tab === 'gallery') {
-            for (const [name, category] of [['参赛服', 'shirt'], ['奖牌', 'medal']]) {
+            for (const [name, category] of [['参赛服', 'shirt'], ['奖牌', 'medal'], ['参赛包', 'race-kit'], ['完赛包', 'finish-kit']]) {
               await page.getByRole('button', { name, exact: true }).click();
-              await links(page.locator('.collection-year a'), resources(category));
+              await images(page.locator('.collection-year .gallery-picture img'), edition, category);
+              assert.equal(await page.locator('.collection-year a.official-resource').count(), 0);
               const displayed = await page.locator('.collection-head b').allTextContents();
               assert.ok(displayed.every(year => year === String(edition.year)));
             }
@@ -84,7 +96,9 @@ async function run() {
       for (const edition of archive.editions) {
         await page.getByLabel('选择赛道年份').selectOption(String(edition.year));
         assert.ok(await page.getByRole('heading', { name: edition.year + ' 年赛道图', exact: true }).isVisible());
-        await links(page.locator('.section a.official-resource'), edition.officialResources.filter(item => item.category === 'route-map').map(item => item.url));
+        const displayed = await images(page.locator('.route-photo-group img'), edition, 'route-map');
+        assert.ok(displayed.every(src => !/-course\.png(?:$|[?#])/.test(src)));
+        assert.equal(await page.locator('.page-content a.official-resource').count(), 0);
       }
       views.push({ id: race.id, years: archive.editions.map(item => item.year) });
     }

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const catalog = require('../shared/race-catalog.json');
-const { OFFICIAL_RESOURCE_CATEGORIES, officialResourceUrl } = require('../server/src/race-archive-schema');
+const { OFFICIAL_RESOURCE_CATEGORIES, OFFICIAL_IMAGE_CATEGORIES, officialResourceUrl } = require('../server/src/race-archive-schema');
 const { validateArchiveInput } = require('../server/src/race-archive-editor');
 const expected = ['beijing','shanghai','xiamen','wuxi','wuhan','guangzhou','chongqing','dongying','hengshuihu','xian','taiyuan','changsha','chengdu','dalian','lanzhou','shenzhen','hangzhou'];
 assert.deepEqual([...catalog.races.map(r=>r.id)].sort(), [...expected].sort());
@@ -61,6 +61,9 @@ for(const race of catalog.races){
     const resourceKeys = new Set();
     for (const item of e.officialResources || []) {
       assert.ok(OFFICIAL_RESOURCE_CATEGORIES.has(item.category) && item.title && officialResourceUrl(item.url), race.id+' '+e.year+' malformed official resource');
+      if (item.inlineImage !== undefined) {
+        assert.ok(item.inlineImage === true && OFFICIAL_IMAGE_CATEGORIES.has(item.category) && officialResourceUrl(item.url).startsWith('https:'), race.id+' '+e.year+' invalid reviewed image');
+      }
       assert.ok(item.sourceIds?.some(id=>sources.get(id)?.applicableYears?.map(String).includes(String(e.year))), race.id+' '+e.year+' resource needs a source for this edition');
       const key = item.category + ':' + officialResourceUrl(item.url);
       assert.ok(!resourceKeys.has(key), race.id+' '+e.year+' duplicate official resource');

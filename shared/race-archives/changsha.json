@@ -480,6 +480,33 @@
           "sourceIds": [
             "cs-icswb-results-2026"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026长沙马拉松官方赛道原图（含公里点、补给与高程）",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/zhuanti/bsxl.jpg",
+          "sourceIds": [
+            "cs-map-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2026长马红枫主题参赛服发布会现场",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/TZ/2026CM/10.16%EF%BD%9C%E7%88%B1%E6%99%9A%E4%BA%AD%E2%80%9C%E8%97%8F%E2%80%9D%E8%BF%9B%E5%A5%96%E7%89%8C%EF%BC%8C%E7%BA%A2%E6%9E%AB%E2%80%9C%E7%A9%BF%E2%80%9D%E4%B8%8A%E8%B5%9B%E9%81%93%EF%BC%812026%E9%95%BF%E6%B2%99%E9%A9%AC%E6%8B%89%E6%9D%BE%E5%A5%96%E7%89%8C%E3%80%81%E5%8F%82%E8%B5%9B%E6%9C%8D%E9%A6%96%E6%AC%A1%E4%BA%AE%E7%9B%B8/%E5%9B%BE6.jpg",
+          "sourceIds": [
+            "cs-kit-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2026长马全马与半马爱晚亭主题完赛奖牌",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/TZ/2026CM/10.16%EF%BD%9C%E7%88%B1%E6%99%9A%E4%BA%AD%E2%80%9C%E8%97%8F%E2%80%9D%E8%BF%9B%E5%A5%96%E7%89%8C%EF%BC%8C%E7%BA%A2%E6%9E%AB%E2%80%9C%E7%A9%BF%E2%80%9D%E4%B8%8A%E8%B5%9B%E9%81%93%EF%BC%812026%E9%95%BF%E6%B2%99%E9%A9%AC%E6%8B%89%E6%9D%BE%E5%A5%96%E7%89%8C%E3%80%81%E5%8F%82%E8%B5%9B%E6%9C%8D%E9%A6%96%E6%AC%A1%E4%BA%AE%E7%9B%B8/%E5%9B%BE7.jpg",
+          "sourceIds": [
+            "cs-kit-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -802,6 +829,42 @@
           "sourceIds": [
             "cs-results-official-2025"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025长沙马拉松官方最终赛道原图",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/%E8%B7%AF%E7%BA%BF%E5%9B%BE.jpg",
+          "sourceIds": [
+            "cs-map-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2025长沙马拉松全马红色参赛背心",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/10.20-1.png",
+          "sourceIds": [
+            "cs-shirt-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2025长沙马拉松红色参赛短袖正背面",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/10.20-3.jpg",
+          "sourceIds": [
+            "cs-shirt-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2025长沙马拉松完赛奖牌正反面",
+          "url": "https://www.marathonchangsha.com/storage/csmls/LY/09226-5.png",
+          "sourceIds": [
+            "cs-medal-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },

@@ -1,5 +1,6 @@
 const { createHash } = require('node:crypto');
-const OFFICIAL_RESOURCE_CATEGORIES = new Set(['route-map', 'shirt', 'medal', 'results', 'guide']);
+const OFFICIAL_IMAGE_CATEGORIES = new Set(['route-map', 'shirt', 'medal', 'race-kit', 'finish-kit']);
+const OFFICIAL_RESOURCE_CATEGORIES = new Set([...OFFICIAL_IMAGE_CATEGORIES, 'results', 'guide']);
 
 function officialResourceUrl(value) {
   if (typeof value !== 'string') return '';
@@ -142,4 +143,4 @@ function mergeArchiveRecord(baseline, edited, previousSeed) {
   return { race: { ...baseline.race, ...edited.race }, archive };
 }
 
-module.exports = { mergeArchiveRecord, snapshotArchiveSeed, OFFICIAL_RESOURCE_CATEGORIES, officialResourceUrl };
+module.exports = { mergeArchiveRecord, snapshotArchiveSeed, OFFICIAL_RESOURCE_CATEGORIES, OFFICIAL_IMAGE_CATEGORIES, officialResourceUrl };

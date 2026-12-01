@@ -18,9 +18,8 @@ const GUIDE_SECTIONS = [
     ['aidStations', '补给与饮水'], ['toilets', '卫生间'], ['medical', '医疗服务']]]
 ];
 const MEDIA_PATH = /^\/marathon\/(?:api\/race-archive-media\/(?:beijing|shanghai|xiamen|wuxi|wuhan|guangzhou|chongqing|dongying|hengshuihu|xian|taiyuan|changsha|chengdu|dalian|lanzhou|shenzhen|hangzhou)\/[a-f0-9]{64}\.(?:jpg|png|webp)|images\/race-archives\/[a-z0-9_/-]+\.(?:png|jpe?g|webp))$/i;
-const REMOTE_IMAGE = /^https:\/\/[^\s/@?#]+(?:[/?#][^\s]*)?$/i;
-const RESOURCE_URL = /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?(?:[/?#][^\s\\\x00-\x1f\x7f]*)?$/i;
-const RESOURCE_LABELS = { 'route-map': '查看路线图', shirt: '查看参赛服原图', medal: '查看奖牌原图' };
+const REMOTE_IMAGE = /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?(?:[/?#][^\s\\\x00-\x1f\x7f]*)?$/i;
+const GEAR_MEDIA = { 参赛服: 'shirt', 奖牌: 'medal', 参赛包: 'race-kit', 完赛包: 'finish-kit' };
 
 function asset(value) {
   const url = String(value || '');
@@ -52,15 +51,10 @@ function plainText(value) {
     .trim();
 }
 
-function officialResources(edition, category) {
-  if (!RESOURCE_LABELS[category]) return [];
-  const seen = new Set();
-  return (edition?.officialResources || []).flatMap(item => {
-    const { url } = item;
-    if (item.category !== category || typeof url !== 'string' || !RESOURCE_URL.test(url) || seen.has(url)) return [];
-    seen.add(url);
-    return [{ url, title: plainText(item.title), label: RESOURCE_LABELS[category] }];
-  });
+function officialPhotos(edition, category) {
+  return (edition?.officialResources || []).filter(item =>
+    item.category === category && item.inlineImage === true && REMOTE_IMAGE.test(item.url)
+  ).map(({ url, title }) => ({ url, caption: title }));
 }
 
 function fields(value, labels) {
@@ -102,7 +96,7 @@ Page({
     race: null, archive: null, tabs: TABS, tab: 'overview', scrollTarget: 'archive-top-a', loading: true, message: '',
     landmarkSrc: '', heroUrl: '', heroFailed: false, waLabel: '', caaLabel: '', foundingYear: '', years: [],
     entryYear: '', entryIndex: 0, entrySection: 'registration', entryEdition: null, entryMetrics: [], entrySummary: [], entryFacts: [],
-    guideSections: [], registrationExpanded: false, routeYear: '', routeIndex: 0, routeEdition: null, routeImages: [], routeResources: [],
+    guideSections: [], registrationExpanded: false, routeYear: '', routeIndex: 0, routeEdition: null, routeImages: [],
     resultsYear: '', resultsIndex: 0, resultsEdition: null, resultFacts: [], resultNotesExpanded: false,
     galleryTypes: GALLERY, galleryType: '参赛服', galleryGroups: [], albums: [], galleryYear: '', storyYear: '',
     galleryYearIndex: 0, storyYearIndex: 0, yearFilters: [], storyYearFilters: [],
@@ -198,21 +192,23 @@ Page({
     const route = this._editions.find(e => String(e.year) === routeYear);
     const result = this._editions.find(e => String(e.year) === resultsYear);
     const photo = (items, fallback) => photoList(items, fallback, this._failedImages);
-    const routeImages = photo(route?.route?.images, { url: route?.route?.mapUrl, credit: route?.route?.mediaRights?.attribution });
-    const routeResources = officialResources(route, 'route-map');
+    const map = route?.route;
+    const maps = [{ url: map?.mapUrl, credit: map?.mediaRights?.attribution }, ...(map?.images || [])]
+      .filter(img => !/^\/marathon\/images\/race-archives\/.*-course\.png(?:$|[?#])/i.test(img.url || ''));
+    const routeImages = photo([...officialPhotos(route, 'route-map'), ...maps]);
     const guideSections = GUIDE_SECTIONS.map(([id, title, labels]) => ({ id, title, fields: fields(entry?.logistics?.[id], labels) }))
       .filter(section => section.fields.length);
     const galleryGroups = this._editions.filter(e => !galleryYear || String(e.year) === galleryYear).map(e => {
       const year = String(e.year);
+      const originals = officialPhotos(e, GEAR_MEDIA[galleryType]);
+      const images = photo(originals);
       const items = (e.gear || []).filter(item => item.category === galleryType).map((item, index) => {
         const name = plainText(item.name).replace(new RegExp('^' + year + '\\s*年?\\s*'), '');
         return { id: year + '-' + index, name: name || galleryType, category: item.category,
           labels: (item.items || []).map(plainText).filter(Boolean).join(' · '), description: plainText(item.description),
-          images: photo(item.images, { url: item.imageUrl, credit: item.mediaRights?.attribution }) };
+          images: photo(item.images, { url: item.imageUrl, credit: item.mediaRights?.attribution }).filter(img => !images.some(original => original.url === img.url)) };
       });
-      const resourceCategory = { 参赛服: 'shirt', 奖牌: 'medal' }[galleryType];
-      const resources = officialResources(e, resourceCategory);
-      return { year, items, resources, visible: Boolean(items.length || resources.length || galleryYear) };
+      return { year, items, images, visible: Boolean(items.length || originals.length || galleryYear) };
     }).filter(group => group.visible);
     const resultsEdition = result ? { ...result, results: (result.results || []).map((item, key) => ({ ...item, key })) } : null;
     const entryMetrics = fields(entry?.registration, REGISTRATION_METRICS);
@@ -241,7 +237,7 @@ Page({
       .map(({ key, title, tag, publishedAt, editionYear, summary }) => ({ key, title, tag, publishedAt, editionYear, summary }));
     this.setData({
       entryEdition: entry || null, entryMetrics, entrySummary, entryFacts, guideSections,
-      entryTips: entry?.logistics?.tips || [], entryEvents, entryStatus: statusLabel(entry?.status), routeEdition: route || null, routeImages, routeResources,
+      entryTips: entry?.logistics?.tips || [], entryEvents, entryStatus: statusLabel(entry?.status), routeEdition: route || null, routeImages,
       resultsEdition, resultFacts: fields(result?.participation, [['planned', '计划规模'], ['starters', '实际起跑'],
         ['finishers', '完赛人数'], ['finishRate', '完赛率']]), galleryGroups, albums, stories
     });
@@ -323,14 +319,6 @@ Page({
 
   closeArticle() { this.setData({ activeArticle: null }); },
   stopTap() {},
-  copyArchiveResource(e) {
-    const { url } = e.currentTarget.dataset;
-    const { tab, routeResources, galleryGroups } = this.data;
-    const matches = item => item.url === url;
-    const available = tab === 'route' ? routeResources.some(matches) :
-      tab === 'gallery' && galleryGroups.some(group => group.resources.some(matches));
-    if (available) wx.setClipboardData({ data: url, fail: () => wx.showToast({ title: '未能复制链接', icon: 'none' }) });
-  },
   previewImage(e) {
     const { url, images } = e.currentTarget.dataset;
     const origin = String(getApp().globalData.baseUrl || '').replace(/\/$/, '');

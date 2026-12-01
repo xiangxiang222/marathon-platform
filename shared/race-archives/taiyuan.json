@@ -705,6 +705,60 @@
           "sourceIds": [
             "ty-map-farmers-2025"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025 太原马拉松赛道图",
+          "url": "https://q4.itc.cn/q_70/images03/20250710/bba4a879315e405c827d3fe3dc8912a4.png",
+          "sourceIds": [
+            "ty-kit-huipao-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "全程参赛背心",
+          "url": "https://q1.itc.cn/q_70/images03/20250710/01b00f4f41af4cf7820b0dc6e77ea843.png",
+          "sourceIds": [
+            "ty-kit-huipao-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "半程与短距离参赛短袖",
+          "url": "https://q7.itc.cn/q_70/images03/20250710/37bfb58a2cc24cefaa725f9fee66b704.png",
+          "sourceIds": [
+            "ty-kit-huipao-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "全程完赛奖牌",
+          "url": "https://q4.itc.cn/q_70/images03/20250710/abccbe0b311145f6a69104d5ef6cd40b.png",
+          "sourceIds": [
+            "ty-kit-huipao-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "半程完赛奖牌",
+          "url": "https://q4.itc.cn/q_70/images03/20250710/56a48c5b45374d418a15da2f0e59b032.png",
+          "sourceIds": [
+            "ty-kit-huipao-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "欢乐跑与健康跑纪念奖牌",
+          "url": "https://q1.itc.cn/q_70/images03/20250710/da1da2c260d94d5ab9de1d0f1a932ce4.png",
+          "sourceIds": [
+            "ty-kit-huipao-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },

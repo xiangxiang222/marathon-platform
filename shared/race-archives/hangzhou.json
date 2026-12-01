@@ -558,6 +558,42 @@
           "sourceIds": [
             "hz-shirt-sohu-2026"
           ]
+        },
+        {
+          "category": "shirt",
+          "title": "女子款短袖",
+          "url": "https://q2.itc.cn/q_70/images03/20261027/44859a84338946b2ada2740c985ee5a3.png",
+          "sourceIds": [
+            "hz-shirt-sohu-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "男子款背心",
+          "url": "https://q0.itc.cn/q_70/images03/20261027/1ac03b909d944c70bde9e6980f7ce2ad.png",
+          "sourceIds": [
+            "hz-shirt-sohu-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "杭马印奖牌佩戴展示",
+          "url": "https://q0.itc.cn/q_70/images03/20261027/1ac03b909d944c70bde9e6980f7ce2ad.png",
+          "sourceIds": [
+            "hz-shirt-sohu-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "route-map",
+          "title": "2026 杭马官方赛道图",
+          "url": "https://hm.zhetiyu.cn/mls/oss/static/6ad3097de4b0afcf02e40e56.jpg",
+          "sourceIds": [
+            "hz-map-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -921,6 +957,15 @@
           "sourceIds": [
             "hz25-kit"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025 杭马路线调整公告及赛道图",
+          "url": "https://hm.zhetiyu.cn/mls/oss/static/68f848d1e4b0fdfc065df337.png",
+          "sourceIds": [
+            "hz25-route"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -1121,6 +1166,24 @@
           "sourceIds": [
             "hz24-collection-df"
           ]
+        },
+        {
+          "category": "shirt",
+          "title": "2024 杭马参赛服试穿",
+          "url": "https://q8.itc.cn/q_70/images01/20241001/9c2838e081434526bbf6c12c0baa6bf1.jpeg",
+          "sourceIds": [
+            "hz-kit-sohu-2024"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024 杭马奖牌正面、背面与侧面",
+          "url": "https://q6.itc.cn/q_70/images01/20241001/a81c5819af1441eb9bb3c426981ef681.jpeg",
+          "sourceIds": [
+            "hz-kit-sohu-2024"
+          ],
+          "inlineImage": true
         }
       ]
     }
