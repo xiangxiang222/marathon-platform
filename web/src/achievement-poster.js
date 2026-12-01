@@ -111,7 +111,7 @@ function drawResults(ctx,model){
 function footer(ctx,model,height){
   const s=model.style;line(ctx,PAD,height-151,WIDTH-PAD,height-151,s.soft,2);
   text(ctx,model.quote,PAD,height-91,31,s.ink,500,WIDTH-PAD*2);
-  text(ctx,'个人成绩记录 · 赛历',PAD,height-42,19,s.accent,400,WIDTH-PAD*2-160);
+  text(ctx,'个人成绩记录 · 同跑',PAD,height-42,19,s.accent,400,WIDTH-PAD*2-160);
   if(model.pageCount>1)text(ctx,model.page+' / '+model.pageCount+'  ·  共 '+model.totalRows+' 条',WIDTH-PAD,height-42,18,s.accent,400,280,'right');
 }
 function renderAchievementPoster(canvas,fullModel,options){

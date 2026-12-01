@@ -20,11 +20,16 @@
           <div class="identity-facts"><div v-if="foundingYear"><b>{{ foundingYear }}</b><span>创办年份</span></div><div><b>42.195</b><span>全程公里</span></div><div><b>{{ race.city }}</b><span>举办城市</span></div></div>
           <section v-if="history.length" class="section history-section"><h3 class="minor-heading">赛事足迹</h3><ol class="archive-history"><li v-for="(item,index) in visibleHistory" :key="index"><time>{{ item.date || item.year || '历史节点' }}</time><div><h4>{{ item.title }}</h4><p>{{ item.body }}</p></div></li></ol><button v-if="history.length>5" class="tiny-link" type="button" :aria-expanded="historyExpanded" @click="historyExpanded=!historyExpanded">{{ historyExpanded ? '收起历史' : '展开其余 '+(history.length-5)+' 个节点' }}</button></section>
           <div v-if="latest" class="latest-strip"><div><h3>最近收录 · {{ latest.year }}</h3><p>{{ latest.participation?.planned || latest.distance || '全程马拉松' }}</p></div><div class="date">{{ latest.date || latest.year }}</div></div>
-          <div class="feature-layout"><button class="feature" type="button" @click="setTab('route')"><p class="eyebrow">{{ latest?.year || '' }} · 赛道</p><h3>一条赛道，<br>一座城市的记忆。</h3><p>{{ latest?.route?.start || '起点待录入' }} → {{ latest?.route?.finish || '终点待录入' }}</p><span class="feature-mark" aria-hidden="true">42.195</span><span class="feature-bottom">探索赛道变化 <span class="mini-arrow">↗</span></span></button><div class="story-rows"><button v-for="(item,index) in (archive.highlights||[]).slice(0,3)" :key="index" class="story-row" type="button" @click="openReader(item)"><span class="num">0{{ index+1 }}</span><span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></span></button></div></div>
+          <nav v-if="latest" class="latest-actions" :aria-label="latest.year + ' 年赛事资料'">
+            <button type="button" @click="openLatest('route')">赛道图 <span aria-hidden="true">›</span></button>
+            <button type="button" @click="openLatest('gallery')">奖牌与参赛服 <span aria-hidden="true">›</span></button>
+            <button type="button" @click="openLatest('updates')">赛事动态 <span aria-hidden="true">›</span></button>
+          </nav>
+          <div class="story-rows"><button v-for="(item,index) in (archive.highlights||[]).slice(0,3)" :key="index" class="story-row" type="button" @click="openReader(item)"><span class="num">0{{ index+1 }}</span><span><h3>{{ item.title }}</h3><p>{{ item.body }}</p></span></button></div>
           <section class="section"><div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h2>留下的，不止成绩</h2></div><button class="tiny-link" @click="setTab('gallery')">进入图鉴 →</button></div><div class="category-tiles"><button v-for="g in galleryTypes.slice(0,3)" :key="g.id" class="category-tile" type="button" @click="gallery=g.id;setTab('gallery')"><span class="tile-mark">{{ g.mark }}</span><h3>{{ g.label }}</h3><p>按年份浏览 →</p></button></div></section>
         </template>
         <section v-if="tab==='entry'" class="archive-entry">
-          <div class="entry-heading">
+          <div ref="entryHeading" class="entry-heading">
             <div>
               <h2>参赛安排</h2>
               <p v-if="currentEntry" class="entry-context">
@@ -32,59 +37,68 @@
                 <span v-if="currentEntry.status" class="entry-status">{{ statusLabel(currentEntry.status) }}</span>
               </p>
             </div>
-            <select v-if="years.length" v-model="entryYear" class="select-year" aria-label="选择参赛年份">
-              <option v-for="year in years" :key="year" :value="year">{{ year }} 年</option>
-            </select>
+            <label v-if="years.length" class="entry-year">
+              <span>届次</span>
+              <select ref="entryYearControl" v-model="entryYear" class="select-year" aria-label="选择参赛年份">
+                <option v-for="year in years" :key="year" :value="year">{{ year }} 年</option>
+              </select>
+            </label>
           </div>
           <nav v-if="currentEntry" class="entry-switch" aria-label="参赛资料">
             <button v-for="item in entryTypes" :key="item.id" type="button" :aria-pressed="entryType===item.id" @click="entryType=item.id">{{ item.label }}</button>
           </nav>
           <template v-if="currentEntry && entryType==='registration'">
-            <section class="entry-card entry-summary">
+            <section v-if="entryOverview.length || (!entryLottery.length && !hasEntryRules)" class="entry-card entry-summary">
               <h3 class="minor-heading">{{ entryYear }} 报名安排</h3>
               <dl v-if="entryOverview.length" class="entry-overview">
                 <div v-for="item in entryOverview" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
               </dl>
-              <p v-else class="entry-hint">未收录本届报名时间、费用或名额。</p>
+              <p v-else-if="!entryLottery.length && !hasEntryRules" class="entry-hint">本届报名资料尚未收录。</p>
             </section>
-            <section v-if="currentEntry.events?.length" class="entry-card">
-              <h3 class="minor-heading">参赛项目</h3>
-              <div v-for="(project,index) in currentEntry.events" :key="index" class="entry-project">
-                <div>
-                  <h4>{{ project.project || project.name || '项目名称未收录' }}</h4>
-                  <p v-if="project.distanceKm || project.distance">{{ project.distanceKm ? project.distanceKm + ' km' : project.distance }}</p>
-                </div>
-                <div v-if="project.plannedParticipants || project.planned || project.fee">
-                  <p v-if="project.plannedParticipants || project.planned">{{ project.plannedParticipants ? '计划 ' + project.plannedParticipants + ' 人' : project.planned }}</p>
-                  <p v-if="project.fee">{{ project.fee }}</p>
-                </div>
-              </div>
+            <section v-if="entryLottery.length" class="entry-card">
+              <h3 class="minor-heading">报名与中签数据</h3>
+              <dl class="entry-overview">
+                <div v-for="item in entryLottery" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+              </dl>
             </section>
-            <section v-if="entryRules.length || currentEntry.registration?.note || entryNotes.length" class="entry-card">
-              <h3 class="minor-heading">报名规则</h3>
+            <details v-if="hasEntryRules" :key="entryYear" class="entry-card entry-disclosure">
+              <summary>报名规则与数据说明</summary>
               <dl v-if="entryRules.length" class="entry-details">
                 <div v-for="item in entryRules" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
               </dl>
+              <section v-if="currentEntry.events?.length" class="entry-projects">
+                <h3 class="minor-heading">参赛项目</h3>
+                <div v-for="(project,index) in currentEntry.events" :key="index" class="entry-project">
+                  <div>
+                    <h4>{{ project.project || project.name || '项目名称未收录' }}</h4>
+                    <p v-if="project.distanceKm || project.distance">{{ project.distanceKm ? project.distanceKm + ' km' : project.distance }}</p>
+                  </div>
+                  <div v-if="project.plannedParticipants || project.planned || project.fee">
+                    <p v-if="project.plannedParticipants || project.planned">{{ project.plannedParticipants ? '计划 ' + project.plannedParticipants + ' 人' : project.planned }}</p>
+                    <p v-if="project.fee">{{ project.fee }}</p>
+                  </div>
+                </div>
+              </section>
+              <p v-if="currentEntry.registration?.lotteryNote" class="entry-note">{{ currentEntry.registration.lotteryNote }}</p>
               <p v-if="currentEntry.registration?.note" class="entry-note">{{ currentEntry.registration.note }}</p>
               <p v-for="(note,index) in entryNotes" :key="index" class="entry-note">{{ note }}</p>
-            </section>
-            <section v-if="entryLottery.length || currentEntry.registration?.lotteryNote" class="entry-card">
-              <h3 class="minor-heading">本届报名与中签数据</h3>
-              <dl v-if="entryLottery.length" class="entry-overview">
-                <div v-for="item in entryLottery" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
-              </dl>
-              <p v-if="currentEntry.registration?.lotteryNote" class="entry-note">{{ currentEntry.registration.lotteryNote }}</p>
-            </section>
-            <details v-if="lotteryHistory.length" class="entry-card entry-disclosure">
-              <summary>查看历年报名与中签</summary>
-              <ArchiveLottery :editions="lotteryHistory" />
             </details>
-            <details v-if="entrySources.length" class="entry-card entry-disclosure">
+            <section v-if="lotteryHistory.length" class="entry-history">
+              <h3 class="minor-heading">其他届次报名与中签</h3>
+              <article v-for="edition in lotteryHistory" :key="edition.year" class="entry-card">
+                <button class="entry-history-year" type="button" @click="selectEntryYear(edition.year)">{{ edition.year }} 年 <span aria-hidden="true">›</span></button>
+                <dl class="entry-overview">
+                  <div v-for="item in edition.cells" :key="item.label"><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+                </dl>
+              </article>
+            </section>
+            <details v-if="entrySources.length" :key="'sources-' + entryYear" class="entry-card entry-disclosure">
               <summary>{{ entryYear }} 年报名与抽签来源</summary>
               <a v-for="source in entrySources" :key="source.id" :href="source.safeUrl" class="official-resource" target="_blank" rel="noopener noreferrer">{{ source.title }} ↗</a>
             </details>
           </template>
           <template v-else-if="currentEntry">
+            <p v-if="guideGroups.length" class="entry-hint">{{ currentEntry.date ? '比赛日 ' + currentEntry.date + ' · ' : '' }}所列时间均为北京时间。</p>
             <section v-for="group in guideGroups" :key="group.title" class="entry-card">
               <h3 class="minor-heading">{{ group.title }}</h3>
               <dl class="entry-details">
@@ -103,7 +117,6 @@
               <h3 class="minor-heading">{{ entryYear }} 年指南来源</h3>
               <a v-for="link in guideLinks" :key="link.url" :href="link.url" class="official-resource" target="_blank" rel="noopener noreferrer">{{ link.title }} ↗</a>
             </div>
-            <p v-if="guideGroups.length" class="entry-hint">所列时间均为北京时间。</p>
             <div v-if="!guideGroups.length && !currentEntry.logistics?.tips?.length && !guideLinks.length" class="empty"><h3>参赛指南暂未录入</h3></div>
           </template>
           <div v-else class="empty"><h3>参赛资料暂未录入</h3></div>
@@ -132,24 +145,15 @@
                 </div>
               </template>
             </section>
-            <div v-if="routeStages.length" class="route-visual">
-              <div><h3 class="minor-heading">沿途道路</h3><ol class="road-order"><li v-for="(stage,index) in routeStages" :key="index"><span class="dot"></span>{{ stage }}</li></ol></div>
-              <span class="route-watermark" aria-hidden="true">42.195</span>
-              <small>道路顺序示意</small>
-            </div>
-            <p v-if="routeEdition.route?.summaryNote" class="edition-caption">{{ routeEdition.route.summaryNote }}</p>
-            <div v-if="routeEdition.route?.changes || routeEdition.route?.analysis?.length" class="route-insights">
-              <div v-if="routeEdition.route.changes"><h3>路线变化</h3><p>{{ routeEdition.route.changes }}</p></div>
-              <div v-if="routeEdition.route.analysis?.length"><h3>跑法参考</h3><p v-for="(line,index) in routeEdition.route.analysis" :key="index">{{ line }}</p></div>
-            </div>
-            <section v-if="routeVersions.length>1 || routeVersions[0]?.note" class="annual-section">
-              <h3 class="minor-heading">赛道版本</h3>
-              <div class="versions route-versions">
-                <button v-for="version in routeVersions" :key="version.id" class="version-card" type="button" :aria-pressed="version.years.includes(routeYear)" @click="routeYear=version.years[0]">
-                  <b>{{ version.title }}</b><span v-if="version.note || version.route?.changes">{{ version.note || version.route.changes }}</span><em v-for="year in version.years" :key="year">{{ year }}</em>
-                </button>
-              </div>
+            <section v-if="routeEdition.route?.summary" class="entry-card archive-road-reading">
+              <h3 class="minor-heading">沿途道路</h3>
+              <p class="archive-prose road-order">{{ routeEdition.route.summary }}</p>
+              <p v-if="routeEdition.route.summaryNote" class="entry-hint">{{ routeEdition.route.summaryNote }}</p>
             </section>
+            <details v-if="routeNotes.length" :key="routeYear" class="entry-card entry-disclosure archive-road-reading">
+              <summary>本届路线补充</summary>
+              <p v-for="note in routeNotes" :key="note" class="entry-note">{{ note }}</p>
+            </details>
           </template>
           <div v-else class="empty"><h3>赛道资料暂未录入</h3></div>
         </template>
@@ -234,15 +238,15 @@
   </main>
 </template>
 <script setup>
-import {computed,onBeforeUnmount,ref,watch} from 'vue';
+import {computed,nextTick,onBeforeUnmount,ref,watch} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {api} from '../api';
 import {landmarkUrl} from '../race-landmarks';
-import ArchiveLottery from '../components/ArchiveLottery.vue';
 const route=useRoute(),router=useRouter(),race=ref(null),archive=ref(null),related=ref([]),loading=ref(true),error=ref(''),heroFailed=ref(false),reader=ref(null),reading=ref(null);
 const imageSet=ref([]),imageIndex=ref(0),historyExpanded=ref(false);
+const entryHeading=ref(null),entryYearControl=ref(null);
 const tabs=[{id:'overview',label:'概况'},{id:'entry',label:'参赛'},{id:'route',label:'赛道'},{id:'results',label:'成绩'},{id:'gallery',label:'图鉴'},{id:'updates',label:'动态'}];
-const entryTypes=[{id:'registration',label:'报名中签'},{id:'guide',label:'参赛指南'}],galleryTypes=[{id:'参赛服',label:'参赛服',mark:'01'},{id:'奖牌',label:'奖牌',mark:'02'},{id:'参赛包',label:'参赛包',mark:'03'},{id:'完赛包',label:'完赛包',mark:'04'},{id:'albums',label:'官方图集',mark:'05'}];
+const entryTypes=[{id:'registration',label:'报名与中签'},{id:'guide',label:'参赛指南'}],galleryTypes=[{id:'参赛服',label:'参赛服',mark:'01'},{id:'奖牌',label:'奖牌',mark:'02'},{id:'参赛包',label:'参赛包',mark:'03'},{id:'完赛包',label:'完赛包',mark:'04'},{id:'albums',label:'官方图集',mark:'05'}];
 const legacy={registration:'entry',logistics:'entry',participation:'results',gear:'gallery',stories:'updates'};
 const normalized=value=>tabs.some(t=>t.id===value)?value:legacy[value]||'overview';
 const tab=ref(normalized(route.query.tab)),gallery=ref(galleryTypes.some(g=>g.id===route.query.category)?String(route.query.category):'参赛服'),entryType=ref(route.query.tab==='logistics'||route.query.section==='guide'?'guide':'registration'),updatesType=ref(route.query.type==='news'?'news':'stories'),entryYear=ref(''),routeYear=ref(''),resultsYear=ref(''),galleryYear=ref(''),storyYear=ref('');let sequence=0;
@@ -251,7 +255,6 @@ const foundingYear=computed(()=>archive.value?.profile?.foundingYear || '');
 const history=computed(()=>archive.value?.history || []),visibleHistory=computed(()=>historyExpanded.value?history.value:history.value.slice(0,5));
 const entryNotes=computed(()=>{const notes=archive.value?.profile?.entryNotes;return Array.isArray(notes)?notes:notes?[notes]:[];});
 const sources=computed(()=>(archive.value?.sources||[]).map(source=>({...source,safeUrl:safeSourceUrl(source.url)})));
-const routeVersions=computed(()=>{const groups=archive.value?.routeGroups?.length?archive.value.routeGroups:(race.value?.id==='beijing'?[{id:'near-2025-2026',title:'2025—2026 · 奥体方向',years:['2026','2025'],match:'similar',note:'公开道路序列相近，各年细部线位分别记录。'}]:[]);const used=new Set();const result=groups.map(g=>({...g,years:(g.years||[]).map(String).filter(y=>years.value.includes(y))})).filter(g=>g.years.length).map(g=>{g.years.forEach(y=>used.add(y));return {...g,route:editions.value.find(e=>String(e.year)===g.years[0])?.route};});return [...result,...editions.value.filter(e=>!used.has(String(e.year))).map(e=>({id:String(e.year),title:e.route?.versionTitle||e.year+' 年路线',years:[String(e.year)],route:e.route}))];});
 const selected=y=>editions.value.find(e=>String(e.year)===y),currentEntry=computed(()=>selected(entryYear.value)),routeEdition=computed(()=>selected(routeYear.value)),resultEdition=computed(()=>selected(resultsYear.value));
 const featuredResults=computed(()=>{
   const rows=resultEdition.value?.results||[];
@@ -264,16 +267,31 @@ const heroUrl=computed(()=>hasHeroPhoto.value?archive.value.hero.imageUrl:illust
 const hasLandmark=computed(()=>Boolean(heroUrl.value&&!hasHeroPhoto.value&&race.value?.id!=='beijing'));
 function heroImageError(){if(hasHeroPhoto.value)heroFailed.value=true;else illustrationFailed.value=true;}
 const directoryTo=computed(()=>({path:'/race-catalog',query:Object.fromEntries(['q','wa','caa'].filter(k=>route.query[k]).map(k=>[k,route.query[k]]))})),fromRace=computed(()=>related.value.find(r=>String(r.id)===String(route.query.fromRaceId||'')));
-const routeStages=computed(()=>String(routeEdition.value?.route?.summary||'').split('→').map(s=>s.trim()).filter(Boolean));
-const entryOverviewFields=[['closes','报名截止'],['opens','报名开始'],['drawDate','抽签公布'],['fee','报名费用'],['plannedQuota','计划名额']];
+const routeNotes=computed(()=>{
+  const details=routeEdition.value?.route;
+  const groupNote=archive.value?.routeGroups?.find(group=>group.years?.map(String).includes(routeYear.value))?.note;
+  return [...new Set([!details?.summary&&details?.summaryNote,details?.changes,...(details?.analysis||[]),groupNote].filter(Boolean))];
+});
+const entryOverviewFields=[['date','比赛日期'],['opens','报名开始'],['closes','报名截止'],['drawDate','抽签公布'],['plannedQuota','计划名额'],['fee','报名费用']];
 const entryRuleFields=[['method','报名方式'],['qualification','报名资格'],['direct','直通规则'],['waitlist','候补规则'],['payment','缴费时间与方式']];
 const entryLotteryFields=[['applicants','报名人数'],['eligibleApplicants','有效报名'],['lotteryPool','抽签池人数'],['drawQuota','抽签名额'],['lotteryRate','公布中签率'],['directQuota','直通名额']];
 const participationFields=[['planned','计划规模'],['starters','实际起跑'],['finishers','完赛人数'],['finishRate','完赛率']];
 const facts=(obj,fields)=>fields.filter(([key])=>obj?.[key]).map(([key,label])=>({label,value:obj[key]}));
-const entryOverview=computed(()=>facts(currentEntry.value?.registration,entryOverviewFields));
-const entryRules=computed(()=>facts(currentEntry.value?.registration,entryRuleFields));
 const entryLottery=computed(()=>facts(currentEntry.value?.registration,entryLotteryFields));
-const lotteryHistory=computed(()=>editions.value.filter(edition=>entryLotteryFields.some(([key])=>edition.registration?.[key])));
+const entryOverview=computed(()=>{
+  const entry=currentEntry.value,registration=entry?.registration;
+  const overview=facts({...registration,date:entry?.date,plannedQuota:registration?.plannedQuota||entry?.participation?.planned},entryOverviewFields);
+  if(!overview.length && !entryLottery.value.length && registration?.direct) {
+    overview.push({label:'已公布安排',value:registration.direct});
+  }
+  return overview;
+});
+const entryRules=computed(()=>facts(currentEntry.value?.registration,entryRuleFields)
+  .filter(item=>entryOverview.value[0]?.label!=='已公布安排'||item.label!=='直通规则'));
+const hasEntryRules=computed(()=>Boolean(entryRules.value.length||currentEntry.value?.events?.length||
+  currentEntry.value?.registration?.lotteryNote||currentEntry.value?.registration?.note||entryNotes.value.length));
+const lotteryHistory=computed(()=>editions.value.filter(edition=>String(edition.year)!==entryYear.value)
+  .map(edition=>({year:String(edition.year),cells:facts(edition.registration,entryLotteryFields)})).filter(row=>row.cells.length));
 const entrySources=computed(()=>factSources(currentEntry.value?.registration || {}));
 const guideGroups=computed(()=>[{title:'领物安排',fields:facts(currentEntry.value?.logistics?.collection,[['time','领物时间'],['place','领物地点'],['requirements','领取要求']])},{title:'交通与离场',fields:facts(currentEntry.value?.logistics?.transport,[['expo','领物交通'],['start','前往起点'],['finish','终点离场']])},{title:'比赛日服务',fields:facts(currentEntry.value?.logistics?.raceDay,[['startTime','发枪与分区'],['timeLimit','关门安排'],['bagDrop','存取包'],['aidStations','补给与饮水'],['toilets','卫生间'],['medical','医疗服务']])}].filter(x=>x.fields.length));
 function officialResources(edition,category){
@@ -333,6 +351,26 @@ function safeSourceUrl(value){try{const url=new URL(value);return ['https:','htt
 function factSources(item){return sources.value.filter(source=>source.safeUrl&&item.sourceIds?.includes(source.id));}
 function statusLabel(value){return {completed:'已举办',scheduled:'已公告',cancelled:'已取消',postponed:'延期',upcoming:'待举办'}[value]||value;}
 function certification(x){return x.label+(x.year?' · '+x.year:'');}function setTab(value){tab.value=value;}
+async function selectEntryYear(year) {
+  entryYear.value=year;
+  await nextTick();
+  entryHeading.value?.scrollIntoView({block:'start'});
+  entryYearControl.value?.focus({preventScroll:true});
+}
+function openLatest(section) {
+  if(!latest.value) return;
+  const year=String(latest.value.year);
+  if(section==='route') routeYear.value=year;
+  if(section==='gallery') {
+    gallery.value='参赛服';
+    galleryYear.value=year;
+  }
+  if(section==='updates') {
+    updatesType.value='stories';
+    storyYear.value=year;
+  }
+  setTab(section);
+}
 function applyQuery(){
   tab.value=normalized(route.query.tab);
   if(tab.value==='entry')entryType.value=route.query.section==='guide'||route.query.tab==='logistics'?'guide':'registration';
@@ -349,7 +387,38 @@ function applyQuery(){
     if(tab.value==='results')resultsYear.value=year;
   }
 }function openReader(item){imageSet.value=[];reading.value=item;reader.value?.showModal();}function closeReader(){reader.value?.close();}function openImage(item,title,images=[item],index=0){imageSet.value=images;imageIndex.value=index;reading.value={title,image:item.url,caption:item.caption,credit:item.mediaRights?.attribution||item.credit};if(!reader.value?.open)reader.value?.showModal();}function changeImage(delta){if(!imageSet.value.length)return;imageIndex.value=(imageIndex.value+delta+imageSet.value.length)%imageSet.value.length;const img=imageSet.value[imageIndex.value];reading.value={...reading.value,image:img.url,caption:img.caption,credit:img.mediaRights?.attribution||img.credit};}function openAlbum(item){imageSet.value=[];reading.value={title:item.title,media:item.media};reader.value?.showModal();}
-async function load(){const ticket=++sequence;loading.value=true;error.value='';heroFailed.value=false;illustrationFailed.value=false;historyExpanded.value=false;failedPhotos.value.clear();try{const d=await api('/race-catalog/'+encodeURIComponent(String(route.params.id)));if(ticket!==sequence)return;race.value=d.race;archive.value=d.archive;related.value=d.relatedRaces||[];const linked=String(related.value.find(r=>String(r.id)===String(route.query.fromRaceId||''))?.raceDate||'').slice(0,4);const requested=String(route.query.year||linked),initial=years.value.includes(requested)?requested:String(d.defaultYear||d.latestYear||years.value[0]||'');entryYear.value=initial;routeYear.value=initial;resultsYear.value=years.value.includes(requested)?requested:String(editions.value.find(e=>e.results?.length)?.year||initial);galleryYear.value='';storyYear.value='';applyQuery();}catch(e){if(ticket===sequence)error.value=e.message||'赛事档案暂时无法加载';}finally{if(ticket===sequence)loading.value=false;}}
+async function load() {
+  const ticket=++sequence;
+  loading.value=true;
+  error.value='';
+  heroFailed.value=false;
+  illustrationFailed.value=false;
+  historyExpanded.value=false;
+  failedPhotos.value.clear();
+  try {
+    const d=await api('/race-catalog/'+encodeURIComponent(String(route.params.id)));
+    if(ticket!==sequence) return;
+    race.value=d.race;
+    archive.value=d.archive;
+    related.value=d.relatedRaces||[];
+    const initial=[d.defaultYear,d.latestYear,years.value[0]].map(value=>String(value||'')).find(year=>years.value.includes(year))||'';
+    const linked=String(fromRace.value?.raceDate||'').slice(0,4);
+    const preferred=String(route.query.year||linked);
+    const valid=years.value.includes(preferred);
+    const currentTab=normalized(route.query.tab);
+    // The overview reached from registration retains that edition for its entry tab.
+    entryYear.value=currentTab==='entry'&&valid?preferred:currentTab==='overview'&&years.value.includes(linked)?linked:initial;
+    routeYear.value=currentTab==='route'&&valid?preferred:initial;
+    resultsYear.value=currentTab==='results'&&valid?preferred:String(editions.value.find(e=>e.results?.length)?.year||initial);
+    galleryYear.value='';
+    storyYear.value='';
+    applyQuery();
+  } catch(e) {
+    if(ticket===sequence) error.value=e.message||'赛事档案暂时无法加载';
+  } finally {
+    if(ticket===sequence) loading.value=false;
+  }
+}
 watch([tab,entryYear,routeYear,resultsYear,gallery,galleryYear,storyYear,entryType,updatesType],()=>{if(!archive.value||loading.value)return;const year=tab.value==='entry'?entryYear.value:tab.value==='route'?routeYear.value:tab.value==='results'?resultsYear.value:tab.value==='gallery'?galleryYear.value:tab.value==='updates'&&updatesType.value==='stories'?storyYear.value:'';router.replace({query:{...route.query,tab:tab.value,year:year||undefined,section:tab.value==='entry'?entryType.value:undefined,category:tab.value==='gallery'?gallery.value:undefined,type:tab.value==='updates'?updatesType.value:undefined}});},{flush:'post'});
 watch(()=>route.params.id,load,{immediate:true});watch(()=>route.query,()=>{if(!loading.value)applyQuery();});onBeforeUnmount(()=>sequence++);
 </script>
@@ -376,6 +445,7 @@ watch(()=>route.params.id,load,{immediate:true});watch(()=>route.query,()=>{if(!
   font-variant-numeric: tabular-nums;
 }
 .source-card:focus-visible,
+.latest-actions button:focus-visible,
 .alternate-years button:focus-visible {
   outline: 2px solid #a81733;
   outline-offset: 2px;
@@ -437,14 +507,39 @@ watch(()=>route.params.id,load,{immediate:true});watch(()=>route.query,()=>{if(!
   color: #a81733;
   font-size: 13px;
 }
-.route-versions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 100%;
-  margin: 10px 0 0;
+.latest-strip {
+  margin-bottom: 12px;
 }
-.route-versions .version-card {
-  min-width: 0;
+.latest-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.latest-actions button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  font-size: 14px;
+}
+.latest-actions span {
+  color: #a81733;
+}
+.archive-road-reading {
+  margin-bottom: 12px;
+}
+.archive-road-reading .road-order {
+  max-height: none;
+  margin: 0;
+}
+.archive-road-reading .entry-hint {
+  margin-top: 6px;
 }
 .result-status {
   margin-bottom: 12px;
@@ -455,11 +550,6 @@ watch(()=>route.params.id,load,{immediate:true});watch(()=>route.query,()=>{if(!
   overflow: visible;
   margin-right: 0;
   padding-right: 0;
-}
-@media (max-width: 480px) {
-  .route-versions {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 </style>
 <style scoped src="../race-archive-entry.css"></style>

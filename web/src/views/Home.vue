@@ -2,13 +2,19 @@
   <main class="home-page" :style="pageMinHeight ? { minHeight: pageMinHeight + 'px' } : undefined">
     <section class="home-top">
       <div class="home-brand">
-      <h1 class="home-page-title">赛事</h1>
-      <router-link class="home-calendar-link" to="/calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16"/></svg><span>{{ todayLabel }}</span><span aria-hidden="true">›</span></router-link>
-      <form class="home-search" role="search" @submit.prevent="submitSearch">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 4.5 4.5" /></svg>
-        <input v-model="q" aria-label="搜索赛事名称或城市" placeholder="搜索赛事名称 / 城市" @input="queueSearch" />
-        <button type="submit"><span>搜索</span></button>
-      </form>
+        <h1 class="home-page-title">赛事</h1>
+        <div class="home-brand-row">
+          <BrandWordmark inverse />
+          <router-link class="home-calendar-link" to="/calendar" :aria-label="todayLabel + '，查看赛事日历'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 11h16"/></svg>
+            <span>{{ todayLabel }}</span><span aria-hidden="true">›</span>
+          </router-link>
+        </div>
+        <form class="home-search" role="search" @submit.prevent="submitSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 4.5 4.5" /></svg>
+          <input v-model="q" aria-label="搜索赛事名称或城市" placeholder="搜索赛事名称 / 城市" @input="queueSearch" />
+          <button type="submit"><span>搜索</span></button>
+        </form>
       </div>
       <nav v-if="!searching" class="home-shortcuts" aria-label="常用功能">
         <router-link v-for="item in quickLinks" :key="item.to" :to="item.to">
@@ -124,6 +130,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { api } from "../api";
+import BrandWordmark from "../components/BrandWordmark.vue";
 import RaceCard from "../components/RaceCard.vue";
 import Pager from "../components/Pager.vue";
 import calendarIcon from "../assets/quick/calendar.svg";
@@ -453,12 +460,14 @@ onUnmounted(() => { reminderRequest++; window.removeEventListener('race-follow-c
 @media (min-width: 600px) { .catalog-list { gap: 12px; }.catalog-race { padding-top: 16px; }.catalog-landmark { width: 96px; height: 76px; } }
 @media (prefers-reduced-motion: reduce) { .catalog-race { transition: none; } }
 .home-top { background: #fff; }
-.home-brand { position: relative; overflow: hidden; padding: 12px 0 16px; background: radial-gradient(ellipse at 100% 25%,#ff536a 0,transparent 70%),var(--brand-header); }
+.home-brand { position: relative; overflow: hidden; padding: 4px 0 16px; background: radial-gradient(ellipse at 100% 25%,#ff536a 0,transparent 70%),var(--brand-header); }
 .home-brand::before,.home-brand::after { position: absolute; top: 16px; right: -80px; width: 240px; height: 240px; border: 1px solid #ffffff29; border-radius: 50%; content: ''; pointer-events: none; }
 .home-brand::after { top: 32px; right: -64px; width: 208px; height: 208px; }
 .home-page-title { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-.home-calendar-link { position:relative; z-index:1; display:flex; align-items:center; gap:6px; width:max-content; min-height:32px; margin:0 16px 6px; color:#fff; font-size:12px; }
-.home-calendar-link svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.home-brand-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 4px; }
+.home-calendar-link { display:flex; align-items:center; gap:6px; min-width:0; min-height:44px; color:#fff; font-size:12px; white-space:nowrap; }
+.home-calendar-link svg { flex: none; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.home-calendar-link span:first-of-type { overflow: hidden; text-overflow: ellipsis; }
 .home-search { display: flex; align-items: center; height: 46px; margin: 0 12px; padding: 0 3px 0 12px; border: 1px solid #fff; border-radius: 10px; background: #fff; }
 .home-brand .home-search { position: relative; z-index: 1; }
 .home-search > svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #888; stroke-width: 1.6; stroke-linecap: round; }

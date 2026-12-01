@@ -23,8 +23,14 @@ async function check(name,work){await work();report.checks.push({name,passed:tru
 async function main(){const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});try{
 for(const width of [320,390,1440]){const {page,context}=await setup(browser,width);await check('top-right settings preserve tabs and contain the only logout '+width,async()=>{
   await page.goto(base+'/mine');await page.locator('.runner-dashboard').waitFor();
+  await page.locator('.week-comparison').waitFor();
+  assert.match(await page.locator('.week-comparison').innerText(),/比上周同期/);
+  assert.equal(await page.locator('.next-date').innerText().then(value=>value.replace(/\s/g,'')),'3天后');
+  const fullPB=page.locator('.pb-grid a').filter({hasText:'03:18:28'});
+  assert.match(await fullPB.innerText(),/北京城市马拉松/);
+  assert.match(await fullPB.getAttribute('href'),/\/races\/road-2026$/);
   const exit=page.getByRole('button',{name:'退出登录',exact:true}),settings=page.getByRole('button',{name:'设置',exact:true});assert.equal(await exit.count(),0);
-  const gear=await settings.boundingBox(),heading=await page.getByRole('heading',{name:'我的',exact:true}).boundingBox();assert.ok(gear.height>=44&&gear.width>=44);assert.ok(gear.x>heading.x+heading.width&&Math.abs(gear.y-heading.y)<24,'Settings belongs at the right side of the page heading');
+  const gear=await settings.boundingBox(),heading=await page.locator('.mine-nav').getByText('同跑',{exact:true}).boundingBox();assert.ok(gear.height>=44&&gear.width>=44);assert.ok(gear.x>heading.x+heading.width&&Math.abs(gear.y-heading.y)<24,'Settings belongs beside the brand in the page header');
   await page.getByRole('button',{name:'完赛记录',exact:true}).click();await settings.click();await page.locator('.account-settings').waitFor();assert.equal(await page.locator('.account-hero').count(),0);
   await page.getByRole('button',{name:'返回我的',exact:true}).click();assert.equal(await page.getByRole('button',{name:'完赛记录',exact:true}).getAttribute('class'),'on');
   await settings.click();assert.equal(await exit.count(),1);assert.equal(await exit.isVisible(),true);const box=await exit.boundingBox();assert.ok(box.y>=0&&box.y+box.height<=page.viewportSize().height);assert.ok(box.height>=44);

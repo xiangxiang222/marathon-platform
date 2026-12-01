@@ -69,6 +69,7 @@ import RunnerIcon from '../components/RunnerIcon.vue';
 import PageHeader from '../components/PageHeader.vue';
 import RunnerBars from '../components/RunnerBars.vue';
 import { normalizeResults } from '../achievement-model';
+import { weeklyComparison } from '../runner-training';
 import { version as activityConsentVersion } from '../../../shared/legal-documents.json';
 const route=useRoute(), router=useRouter();
 const views=[{id:'stats',title:'运动数据',short:'运动'},{id:'career',title:'赛事生涯',short:'生涯'},{id:'footprints',title:'城市足迹',short:'足迹'},{id:'honors',title:'荣誉收藏',short:'荣誉'},{id:'media',title:'赛事影像',short:'影像'},{id:'devices',title:'数据来源',short:'设备'},{id:'help',title:'使用帮助',short:'帮助'}];
@@ -98,7 +99,7 @@ onBeforeUnmount(()=>{unmounted=true;cancelActivityFileConsent();cancelDisconnect
 const number=value=>Number(value||0).toLocaleString('zh-CN',{maximumFractionDigits:2});
 function clock(sec){const n=Math.round(Number(sec)||0);return`${Math.floor(n/3600)}:${String(Math.floor(n/60)%60).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
 function pace(sec){if(!Number.isFinite(sec)||sec<=0)return'—';const value=Math.round(sec);return`${Math.floor(value/60)}′${String(value%60).padStart(2,'0')}″`;}
-const comparison=computed(()=>{const t=training.value;if(t.previousKm>0){const difference=Math.round((t.km-t.previousKm)*100)/100;return difference===0?'和上一周期一样稳稳向前。':`${offset.value===0?'比上周同期':'比上一周'}${difference>0?'多跑了':'少跑了'} ${number(Math.abs(difference))} 公里，按自己的节奏就好。`;}return t.km>0?(offset.value===0?'上周同期没有记录，这周已重新出发。':`上一周没有记录，该周完成了 ${number(t.km)} 公里。`):'不赶进度，找到适合自己的节奏。';});
+const comparison = computed(() => weeklyComparison(training.value, offset.value));
 const trendItems=computed(()=>(career.value.trends||[]).map(x=>({...x,label:String(x.year)})));
 const trendUnit=computed(()=>({count:'场',km:'公里',seconds:''}[trendMetric.value]||''));
 const trendFormat=computed(()=>trendMetric.value==='seconds'?clock:number);

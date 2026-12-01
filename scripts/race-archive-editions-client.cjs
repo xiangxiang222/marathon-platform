@@ -66,7 +66,7 @@ async function run() {
           await page.getByLabel(selector).selectOption(String(edition.year));
           const resources = category => edition.officialResources.filter(item => item.category === category).map(item => item.url);
           if (tab === 'entry') {
-            await page.getByRole('button', { name: '报名中签', exact: true }).click();
+            await page.getByRole('button', { name: '报名与中签', exact: true }).click();
             assert.ok(await page.getByRole('heading', { name: edition.year + ' 报名安排', exact: true }).isVisible());
             if (edition.registration.opens) assert.ok((await page.locator('.entry-overview').first().innerText()).includes(edition.registration.opens));
             await page.getByRole('button', { name: '参赛指南', exact: true }).click();
