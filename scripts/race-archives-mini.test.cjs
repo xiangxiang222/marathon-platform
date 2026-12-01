@@ -84,6 +84,13 @@ test('Beijing overview resolves artwork and opens the selected milestone in eith
   await page.onLoad({id:'beijing'});
   const archive = archives.beijing;
   assert.deepEqual(copy(page.data.overviewHighlights.map(item => item.art)), ['city', 'field', 'pace']);
+  const miniAssets = path.join(ROOT, 'miniprogram/pages/race-archive');
+  const webAssets = path.join(ROOT, 'web/public/images/race-archive-art');
+  const features = page.data.overviewHighlights.map(item => 'feature-' + item.art);
+  for (const name of ['beijing-cover', ...features]) {
+    assert.ok(fs.existsSync(path.join(miniAssets, name + '.jpg')), 'Missing mini artwork ' + name);
+    assert.ok(fs.existsSync(path.join(webAssets, name + '.svg')), 'Missing web artwork ' + name);
+  }
   assert.equal(overview.beijingFeatures([{ title: '另一个看点', art: 'unavailable' }])[0].art, '');
   const selected = archive.history.filter(item => item.featured);
   assert.equal(selected.length, 5);

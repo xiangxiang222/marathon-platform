@@ -1124,7 +1124,8 @@ test("handbook adds links and regulation pages without replacing a pulled deadli
   assert.equal(denied.status, 401);
 });
 
-test("admin lists pulled races and a delete stays deleted after the next pull", async () => {
+test("admin lists pulled races and a delete stays deleted after the next pull", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-28T12:00:00+08:00") });
   process.env.ADMIN_TOKEN = "test-admin";
   const admin = { Authorization: "Bearer test-admin" };
   getDb()
