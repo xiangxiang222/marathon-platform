@@ -1,0 +1,90 @@
+<view wx:if="{{latestEdition}}" class="bj-block bj-season">
+  <view class="bj-heading">
+    <view class="bj-heading-title">{{latestEdition.year}} 年赛事</view>
+    <text wx:if="{{latestEdition.date}}" class="bj-date">{{latestEdition.date}}</text>
+  </view>
+  <view wx:if="{{beijing.distance || beijing.quota}}" class="bj-facts">
+    <view wx:if="{{beijing.distance}}">
+      <view class="bj-label">比赛距离</view>
+      <view class="bj-fact-number">{{beijing.distance}}<text>km</text></view>
+    </view>
+    <view wx:if="{{beijing.quota}}">
+      <view class="bj-label">全马计划名额</view>
+      <view class="bj-fact-number">{{beijing.quota}}<text>人</text></view>
+    </view>
+  </view>
+  <view class="bj-entry-links">
+    <button data-year="{{latestEdition.year}}" bindtap="setEntryYear">参赛安排 <text aria-hidden="true">›</text></button>
+    <button data-id="shirt" data-year="{{latestEdition.year}}" bindtap="openEdition">奖牌与参赛服 <text aria-hidden="true">›</text></button>
+    <button data-id="stories" data-year="{{latestEdition.year}}" bindtap="openEdition">赛事动态 <text aria-hidden="true">›</text></button>
+  </view>
+</view>
+
+<view wx:if="{{overviewHighlights.length}}" class="bj-block bj-features">
+  <view class="bj-heading"><view class="bj-heading-title">赛事特点</view></view>
+  <view class="bj-feature-grid">
+    <button wx:for="{{overviewHighlights}}" wx:key="title" class="bj-feature" data-section="feature" data-index="{{index}}" bindtap="openArticle">
+      <image wx:if="{{item.art}}" class="bj-feature-art" src="./feature-{{item.art}}.jpg" mode="aspectFill" aria-hidden="true"/>
+      <view class="bj-feature-heading">{{item.title}}</view>
+      <view class="bj-feature-body">{{item.body}}<text class="bj-feature-arrow" aria-hidden="true"> ›</text></view>
+    </button>
+  </view>
+</view>
+
+<view wx:if="{{latestEdition}}" class="bj-block bj-course">
+  <view class="bj-heading">
+    <view class="bj-heading-title">赛道示意</view>
+    <button class="bj-link" data-id="route" data-year="{{latestEdition.year}}" bindtap="openEdition">赛道图 <text aria-hidden="true">›</text></button>
+  </view>
+  <view wx:if="{{beijing.course.length}}" class="bj-diagram">
+    <view wx:for="{{beijing.course}}" wx:key="first" wx:for-item="row" wx:for-index="rowIndex"
+      class="bj-diagram-row {{rowIndex % 2 ? 'back' : ''}}">
+      <view wx:for="{{row.points}}" wx:key="order" class="bj-station {{item.end ? 'end' : ''}} {{item.turn ? 'turn' : ''}}">
+        <view class="bj-rail"><text class="bj-node">{{item.start ? '起' : item.end ? '终' : item.order}}</text></view>
+        <text class="bj-station-name">{{item.name}}</text>
+      </view>
+    </view>
+    <view class="bj-map-note">{{latestEdition.year}} 年路线 · 节点间距未按比例绘制</view>
+  </view>
+</view>
+
+<view wx:if="{{beijing.record}}" class="bj-record">
+  <view class="bj-record-title">{{beijing.record.group}}赛会纪录</view>
+  <view class="bj-clock">{{beijing.record.time}}</view>
+  <view class="bj-record-byline">
+    <text>{{beijing.record.athlete}}</text>
+    <text>{{beijing.record.achievedAt}}</text>
+  </view>
+</view>
+
+<view wx:if="{{beijing.men || beijing.women}}" class="bj-block bj-champions">
+  <view class="bj-heading">
+    <view><view class="bj-label">全马公开组 · 枪时</view><view class="bj-heading-title">历届冠军成绩</view></view>
+    <view class="bj-groups">
+      <button wx:if="{{beijing.men}}" class="{{championGroup === 'men' ? 'on' : ''}}" aria-pressed="{{championGroup === 'men'}}"
+        data-group="men" bindtap="pickChampionGroup">男子</button>
+      <button wx:if="{{beijing.women}}" class="{{championGroup === 'women' ? 'on' : ''}}" aria-pressed="{{championGroup === 'women'}}"
+        data-group="women" bindtap="pickChampionGroup">女子</button>
+    </view>
+  </view>
+  <view class="bj-plot-axis">
+    <text>届次</text>
+    <view><text>{{beijing[championGroup].from}}</text><text>{{beijing[championGroup].to}}</text></view>
+    <text>枪时</text>
+  </view>
+  <button wx:for="{{beijing[championGroup].rows}}" wx:key="year" class="bj-plot-row" data-id="results" data-year="{{item.year}}"
+    aria-label="{{item.year}} 年，{{item.athlete}}，{{item.time}}，查看本届成绩" bindtap="openEdition">
+    <text class="bj-plot-year">{{item.year}}</text>
+    <view class="bj-plot-track" aria-hidden="true"><view style="left: {{item.position}}%"></view></view>
+    <text class="bj-plot-time">{{item.time}}</text>
+  </button>
+</view>
+<view wx:if="{{archive.intro || archive.positioning || race.summary}}" class="bj-block bj-about">
+  <button class="bj-about-toggle" aria-expanded="{{introExpanded}}" bindtap="toggleIntro">
+    <text>关于{{race.shortName || race.name}}</text><text aria-hidden="true">{{introExpanded ? '−' : '+'}}</text>
+  </button>
+  <block wx:if="{{introExpanded}}">
+    <view wx:if="{{archive.intro || race.summary}}" class="archive-prose">{{archive.intro || race.summary}}</view>
+    <view wx:if="{{archive.positioning}}" class="archive-prose">{{archive.positioning}}</view>
+  </block>
+</view>

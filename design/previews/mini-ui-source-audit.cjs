@@ -10,12 +10,26 @@ if(!/^#[0-9a-f]{6}$/.test(expectedAccent))throw Error('UI_EXPECTED_ACCENT must b
 const root=path.resolve(__dirname,'../..'),mini=path.join(root,'miniprogram');
 const out=path.resolve(root,process.env.UI_AUDIT_OUT||'design/previews/mini-ui-20261105');const reportFile=process.env.UI_AUDIT_REPORT?path.resolve(root,process.env.UI_AUDIT_REPORT):path.join(out,'report.json');fs.mkdirSync(out,{recursive:true});const pageDefinitions=new Map(),dataErrors=[];
 const externalFixture=process.env.MINI_AUDIT_FIXTURE?require(path.resolve(root,process.env.MINI_AUDIT_FIXTURE)):null;
-const registeredPages=JSON.parse(fs.readFileSync(path.join(mini,'app.json'))).pages;
+const manifest = JSON.parse(fs.readFileSync(path.join(mini, 'app.json'), 'utf8'));
+const registeredPages = [
+  ...manifest.pages,
+  ...(manifest.subPackages || manifest.subpackages || []).flatMap(pkg =>
+    pkg.pages.map(page => path.posix.join(pkg.root, page)))
+];
 const selectedRoutes=(process.env.MINI_AUDIT_ROUTES||'').split(',').filter(Boolean);
 for(const route of selectedRoutes)if(!registeredPages.includes(route))throw Error('Unknown mini audit route '+route);
 const pages=selectedRoutes.length?registeredPages.filter(route=>selectedRoutes.includes(route)):externalFixture?registeredPages.filter(route=>externalFixture.cases.some(scene=>scene.route===route)):registeredPages;
 const app={globalData:{token:'source-fixture-token',baseUrl:'https://fixture.invalid',nickname:'向前跑'}};
-function dataFor(route){let definition;const cache=new Map();const load=file=>{file=path.resolve(file);if(!path.extname(file))file+='.js';if(cache.has(file))return cache.get(file).exports;const module={exports:{}};cache.set(file,module);const context={module,exports:module.exports,require:relative=>load(path.resolve(path.dirname(file),relative)),getApp:()=>app,Page:value=>definition=value,Component:()=>{},wx:new Proxy({env:{USER_DATA_PATH:'/tmp'},getSystemInfoSync:()=>({statusBarHeight:47,windowWidth:390}),getWindowInfo:()=>({statusBarHeight:47,windowWidth:390}),getMenuButtonBoundingClientRect:()=>({top:51,height:32,left:296,right:383,width:87}),getStorageSync:()=>''},{get:(t,k)=>t[k]||(()=>{})}),console,URL,URLSearchParams,Date:route==='pages/club/club'?ClubClock:Date,setTimeout,clearTimeout,Promise};vm.runInNewContext(fs.readFileSync(file,'utf8'),context,{filename:file});return module.exports};try{load(path.join(mini,route+'.js'));pageDefinitions.set(route,definition||{});return JSON.parse(JSON.stringify(definition.data||{}));}catch(e){dataErrors.push({route,error:e.message});console.log('data fallback',route,e.message);return{}}}
+function sourceForVm(file) {
+  const source = fs.readFileSync(file, 'utf8');
+  // Mirror the native compiler's module interop while keeping wx and Page in the fixture VM.
+  if (/^\s*(?:import|export)\s/m.test(source)) {
+    const { transformSync } = require('../../web/node_modules/esbuild');
+    return transformSync(source, { format: 'cjs', sourcefile: file }).code;
+  }
+  return source;
+}
+function dataFor(route){let definition;const cache=new Map();const load=file=>{file=path.resolve(file);if(!path.extname(file))file+='.js';if(cache.has(file))return cache.get(file).exports;const module={exports:{}};cache.set(file,module);const context={module,exports:module.exports,require:relative=>load(path.resolve(path.dirname(file),relative)),getApp:()=>app,Page:value=>definition=value,Component:()=>{},wx:new Proxy({env:{USER_DATA_PATH:'/tmp'},getSystemInfoSync:()=>({statusBarHeight:47,windowWidth:390}),getWindowInfo:()=>({statusBarHeight:47,windowWidth:390}),getMenuButtonBoundingClientRect:()=>({top:51,height:32,left:296,right:383,width:87}),getStorageSync:()=>''},{get:(t,k)=>t[k]||(()=>{})}),console,URL,URLSearchParams,Date:route==='pages/club/club'?ClubClock:Date,setTimeout,clearTimeout,Promise};vm.runInNewContext(sourceForVm(file),context,{filename:file});return module.exports};try{load(path.join(mini,route+'.js'));pageDefinitions.set(route,definition||{});return JSON.parse(JSON.stringify(definition.data||{}));}catch(e){dataErrors.push({route,error:e.message});console.log('data fallback',route,e.message);return{}}}
 const club={staff:true,id:106,name:'杭州一起跑俱乐部',initial:'杭',city:'杭州',cityLabel:'杭州 · 西湖',leader:'向前跑',role:'owner',roleLabel:'团长',members:38,memberCount:38,intro:'每周三晚，一起绕湖慢跑。每个人都有自己的节奏。',verified:true,joined:true,code:'RUN106',member:true,canApply:true};
 const race={id:'fixture-race',name:'杭州马拉松',city:'杭州',province:'浙江',raceDate:'2026-11-15',monthText:'11月',day:'15',distanceText:' · 全程 / 半程马拉松',displayStatus:'报名中',deadlineLabel:'11月08日截止',status:'报名中',kind:'road',meet:'offline',distance:'full',location:'杭州黄龙体育中心',cover:'',source:'组委会官方网站'};
 const activity={mine:{signed:false},action:{enabled:true,kind:'signup',label:'报名活动'},id:1,plannedKm:10,signupCount:0,trainingType:'easy',trainingTypeLabel:'轻松跑',gatherPlace:'公园南门广场',title:'周三西湖夜跑 · 稳稳向前',name:'周三西湖夜跑 · 稳稳向前',kind:'training',kindLabel:'团练',type:'training',status:'报名中',statusLabel:'报名中',startsAt:'2026-11-11 19:00',dateLabel:'11月11日 周三',timeLabel:'19:00–20:30',startTime:'2026-11-11 19:00',place:'西湖柳浪闻莺',location:'西湖柳浪闻莺',description:'轻松跑 8 公里，按配速分组，跑后一起拉伸。',intro:'轻松跑 8 公里，按配速分组，跑后一起拉伸。',signed:12,capacity:30,clubId:106,clubName:club.name,groups:[],participants:[],signups:[],canSignup:true,canEdit:true};

@@ -205,7 +205,8 @@ test('historical facts, records, project scopes and newly authored sources survi
   value.archive.sources.push(source);
   value.archive.profile.entryNotes = '仅适用于2026届的测试报名说明';
   value.archive.profile.entrySourceIds = [source.id];
-  value.archive.history = [{ date: '2026-10', title: '历史节点', body: '带月份精度的节点', sourceIds: [source.id] }];
+  value.archive.history = [{ date: '2026-10', title: '历史节点', body: '带月份精度的节点', featured: true, sourceIds: [source.id] }];
+  value.archive.highlights = [{ title: '配速员', body: '测试配速专题', art: 'pace', sourceIds: [source.id] }];
   value.archive.records = [{ category: '赛会纪录', project: '马拉松', group: '男子', athlete: '本地回归选手', time: '02:03:00', timing: '枪时', editionId: 'beijing-2026', achievedAt: '2026-10-18', verifiedThroughEditionId: 'beijing-2026', verifiedAt: '2026-11-18', sourceIds: [source.id] }];
   value.archive.editions[0].events = [{ project: '马拉松', distanceKm: 42.195, plannedParticipants: 32000, fee: '', sourceIds: [source.id] }];
   value.archive.gaps = [{ fields: ['registration.lotteryRate'], reason: '本地回归缺口说明' }];
@@ -218,6 +219,8 @@ test('historical facts, records, project scopes and newly authored sources survi
   assert.equal(reread.archive.editions[0].events[0].plannedParticipants, 32000);
   const publicView = (await request(app).get(API + '/race-catalog/beijing').expect(200)).body;
   assert.equal(publicView.archive.profile.entryNotes, value.archive.profile.entryNotes);
+  assert.equal(publicView.archive.history[0].featured, true);
+  assert.equal(publicView.archive.highlights[0].art, 'pace');
   assert.equal(publicView.archive.records[0].athlete, '本地回归选手');
   const invalid = clone(reread); invalid.archive.history[0].sourceIds = ['missing-source'];
   await request(app).put(editor + '/beijing').set(auth).send(invalid).expect(400);

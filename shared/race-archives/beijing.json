@@ -1,30 +1,49 @@
 {
   "raceId": "beijing",
   "updatedAt": "2026-12-01",
-  "intro": "北京马拉松创办于1981年。以天安门起跑、奥林匹克区域冲线为城市记忆，档案按届保存资格、路线、竞赛成绩与赛事物品，帮助跑者分辨每年变化。",
+  "intro": "1981 年秋天，第一届北京国际马拉松赛在天安门广场起跑。从专业选手的邀请赛，到数万跑者同场的全程马拉松，北马的起跑线见证了中国路跑的变化。",
   "highlights": [
     {
-      "title": "从城市地标出发",
-      "body": "近年从天安门广场出发，终点设于奥林匹克区域；每届实际起终点和道路按当年规程记录。",
+      "art": "city",
+      "title": "从天安门跑进双奥地标",
+      "body": "从天安门广场向西出发，沿长安街跑向奥林匹克公园。2025 年的路线把国家速滑馆「冰丝带」的内部道路也纳入赛道，夏奥的鸟巢和冬奥的冰丝带出现在同一程。",
+      "applicableYears": [
+        "2025",
+        "2026"
+      ],
       "sourceIds": [
-        "bj-reg-2026",
-        "bj-reg-2025"
+        "bj-route-release-2025",
+        "bj-peoples-daily-review-2025",
+        "bj-reg-2026"
       ]
     },
     {
-      "title": "年度规则持续变化",
-      "body": "2025年按上一届北马成绩及年龄组标准提供直通；2026年成绩要求调整为近24个月内1次全马或2次半马，并新增存包选择。",
+      "art": "field",
+      "title": "从专业邀请到大众全马",
+      "body": "1981 年，起跑线上只有 80 余名男子选手。1998 年北马向大众开放，把全马关门时间从 3 小时延到 5 小时。到了 2025 年，这条只设全马的赛道迎来了 3.2 万名跑者。",
+      "applicableYears": [
+        "1981",
+        "1998",
+        "2015",
+        "2025"
+      ],
       "sourceIds": [
-        "bj-notice-2025",
-        "bj-notice-2026"
+        "bj-official-retrospective",
+        "bj-review-2026",
+        "bj-peoples-daily-review-2025"
       ]
     },
     {
-      "title": "报名热度逐年留档",
-      "body": "2023年131239人报名，2024年182949人提交报名信息。报名总数与实际参加抽签人数分别记录。",
+      "art": "pace",
+      "title": "和官方配速员一起跑",
+      "body": "2006 年，首批北马官方配速员上场，秦友廷为想在 4 小时完赛的跑者领跑。二十年后，2026 年北马已有 80 位官方配速员，在同一条赛道上为不同目标的跑者带节奏。",
+      "applicableYears": [
+        "2006",
+        "2026"
+      ],
       "sourceIds": [
-        "bj-release-2023",
-        "bj-release-2024"
+        "bj-first-pacer",
+        "bj-review-2026"
       ]
     }
   ],
@@ -1870,14 +1889,14 @@
     {
       "id": "bj-peoples-daily-review-2025",
       "title": "北京马拉松完赛 “破三”人数创新高",
-      "url": "https://news.dahe.cn/2025/11-04/2015476.html",
-      "publisher": "人民日报（大河网转载）",
+      "url": "https://paper.people.com.cn/rmrb/pc/content/202511/04/content_30113000.html",
+      "publisher": "人民日报",
       "publishedAt": "2025-11-04",
-      "accessedAt": "2026-11-20",
+      "accessedAt": "2026-12-01",
       "applicableYears": [
         "2025"
       ],
-      "verifiedAt": "2026-11-20"
+      "verifiedAt": "2026-12-01"
     },
     {
       "id": "bj-map-notice-2023",
@@ -1926,66 +1945,491 @@
         "2023"
       ],
       "verifiedAt": "2026-11-21"
+    },
+    {
+      "id": "bj-official-retrospective",
+      "title": "北京马拉松，一同走过的42.195公里",
+      "publisher": "北京马拉松组委会（新华网转载）",
+      "url": "https://www.news.cn/sports/20241009/5bb9782ecfe04fcba2fd8dbcac9b9b31/c.html",
+      "publishedAt": "2024-10-09",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1981",
+        "1983",
+        "1997",
+        "1998",
+        "2002",
+        "2008",
+        "2010",
+        "2015"
+      ]
+    },
+    {
+      "id": "bj-first-pacer",
+      "title": "首批北马官方配速员：80岁时还想跑北马",
+      "publisher": "北京马拉松组委会（新华网刊载秦友廷自述）",
+      "url": "https://www.xinhuanet.com/sports/20241017/a95bbe1f01c64c13bfcf92e15b9e6400/c.html",
+      "publishedAt": "2024-10-17",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1989",
+        "1993",
+        "1994",
+        "1997",
+        "2006"
+      ]
+    },
+    {
+      "id": "bj-wang-interview",
+      "title": "北京马拉松为何能成为“国马”？——专访中国田径协会副主席王楠",
+      "publisher": "新华社",
+      "url": "https://www.xinhuanet.com/politics/2018-09/16/c_1123438193.htm",
+      "publishedAt": "2018-09-16",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1981",
+        "1989",
+        "1998",
+        "2008",
+        "2010"
+      ]
+    },
+    {
+      "id": "bj-champions-cctv",
+      "title": "北京马拉松历届男女冠军：中国曾获女子22连冠",
+      "publisher": "央视网",
+      "url": "https://sports.cctv.com/2018/09/14/ARTIcUmnbExkFGSOxh7nqyli180914.shtml",
+      "publishedAt": "2018-09-14",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1989",
+        "1990",
+        "1993",
+        "2013"
+      ]
+    },
+    {
+      "id": "bj-route-retrospective",
+      "title": "知道多一点｜北京马拉松曾经有四次起终点均设立在了工人体育场",
+      "publisher": "千龙网",
+      "url": "https://sports.qianlong.com/2018/0913/2817931.shtml",
+      "publishedAt": "2018-09-13",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1999"
+      ]
+    },
+    {
+      "id": "bj-sun-2003",
+      "title": "北京马拉松：南非选手与中国孙英杰分获男女冠军",
+      "publisher": "中国新闻社",
+      "url": "https://www.chinanews.com.cn/n/2003-10-19/26/358679.html",
+      "publishedAt": "2003-10-19",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2003"
+      ]
+    },
+    {
+      "id": "bj-women-caa",
+      "title": "回顾北京马拉松赛19载 看谁能成为孙英杰第二？",
+      "publisher": "中国田径协会官网",
+      "url": "https://www.athletics.org.cn/news/saishi/2008/1018/339871.html",
+      "publishedAt": "2008-10-18",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1989",
+        "2003"
+      ]
+    },
+    {
+      "id": "bj-asian-championship",
+      "title": "中央电视台圆满完成2006全日空北京国际马拉松赛暨第十届亚洲马拉松锦标赛的电视转播任务",
+      "publisher": "中央电视台",
+      "url": "https://tvguide.cctv.com/20061016/102369.shtml",
+      "publishedAt": "2006-10-16",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2006"
+      ]
+    },
+    {
+      "id": "bj-2013-records",
+      "title": "北京马拉松男子前三名打破27年赛会纪录",
+      "publisher": "国家体育总局",
+      "url": "https://www.sport.gov.cn/n20001280/n20745751/n20767274/c22199888/content.html",
+      "publishedAt": "2013-10-20",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1986",
+        "2013"
+      ]
+    },
+    {
+      "id": "bj-2014-air",
+      "title": "北京马拉松在雾霾中完赛 专家：保护好自己",
+      "publisher": "解放日报（中国新闻网转载）",
+      "url": "https://www.chinanews.com.cn/ty/2014/10-20/6695334.shtml",
+      "publishedAt": "2014-10-20",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2014"
+      ]
+    },
+    {
+      "id": "bj-inclusive-entry",
+      "title": "2015体坛风云人物年度大众体育精神奖候选人：北京马拉松组委会",
+      "publisher": "央视网",
+      "url": "https://sports.cntv.cn/2015/12/13/ARTI1449990030222396.shtml",
+      "publishedAt": "2015-12-13",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2011",
+        "2013",
+        "2015"
+      ]
+    },
+    {
+      "id": "bj-grand-prix-2017",
+      "title": "精心组织 周密筹备 完善保障 再创辉煌 2017华夏幸福北京马拉松圆满结束",
+      "publisher": "北京市体育局（国家体育总局刊载）",
+      "url": "https://www.sport.gov.cn/n315/n20066836/c20654261/content.html",
+      "publishedAt": "2017-09-19",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2017"
+      ]
+    },
+    {
+      "id": "bj-wa-2019",
+      "title": "CFLD Beijing Marathon 2019 · 比赛成绩",
+      "publisher": "世界田联",
+      "url": "https://worldathletics.org/competition/calendar-results/results/7135309",
+      "publishedAt": "",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2019"
+      ]
+    },
+    {
+      "id": "bj-cancel-2020",
+      "title": "2020年北京马拉松宣布取消 创办四十年来首次",
+      "publisher": "央视网（组委会公告）",
+      "url": "https://sports.cctv.com/2020/12/03/ARTIxXcLVzpS6FLJLOCa4lwk201203.shtml",
+      "publishedAt": "2020-12-03",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2020"
+      ]
+    },
+    {
+      "id": "bj-cancel-2021",
+      "title": "2021北京马拉松取消举办",
+      "publisher": "央视网（组委会公告）",
+      "url": "https://news.cctv.com/2021/11/26/ARTI0eGSnxvfPhNrHgYI1WGo211126.shtml",
+      "publishedAt": "2021-11-26",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2021",
+        "2022"
+      ]
+    },
+    {
+      "id": "bj-return-2022",
+      "title": "2022北京马拉松鸣枪开跑 男女组冠军出炉",
+      "publisher": "央视网",
+      "url": "https://sports.cctv.com/2022/11/06/ARTIZgunDGoY1IXEw28Qi7JZ221106.shtml",
+      "publishedAt": "2022-11-06",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2022"
+      ]
+    },
+    {
+      "id": "bj-2004-safety",
+      "title": "就北京马拉松赛两名选手猝死一事，中国田协发表声明予以证实",
+      "publisher": "新华社（中国青年报刊载）",
+      "url": "https://zqb.cyol.com/content/2004-10/19/content_969059.htm",
+      "publishedAt": "2004-10-19",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2004"
+      ]
+    },
+    {
+      "id": "bj-1997-games",
+      "title": "《内蒙古年鉴》1998 卷：1997 年 10 月大事记",
+      "publisher": "内蒙古区情网",
+      "url": "https://nmgqq.com.cn/shuzishizhi/nianjian/neimengguniajian/nianjianjiuba/dashiji/2011-4-14/786.html",
+      "publishedAt": "",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1997"
+      ]
+    },
+    {
+      "id": "bj-1999-course",
+      "title": "1999年北京国际马拉松赛交通管制通告",
+      "publisher": "生活时报（光明网）",
+      "url": "https://www.gmw.cn/01shsb/1999-10/09/GB/shsb%5E1126%5E0%5ESH5-923.htm",
+      "publishedAt": "1999-10-09",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "1999"
+      ]
     }
   ],
   "schemaVersion": 2,
   "history": [
     {
-      "date": "1981",
-      "title": "赛事创办",
-      "body": "海淀区政府回顾资料将北京马拉松创办时间追溯至1981年。",
+      "date": "1981-09-27",
+      "title": "第一届，从天安门出发",
+      "body": "80 余名男子选手从天安门广场起跑，沿长安街向西，在古城路口折返。观众通过中央电视台的卫星直播看到了这场比赛。",
       "sourceIds": [
-        "bj-history-2022"
+        "bj-official-retrospective",
+        "bj-review-2026"
+      ],
+      "featured": true
+    },
+    {
+      "date": "1983",
+      "title": "北马有了自己的主题曲",
+      "body": "作曲家谷建芬为赛事写下《马拉松之歌》，并把曲谱手稿赠给组委会。",
+      "sourceIds": [
+        "bj-official-retrospective"
+      ]
+    },
+    {
+      "date": "1986",
+      "title": "儿玉泰介跑出 2:07:35",
+      "body": "日本选手儿玉泰介以 2:07:35 夺得男子冠军。此后 27 年，直到 2013 届才有人在北马跑得更快。",
+      "sourceIds": [
+        "bj-2013-records"
+      ]
+    },
+    {
+      "date": "1989",
+      "title": "19 名女选手站上起跑线",
+      "body": "北马首次设女子组。朝鲜选手文敬爱夺得首冠。次年，黎叶梅成为第一位赢得北马女子冠军的中国选手。",
+      "sourceIds": [
+        "bj-wang-interview",
+        "bj-champions-cctv"
+      ],
+      "featured": true
+    },
+    {
+      "date": "1993",
+      "title": "胡刚军为中国男子首夺北马冠军",
+      "body": "胡刚军以 2:10:57 赢得男子组冠军。次年他再次夺冠，在主场成功卫冕。",
+      "sourceIds": [
+        "bj-first-pacer",
+        "bj-champions-cctv"
+      ]
+    },
+    {
+      "date": "1997-10-04",
+      "title": "中国男子全马首次跑进 2 小时 10 分",
+      "body": "北马与第八届全运会马拉松同场举行。胡刚军以 2:09:18 夺得男子冠军，潘金红赢得女子冠军。",
+      "sourceIds": [
+        "bj-first-pacer",
+        "bj-official-retrospective",
+        "bj-1997-games"
       ]
     },
     {
       "date": "1998",
-      "title": "向大众开放报名",
-      "body": "北马由专业邀请赛事扩展到大众参赛，增设半程、10公里和迷你马拉松等项目。",
+      "title": "向大众开放报名，全马关门延至 5 小时",
+      "body": "长跑爱好者和专业运动员一起出发。当届设全马、半马、10 公里和迷你马拉松，参赛人数突破一万，全马关门从 3 小时延至 5 小时。",
       "sourceIds": [
+        "bj-official-retrospective",
         "bj-review-2026"
+      ],
+      "featured": true
+    },
+    {
+      "date": "1999-10-09",
+      "title": "赛道增设轮椅项目",
+      "body": "第十九届北马设置轮椅全程、轮椅半程两个项目。当届路线从天安门广场东侧路出发，在奥林匹克体育中心田径场收尾。",
+      "sourceIds": [
+        "bj-route-retrospective",
+        "bj-1999-course"
+      ]
+    },
+    {
+      "date": "2002",
+      "title": "计时芯片走上北马赛道",
+      "body": "组委会回顾，这一届引入了计时芯片，帮助赛事记录选手通过计时点的时间。",
+      "sourceIds": [
+        "bj-official-retrospective"
+      ]
+    },
+    {
+      "date": "2003-10-19",
+      "title": "孙英杰突破女子 2 小时 20 分",
+      "body": "孙英杰以 2:19:39 卫冕，刷新当时的女子赛会纪录。周春秀、张淑晶分获二、三名，中国选手包揽女子前三。",
+      "sourceIds": [
+        "bj-sun-2003",
+        "bj-women-caa"
+      ]
+    },
+    {
+      "date": "2004-10-17",
+      "title": "两名业余跑者在比赛中遇难",
+      "body": "一名半程选手和一名全程选手在比赛中倒下，送医后抢救无效。中国田协发表声明，向两位跑者表示哀悼。",
+      "sourceIds": [
+        "bj-2004-safety"
+      ]
+    },
+    {
+      "date": "2006-10-15",
+      "title": "亚锦赛与北马同场，赛道上有了官方配速员",
+      "body": "这一届兼办第十届亚洲马拉松锦标赛。大众组也迎来首批官方配速员，秦友廷负责带领目标 4 小时完赛的跑者。",
+      "sourceIds": [
+        "bj-asian-championship",
+        "bj-first-pacer"
+      ]
+    },
+    {
+      "date": "2008",
+      "title": "获国际田联金标，赛道串起奥运场馆",
+      "body": "这一年的北马从天安门广场出发，经过鸟巢和水立方，在国家奥林匹克体育中心冲线。赛事获国际田联金标认证。",
+      "sourceIds": [
+        "bj-official-retrospective",
+        "bj-wang-interview"
+      ]
+    },
+    {
+      "date": "2010",
+      "title": "正式更名为「北京马拉松」",
+      "body": "第三十届起，赛事由「北京国际马拉松赛」更名为「北京马拉松」。",
+      "sourceIds": [
+        "bj-review-2026",
+        "bj-wang-interview"
+      ]
+    },
+    {
+      "date": "2011",
+      "title": "推出「为公益而跑」",
+      "body": "北马开始通过赛事募集公益善款。到 2013 年，北马迎来了首支视障参赛队。",
+      "sourceIds": [
+        "bj-inclusive-entry"
+      ]
+    },
+    {
+      "date": "2013-10-20",
+      "title": "男子改写 27 年纪录，中国女子达成 22 连冠",
+      "body": "男子前三名全部跑进 2:07:35，冠军成绩为 2:07:16。张莹莹以 2:31:19 夺得女子冠军，这是中国选手连续第 22 次赢得该组冠军。",
+      "sourceIds": [
+        "bj-2013-records"
       ]
     },
     {
       "date": "2014",
-      "title": "引入预报名和抽签",
-      "body": "2014年首次增加预报名环节；2015年的项目变更与当届报名要求另行核对。",
+      "title": "报名进入抽签时代",
+      "body": "北马首次设置预报名环节，跑者先提交报名，再等待抽签结果。",
       "sourceIds": [
         "bj-review-2026"
       ]
     },
     {
-      "date": "2022",
-      "title": "恢复线下举办",
-      "body": "2022年政府保障工作记录了时隔三年的赛事回归。",
+      "date": "2014-10-19",
+      "title": "雾霾中的比赛日",
+      "body": "北京发布空气重污染蓝色预警后，赛事按期举行。部分选手戴着口罩跑步，也有人因空气质量选择弃赛。",
       "sourceIds": [
+        "bj-2014-air"
+      ]
+    },
+    {
+      "date": "2015-09-20",
+      "title": "只设全马，轮椅跑者可自主报名",
+      "body": "赛事取消半程项目，3 万个名额全部用于全程马拉松。该届也向社会开放轮椅选手报名，组委会为他们招募了陪跑人员。",
+      "sourceIds": [
+        "bj-official-retrospective",
+        "bj-inclusive-entry"
+      ],
+      "featured": true
+    },
+    {
+      "date": "2017-09-17",
+      "title": "成为亚洲和中国两项大满贯的首站",
+      "body": "亚洲马拉松大满贯和中国马拉松大满贯均在北京开启首站积分赛。",
+      "sourceIds": [
+        "bj-grand-prix-2017"
+      ]
+    },
+    {
+      "date": "2019-11-03",
+      "title": "基索里奥将男子赛会纪录推进 10 秒",
+      "body": "肯尼亚选手马修·基索里奥以 2:07:06 夺冠，将 2013 年创造的 2:07:16 改写。",
+      "sourceIds": [
+        "bj-wa-2019",
+        "bj-2013-records",
+        "bj-review-2026"
+      ]
+    },
+    {
+      "date": "2020-12-03",
+      "title": "因疫情取消，连续两年停办",
+      "body": "组委会宣布取消 2020 年赛事。2021 年 11 月再次宣布取消，并为当年已获得参赛资格的选手保留 2022 年名额。",
+      "sourceIds": [
+        "bj-cancel-2020",
+        "bj-cancel-2021"
+      ]
+    },
+    {
+      "date": "2022-11-06",
+      "title": "第 40 届北马重回街头",
+      "body": "时隔三年，北马再次鸣枪。阿奴拜克·库弯以 2:14:34 赢得男子冠军，夏雨雨以 2:28:57 获得女子冠军。",
+      "sourceIds": [
+        "bj-return-2022",
         "bj-history-2022"
       ]
     },
     {
-      "date": "2023",
-      "title": "中国男子赛会纪录节点",
-      "body": "陈天宇在2023届以2:08:11刷新当时中国男子选手赛会纪录；这是历史节点，不作为未经全历史复核的当前纪录。",
+      "date": "2023-10-29",
+      "title": "陈天宇刷新中国男子选手北马纪录",
+      "body": "陈天宇以 2:08:11 完赛，比任龙云 2007 年在北马跑出的原纪录快 4 秒。同届共有 2,402 名选手在三小时内完赛。",
       "sourceIds": [
         "bj-race-report-2023"
       ]
     },
     {
-      "date": "2025",
-      "title": "规模与赛道服务调整",
-      "body": "2025报名发布介绍了扩至3.2万人的计划规模与赛道服务升级，变化只适用于该届。",
+      "date": "2025-11-02",
+      "title": "扩至 3.2 万人，跑进「冰丝带」",
+      "body": "赛道穿过国家速滑馆内部道路，后半程折返点由三个减为一个。这一届有 4,700 余人跑进三小时，超过上届的 3,004 人。",
       "sourceIds": [
-        "bj-route-release-2025"
+        "bj-route-release-2025",
+        "bj-peoples-daily-review-2025"
       ]
     },
     {
       "date": "2026-10-18",
-      "title": "托拉打破男子赛会纪录",
-      "body": "前三名均跑得比2019年2:07:06的原赛会纪录更快；托拉以2:03:10夺冠。",
+      "title": "托拉以 2:03:10 改写男子赛会纪录",
+      "body": "巴黎奥运会冠军塔米拉特·托拉以 2:03:10 冲线。男子前三名都快于 2019 年留下的 2:07:06。",
       "sourceIds": [
         "bj-review-2026",
         "bj-wa-results-2026"
-      ]
+      ],
+      "featured": true
     }
   ],
   "records": [
@@ -2012,10 +2456,11 @@
     "foundingYearSourceIds": [
       "bj-history-2022"
     ],
-    "positioning": "从天安门广场走向奥林匹克区域，以城市地标与长期办赛历史形成辨识度。近年的路线与资格变化按届记录。",
+    "positioning": "首届选手沿长安街向西跑，在古城路口折返，最后回到天安门。今天的跑者继续从广场出发，终点则移到了奥林匹克公园。",
     "positioningSourceIds": [
-      "bj-history-2022",
-      "bj-route-release-2025"
+      "bj-official-retrospective",
+      "bj-route-release-2025",
+      "bj-reg-2026"
     ],
     "entryNotes": "2025与2026届都保留抽签和直通路径，但资格标准与存包安排有变化。查看近年报名热度时，应把提交信息人数、抽签池与实际名额分开。",
     "entrySourceIds": [
@@ -2024,8 +2469,8 @@
     ]
   },
   "introSourceIds": [
-    "bj-history-2022",
-    "bj-route-release-2025"
+    "bj-official-retrospective",
+    "bj-review-2026"
   ],
   "gaps": [
     {

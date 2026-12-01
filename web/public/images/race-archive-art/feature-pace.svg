@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="480" viewBox="0 0 720 480" fill="none">
+  <title>跟着配速员奔跑</title>
+  <desc>林荫赛道上，一名配速员手握橘红色气球线，几位跑者紧随左右。原创场景插画。</desc>
+  <defs>
+    <linearGradient id="day" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#D9EFEB"/><stop offset="1" stop-color="#FFF0CF"/></linearGradient>
+    <linearGradient id="track" x1=".8" y1="0" x2=".25" y2="1"><stop stop-color="#FFEDC9"/><stop offset="1" stop-color="#F9D3A4"/></linearGradient>
+    <linearGradient id="balloon" x1=".12" y1=".14" x2=".9" y2="1"><stop stop-color="#F8976D"/><stop offset=".5" stop-color="#E56E50"/><stop offset="1" stop-color="#C04D3C"/></linearGradient>
+    <g id="tree"><path d="M-3 4v-53h5l2 53Z" fill="#819A80"/><path d="M-5-27c-18 0-25-16-15-30-2-11 8-29 19-31 14 1 24 15 22 26 12 14 2 34-13 35Z" fill="#AAC5A9"/><path d="M3-26q15-12 12-36 15 21-3 36Z" fill="#96B79E"/></g>
+    <g id="distant-runner">
+      <path d="m-2 1-7 15-9 7m16-22 14 8 6 12" stroke="#719383" stroke-width="4" stroke-linecap="round"/>
+      <path d="m1-13-6 9-11-1m21-9 4 6 7-5" stroke="#93AA91" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="m1-16 7 2-7 17-8-3Z" fill="#87AC98"/>
+      <circle cx="7" cy="-21" r="4.3" fill="#7F9D89"/>
+    </g>
+  </defs>
+  <path d="M0 0h720v480H0Z" fill="url(#day)"/>
+  <path d="M0 150q62-38 119-22 73-24 139-1 91-22 156-12 95-34 174-20 79-23 132-13v164H0Z" fill="#D7E3CB"/>
+  <g fill="#C8DCCE"><path d="M78 176v-38h23v38m9 0v-47h13v-8h7v9h7v44m72-8v-38h22v43m274-18v-49h18v-14h3v14h11v49m19 1v-38h20v35m41 4v-54h21v50"/></g>
+  <path d="M0 188q46-17 73-10 47-32 94-18 39-11 78-4 40-9 76 5 49-10 82 2 50-12 83-5 43-18 72-11 44-21 83-14 45-18 79-18v118H0Z" fill="#B8CDAF"/>
+  <use xlink:href="#tree" transform="translate(35 228) scale(.99)"/><use xlink:href="#tree" transform="translate(89 224) scale(.74)"/><use xlink:href="#tree" transform="translate(143 219) scale(.87)"/>
+  <use xlink:href="#tree" transform="translate(605 196) scale(.8)"/><use xlink:href="#tree" transform="translate(655 190) scale(.64)"/><use xlink:href="#tree" transform="translate(692 190) scale(.96)"/>
+  <path d="M0 226Q337 192 720 170v310H0Z" fill="#AFCAA8"/>
+  <!-- The running surface, rail and shadows are on parallel, receding diagonals. -->
+  <path d="M0 277q375-36 720-83v35q-155 58-209 104-77 47-139 147H0Z" fill="url(#track)"/>
+  <path d="M0 480V276q381-32 720-83v10Q377 256 0 291Z" fill="#FDF3DA"/>
+  <path d="M0 480v-19q323-152 613-228C405 307 220 384 42 480Z" fill="#FFF2D3"/>
+  <path d="M249 480q176-133 448-238-229 105-391 238Z" fill="#E8AE7F"/>
+  <path d="M370 480q129-145 350-250v57q-164 87-262 193Z" fill="#E7CC9C"/>
+  <path d="M462 480q91-106 258-190v190Z" fill="#C1D1A8"/>
+  <g stroke="#8DAF97" stroke-width="2.3">
+    <path d="M0 236Q353 207 720 167M24 235v26m61-31v26m75-33v26m58-32v25m65-31v23m63-29v21m58-27v20m60-25v18m53-25v18m54-25v17m52-22v15m48-21v15"/>
+  </g>
+  <g fill="#D1AE7F"><path d="m50 350 49-4 47 2-72 5Zm69 51 115-10 25 3-117 11Zm113-39 75-8 22 2-75 9Zm92 43 103-10 27 3-116 11Z"/></g>
+  <use xlink:href="#distant-runner" transform="translate(36 258) scale(.74)"/><use xlink:href="#distant-runner" transform="translate(70 258) scale(.95)"/>
+  <use xlink:href="#distant-runner" transform="translate(647 206) scale(.65)"/><use xlink:href="#distant-runner" transform="translate(667 201) scale(.52)"/>
+
+  <!-- The back runner is airborne, with an ochre singlet and a swinging ponytail. -->
+  <g transform="translate(162 293) scale(.85)">
+    <path d="m-6-1 33 12 13 29-9 5-18-23-32-6Z" fill="#AB7556"/>
+    <path d="m31 40 9-4 8 4 8-1 2 4-19 8-6-2Z" fill="#5F9588"/>
+    <path d="M-3-2q-7 21-20 32-5 5-9 4l-28-10 2-9 25 4 17-24Z" fill="#CD966C"/>
+    <path d="m-59 14 4 9-5 7-5 1-3-6 2-12Z" fill="#DA7656"/>
+    <path d="m8-44-16 16-17-2" stroke="#BA825C" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="m8-53 17 3-2 15L6-4l-19-6 14-34Z" fill="#D8A34F"/>
+    <path d="m5-47 7-5 9 2q-1 10-13 12Z" fill="#F6C871"/>
+    <path d="m-10-13 22 7 3 9-8 10-13-5-4 7-10-7Z" fill="#537575"/>
+    <path d="m20-42 6 13 17-7" stroke="#CE976D" stroke-width="8" stroke-linecap="round"/>
+    <path d="m16-53 5-9 8 3-3 10Z" fill="#B7815C"/>
+    <path d="M17-65q1-15 12-14 10 0 11 12l3 6-5 1q-2 9-9 8l-9-6Z" fill="#D19870"/>
+    <path d="M18-61q-7-10-2-16 5-8 15-7 9 1 10 10l-13 1-5 11Z" fill="#51625B"/>
+    <path d="M20-77q-9-7-15 3-4 7-12 4 8 10 18 3l8-5Z" fill="#51625B"/>
+  </g>
+
+  <!-- A second runner in eucalyptus green plants a foot beneath the hips. -->
+  <g transform="translate(314 306) scale(1.02)">
+    <path d="M-2-5q18 0 28 11l17 26-9 7-20-21-27-8Z" fill="#AA7157"/>
+    <path d="m34 33 9-5q5 6 13 6l4 4-16 7-5-2Z" fill="#D07856"/>
+    <path d="M-3-4q-4 22-14 39l-5 29-10-1 1-34 11-35Z" fill="#BE8564"/>
+    <path d="m-34 59 14 2 4 7q10 4 8 8l-27-2-4-5Z" fill="#EEC37D"/>
+    <path d="m8-51-13 20-18 6-3-6 13-7 11-21Z" fill="#AA7056"/>
+    <path d="m8-61 16 2 6 11-7 19L7-5l-23-5 13-37Z" fill="#599B8B"/>
+    <path d="m16-61 11 3-4 7-10 7-13 29-7-2 10-29Z" fill="#A4C8A7"/>
+    <path d="m-14-13 23 6 8 13-11 10-15-7-4 10-14-7Z" fill="#476D6D"/>
+    <path d="m20-47 14 14 13-11" stroke="#C58A67" stroke-width="9" stroke-linecap="round"/>
+    <path d="m16-62 6-12 10 4-4 12Z" fill="#AC7657"/>
+    <path d="M20-83q1-11 11-12 13-1 16 10l1 9 4 4-5 3q-2 9-9 9l-12-6Z" fill="#C48966"/>
+    <path d="M21-74q-8-8-5-17 3-11 17-11 11 0 15 13l-8-2-9 2-3 14Z" fill="#405D59"/>
+  </g>
+  <!-- The foreground pacer holds the balloon ribbon in the leading hand. -->
+  <path d="M508 125c6 20 31 36 27 61-2 17-10 22-18 36" stroke="#8E7E62" stroke-width="1.8"/>
+  <g transform="translate(52 16)">
+    <path d="M454 110c-8-4-26-19-32-38-6-21 2-40 20-45 20-6 40 4 44 22 6 27-8 45-28 61Z" fill="url(#balloon)"/>
+  <path d="M426 63q-1-22 18-28" stroke="#F9B38B" stroke-width="4" stroke-linecap="round"/>
+  <path d="m455 106-3 9 9-2-5-7Z" fill="#BC503E"/>
+  <path d="M459 110q-3 8 2 10t2 6" stroke="#C17559" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(447 305) scale(1.25)">
+    <path d="M-8-4q25-9 45 0 8 4 10 13l8 39-11 4-15-37-40 1Z" fill="#AE7151"/>
+    <path d="m42 50 13-7 3 7 10 3q8 3 6 7l-20 4-11-4Z" fill="#4B8F83"/>
+    <path d="m43 57 10 4 21-4 2 4-21 6-11-5Z" fill="#FAEACB"/>
+    <path d="M-1-5q-10 24-20 37-8 8-23 8l-32-7 1-11 33 2 18-33Z" fill="#C58B62"/>
+    <path d="m-75 19 3 13-9 4-7-1-5 5-4-3 6-17 6-5Z" fill="#477F78"/>
+    <path d="m-95 32 6-13 3-4-3 16-6 11-4-2Z" fill="#FCE7C2"/>
+    <path d="M1-58q-7 4-12 14l-15 18-15-3-4 7 21 5q5 1 10-5L8-42Z" fill="#AB7456"/>
+    <path d="m-44-28-6-5-4 1 3 6-5-2-2 3 6 5 10 1 5-5Z" fill="#AD7557"/>
+    <path d="m-19-15 28 2 7 13-4 16-20 1-4-6-7 5-10-9Z" fill="#396668"/>
+    <path d="m-18-12 27 3m-34 13 6 5" stroke="#729C8C" stroke-width="2"/>
+    <path d="M12-70q9-3 18 3l5 12-6 9-16 23-4 13q-19 0-31-7l11-26L0-60Z" fill="#DC614B"/>
+    <path d="m6-68 9-3 10 2q0 9-12 14L3-40l-10 25-11-3 11-27Z" fill="#F39867"/>
+    <path d="m-4-35 21 2-5 13-20-2Z" fill="#FCECCD"/>
+    <path d="M25-58q8-2 13 8l5 8 8-18 8 4-6 26q-3 7-11 5-9-4-20-19Z" fill="#CD9266"/>
+    <path d="m50-59 1-7 4-5 3 1-1 5 6-4 3 3-7 10-7 2Z" fill="#CD9266"/>
+    <path d="m18-70 5-12 13 3-7 15Z" fill="#B67C57"/>
+    <path d="M22-90q5-13 18-11 10 2 11 13l4 10-5 2q-1 10-10 10-9-2-15-11Z" fill="#D2986C"/>
+    <path d="M24-78q-8-6-7-16 1-14 16-17 10-3 18 7l1 7-14-1-6 9-4-1-1 10Z" fill="#385B59"/>
+    <path d="M18-96q0-8 7-14 14-9 24 2l3 8-21-1Z" fill="#E9C37B"/>
+    <path d="M20-99q14-5 31-2l12 2q5 2-3 4l-13 1-26-2Z" fill="#DDA55F"/>
+  </g>
+  <g transform="translate(225 342) scale(1.1)">
+    <path d="M-7-5q10-1 28 11l14 28-8 8-17-23-30-8Z" fill="#AE785B"/>
+    <path d="m28 36 9-7 4 4 11-1 1 4-18 9-5-1Z" fill="#D46E54"/>
+    <path d="M-4-5q-4 21-18 36l-31 24-7-8 25-26 13-35Z" fill="#CE936C"/>
+    <path d="m-60 42 10 12-6 5-4 8q-5 3-8-1l-1-5Z" fill="#528C83"/>
+    <path d="m0-49-17 17-20-2" stroke="#B67C5B" stroke-width="8" stroke-linecap="round"/>
+    <path d="M11-63q8-3 17 6l-4 17L6-7l-24-5 14-31Z" fill="#EFCD85"/>
+    <path d="m8-61 8-2 8 5-5 9-10 5-15 28-7-2 12-32Z" fill="#F8DF9E"/>
+    <path d="m-14-16 23 6 4 10-8 11-16-6-5 7-10-8Z" fill="#538383"/>
+    <path d="m20-48 10 16 16-11" stroke="#CD9169" stroke-width="9" stroke-linecap="round"/>
+    <path d="m13-63 7-11 11 4-6 12Z" fill="#B47C59"/>
+    <path d="M20-81q5-10 17-8 9 2 10 15l4 5-5 2q-2 8-10 7-11-2-15-12Z" fill="#CD9169"/>
+    <path d="M21-70q-7-4-6-13 3-12 14-14 11-1 18 11l-16 1-7 14Z" fill="#405F5B"/>
+    <path d="M19-86q-9-5-16 2-6 9-15 7 11 12 22 3l11-10Z" fill="#405F5B"/>
+  </g>
+</svg>

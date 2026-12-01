@@ -1,0 +1,243 @@
+.beijing-atlas {
+  --ink: #193d3e;
+  --muted: #536260;
+  --rule: #d3ded6;
+  --red: #a53f2e;
+  --sky: #eaf5f2;
+  --section-space: clamp(28px, 4vw, 48px);
+  --route: #258074;
+  color: var(--ink);
+}
+.beijing-atlas :is(h2,h3,p,dl,dd,figure,ol) { margin: 0; }
+.beijing-atlas h2 { font-size: clamp(21px, 2.3vw, 30px); line-height: 1.22; letter-spacing: -.035em; }
+.beijing-atlas button {
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.beijing-atlas button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.beijing-atlas button:hover { filter: none; }
+.beijing-atlas button svg { width: 17px; height: 17px; flex: none; }
+.edition-heading, .panel-heading, .edition-heading time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.edition-heading { flex-wrap: wrap; }
+.edition-heading time { gap: 6px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.edition-heading svg { width: 16px; height: 16px; }
+.beijing-atlas .key-figures {
+  display: flex;
+  margin-top: 14px;
+  padding: 15px 0 18px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+.key-figures > div { flex: 1; min-width: 0; padding: 0 clamp(8px, 3vw, 34px); border-left: 1px solid var(--rule); }
+.key-figures > div:first-child { padding-left: 0; border-left: 0; }
+.key-figures > div:last-child { padding-right: 0; }
+.key-figures dt { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.key-figures dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  font: 650 clamp(26px, 3.4vw, 46px)/1.05 'Helvetica Neue', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+}
+.key-figures small { color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.edition-links { display: flex; flex-wrap: wrap; gap: 0 clamp(10px, 3vw, 30px); }
+.edition-links button { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+.edition-links button svg { width: 12px; height: 12px; color: var(--red); }
+.edition-links button:hover, .feature-story:hover h3 button, .archive-history button:hover { color: var(--red); }
+
+.feature-section { margin-top: clamp(16px, 2.5vw, 32px); }
+.section-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.section-rule::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.3vw, 28px);
+  margin-top: 18px;
+}
+.feature-story { position: relative; min-width: 0; }
+.feature-plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--sky);
+  border-radius: 3px;
+}
+.feature-copy h3 { font: 700 clamp(19px, 1.65vw, 24px)/1.45 var(--serif); }
+.feature-copy button { display: inline; line-height: inherit; overflow-wrap: anywhere; }
+.feature-copy button::after { content: ""; position: absolute; inset: 0; }
+.feature-copy button span, .archive-history h3 span { margin-left: .32em; color: var(--red); font: 500 .76em/1 sans-serif; }
+.feature-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+
+.data-spread, .history-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 3.5vw, 42px);
+}
+.data-spread { margin: var(--section-space) 0; }
+.data-spread > :only-child { grid-column: 1/-1; }
+.course-panel, .results-panel { min-width: 0; border-top: 2px solid var(--ink); padding: 14px 0 0; }
+.panel-heading { align-items: center; }
+.panel-heading h2 { font-size: clamp(20px, 2.1vw, 27px); }
+.panel-heading .section-caption { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.heading-mark { width: 29px; height: 29px; color: var(--route); stroke-width: 1.25; }
+.course-panel .course-diagram { margin: 16px 0 0; }
+.station-board {
+  padding: clamp(15px, 2.5vw, 34px) 5px;
+  background: radial-gradient(#c6dcd5 .7px, transparent .9px) 0 0 / 12px 12px, var(--sky);
+}
+.route-band { position: relative; display: flex; padding: 0; list-style: none; }
+.route-band.reverse { flex-direction: row-reverse; }
+.route-band li {
+  flex: 0 0 25%;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 4px 5px;
+  text-align: center;
+}
+.route-band:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 27px;
+  bottom: -27px;
+  right: 2%;
+  width: 10.5%;
+  border: 2px solid var(--route);
+  border-left: none;
+  border-radius: 0 11px 11px 0;
+  pointer-events: none;
+}
+.route-band.reverse:not(:last-child)::after {
+  right: auto;
+  left: 2%;
+  border: 2px solid var(--route);
+  border-right: none;
+  border-radius: 11px 0 0 11px;
+}
+.route-band li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--route);
+}
+.route-band.reverse li:not(:last-child)::before { right: 50%; left: auto; }
+.station-kind {
+  position: absolute;
+  top: 1px;
+  color: #186b60;
+  font-weight: 650;
+  font-size: 12px;
+  line-height: 16px;
+}
+.station-dot {
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--route);
+  border-radius: 50%;
+  background: #fffefa;
+}
+.origin .station-dot { background: var(--route); }
+.terminal .station-dot { border-radius: 2px; border-color: var(--red); background: var(--red); }
+.station-name {
+  z-index: 1;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.course-diagram figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; text-align: right; }
+.result-switch { display: flex; gap: 2px; align-self: flex-start; }
+.result-switch button { min-width: 40px; padding: 0 8px; border-bottom: 2px solid transparent; color: var(--muted); text-align: center; font-size: 13px; }
+.result-switch button[aria-pressed=true] { border-color: var(--red); color: var(--red); font-weight: 700; }
+.chart { margin: 24px 0 12px; }
+.chart-axis, .chart-row { display: grid; grid-template-columns: 34px minmax(0,1fr) 69px; align-items: center; column-gap: clamp(6px, 1.5vw, 14px); }
+.chart-axis, .chart-axis b { color: var(--muted); font-size: 12px; font-weight: 400; }
+.chart-axis > div { display: flex; justify-content: space-between; gap: 2px; }
+.chart-axis > span:last-child, .chart-row > span:last-child { text-align: right; }
+.chart button.chart-row {
+  width: 100%;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-row > span:last-child { font-weight: 650; }
+.chart-row:hover, .collection-links button:hover { color: var(--red); }
+.dot-track { position: relative; height: 2px; margin: 0 3px; background: var(--rule); }
+.dot-track::before, .dot-track::after { content: ""; position: absolute; top: -3px; left: 0; width: 1px; height: 8px; background: #9dbab1; }
+.dot-track::after { left: auto; right: 0; }
+.dot-track i { position: absolute; z-index: 1; top: 50%; width: 11px; height: 11px; transform: translate(-50%,-50%); border: 2px solid var(--red); border-radius: 50%; background: #d97454; }
+.champion-note { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: auto; padding-top: 7px; }
+.champion-note span { display: block; color: var(--muted); font-size: 12px; }
+.champion-note strong { display: block; margin-top: 4px; font-size: 16px; overflow-wrap: anywhere; }
+.champion-note > div:last-child { flex: none; text-align: right; }
+.champion-note b { color: var(--red); font-size: clamp(20px,2.1vw,26px); letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.history-spread { grid-template-columns: minmax(0, 1.75fr) minmax(0, .9fr); gap: clamp(30px, 5vw, 70px); }
+.history-section .archive-history { margin: 17px 0 0; padding: 0; list-style: none; }
+.archive-history li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 15px; }
+.archive-history time { padding: 8px 0 0; color: var(--red); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.archive-history time b { display: block; font-size: 20px; line-height: 1.25; }
+.archive-history time span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.archive-history li > div { position: relative; padding: 0 0 19px 18px; border-left: 1px solid #a5c7bc; }
+.archive-history li > div::before { content: ""; position: absolute; left: -5px; top: 18px; width: 9px; height: 9px; border: 2px solid var(--route); box-sizing: border-box; border-radius: 50%; background: #fffefa; }
+.archive-history li:last-child > div { border-color: transparent; }
+.archive-history h3 { display: flex; align-items: center; min-height: 44px; font-size: 17px; line-height: 1.5; }
+.archive-history p, .race-intro p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.beijing-atlas .history-more { display: inline-flex; align-items: center; gap: 10px; color: var(--red); font-size: 14px; border-bottom: 1px solid currentColor; }
+.history-more span { font-size: 19px; }
+.race-intro h2, .collection-section h2 { font-size: 21px; }
+.race-intro p { margin-top: 12px; }
+.collection-section:not(:first-child) { margin-top: 28px; }
+.collection-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+.collection-links button { display: flex; gap: 5px; align-items: center; font-size: 14px; }
+.collection-links button svg { color: var(--red); }
+
+@media (max-width: 780px) {
+  .data-spread, .history-spread { grid-template-columns: 1fr; }
+  .chart { margin-top: 16px; }
+}
+@media (max-width: 640px) {
+  .feature-list { grid-template-columns: 1fr; gap: 16px; margin-top: 15px; }
+  .feature-story + .feature-story { display: grid; grid-template-columns: minmax(84px, .48fr) minmax(0, 1fr); gap: 13px; align-items: start; padding-top: 15px; border-top: 1px solid var(--rule); }
+  .feature-story + .feature-story .feature-copy:only-child { grid-column: 1/-1; }
+  .feature-story + .feature-story h3 { line-height: 1.45; font-size: 17px; }
+  .feature-story + .feature-story h3 button { min-height: 0; }
+  .feature-story + .feature-story p { margin-top: 4px; }
+  .feature-copy p { font-size: 14px; line-height: 1.65; }
+}
+@media (max-width: 460px) {
+  .beijing-atlas .key-figures { padding: 13px 0 15px; }
+  .key-figures dt, .key-figures small, .station-name { font-size: 12px; }
+  .key-figures dd { gap: 2px; font-size: clamp(21px, 6vw, 28px); }
+  .archive-history li { grid-template-columns: 49px minmax(0,1fr); gap: 9px; }
+  .archive-history time b { font-size: 18px; }
+  .archive-history li > div { padding-left: 13px; }
+  .archive-history h3 { font-size: 16px; }
+}

@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const ROOT = path.resolve(__dirname, '..');
 const catalog = require('../shared/race-catalog.json');
 const { publicEdition } = require('../server/src/race-catalog');
+const overview = require('../miniprogram/pages/race-archive/beijing-overview.js');
 const archives = Object.fromEntries(catalog.races.map(race => [race.id, require('../shared/race-archives/' + race.id + '.json')]));
 const copy = value => JSON.parse(JSON.stringify(value));
 const settle = async () => { await Promise.resolve(); await new Promise(resolve => setImmediate(resolve)); };
@@ -23,12 +24,87 @@ function fixture(pageName = 'race-archive') {
   };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT,'miniprogram/pages',pageName,pageName+'.js'),'utf8'),{
     Page(value){definition=value;},getApp:()=>({globalData:{baseUrl:'https://runner.example'}}),
-    require(name){if(name==='../../utils/race-landmarks')return require('../miniprogram/utils/race-landmarks');assert.equal(name,'../../utils/request');return {request(url){requests.push(url);return Promise.resolve().then(()=>reply(url));}};},
+    require(name){
+      if(name==='./beijing-overview')return overview;
+      if(name==='../../utils/race-landmarks')return require('../miniprogram/utils/race-landmarks');
+      assert.equal(name,'../../utils/request');
+      return {request(url){requests.push(url);return Promise.resolve().then(()=>reply(url));}};
+    },
     wx:{setNavigationBarTitle(){},previewImage(value){previews.push(value);}}
   },{filename:pageName+'.js'});
   const page={...definition,data:copy(definition.data),setData(patch){patches.push(copy(patch));for(const [key,value] of Object.entries(patch))this.data[key]=value;}};
   return {page,requests,previews,patches,setReply(fn){reply=fn;}};
 }
+
+test('Beijing overview compares published gun times and keeps annual figures attached to their edition', () => {
+  const editions = archives.beijing.editions.filter(edition => ['2023','2024','2025','2026'].includes(String(edition.year)));
+  const {distanceKm,plannedParticipants,routeStops,champions} = overview.beijingOverview(editions);
+  assert.equal(distanceKm, 42.195);
+  assert.equal(plannedParticipants, 32000);
+  assert.equal(routeStops.length, 8);
+  assert.equal(routeStops[0], '天安门广场东侧路');
+  assert.equal(routeStops.at(-1), '奥林匹克公园中心区景观大道');
+  assert.deepEqual(champions.men.map(r=>r.time), ['02:07:41','02:09:16','02:08:10','02:03:10']);
+  assert.deepEqual(champions.women.map(r=>r.time), ['02:21:57','02:21:56','02:26:08','02:20:36']);
+  const results = [
+    {group:'全国锦标赛男子冠军',timing:'枪时',time:'02:01:00'},
+    {group:'男子冠军',timing:'净时',time:'02:03:00'},
+    {group:'女子冠军',timing:'枪时',time:'待公布'}
+  ];
+  const next = overview.beijingOverview([...editions,{year:'2027',results}]);
+  assert.equal(next.plannedParticipants, null);
+  assert.equal(next.distanceKm, null);
+  assert.deepEqual(next.routeStops, []);
+  assert.deepEqual(next.champions, champions);
+  const plot = overview.championPlot(champions.men);
+  assert.equal(plot.from, '2:03:00');
+  assert.equal(plot.to, '2:10:00');
+  assert.ok(plot.rows.every(row => row.position >= 0 && row.position <= 100));
+  assert.equal(overview.championPlot([{seconds: 7200}]).rows[0].position, 0);
+  assert.equal(overview.championPlot([]), null);
+});
+
+test('Beijing champion chart opens the selected edition and the introduction remains available', async () => {
+  const {page} = fixture();
+  await page.onLoad({id:'beijing'});
+  page.pickChampionGroup(event({group:'women'}));
+  const {rows} = page.data.beijing[page.data.championGroup];
+  assert.equal(rows.find(row => row.year === '2023').time, '02:21:57');
+  page.openEdition(event({id:'results',year:'2023'}));
+  assert.equal(page.data.tab, 'results');
+  assert.equal(page.data.resultsYear, '2023');
+  page.pickTab(event({id:'overview'}));
+  page.toggleIntro();
+  assert.equal(page.data.introExpanded, true);
+  assert.equal(page.data.archive.intro, archives.beijing.intro);
+});
+
+test('Beijing overview resolves artwork and opens the selected milestone in either timeline view', async () => {
+  const {page} = fixture();
+  await page.onLoad({id:'beijing'});
+  const archive = archives.beijing;
+  assert.deepEqual(copy(page.data.overviewHighlights.map(item => item.art)), ['city', 'field', 'pace']);
+  const miniAssets = path.join(ROOT, 'miniprogram/pages/race-archive');
+  const webAssets = path.join(ROOT, 'web/public/images/race-archive-art');
+  const features = page.data.overviewHighlights.map(item => 'feature-' + item.art);
+  for (const name of ['beijing-cover', ...features]) {
+    assert.ok(fs.existsSync(path.join(miniAssets, name + '.jpg')), 'Missing mini artwork ' + name);
+    assert.ok(fs.existsSync(path.join(webAssets, name + '.svg')), 'Missing web artwork ' + name);
+  }
+  assert.equal(overview.beijingFeatures([{ title: '另一个看点', art: 'unavailable' }])[0].art, '');
+  const selected = archive.history.filter(item => item.featured);
+  assert.equal(selected.length, 5);
+  assert.deepEqual(copy(page.data.visibleHistory), selected);
+  for (const expanded of [false, true]) {
+    if (expanded) page.toggleHistory();
+    const rows = expanded ? archive.history : selected;
+    assert.deepEqual(copy(page.data.visibleHistory), rows);
+    page.openArticle(event({section:'history',index:2}));
+    assert.equal(page.data.activeArticle.title, rows[2].title);
+    assert.deepEqual(new Set(page.data.activeArticle.sources.map(source => source.id)), new Set(rows[2].sourceIds));
+    page.closeArticle();
+  }
+});
 
 test('all published event topics expose six categories with independent local year selections', async () => {
   for(const race of catalog.races){

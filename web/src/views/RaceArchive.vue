@@ -1,6 +1,21 @@
 <template>
-  <main class="event-shell">
-    <header v-if="race" class="hero" :class="{ 'has-landmark': hasLandmark }">
+  <main class="event-shell" :class="{ 'beijing-edition': isBeijing }">
+    <header v-if="isBeijing" class="beijing-cover">
+      <div class="cover-art" :class="{ 'cover-art-photo': hasHeroPhoto }">
+        <img v-if="heroUrl" :key="heroUrl" class="hero-photo" :src="heroUrl" :alt="hasHeroPhoto ? (archive?.hero?.alt || race.name) : ''" @error="heroImageError" />
+        <span v-else class="hero-city" aria-hidden="true">{{ race.city }}</span>
+      </div>
+      <router-link class="cover-back" :to="directoryTo" aria-label="返回赛事档案目录"><span aria-hidden="true">‹</span>赛事档案</router-link>
+      <div class="cover-title">
+        <h1>{{ race.name }}</h1>
+        <p>{{ race.tagline }}</p>
+        <div v-if="race.worldAthletics?.label || race.caa?.label" class="cover-certifications">
+          <span v-if="race.worldAthletics?.label">世界田联 {{ certification(race.worldAthletics) }}</span>
+          <span v-if="race.caa?.label">中国田协 {{ certification(race.caa) }}</span>
+        </div>
+      </div>
+    </header>
+    <header v-else-if="race" class="hero" :class="{ 'has-landmark': hasLandmark }">
       <img v-if="heroUrl" :key="heroUrl" class="hero-photo" :class="{ 'hero-landmark': hasLandmark }" :src="heroUrl" :alt="hasHeroPhoto ? (archive?.hero?.alt || race.name + '赛事封面') : ''" @error="heroImageError" />
       <div v-else class="hero-city" aria-hidden="true">{{ race.city }}</div>
       <div class="hero-shade"></div>
@@ -10,10 +25,12 @@
     <div v-if="loading" class="archive-state">正在加载赛事档案…</div>
     <div v-else-if="error" class="archive-state" role="alert">{{ error }} <button type="button" @click="load">重新加载</button></div>
     <template v-else-if="race && archive">
-      <nav class="main-tabs" aria-label="赛事栏目"><button v-for="item in tabs" :key="item.id" type="button" :aria-selected="tab===item.id" @click="setTab(item.id)">{{ item.label }}</button></nav>
-      <div class="page-content">
+      <nav ref="categoryNav" class="main-tabs" aria-label="赛事栏目"><button v-for="item in tabs" :key="item.id" type="button" :aria-selected="tab===item.id" @click="setTab(item.id)">{{ item.label }}</button></nav>
+      <div ref="categoryContent" class="page-content">
         <router-link v-if="fromRace" class="return-link" :to="'/races/'+fromRace.id">‹ 返回 {{ fromRace.name }} 报名信息</router-link>
-        <template v-if="tab==='overview'">
+        <BeijingRaceOverview v-if="isBeijingOverview" :archive="archive" :editions="editions" :expanded="historyExpanded"
+          @toggle-history="historyExpanded=!historyExpanded" @navigate="openBeijingCategory" @read="openReader" />
+        <template v-else-if="tab==='overview'">
           <div class="section-head"><div><p class="eyebrow">ABOUT THE RACE</p><h2>关于{{ race.shortName || race.name }}</h2></div></div>
           <p class="intro-text">{{ archive.intro || race.summary || race.tagline }}</p>
           <p v-if="archive.profile?.positioning" class="archive-prose">{{ archive.profile.positioning }}</p>
@@ -255,17 +272,21 @@
 <script setup>
 import {computed,nextTick,onBeforeUnmount,ref,watch} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
+import BeijingRaceOverview from '../components/BeijingRaceOverview.vue';
 import {api} from '../api';
 import {landmarkUrl} from '../race-landmarks';
 const route=useRoute(),router=useRouter(),race=ref(null),archive=ref(null),related=ref([]),loading=ref(true),error=ref(''),heroFailed=ref(false),reader=ref(null),reading=ref(null);
 const imageSet=ref([]),imageIndex=ref(0),historyExpanded=ref(false);
 const entryHeading=ref(null),entryYearControl=ref(null);
+const categoryNav=ref(null),categoryContent=ref(null);
 const tabs=[{id:'overview',label:'概况'},{id:'entry',label:'参赛'},{id:'route',label:'赛道'},{id:'results',label:'成绩'},{id:'gallery',label:'图鉴'},{id:'updates',label:'动态'}];
 const entryTypes=[{id:'registration',label:'报名与中签'},{id:'guide',label:'参赛指南'}],galleryTypes=[{id:'参赛服',label:'参赛服',mark:'01'},{id:'奖牌',label:'奖牌',mark:'02'},{id:'参赛包',label:'参赛包',mark:'03'},{id:'完赛包',label:'完赛包',mark:'04'},{id:'albums',label:'官方图集',mark:'05'}];
 const legacy={registration:'entry',logistics:'entry',participation:'results',gear:'gallery',stories:'updates'};
 const normalized=value=>tabs.some(t=>t.id===value)?value:legacy[value]||'overview';
 const tab=ref(normalized(route.query.tab)),gallery=ref(galleryTypes.some(g=>g.id===route.query.category)?String(route.query.category):'参赛服'),entryType=ref(route.query.tab==='logistics'||route.query.section==='guide'?'guide':'registration'),updatesType=ref(route.query.type==='news'?'news':'stories'),entryYear=ref(''),routeYear=ref(''),resultsYear=ref(''),galleryYear=ref(''),storyYear=ref('');let sequence=0;
 const editions=computed(()=>[...(archive.value?.editions||[])].sort((a,b)=>Number(b.year)-Number(a.year))),years=computed(()=>editions.value.map(e=>String(e.year))),latest=computed(()=>editions.value[0]);
+const isBeijing=computed(()=>race.value?.id==='beijing');
+const isBeijingOverview=computed(()=>isBeijing.value && tab.value==='overview');
 const foundingYear=computed(()=>archive.value?.profile?.foundingYear || '');
 const history=computed(()=>archive.value?.history || []),visibleHistory=computed(()=>historyExpanded.value?history.value:history.value.slice(0,5));
 const entryNotes=computed(()=>{const notes=archive.value?.profile?.entryNotes;return Array.isArray(notes)?notes:notes?[notes]:[];});
@@ -371,6 +392,21 @@ async function selectEntryYear(year) {
   await nextTick();
   entryHeading.value?.scrollIntoView({block:'start'});
   entryYearControl.value?.focus({preventScroll:true});
+}
+async function openBeijingCategory(section, selection) {
+  if(section === 'results') {
+    resultsYear.value = String(selection);
+    setTab(section);
+  } else if(section === 'gallery' && selection) {
+    gallery.value = selection;
+    galleryYear.value = '';
+    setTab(section);
+  } else {
+    openLatest(section);
+  }
+  await nextTick();
+  categoryContent.value?.scrollIntoView({ block: 'start' });
+  categoryNav.value?.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
 }
 function openLatest(section) {
   if(!latest.value) return;
@@ -643,3 +679,4 @@ watch(()=>route.params.id,load,{immediate:true});watch(()=>route.query,()=>{if(!
 }
 </style>
 <style scoped src="../race-archive-entry.css"></style>
+<style scoped src="../beijing-archive-cover.css"></style>

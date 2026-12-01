@@ -13,7 +13,6 @@
     "pages/radar/radar",
     "pages/race/race",
     "pages/race-catalog/race-catalog",
-    "pages/race-archive/race-archive",
     "pages/news/news",
     "pages/news/detail",
     "pages/news/editor",
@@ -36,6 +35,9 @@
     "pages/club-report/club-report",
     "pages/training-groups/training-groups",
     "pages/member-profile/member-profile"
+  ],
+  "subPackages": [
+    { "root": "pages/race-archive", "pages": ["race-archive"] }
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",

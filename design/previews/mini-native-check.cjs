@@ -143,7 +143,8 @@ for (const file of all.filter((item) => item.endsWith(".json"))) {
   }
 }
 const app = JSON.parse(fs.readFileSync(path.join(mini, "app.json"), "utf8"));
-for (const page of app.pages) for (const ext of [".js", ".json", ".wxml", ".wxss"]) if (!fs.existsSync(path.join(mini, page + ext))) report.references.push({ missing: page + ext });
+const pages = [...app.pages, ...(app.subPackages || app.subpackages || []).flatMap(pkg => pkg.pages.map(page => path.posix.join(pkg.root, page)))];
+for (const page of pages) for (const ext of [".js", ".json", ".wxml", ".wxss"]) if (!fs.existsSync(path.join(mini, page + ext))) report.references.push({ missing: page + ext });
 for (const [tool, ext] of [["wcc", ".wxml"], ["wcsc", ".wxss"]]) {
   // Native compilers resolve imports using slash-separated mini-program paths on every OS.
   const input = all.filter((file) => file.endsWith(ext)).map((file) => path.relative(mini, file).split(path.sep).join("/"));
