@@ -86,7 +86,7 @@ function paintHeader(ctx, facts, count, lunar) {
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = ACCENT;
   ctx.font = "600 28px " + STACK;
-  ctx.fillText("赛历", 80, 108);
+  ctx.fillText("同跑", 80, 108);
   ctx.fillStyle = MUTED;
   ctx.font = "400 26px " + STACK;
   ctx.textAlign = "right";
@@ -153,7 +153,7 @@ function paintFooter(ctx, y, year) {
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = INK;
   ctx.font = "600 36px " + STACK;
-  ctx.fillText("赛历", WIDTH / 2, y + 112);
+  ctx.fillText("同跑", WIDTH / 2, y + 112);
   ctx.fillStyle = MUTED;
   ctx.font = "400 24px " + STACK;
   ctx.fillText(String(year || ""), WIDTH / 2, y + 164);
