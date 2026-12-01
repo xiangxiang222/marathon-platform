@@ -22,7 +22,8 @@
         "draw_at": "",
         "event_url": "https://zuicool.com/event/83246",
         "signup_url": "https://reg.zuicool.com/95531",
-        "source": "最酷，2026-12-01"
+        "source": "最酷，2026-12-01",
+        "pickup": "须本人携带报名使用的有效证件原件领取参赛物品，不提供代领或邮寄。具体时间、地点以赛前领物须知为准。"
       },
       "guide": "## 赛事与报名\n\n马拉松和半程马拉松从日月广场出发。报名先到先得，额满即止。",
       "details": {
@@ -64,6 +65,9 @@
           },
           {
             "url": "https://zuicool.com/event/83246"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/94f8d8b9b234f8fa94ada83bf8f1e16c6be54e06.jpeg?imageView2/2/w/750"
           }
         ],
         "registration": {
@@ -193,7 +197,8 @@
         "event_url": "https://zuicool.com/event/37017",
         "signup_url": "https://reg.zuicool.com/94681",
         "source": "最酷，2026-12-01",
-        "route": "从泰禾广场出发，途经宝岛中路、宝岛路、学府路、峡谷旅游路、石永二路、锦尚外线，在康宴·追光餐厅路口折返，沿原路回到泰禾广场。"
+        "route": "从泰禾广场出发，途经宝岛中路、宝岛路、学府路、峡谷旅游路、石永二路、锦尚外线，在康宴·追光餐厅路口折返，沿原路回到泰禾广场。",
+        "pickup": "领取参赛物品时须出示与报名信息一致的有效证件。具体时间、地点以赛前领物须知为准。"
       },
       "guide": "## 赛事与报名\n\n比赛在石狮泰禾广场附近起跑。报名需抽签，组委会预计于 12 月 15 日 18:00 前公布结果。最酷与数字心动为同一场赛事的报名渠道。",
       "details": {
@@ -229,6 +234,9 @@
           },
           {
             "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/96c0fc8521445eb9bc2328afb7c1f23310d838d1.jpeg?imageView2/2/w/1024"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/d3889709df61ad478e7f417ca5506063ea7ad846.jpeg?imageView2/2/w/1024"
           }
         ],
         "registration": {
@@ -440,7 +448,8 @@
         "signup_url": "https://reg.zuicool.com/17623",
         "source": "最酷，2026-12-01",
         "pay_deadline": "2027-01-03T22:00:00+08:00",
-        "route": "从仁寿体育场出发，初定经仁寿大道、天府仁寿大道、中央商务大道等道路，以最终丈量后的赛道为准。"
+        "route": "从仁寿体育场出发，初定经仁寿大道、天府仁寿大道、中央商务大道等道路，以最终丈量后的赛道为准。",
+        "pickup": "须本人携带有效身份证件原件并签署参赛声明，不得代领，比赛当天不办理领取。"
       },
       "guide": "## 赛事与报名\n\n2 月 28 日 08:30 在仁寿体育场起跑。普通报名采用抽签，2027 年 1 月 1 日 14:00 公布结果。最酷与数字心动为同一场赛事的报名渠道。",
       "details": {
@@ -479,6 +488,9 @@
           },
           {
             "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/23c753b01facf66b88250ee0eb74586237e6c66c.jpeg?imageView2/2/w/1024"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/bd6ff89c19a360da9dfa4fe3cad1583e39686b68.jpeg?imageView2/2/w/1024"
           }
         ],
         "registration": {
@@ -514,7 +526,8 @@
         "event_url": "https://zuicool.com/event/21905",
         "signup_url": "https://reg.zuicool.com/48351",
         "source": "最酷，2026-12-01",
-        "route": "从姐告金龙御隆湾国际酒店出发，经姐告大国门进入缅甸木姐，由姐告小国门返回，经姐告大桥抵达瑞丽国际文体中心。"
+        "route": "从姐告金龙御隆湾国际酒店出发，经姐告大国门进入缅甸木姐，由姐告小国门返回，经姐告大桥抵达瑞丽国际文体中心。",
+        "pickup": "参赛物品须本人领取，现场按组委会安排办理出入境通行手续。领物时间和地点由组委会赛前公布。"
       },
       "guide": "## 赛事与报名\n\n比赛地点为瑞丽市姐告金龙御隆湾国际酒店。组委会安排跨境赛段，报名及出入境要求以当届规程为准。抽签结果计划于 12 月 25 日公布。",
       "details": {
