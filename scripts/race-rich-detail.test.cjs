@@ -80,7 +80,7 @@ test('guide chapters take priority, repeated summaries disappear and distinct no
 });
 
 test('closed registration remains a known status without a cutoff and QR previews only the selected entry', async () => {
-  const f = detailFixture({ ...sample, deadline: '', regStart: '' });
+  const f = detailFixture({ ...sample, deadline: '', regStart: '' }, true, '2026-11-17T12:00:00+08:00');
   f.page.onLoad({ id: sample.id }); await f.page.load();
   assert.equal(f.page.data.publicStatus, '报名已截止');
   assert.equal(f.page.data.phaseTitle, '报名已截止');
