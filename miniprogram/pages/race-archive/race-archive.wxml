@@ -68,12 +68,31 @@
           <view class="archive-prose archive-intro">{{archive.intro || race.summary || race.tagline}}</view>
           <view wx:if="{{archive.positioning}}" class="archive-prose">{{archive.positioning}}</view>
           <view wx:if="{{latestEdition}}" class="archive-surface archive-overview-edition">
-            <view class="archive-row archive-edition-title"><text>{{latestEdition.year}} 年赛事</text><text class="archive-meta">{{latestEdition.date}}</text></view>
-            <button class="archive-row archive-menu-row" data-id="route" data-year="{{latestEdition.year}}" bindtap="openEdition">
-              <view>赛道图<view wx:if="{{latestEdition.route.start && latestEdition.route.finish}}" class="archive-meta">{{latestEdition.route.start}}至{{latestEdition.route.finish}}</view></view><text class="archive-chevron">›</text>
+            <view class="archive-row archive-edition-title">
+              <text>{{latestEdition.year}} 年赛事</text>
+              <text wx:if="{{latestEdition.date}}" class="archive-meta">{{latestEdition.date}}</text>
+            </view>
+            <button class="archive-row archive-edition-action archive-edition-route" data-id="route" data-year="{{latestEdition.year}}"
+              bindtap="openEdition" hover-class="archive-edition-pressed">
+              <view>
+                <view>赛道图</view>
+                <view wx:if="{{latestEdition.route.start && latestEdition.route.finish}}" class="archive-meta archive-edition-stops">
+                  <view><text>起点</text><text>{{latestEdition.route.start}}</text></view>
+                  <view><text>终点</text><text>{{latestEdition.route.finish}}</text></view>
+                </view>
+              </view>
+              <text class="archive-chevron" aria-hidden="true">›</text>
             </button>
-            <button class="archive-row archive-menu-row" data-id="shirt" data-year="{{latestEdition.year}}" bindtap="openEdition"><view>奖牌与参赛服</view><text class="archive-chevron">›</text></button>
-            <button class="archive-row archive-menu-row" data-id="stories" data-year="{{latestEdition.year}}" bindtap="openEdition"><view>赛事动态</view><text class="archive-chevron">›</text></button>
+            <view class="archive-edition-actions">
+              <button class="archive-row archive-edition-action" data-id="shirt" data-year="{{latestEdition.year}}"
+                bindtap="openEdition" hover-class="archive-edition-pressed">
+                <text>奖牌与参赛服</text><text class="archive-chevron" aria-hidden="true">›</text>
+              </button>
+              <button class="archive-row archive-edition-action" data-id="stories" data-year="{{latestEdition.year}}"
+                bindtap="openEdition" hover-class="archive-edition-pressed">
+                <text>赛事动态</text><text class="archive-chevron" aria-hidden="true">›</text>
+              </button>
+            </view>
           </view>
           <view wx:if="{{history.length}}" class="archive-section">
             <view class="archive-h3">赛事足迹</view>
