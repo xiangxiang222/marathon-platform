@@ -42,9 +42,7 @@ async function run() {
       await page.goto(origin + '/race-catalog/' + race.id);
       const tabs = page.getByRole('navigation', { name: '赛事栏目' });
       await tabs.waitFor();
-      await page.getByText('逐届资料与缺项', { exact: true }).click();
-      assert.equal(await page.locator('.annual-coverage .edition-coverage-row').count(), archive.editions.length);
-      await page.getByText('逐届资料与缺项', { exact: true }).click();
+      assert.equal(await page.getByText(/逐届资料与缺项|资料来源与核验|收录说明与待补充/).count(), 0);
       for (const [tab, label, selector] of [['entry','参赛','选择参赛年份'],['results','成绩','选择成绩年份'],['gallery','图鉴','选择图鉴年份'],['updates','动态','选择故事年份']]) {
         await tabs.getByRole('button', { name: label, exact: true }).click();
         if (tab === 'entry') {

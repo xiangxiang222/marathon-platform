@@ -19,6 +19,8 @@ const GUIDE_SECTIONS = [
 ];
 const MEDIA_PATH = /^\/marathon\/(?:api\/race-archive-media\/(?:beijing|shanghai|xiamen|wuxi|wuhan|guangzhou|chongqing|dongying|hengshuihu|xian|taiyuan|changsha|chengdu|dalian|lanzhou|shenzhen|hangzhou)\/[a-f0-9]{64}\.(?:jpg|png|webp)|images\/race-archives\/[a-z0-9_/-]+\.(?:png|jpe?g|webp))$/i;
 const REMOTE_IMAGE = /^https:\/\/[^\s/@?#]+(?:[/?#][^\s]*)?$/i;
+const RESOURCE_URL = /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?(?:[/?#][^\s\\\x00-\x1f\x7f]*)?$/i;
+const RESOURCE_LABELS = { 'route-map': '查看路线图', shirt: '查看参赛服原图', medal: '查看奖牌原图' };
 
 function asset(value) {
   const url = String(value || '');
@@ -50,6 +52,17 @@ function plainText(value) {
     .trim();
 }
 
+function officialResources(edition, category) {
+  if (!RESOURCE_LABELS[category]) return [];
+  const seen = new Set();
+  return (edition?.officialResources || []).flatMap(item => {
+    const { url } = item;
+    if (item.category !== category || typeof url !== 'string' || !RESOURCE_URL.test(url) || seen.has(url)) return [];
+    seen.add(url);
+    return [{ url, title: plainText(item.title), label: RESOURCE_LABELS[category] }];
+  });
+}
+
 function fields(value, labels) {
   return labels.filter(([key]) => value?.[key] != null && value[key] !== '')
     .map(([key, label]) => ({ label, value: value[key] }));
@@ -65,27 +78,6 @@ function certification(value) {
 
 function indexFor(years, year) {
   return Math.max(0, years.indexOf(String(year)));
-}
-
-function annualCoverage(edition) {
-  const missing = new Set(edition.coverage?.missing || []);
-  const hasImage = (images, url) => Boolean(asset(url) || images?.some(item => asset(item.url)));
-  const routeVisible = hasImage(edition.route?.images, edition.route?.mapUrl);
-  const gearVisible = category => (edition.gear || []).some(item => item.category === category && hasImage(item.images, item.imageUrl));
-  const media = {
-    route: [routeVisible, '赛道图'],
-    shirt: [gearVisible('参赛服'), '参赛服图片'],
-    medal: [gearVisible('奖牌'), '奖牌图片']
-  };
-  missing.delete('官方路线图');
-  for (const [present, label] of Object.values(media)) {
-    if (!present) missing.add(label);
-  }
-  return {
-    year: String(edition.year), status: statusLabel(edition.status),
-    available: (edition.coverage?.available || []).filter(item => !media[item.id] || media[item.id][0]),
-    missing: [...missing].join('、')
-  };
 }
 
 function articleIndex(archive) {
@@ -110,13 +102,13 @@ Page({
     race: null, archive: null, tabs: TABS, tab: 'overview', scrollTarget: 'archive-top-a', loading: true, message: '',
     landmarkSrc: '', heroUrl: '', heroFailed: false, waLabel: '', caaLabel: '', foundingYear: '', years: [],
     entryYear: '', entryIndex: 0, entrySection: 'registration', entryEdition: null, entryMetrics: [], entrySummary: [], entryFacts: [],
-    guideSections: [], registrationExpanded: false, routeYear: '', routeIndex: 0, routeEdition: null, routeImages: [],
+    guideSections: [], registrationExpanded: false, routeYear: '', routeIndex: 0, routeEdition: null, routeImages: [], routeResources: [],
     resultsYear: '', resultsIndex: 0, resultsEdition: null, resultFacts: [], resultNotesExpanded: false,
     galleryTypes: GALLERY, galleryType: '参赛服', galleryGroups: [], albums: [], galleryYear: '', storyYear: '',
-    galleryYearIndex: 0, storyYearIndex: 0, yearFilters: [], storyYearFilters: [], annualCoverage: [], annualExpanded: false,
+    galleryYearIndex: 0, storyYearIndex: 0, yearFilters: [], storyYearFilters: [],
     stories: [], activeArticle: null, latestEdition: null, fromRace: null, lotteryRows: [], history: [], visibleHistory: [],
     historyExpanded: false, records: [], entryNotes: [], entryTips: [], entryEvents: [], entryStatus: '',
-    sources: [], sourcesExpanded: false, gaps: [], conflicts: [], coverageExpanded: false, overviewHighlights: [],
+    overviewHighlights: [],
     directoryUrl: '/pages/race-catalog/race-catalog'
   },
 
@@ -172,9 +164,8 @@ Page({
       const storyYear = tab === 'updates' && updateYears.includes(queryYear) ? queryYear : '';
       const profile = archive.profile || {};
       const history = archive.history || [];
-      const sources = (archive.sources || []).map(source => ({
-        id: source.id, title: plainText(source.title), publisher: plainText(source.publisher), publishedAt: source.publishedAt || '',
-        yearsLabel: [...new Set((source.applicableYears || []).map(String))].join('、'), checkedAt: source.verifiedAt || source.accessedAt || ''
+      this._sources = (archive.sources || []).map(source => ({
+        id: source.id, title: plainText(source.title), publisher: plainText(source.publisher), publishedAt: source.publishedAt || ''
       })).filter(item => item.title);
       const directoryQuery = ['q', 'wa', 'caa'].filter(key => this._query[key])
         .map(key => key + '=' + encodeURIComponent(this._query[key])).join('&');
@@ -190,12 +181,9 @@ Page({
         storyYearIndex: indexFor(storyYearFilters, storyYear), latestEdition: this._editions[0] || null,
         fromRace: linked || null, lotteryRows, history, visibleHistory: history.slice(0, 5), historyExpanded: false,
         records: archive.records || [], entryNotes: Array.isArray(profile.entryNotes) ? profile.entryNotes : profile.entryNotes ? [profile.entryNotes] : [],
-        sources, sourcesExpanded: false, gaps: archive.gaps || [],
-        conflicts: (archive.conflicts || []).map(item => typeof item === 'string' ? item : item.reason || item.resolution || item.note || '资料口径待核实'),
-        coverageExpanded: false, overviewHighlights: (archive.highlights || []).slice(0, 3),
+        overviewHighlights: (archive.highlights || []).slice(0, 3),
         directoryUrl: '/pages/race-catalog/race-catalog' + (directoryQuery ? '?' + directoryQuery : ''),
-        annualCoverage: this._editions.map(annualCoverage),
-        annualExpanded: false, loading: false
+        loading: false
       });
       this.paint();
       wx.setNavigationBarTitle({ title: race.name + ' · 赛事专题' });
@@ -211,6 +199,7 @@ Page({
     const result = this._editions.find(e => String(e.year) === resultsYear);
     const photo = (items, fallback) => photoList(items, fallback, this._failedImages);
     const routeImages = photo(route?.route?.images, { url: route?.route?.mapUrl, credit: route?.route?.mediaRights?.attribution });
+    const routeResources = officialResources(route, 'route-map');
     const guideSections = GUIDE_SECTIONS.map(([id, title, labels]) => ({ id, title, fields: fields(entry?.logistics?.[id], labels) }))
       .filter(section => section.fields.length);
     const galleryGroups = this._editions.filter(e => !galleryYear || String(e.year) === galleryYear).map(e => {
@@ -218,12 +207,12 @@ Page({
       const items = (e.gear || []).filter(item => item.category === galleryType).map((item, index) => {
         const name = plainText(item.name).replace(new RegExp('^' + year + '\\s*年?\\s*'), '');
         return { id: year + '-' + index, name: name || galleryType, category: item.category,
-          labels: (item.items || []).map(plainText).filter(Boolean).join(' · '),
+          labels: (item.items || []).map(plainText).filter(Boolean).join(' · '), description: plainText(item.description),
           images: photo(item.images, { url: item.imageUrl, credit: item.mediaRights?.attribution }) };
       });
       const resourceCategory = { 参赛服: 'shirt', 奖牌: 'medal' }[galleryType];
-      const hasResource = resourceCategory && e.officialResources?.some(item => item.category === resourceCategory);
-      return { year, items, visible: Boolean(items.length || hasResource || galleryYear) };
+      const resources = officialResources(e, resourceCategory);
+      return { year, items, resources, visible: Boolean(items.length || resources.length || galleryYear) };
     }).filter(group => group.visible);
     const resultsEdition = result ? { ...result, results: (result.results || []).map((item, key) => ({ ...item, key })) } : null;
     const entryMetrics = fields(entry?.registration, REGISTRATION_METRICS);
@@ -252,7 +241,7 @@ Page({
       .map(({ key, title, tag, publishedAt, editionYear, summary }) => ({ key, title, tag, publishedAt, editionYear, summary }));
     this.setData({
       entryEdition: entry || null, entryMetrics, entrySummary, entryFacts, guideSections,
-      entryTips: entry?.logistics?.tips || [], entryEvents, entryStatus: statusLabel(entry?.status), routeEdition: route || null, routeImages,
+      entryTips: entry?.logistics?.tips || [], entryEvents, entryStatus: statusLabel(entry?.status), routeEdition: route || null, routeImages, routeResources,
       resultsEdition, resultFacts: fields(result?.participation, [['planned', '计划规模'], ['starters', '实际起跑'],
         ['finishers', '完赛人数'], ['finishRate', '完赛率']]), galleryGroups, albums, stories
     });
@@ -271,16 +260,12 @@ Page({
     const selected = String(year);
     const index = this.data.years.indexOf(selected);
     if (index < 0) return;
-    if (id === 'shirt' || id === 'medal') {
-      this.switchTab('gallery', { galleryType: id === 'shirt' ? '参赛服' : '奖牌', galleryYear: selected, galleryYearIndex: index + 1 });
+    if (id === 'shirt') {
+      this.switchTab('gallery', { galleryType: '参赛服', galleryYear: selected, galleryYearIndex: index + 1 });
     } else if (id === 'stories') {
       this.switchTab('updates', { storyYear: selected, storyYearIndex: indexFor(this.data.storyYearFilters, selected) });
     } else if (id === 'route') {
       this.switchTab('route', { routeYear: selected, routeIndex: index });
-    } else if (id === 'participation') {
-      this.switchTab('results', { resultsYear: selected, resultsIndex: index, resultNotesExpanded: false });
-    } else {
-      this.switchTab('entry', { entrySection: id === 'logistics' ? 'guide' : 'registration', entryYear: selected, entryIndex: index, registrationExpanded: false });
     }
   },
 
@@ -331,13 +316,21 @@ Page({
         title: article.title, tag: article.tag || '', date: article.publishedAt || article.editionYear,
         paragraphs: article.body.split(/\n\s*\n/).map(text => text.trim()).filter(Boolean),
         images: photoList(article.images, null, this._failedImages),
-        sources: this.data.sources.filter(source => (article.sourceIds || []).includes(source.id))
+        sources: this._sources.filter(source => (article.sourceIds || []).includes(source.id))
       }
     });
   },
 
   closeArticle() { this.setData({ activeArticle: null }); },
   stopTap() {},
+  copyArchiveResource(e) {
+    const { url } = e.currentTarget.dataset;
+    const { tab, routeResources, galleryGroups } = this.data;
+    const matches = item => item.url === url;
+    const available = tab === 'route' ? routeResources.some(matches) :
+      tab === 'gallery' && galleryGroups.some(group => group.resources.some(matches));
+    if (available) wx.setClipboardData({ data: url, fail: () => wx.showToast({ title: '未能复制链接', icon: 'none' }) });
+  },
   previewImage(e) {
     const { url, images } = e.currentTarget.dataset;
     const origin = String(getApp().globalData.baseUrl || '').replace(/\/$/, '');
@@ -359,15 +352,12 @@ Page({
     }
   },
   heroError() { this.setData({ heroFailed: true }); },
-  toggleAnnual() { this.setData({ annualExpanded: !this.data.annualExpanded }); },
   toggleHistory() {
     const expanded = !this.data.historyExpanded;
     this.setData({ historyExpanded: expanded, visibleHistory: expanded ? this.data.history : this.data.history.slice(0, 5) });
   },
   toggleRegistration() { this.setData({ registrationExpanded: !this.data.registrationExpanded }); },
   toggleResultNotes() { this.setData({ resultNotesExpanded: !this.data.resultNotesExpanded }); },
-  toggleSources() { this.setData({ sourcesExpanded: !this.data.sourcesExpanded }); },
-  toggleCoverage() { this.setData({ coverageExpanded: !this.data.coverageExpanded }); },
 
   onShareAppMessage() {
     const { tab, entryYear, routeYear, resultsYear, galleryYear, storyYear, galleryType, entrySection } = this.data;

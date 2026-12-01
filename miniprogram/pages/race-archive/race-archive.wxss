@@ -160,7 +160,6 @@
 .archive-history-node + .archive-history-node { border-top: 1px solid var(--archive-line); }
 .archive-history-node .archive-prose, .archive-editorial .archive-prose { margin: 4px 0 0; }
 .archive-editorial { padding: 10px 12px; }
-.archive-jumps { display: flex; flex-wrap: wrap; gap: 0 10px; }
 
 .archive-metrics {
   display: grid;
@@ -212,6 +211,10 @@
 .archive-gallery-grid.single image { height: min(62vw, 310px); }
 .archive-photo-label { font-size: 13px; margin-top: 4px; }
 .archive-piece-empty { padding: 12px 8px; }
+.archive-page .archive-resource { display: flex; width: 100%; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 0; text-align: left; color: var(--archive-accent); }
+.archive-resource > view { min-width: 0; overflow-wrap: anywhere; }
+.archive-resource > text { flex: none; }
+.archive-resource + .archive-resource { border-top: 1px solid var(--archive-line); }
 .archive-page .archive-album { display: flex; width: 100%; gap: 10px; justify-content: space-between; padding: 8px; margin-bottom: 8px; text-align: left; }
 .archive-album > image { flex: none; width: 66px; height: 66px; border-radius: 6px; background: var(--archive-bg); }
 .archive-album > view { flex: 1; min-width: 0; }
@@ -248,7 +251,6 @@
 .archive-source { padding: 7px 0; }
 .archive-source + .archive-source { border-top: 1px solid var(--archive-line); }
 .archive-source-title { font-size: 13px; overflow-wrap: anywhere; }
-.archive-support { margin-top: 16px; }
 .archive-footer { margin-top: 10px; padding: 2px; }
 .archive-state { padding: 36px 16px; text-align: center; }
 .archive-page .archive-secondary { margin: 12px auto 2px; background: var(--archive-tint); color: var(--archive-accent); }

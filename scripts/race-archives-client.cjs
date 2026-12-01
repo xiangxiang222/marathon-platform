@@ -158,17 +158,10 @@ async function main() {
           await page.locator('.main-tabs').getByRole('button', { name: label, exact: true }).click();
           assert.equal(new URL(page.url()).searchParams.get('tab'), tab);
           assert.equal(await page.locator('.main-tabs button[aria-selected=true]').innerText(), label);
-          assert.equal(await page.locator('.archive-sources').count(), 1);
+          assert.equal(await page.getByText(/逐届资料与缺项|资料来源与核验|收录说明与待补充/).count(), 0);
           assert.equal(await page.getByText('复制原文链接', {exact:true}).count(), 0);
           await snapshot(page, race.id + '-' + tab, width);
         }
-        await page.locator('.archive-sources summary').click();
-        assert.equal(await page.locator('.archive-sources li').count(),data.archive.sources.length);
-        const sourceText=await page.locator('.archive-sources').innerText();
-        for(const source of data.archive.sources){assert.ok(sourceText.includes(source.title));assert.ok(sourceText.includes(source.verifiedAt||source.accessedAt||'待补充'));}
-        for(const href of await page.locator('.archive-sources a').evaluateAll(items=>items.map(item=>item.href)))assert.ok(['https:','http:'].includes(new URL(href).protocol));
-        await snapshot(page,race.id+'-sources',width);
-        await page.locator('.archive-sources summary').click();
         for (const year of data.years) {
           const edition = data.archive.editions.find(item => String(item.year) === String(year));
           await page.getByRole('button', { name: '参赛', exact: true }).click();
@@ -260,7 +253,7 @@ async function main() {
       assert.equal(await page.getByLabel('选择参赛年份').inputValue(), '2025', 'Registration entry selects its matching year inside the participant category');
     });
     await check('explicit presentation fixture for long history, missing art, record evidence and HTTP sources at ' + width,async()=>{
-      const edition={year:'2025',date:'2025-03-23',editionName:'2025本地展示夹具',status:'completed',route:{summary:'测试起点 → 测试地标 → 测试终点'},registration:{method:'仅用于测试的2025规则'},participation:{},results:[],gear:[],logistics:{tips:[{title:'测试建议',body:'2025届指南的本地展示测试',kind:'editorial-advice'}]},events:[{project:'马拉松',plannedParticipants:12345,sourceIds:['fixture-source']}]};
+      const edition={year:'2025',date:'2025-03-23',editionName:'2025本地展示夹具',status:'completed',route:{summary:'测试起点 → 测试地标 → 测试终点'},registration:{method:'仅用于测试的2025规则',sourceIds:['fixture-source']},participation:{},results:[],gear:[],logistics:{tips:[{title:'测试建议',body:'2025届指南的本地展示测试',kind:'editorial-advice'}]},events:[{project:'马拉松',plannedParticipants:12345,sourceIds:['fixture-source']}]};
       const fixture={race:{id:'fixture-city',name:'本地展示夹具赛事',city:'测试城市'},archive:{intro:'仅用于浏览器验收的本地夹具，不写入档案数据。',profile:{foundingYear:'2014',entryNotes:['2025届测试报名特点']},history:Array.from({length:7},(_,i)=>({date:String(2014+i),title:'测试历史节点'+i,body:'较长的历史说明用于窄屏排版验证。'})),records:[{group:'男子赛会纪录',athlete:'Test Runner',time:'02:08:01',editionId:'fixture-2025',verifiedThroughEditionId:'fixture-2025',verifiedAt:'2026-11-18'}],editions:[edition],sources:[{id:'fixture-source',title:'本地HTTP来源夹具',publisher:'测试发布者',url:'http://official.example/notice',applicableYears:['2025'],verifiedAt:'2026-11-18'}],gaps:[{reason:'仅用于测试的待补充说明'}]},years:['2025'],defaultYear:'2025'};
       const fixtureRoute=route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)});
       await page.route('**/marathon/api/race-catalog/wuxi',fixtureRoute);
@@ -268,8 +261,12 @@ async function main() {
       assert.equal(await page.locator('.hero-photo').count(),0);assert.equal(await page.locator('.hero-city').innerText(),'测试城市');
       assert.equal(await page.locator('.archive-history li').count(),5);await page.locator('.history-section button').click();assert.equal(await page.locator('.archive-history li').count(),7);await snapshot(page,'fixture-history',width);
       await page.getByRole('button',{name:'成绩',exact:true}).click();assert.equal(await page.locator('.archive-record strong').innerText(),'02:08:01');await snapshot(page,'fixture-record',width);
-      await page.getByRole('button',{name:'参赛',exact:true}).click();assert.ok((await page.locator('.page-content').innerText()).includes('12345'));await page.getByRole('button',{name:'参赛指南',exact:true}).click();assert.ok((await page.locator('.page-content').innerText()).includes('2025届指南的本地展示测试'));
-      await page.locator('.archive-sources summary').click();assert.equal(await page.locator('.archive-sources a').getAttribute('href'),'http://official.example/notice');await page.locator('.archive-coverage summary').click();assert.ok((await page.locator('.archive-coverage').innerText()).includes('仅用于测试的待补充说明'));await snapshot(page,'fixture-evidence',width);
+      await page.getByRole('button',{name:'参赛',exact:true}).click();assert.ok((await page.locator('.page-content').innerText()).includes('12345'));
+      await page.getByText('2025 年报名与抽签来源',{exact:true}).click();
+      assert.equal(await page.getByRole('link',{name:'本地HTTP来源夹具 ↗',exact:true}).getAttribute('href'),'http://official.example/notice');
+      await snapshot(page,'fixture-evidence',width);
+      await page.getByRole('button',{name:'参赛指南',exact:true}).click();assert.ok((await page.locator('.page-content').innerText()).includes('2025届指南的本地展示测试'));
+      assert.equal(await page.getByText(/逐届资料与缺项|资料来源与核验|收录说明与待补充|仅用于测试的待补充说明/).count(), 0);
       await page.unroute('**/marathon/api/race-catalog/wuxi',fixtureRoute);
     });
     await check('injected 503 retry and actual API 404 at ' + width, async () => {
