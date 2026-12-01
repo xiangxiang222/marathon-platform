@@ -18,10 +18,14 @@
   <view wx:for="{{sources}}" wx:key="id" class="archive-source">
     <view class="archive-source-title">{{item.title}}</view>
     <view class="archive-meta">{{item.publisher}}<text wx:if="{{item.publishedAt}}"> · {{item.publishedAt}}</text></view>
-    <view wx:if="{{showChecks && (item.yearsLabel || item.checkedAt)}}" class="archive-meta">
-      <text wx:if="{{item.yearsLabel}}">{{item.yearsLabel}}</text><text wx:if="{{item.checkedAt}}"> · 核验 {{item.checkedAt}}</text>
-    </view>
   </view>
+</template>
+
+<template name="resource-links">
+  <button wx:for="{{resources}}" wx:key="url" class="archive-resource" data-url="{{item.url}}" bindtap="copyArchiveResource">
+    <view>{{item.label}}<view wx:if="{{item.title && item.title !== item.label}}" class="archive-meta">{{item.title}}</view></view>
+    <text class="archive-meta">复制链接</text>
+  </button>
 </template>
 
 <view class="archive-page">
@@ -87,26 +91,11 @@
               </view>
             </view>
           </view>
-          <view wx:if="{{annualCoverage.length}}" class="archive-disclosures">
-            <button class="archive-disclosure" bindtap="toggleAnnual" aria-expanded="{{annualExpanded}}">
-              <text>逐届资料与缺项</text><text class="archive-meta">{{annualExpanded ? '收起' : '展开'}}</text>
-            </button>
-            <view wx:if="{{annualExpanded}}" class="archive-disclosure-body">
-              <view wx:for="{{annualCoverage}}" wx:for-item="edition" wx:key="year" class="archive-source">
-                <view class="archive-item-title">{{edition.year}} 年<text wx:if="{{edition.status}}"> · {{edition.status}}</text></view>
-                <view class="archive-jumps">
-                  <button wx:for="{{edition.available}}" wx:for-item="section" wx:key="id" class="archive-link"
-                    data-id="{{section.id}}" data-year="{{edition.year}}" bindtap="openEdition">{{section.label}}</button>
-                </view>
-                <view wx:if="{{edition.missing}}" class="archive-meta">待核实 · {{edition.missing}}</view>
-              </view>
-            </view>
-          </view>
         </block>
 
         <block wx:elif="{{tab === 'entry'}}">
           <view class="archive-section-head">
-            <view class="archive-h2">参赛安排</view>
+            <view><view class="archive-h2">参赛安排</view><view wx:if="{{entryStatus}}" class="archive-meta">{{entryStatus}}</view></view>
             <picker wx:if="{{years.length}}" range="{{years}}" value="{{entryIndex}}" data-scope="entry" bindchange="pickYear">
               <view class="archive-select">{{entryYear}} 年<text class="archive-caret"></text></view>
             </picker>
@@ -128,7 +117,6 @@
               <text>报名规则与数据说明</text><text class="archive-meta">{{registrationExpanded ? '收起' : '展开'}}</text>
               </button>
               <view wx:if="{{registrationExpanded}}" class="archive-disclosure-body">
-                <view wx:if="{{entryStatus}}" class="archive-meta">{{entryYear}} 年 · {{entryStatus}}</view>
                 <view wx:if="{{entryEdition.registration.method}}" class="archive-prose">{{entryEdition.registration.method}}</view>
                 <template is="fact-list" data="{{facts: entryFacts}}" />
                 <view wx:for="{{entryEvents}}" wx:key="index" class="archive-fact">
@@ -181,7 +169,8 @@
               </view>
             </view>
           </block>
-          <view wx:else class="archive-empty">暂无该届赛道图</view>
+          <view wx:if="{{routeResources.length}}" class="archive-surface"><template is="resource-links" data="{{resources: routeResources}}" /></view>
+          <view wx:elif="{{!routeImages.length}}" class="archive-empty">暂无该届赛道图</view>
         </block>
 
         <block wx:elif="{{tab === 'results'}}">
@@ -249,6 +238,7 @@
                 <view wx:for="{{group.items}}" wx:for-item="piece" wx:key="id" class="archive-exhibit-piece">
                   <view class="archive-item-title">{{piece.name}}</view>
                   <view wx:if="{{piece.labels}}" class="archive-meta">{{piece.labels}}</view>
+                  <view wx:if="{{piece.description}}" class="archive-prose">{{piece.description}}</view>
                   <view wx:if="{{piece.images.length}}" class="archive-gallery-grid {{piece.images.length === 1 ? 'single' : ''}}">
                     <view wx:for="{{piece.images}}" wx:for-item="photo" wx:key="url" class="archive-gallery-item">
                       <image src="{{photo.url}}" mode="aspectFit" data-url="{{photo.url}}" data-images="{{piece.images}}"
@@ -257,9 +247,10 @@
                       <view wx:if="{{photo.credit}}" class="archive-meta">{{photo.credit}}</view>
                     </view>
                   </view>
-                  <view wx:else class="archive-empty archive-piece-empty">图片待补充</view>
+                  <view wx:elif="{{!group.resources.length}}" class="archive-empty archive-piece-empty">图片待补充</view>
                 </view>
-                <view wx:if="{{!group.items.length}}" class="archive-empty archive-piece-empty">图片待补充</view>
+                <template wx:if="{{group.resources.length}}" is="resource-links" data="{{resources: group.resources}}" />
+                <view wx:elif="{{!group.items.length}}" class="archive-empty archive-piece-empty">图片待补充</view>
               </view>
             </view>
             <view wx:if="{{!galleryGroups.length}}" class="archive-empty">图片待补充</view>
@@ -293,25 +284,6 @@
           <view wx:if="{{!stories.length}}" class="archive-empty">暂无该年份的赛事动态</view>
         </block>
 
-        <view wx:if="{{sources.length || gaps.length || conflicts.length}}" class="archive-disclosures archive-support">
-          <block wx:if="{{sources.length}}">
-            <button class="archive-disclosure" bindtap="toggleSources" aria-expanded="{{sourcesExpanded}}">
-              <text>资料来源与核验 · {{sources.length}} 条</text><text class="archive-meta">{{sourcesExpanded ? '收起' : '展开'}}</text>
-            </button>
-            <view wx:if="{{sourcesExpanded}}" class="archive-disclosure-body">
-              <template is="source-list" data="{{sources, showChecks: true}}" />
-            </view>
-          </block>
-          <block wx:if="{{gaps.length || conflicts.length}}">
-            <button class="archive-disclosure" bindtap="toggleCoverage" aria-expanded="{{coverageExpanded}}">
-              <text>收录说明与待补充</text><text class="archive-meta">{{coverageExpanded ? '收起' : '展开'}}</text>
-            </button>
-            <view wx:if="{{coverageExpanded}}" class="archive-disclosure-body">
-              <view wx:for="{{gaps}}" wx:key="index" class="archive-prose">{{item.reason || item}}</view>
-              <view wx:for="{{conflicts}}" wx:key="index" class="archive-prose">{{item}}</view>
-            </view>
-          </block>
-        </view>
         <view wx:if="{{archive.updatedAt}}" class="archive-footer archive-meta">资料更新 {{archive.updatedAt}}</view>
       </view>
     </scroll-view>

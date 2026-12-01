@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "chengdu",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-01",
   "intro": "成都马拉松创办于2017年。近年从金沙遗址博物馆出发，穿过老城街区，再向城南的新城地标延伸。2025年减少下穿隧道与公园内部路段，2026年加入杜甫草堂、四川博物院、青羊宫和琴台路，让这条线路的古蜀、诗意街巷与现代城市层次更加清晰。",
   "introSourceIds": [
     "cd-founding",
@@ -665,13 +665,23 @@
         {
           "category": "奖牌",
           "name": "“共蓉”完赛奖牌",
-          "description": "",
+          "description": "“共蓉”可分两段拉伸，设计融入竹子、大熊猫与宽窄巷子。",
           "items": [
             "双段式伸缩"
           ],
           "imageUrl": "",
           "sourceIds": [
             "cd-medal-wanda-2025"
+          ]
+        },
+        {
+          "category": "参赛服",
+          "name": "2025成马参赛服",
+          "description": "全马、半马选手各领取一件参赛服，随号码布、计时芯片和存衣包领取。",
+          "items": [],
+          "imageUrl": "",
+          "sourceIds": [
+            "cd-pickup-2025"
           ]
         }
       ],
@@ -1181,7 +1191,7 @@
         "2025"
       ],
       "accessedAt": "2026-11-20",
-      "verifiedAt": "2026-11-20",
+      "verifiedAt": "2026-12-01",
       "note": ""
     },
     {

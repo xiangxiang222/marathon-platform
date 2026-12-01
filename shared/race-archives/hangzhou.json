@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "hangzhou",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-01",
   "intro": "杭州马拉松始于1987年，其历史与西湖桂花国际马拉松、国际友好西湖马拉松赛相连。西湖、秋日桂花和钱塘江是杭马长期的城市记忆；2026年线路再连接京杭大运河，跨江改走彭埠大桥。档案按年保留项目计划、终点与报名机制变化，让经典景观与实际参赛安排分开阅读。",
   "introSourceIds": [
     "hz-report-2024",
@@ -444,18 +444,19 @@
       "gear": [
         {
           "category": "奖牌",
-          "name": "桂花与NFC完赛纪念",
-          "description": "2026年完赛奖牌加入NFC功能，赛事以桂花香与杭州秋日文化呼应完赛体验。",
+          "name": "2026杭马完赛奖牌",
+          "description": "延续杭马印设计，是本届首次采用 NFC 的智能奖牌。",
           "items": [],
           "imageUrl": "",
           "sourceIds": [
-            "hz-report-2026"
+            "hz-report-2026",
+            "hz-shirt-sohu-2026"
           ]
         },
         {
           "category": "参赛服",
           "name": "粉色主题参赛服",
-          "description": "",
+          "description": "暗粉色参赛服，男子款为背心，女子款为短袖。",
           "items": [
             "背心",
             "短袖"
@@ -512,7 +513,7 @@
       "officialResources": [
         {
           "category": "medal",
-          "title": "2026杭马完赛奖牌介绍",
+          "title": "2026杭马智能奖牌介绍",
           "url": "https://tyj.zj.gov.cn/col/col1347253/art/2026/art_ac03fd6fd03a4e998ec8e6c6aa963d10.html",
           "sourceIds": [
             "hz-report-2026"
@@ -545,6 +546,14 @@
         {
           "category": "shirt",
           "title": "2026杭马粉色背心与短袖发布照片（跑步之声）",
+          "url": "https://m.sohu.com/a/1093336798_100048098",
+          "sourceIds": [
+            "hz-shirt-sohu-2026"
+          ]
+        },
+        {
+          "category": "medal",
+          "title": "查看2026杭马印实物图",
           "url": "https://m.sohu.com/a/1093336798_100048098",
           "sourceIds": [
             "hz-shirt-sohu-2026"
@@ -811,7 +820,7 @@
         {
           "category": "参赛服",
           "name": "2025杭马参赛服",
-          "description": "参赛服主题为“湖光奔涌”；初次登场的吉祥物“跃跃”取意于西湖醋鱼。",
+          "description": "主题为“湖光奔涌·跃动古今”，用跑者身姿表现西湖十景。",
           "items": [],
           "imageUrl": "",
           "sourceIds": [
@@ -955,15 +964,19 @@
         }
       ],
       "route": {
-        "summary": "黄龙体育中心出发，沿西湖景观与钱塘江城市空间展开；全马终点重回杭州奥体中心大莲花。",
+        "summary": "黄龙路起跑。全马沿北山街、杨公堤、虎跑路到之江路，经复兴大桥跨钱塘江，沿闻涛路、观澜路抵达杭州奥体中心体育场。",
         "start": "浙江黄龙体育中心",
         "finish": "全马：杭州奥体中心；半马：杭州市民广场；欢乐跑：平湖秋月",
         "mapUrl": "",
         "changes": "全马终点重回杭州奥体中心体育场；半马到市民广场，欢乐跑到平湖秋月。",
-        "analysis": [],
+        "analysis": [
+          "半马与全马共用西湖一带的赛段，由之江路转新业路，在市民广场完赛。",
+          "欢乐跑由北山街转入白堤，终点是平湖秋月。"
+        ],
         "sourceIds": [
           "hz-report-2024",
-          "hz-recap-2024"
+          "hz-recap-2024",
+          "hz-routes-rules-2024"
         ]
       },
       "registration": {
@@ -1037,7 +1050,7 @@
         {
           "category": "奖牌",
           "name": "杭马完赛奖牌",
-          "description": "",
+          "description": "以杭马标志为中心，环绕杭州地标。",
           "items": [],
           "imageUrl": "",
           "sourceIds": [
@@ -1047,7 +1060,7 @@
         {
           "category": "参赛服",
           "name": "杭马参赛服",
-          "description": "",
+          "description": "服装将 HANGZHOU 字样与杭州城市元素结合。",
           "items": [],
           "imageUrl": "",
           "sourceIds": [
@@ -1482,6 +1495,18 @@
       "applicableYears": [
         "2026"
       ]
+    },
+    {
+      "id": "hz-routes-rules-2024",
+      "title": "2024杭州马拉松报名公告与各项目线路",
+      "url": "https://tyj.zj.gov.cn/art/2024/9/11/art_1347213_59131309.html",
+      "publisher": "浙江省体育局",
+      "publishedAt": "2024-09-11",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2024"
+      ]
     }
   ],
   "gaps": [
@@ -1510,7 +1535,7 @@
       "fields": [
         "editions.2024.route.mapUrl"
       ],
-      "reason": "2024赛后报道和领物公告可核起终点，未取得当届可读的全程路线图。2025、2026跨江通道不同，已分别据当届发布图绘制示意。"
+      "reason": "已按当届报名公告核对2024三个项目的道路与终点，尚无可直接展示的全程路线原图。2025、2026跨江通道不同，已分别据当届发布图绘制示意。"
     }
   ],
   "conflicts": [

@@ -1,6 +1,6 @@
 {
   "raceId": "wuxi",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-01",
   "intro": "无锡马拉松于2014年起跑，以蠡湖、太湖沿岸和江南大学等城市景观串起江南赛道。候补退出、身份核验与参赛助手是其服务演进的重要线索；路线和报名分组按届次保存，避免把某年的规则写成固定承诺。",
   "introSourceIds": [
     "wx-history-2024",
@@ -147,8 +147,8 @@
         "project": "马拉松",
         "start": "太湖大道隐秀路路口",
         "finish": "无锡太湖国际博览中心",
-        "summary": "太湖大道隐秀路路口 → 十里芳堤 → 江南大学 → 贡湖湾湿地公园 → 无锡太湖国际博览中心",
-        "summaryNote": "依据2026年规程节选的关键地标顺序，不是完整道路清单或导航轨迹；半马路线须另列。",
+        "summary": "全马和半马从太湖大道隐秀路路口出发，共同经过环湖路、十里芳堤和江南大学。半马在学校附近结束；全马从江南大学继续向东，经过贡湖湾湿地公园，抵达无锡太湖国际博览中心。",
+        "summaryNote": "赛道示意图展示全马；半马终点和补给分布可看比赛路线原图。",
         "changes": "",
         "analysis": [],
         "mapUrl": "/marathon/images/race-archives/wuxi-2026-course.png",
@@ -424,7 +424,11 @@
         {
           "category": "参赛服",
           "name": "李宁男女款粉色参赛背心",
-          "description": "官网展示男女款背心及细节；粉色参赛背心自2015年起成为锡马传统。",
+          "description": "男女款均为粉色几何纹样背心。男款领口较低，女款领口更高，两款背面均印有赛事名称与花形图案。",
+          "items": [
+            "男款参赛背心",
+            "女款参赛背心"
+          ],
           "imageUrl": "",
           "sourceIds": [
             "wx-shirt-2026"
@@ -575,15 +579,16 @@
         }
       ],
       "route": {
-        "summary": "",
-        "start": "",
-        "finish": "",
+        "summary": "全马从太湖大道隐秀路路口出发，经环湖路、十里芳堤、鼋渚路及山水东路，从江南大学南门入校、东门出校；沿吴都路至立德道路口掉头，再经信成道、立信大道与贡湖湾湿地公园，最后由丰润道、清源路、清舒道抵达无锡太湖国际博览中心。",
+        "start": "太湖大道隐秀路路口",
+        "finish": "无锡太湖国际博览中心",
         "mapUrl": "/marathon/images/race-archives/wuxi-2025-course.png",
         "mapSourceUrl": "https://www.sohu.com/a/842346954_100048098",
         "changes": "",
         "analysis": [],
         "sourceIds": [
-          "wx25-route-press"
+          "wx25-route-press",
+          "wx25-route-traffic"
         ],
         "mediaRights": {
           "status": "original",
@@ -754,18 +759,25 @@
         {
           "category": "参赛服",
           "name": "锡马粉色背心",
-          "description": "报名发布报道列入当届参赛物资。",
-          "items": [],
+          "description": "当届参赛物资包括粉色背心。报到时按现有尺码发放，未拆封的服装可在领物现场更换尺码。",
+          "items": [
+            "粉色参赛背心"
+          ],
           "imageUrl": "",
           "sourceIds": [
-            "wx25-route-press"
+            "wx25-route-press",
+            "wx25-collection"
           ]
         },
         {
           "category": "奖牌",
           "name": "锡马完赛奖牌",
-          "description": "延续首届梅花元素，侧面以釉色呈现层次。",
-          "items": [],
+          "description": "镂空梅花延续首届锡马的设计，侧面以釉色呈现层次。全马奖牌为玫瑰金色，半马和欢乐跑为月光银色。",
+          "items": [
+            "全马完赛奖牌",
+            "半马完赛奖牌",
+            "欢乐跑完赛奖牌"
+          ],
           "imageUrl": "",
           "sourceIds": [
             "wx25-medal-city"
@@ -982,8 +994,12 @@
         {
           "category": "奖牌",
           "name": "「步步高」完赛奖牌",
-          "description": "当届完赛奖牌于赛前公布。",
-          "items": [],
+          "description": "“步步高”奖牌分全马、半马和欢乐跑三个版本，对应当届三个项目。",
+          "items": [
+            "全马完赛奖牌",
+            "半马完赛奖牌",
+            "欢乐跑完赛奖牌"
+          ],
           "imageUrl": "",
           "sourceIds": [
             "wx24-medal-press"
@@ -1387,6 +1403,27 @@
       "accessedAt": "2026-11-20",
       "verifiedAt": "2026-11-20",
       "note": "逐图比对汇跑赛事图件，图中展示玫瑰金全马奖牌和月光银半马、欢乐跑奖牌。"
+    },
+    {
+      "id": "wx25-route-traffic",
+      "title": "2025无锡马拉松即将开赛：交通限制通告及全马路线",
+      "publisher": "无锡本地宝（转载无锡交警赛道与交通限制通告）",
+      "url": "https://news.qq.com/rain/a/LNK2025031600496100",
+      "publishedAt": "2025-03-16",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2025"
+      ]
+    },
+    {
+      "id": "wx25-collection",
+      "title": "先预约，后报到！2025锡马报到下周四开启",
+      "publisher": "无锡马拉松组委会",
+      "url": "https://www.wuximarathon.com/post-Kn6NygxDqq21DqPZebWM.html",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2025"
+      ]
     },
     {
       "id": "wx24-medal-press",

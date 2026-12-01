@@ -1,6 +1,6 @@
 {
   "raceId": "beijing",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-01",
   "intro": "北京马拉松创办于1981年。以天安门起跑、奥林匹克区域冲线为城市记忆，档案按届保存资格、路线、竞赛成绩与赛事物品，帮助跑者分辨每年变化。",
   "highlights": [
     {
@@ -164,17 +164,17 @@
         {
           "category": "参赛包",
           "name": "2026参赛物品",
-          "description": "规程列明的基础物品，未视为全部赞助实物清单；须本人携带有效证件及相应凭证领取。报名须知新增按报名时是否选择存包提供存衣包及存取包服务。",
+          "description": "本人携带报名证件原件和签字的纸质参赛承诺书领物。按报名尺码领参赛服，一经发放不予退换；存衣包按报名时的存包选项提供。",
           "items": [
-            "参赛服",
-            "存衣包",
-            "号码布",
-            "计时芯片"
+            "号码布2张（1大1小，含计时芯片）",
+            "参赛服1件",
+            "参赛包1个",
+            "选择存包的选手另有存衣包"
           ],
           "imageUrl": "",
-          "sourceUrl": "https://www.beijing-marathon.com/subject.html?detailId=9024241433441439&topicId=7793646850104219",
+          "sourceUrl": "https://www.beijing-marathon.com/subject.html?detailId=7992139938442932&topicId=7793644937862476",
           "sourceIds": [
-            "bj-reg-2026",
+            "bj-pickup-2026",
             "bj-notice-2026"
           ]
         },
@@ -665,6 +665,12 @@
           ]
         },
         {
+          "category": "route-map",
+          "title": "2025北马全程赛道图原图（含补给点与高程示意）",
+          "url": "https://p2.ssl.cdn.btime.com/t11a477708f9fe4af8f4a446a3b.jpg?size=1132x1600",
+          "sourceIds": ["bj-btime-release-2025"]
+        },
+        {
           "category": "shirt",
           "title": "2025北马男女款参赛服（北京时间发布会报道）",
           "url": "https://item.btime.com/425tibc5stg848b2vpld7485nm0",
@@ -707,7 +713,7 @@
       ],
       "distance": "全程马拉松",
       "route": {
-        "summary": "天安门广场东侧 → 东城、西城、海淀、朝阳沿线 → 奥林匹克公园中心区景观大道",
+        "summary": "天安门广场东侧 → 长安街 → 复兴路 → 玲珑路 → 蓝靛厂 → 海淀南路、知春路 → 奥林匹克公园中心区景观大道",
         "start": "天安门广场东侧",
         "finish": "奥林匹克公园中心区景观大道",
         "mapUrl": "/marathon/images/race-archives/beijing-2024-course.png",
@@ -977,6 +983,12 @@
           ]
         },
         {
+          "category": "route-map",
+          "title": "2024北马全程赛道图原图（含公里标与补给点）",
+          "url": "https://dingyue.ws.126.net/2024/1029/0f42a043j00sm4fqg002md000hs00r5g.jpg",
+          "sourceIds": ["bj-map-media-2024"]
+        },
+        {
           "category": "shirt",
           "title": "2024北马背心与短袖发布图片（跑步之声）",
           "url": "https://news.sohu.com/a/819871386_100048098",
@@ -1011,9 +1023,9 @@
       ],
       "distance": "全程马拉松",
       "route": {
-        "summary": "天安门广场 → 东城、西城、海淀、朝阳沿线 → 奥林匹克中心区景观大道",
+        "summary": "天安门广场 → 长安街 → 复兴路 → 玲珑路 → 蓝靛厂 → 海淀南路、知春路 → 学院路 → 奥林匹克中心区庆典广场",
         "start": "天安门广场",
-        "finish": "奥林匹克中心区景观大道",
+        "finish": "奥林匹克中心区庆典广场",
         "mapUrl": "/marathon/images/race-archives/beijing-2023-course.png",
         "mapSourceUrl": "https://3w.huanqiu.com/a/002f5c/4F7qYDWXoe4",
         "mediaRights": {
@@ -1024,7 +1036,7 @@
         },
         "changes": "组委会发布会说明减少39公里后转弯和折返点。",
         "analysis": [
-          "路线图依据当届通告附图绘制。奥林匹克中心区终点前有折返。"
+          "北京市公安交管局通告列出科荟路、北辰西路与北中轴景观大道等后程折返，终点位于奥林匹克中心区庆典广场。"
         ],
         "sourceIds": [
           "bj-reg-2023",
@@ -1229,6 +1241,12 @@
           "sourceIds": [
             "bj-map-notice-2023"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2023北马全程赛道图原图（含补给点与高程示意）",
+          "url": "https://rs-channel.huanqiucdn.cn/imageDir/92a0df031f60c9f855aa623fc4fefc84.png",
+          "sourceIds": ["bj-map-notice-2023"]
         },
         {
           "category": "medal",

@@ -1,6 +1,6 @@
 {
   "raceId": "shanghai",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-01",
   "intro": "上马始于1996年的上海国际市民马拉松赛。它把外滩、中心城区与海派文化串在一场42.195公里的奔跑中：2020年获得世界田联白金标，2024年进入雅培世界马拉松大满贯候选评估。年度档案分别记录规则、装备与成绩，避免把某一届的体验当成永久承诺。",
   "highlights": [
     {
@@ -37,16 +37,19 @@
       ],
       "distance": "全程马拉松",
       "route": {
-        "summary": "由外滩金牛广场出发，经南京路步行街、静安寺、淮海路、新天地、中共一大会址、黄浦滨江、龙腾大道、龙华寺及龙华烈士陵园，至徐家汇体育公园。",
+        "summary": "外滩金牛广场 → 南京路步行街 → 静安寺 → 淮海路 → 新天地与中共一大会址 → 黄浦滨江、龙腾大道 → 龙华寺与龙华烈士陵园 → 徐家汇体育公园",
         "start": "中山东一路（外滩金牛广场）",
         "finish": "中山南二路（徐家汇体育公园）",
         "mapUrl": "/marathon/images/race-archives/shanghai-2026-course.png",
         "mapSourceUrl": "https://static.shang-ma.com/web/matchDetail/index.html?eventTtype=5&eventId=232",
-        "changes": "全马规模由23000人增至30000人；迷你跑改为12月5日单独举行。",
-        "analysis": [],
+        "changes": "组委会于11月30日确认，终点冲刺取消原弯道路段，改为较开阔的直道。",
+        "analysis": [
+          "官方路线图标出公里点、补给与医疗设施；组委会另有动画版路线，可查看终点直道和沿途转向。"
+        ],
         "sourceIds": [
           "sh-reg-2026-cn",
-          "sh-map-2026-cn"
+          "sh-map-2026-cn",
+          "sh-animated-map-2026"
         ],
         "mediaRights": {
           "status": "original",
@@ -92,16 +95,42 @@
         {
           "category": "参赛服",
           "name": "全马参赛纪念 T 恤",
-          "description": "领物须知确认参赛纪念 T 恤在领物现场选尺码。",
+          "description": "参赛纪念 T 恤在领物现场选尺码，部分尺码数量有限，发放后不予退换。",
           "items": [],
           "imageUrl": "",
+          "sourceUrl": "https://static.shang-ma.com/web/notesDetail/index.html?id=3363",
           "sourceIds": [
             "sh-kit-2026-cn"
+          ]
+        },
+        {
+          "category": "参赛包",
+          "name": "2026上马参赛装备",
+          "description": "凭报名时使用的证件原件本人预约领取。领取号码布后在芯片检测区核对姓名、号码和芯片；比赛日不补领。",
+          "items": [
+            "号码布、计时芯片",
+            "参赛纪念 T 恤"
+          ],
+          "imageUrl": "",
+          "sourceUrl": "https://static.shang-ma.com/web/notesDetail/index.html?id=3363",
+          "sourceIds": [
+            "sh-kit-2026-cn"
+          ]
+        },
+        {
+          "category": "奖牌",
+          "name": "2026大众完赛奖牌",
+          "description": "竞赛规程确认在6小时内完成全马的参赛者获发完赛奖牌。截至12月1日，奖牌款式仍待组委会正式发布确认。",
+          "items": [],
+          "imageUrl": "",
+          "sourceUrl": "https://static.shang-ma.com/web/matchDetail/index.html?eventTtype=1&eventId=232",
+          "sourceIds": [
+            "sh-reg-2026-cn"
           ]
         }
       ],
       "notes": [
-        "2026为第30届上马，赛事尚未举行。本页使用组委会截至11月20日公布的日程、路线和领物信息。"
+        "2026为第30届上马，赛事尚未举行。本页使用截至12月1日核验的组委会日程、路线和领物信息。"
       ],
       "logistics": {
         "collection": {
@@ -170,6 +199,38 @@
           "url": "https://static.shang-ma.com/web/matchDetail/index.html?eventTtype=5&eventId=232",
           "sourceIds": [
             "sh-map-2026-cn"
+          ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026上马全程赛道高清原图（含公里点、补给与医疗设施）",
+          "url": "https://media.shang-ma.com/bms/5Inp4haCyXKZme35.jpg",
+          "sourceIds": [
+            "sh-map-2026-cn"
+          ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026上马官方动画赛道图（含新终点直道）",
+          "url": "https://static.shang-ma.com/web/notesDetail/index.html?id=3376",
+          "sourceIds": [
+            "sh-animated-map-2026"
+          ]
+        },
+        {
+          "category": "shirt",
+          "title": "2026上马参赛纪念 T 恤领取与尺码说明",
+          "url": "https://static.shang-ma.com/web/notesDetail/index.html?id=3363",
+          "sourceIds": [
+            "sh-kit-2026-cn"
+          ]
+        },
+        {
+          "category": "medal",
+          "title": "2026上马完赛奖牌发放规则（竞赛规程）",
+          "url": "https://static.shang-ma.com/web/matchDetail/index.html?eventTtype=1&eventId=232",
+          "sourceIds": [
+            "sh-reg-2026-cn"
           ]
         },
         {
@@ -335,11 +396,14 @@
         {
           "category": "参赛服",
           "name": "上马参赛 T 恤",
-          "description": "赛事发布会确认参赛 T 恤随参赛物资发放。",
+          "description": "随参赛物资发放。发布图展示珊瑚红和亮粉两款短袖及正反面；领物时现场选尺码，发放后不予退换。",
           "items": [],
           "imageUrl": "",
+          "sourceUrl": "https://k.sina.com.cn/article_5693194807_p1535742370270222ho.html",
           "sourceIds": [
-            "sh-2025-preview"
+            "sh-2025-preview",
+            "sh-2025-guide-en",
+            "sh-kit-sina-2025"
           ]
         }
       ],
@@ -451,6 +515,14 @@
           ]
         },
         {
+          "category": "route-map",
+          "title": "2025上马全程赛道高清原图（含公里点、补给与折返）",
+          "url": "https://english.shanghai.gov.cn/cmsres/5a/5a5fb96be0964cc0bbda5399a8b81537/f3eba255cfbbcb11b8ea087c999d3b1d.jpg",
+          "sourceIds": [
+            "sh-2025-guide-en"
+          ]
+        },
+        {
           "category": "results",
           "title": "2025上马圆满完赛 女子组赛会纪录被刷新",
           "url": "https://tyj.sh.gov.cn/gzdt2/20251201/2c23205acebe424499cddb9c7fee41b3.html",
@@ -475,10 +547,27 @@
           ]
         },
         {
+          "category": "shirt",
+          "title": "2025上马两款参赛服正背面发布图",
+          "url": "https://n.sinaimg.cn/sinakd20111/429/w690h539/20251126/55d3-8403d365d7e1665391824b59a2353191.jpg",
+          "sourceIds": [
+            "sh-kit-sina-2025"
+          ]
+        },
+        {
           "category": "medal",
           "title": "2025上马大众完赛奖牌正反面（搜狐号刊载）",
           "url": "https://m.sohu.com/a/958747067_121124668",
           "sourceIds": [
+            "sh-medal-sohu-2025"
+          ]
+        },
+        {
+          "category": "medal",
+          "title": "2025上马大众完赛奖牌“光芒”正反面发布图",
+          "url": "https://q6.itc.cn/q_70/images03/20251126/876b5bec27404e1e93a65025506aa252.jpeg",
+          "sourceIds": [
+            "sh-2025-preview",
             "sh-medal-sohu-2025"
           ]
         }
@@ -735,6 +824,22 @@
           "category": "route-map",
           "title": "2024上马赛道图（发布会图集）",
           "url": "https://tyj.sh.gov.cn/tpxw1/20241129/7cb432efd6ea40a8b1eb84f712a445a8.html",
+          "sourceIds": [
+            "sh-2024-preview-gallery"
+          ]
+        },
+        {
+          "category": "route-map",
+          "title": "2024上马全程赛道原图（上海市体育局发布）",
+          "url": "https://tyj.sh.gov.cn/cmsres/ce/ceeec722b2d740ce966efbc5d2a82a60/a7487c448c1cc0921b1f5bc6d0e84862.jpg",
+          "sourceIds": [
+            "sh-2024-preview-gallery"
+          ]
+        },
+        {
+          "category": "medal",
+          "title": "2024上马之星大众奖牌正反面（发布会揭晓现场）",
+          "url": "https://tyj.sh.gov.cn/cmsres/9c/9c1eacd9afed4e2fb89553b7b9e518d6/16f4bc02a4c81534c8a20ee5ecb06b7a.jpg",
           "sourceIds": [
             "sh-2024-preview-gallery"
           ]
@@ -1058,6 +1163,18 @@
       ]
     },
     {
+      "id": "sh-animated-map-2026",
+      "title": "2026上海马拉松动画版路线图",
+      "url": "https://static.shang-ma.com/web/notesDetail/index.html?id=3376",
+      "publisher": "上海马拉松组委会",
+      "publishedAt": "2026-11-30",
+      "accessedAt": "2026-12-01",
+      "verifiedAt": "2026-12-01",
+      "applicableYears": [
+        "2026"
+      ]
+    },
+    {
       "id": "sh-brand-2026",
       "title": "三十岁的上马焕新亮相",
       "url": "https://static.shang-ma.com/web/newsDetail/index.html?id=3357",
@@ -1197,7 +1314,7 @@
         "editions.2026.registration.lotteryRate",
         "editions.2026.gear"
       ],
-      "reason": "2026 中文规程确认比赛日、报名费用和计划规模，领物须知确认纪念 T 恤。实际抽签分母、名额、中签率及装备实物原图仍待核实。"
+      "reason": "已有号码布、芯片、参赛 T 恤及大众完赛奖牌发放规则。实际抽签分母、名额、中签率及2026参赛服和奖牌的官方款式待核实。"
     },
     {
       "fields": [

@@ -1,6 +1,6 @@
 {
   "raceId": "chongqing",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-01",
   "intro": "重庆马拉松首届于2011年3月19日在南滨路开赛，代表性赛道沿长江南岸的南滨路、巴滨路往返。路线串起海棠烟雨公园与沿江桥梁景观，历届档案重点记录项目增减、发枪时间和直通资格的变化。",
   "introSourceIds": [
     "cq-first",
@@ -411,19 +411,19 @@
           ]
         },
         {
-          "category": "shirt",
-          "title": "2026参赛服（领物公告物资图）",
-          "url": "https://mp.weixin.qq.com/s/mn6IPj12rIB38SSV2B8H1A",
-          "sourceIds": [
-            "cq-collection-2026"
-          ]
-        },
-        {
           "category": "route-map",
           "title": "2026重马赛道图（重庆本地宝刊载赛事图）",
           "url": "https://m.cq.bendibao.com/xiuxian/148472.shtm",
           "sourceIds": [
             "cq-route-bendibao-2026"
+          ]
+        },
+        {
+          "category": "shirt",
+          "title": "全马参赛背心正反面及参赛物资",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/jLaQ9joarcX788dIgJpeDtEUZibNeIgXfDEOSUPQ3zZvEvvY2FtbeibCzrj7qicvAIfHcibpjVVTRRpmiaIib9LXfPZw/640?wx_fmt=png&from=appmsg",
+          "sourceIds": [
+            "cq-collection-2026"
           ]
         }
       ]
@@ -644,19 +644,27 @@
           ]
         },
         {
-          "category": "shirt",
-          "title": "2025参赛服（领物公告物资图）",
-          "url": "https://mp.weixin.qq.com/s/ud4SCwB9-lJcpfK8CBksqw",
-          "sourceIds": [
-            "cq-collection-2025"
-          ]
-        },
-        {
           "category": "route-map",
           "title": "2025重马赛道图（央广网，主办方供图）",
           "url": "https://cq.cnr.cn/xwsd/20241205/t20241205_527000163.shtml",
           "sourceIds": [
             "cq-route-cnr-2025"
+          ]
+        },
+        {
+          "category": "shirt",
+          "title": "全马参赛背心及参赛物资",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jLaQ9joarcWPv2sZtbVzsZ0AOQFoJ3nyVdSvtmhEExY5oau0mBJkcVic8ZZaYLeG1SB8KG8PvoRcoDnFxYLWZuQ/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "cq-collection-2025"
+          ]
+        },
+        {
+          "category": "shirt",
+          "title": "迷你跑参赛短袖及参赛物资",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jLaQ9joarcWPv2sZtbVzsZ0AOQFoJ3nyGkcaBwrUDyq5ACLb0LDbr4aiavJoTyZj4yBbrY4gRBiaU3d6wLhibuMIA/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "cq-collection-2025"
           ]
         }
       ]
@@ -1135,7 +1143,7 @@
       "publisher": "重庆马拉松组委会",
       "publishedAt": "2026-01-08",
       "accessedAt": "2026-11-20",
-      "verifiedAt": "2026-11-20",
+      "verifiedAt": "2026-12-01",
       "applicableYears": [
         "2026"
       ],
@@ -1148,7 +1156,7 @@
       "publisher": "重庆马拉松组委会",
       "publishedAt": "2025-02-26",
       "accessedAt": "2026-11-20",
-      "verifiedAt": "2026-11-20",
+      "verifiedAt": "2026-12-01",
       "applicableYears": [
         "2025"
       ],
