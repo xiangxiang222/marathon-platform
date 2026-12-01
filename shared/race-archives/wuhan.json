@@ -539,6 +539,26 @@
             "wh-map-2026"
           ],
           "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2026 汉马完赛奖牌",
+          "url": "https://dingyue.ws.126.net/2026/0305/09093f65j00tbf33v000nd000go006tg.jpg",
+          "sourceIds": [
+            "wh-kit-2026",
+            "wh-kit-2026-changjiang"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2026 汉马黄色参赛服",
+          "url": "https://dingyue.ws.126.net/2026/0305/050cdce1j00tbf33v000pd000go006tg.jpg",
+          "sourceIds": [
+            "wh-kit-2026",
+            "wh-kit-2026-changjiang"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -1641,6 +1661,18 @@
       "accessedAt": "2026-11-20",
       "verifiedAt": "2026-11-20",
       "note": "文中实拍呈现金、银色及不同项目的三款完赛奖牌。"
+    },
+    {
+      "id": "wh-kit-2026-changjiang",
+      "title": "2026武汉马拉松参赛服与完赛奖牌发布",
+      "publisher": "长江日报（网易刊载）",
+      "url": "https://www.163.com/dy/article/KN9687BJ053469LG.html",
+      "publishedAt": "2026-03-05",
+      "verifiedAt": "2026-12-01",
+      "accessedAt": "2026-12-01",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "gaps": [
