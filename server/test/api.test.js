@@ -513,7 +513,7 @@ test("a missed draw is the only time nearby races are listed", async () => {
   await request(app).put("/marathon/api/me/races/bishan").set(auth).send({ status: "未中签" });
   const detail = await request(app).get("/marathon/api/races/bishan").set(auth);
   const now = new Date();
-  const races = RACES.map((row) => presentRace(row, now));
+  const races = getDb().prepare("SELECT * FROM races").all().map((row) => presentRace(row, now));
   const expected = nearbyOpen(races.find((race) => race.id === "bishan"), races);
   assert.deepEqual(detail.body.alternatives.map((race) => race.id), expected.map((race) => race.id));
   assert.equal(detail.body.alternatives.some((race) => race.id === "bishan"), false);

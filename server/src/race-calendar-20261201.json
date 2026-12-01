@@ -1,0 +1,1010 @@
+{
+  "id": "2026-12-01",
+  "checkedAt": "2026-12-01T09:30:17.418Z",
+  "races": [
+    {
+      "row": {
+        "id": "zuiku-83246",
+        "name": "2026海口马拉松",
+        "province": "海南",
+        "city": "海口",
+        "district": "琼山区",
+        "place": "日月广场",
+        "race_date": "2026-12-27",
+        "start_at": "07:00",
+        "distances": "full,half",
+        "kinds": "",
+        "groups": "马拉松,半程马拉松",
+        "scale": "20000人",
+        "fee": "马拉松 200元、半程马拉松 180元",
+        "deadline": "2026-12-15T18:00:00+08:00",
+        "reg_start": "",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/83246",
+        "signup_url": "https://reg.zuicool.com/95531",
+        "source": "最酷，2026-12-01",
+        "pickup": "须本人携带报名使用的有效证件原件领取参赛物品，不提供代领或邮寄。具体时间、地点以赛前领物须知为准。"
+      },
+      "guide": "## 赛事与报名\n\n马拉松和半程马拉松从日月广场出发。报名先到先得，额满即止。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "马拉松和半程马拉松从日月广场出发。报名先到先得，额满即止。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "马拉松",
+            "distanceKm": 42.195,
+            "quota": 5000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 200,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "半程马拉松",
+            "distanceKm": 21.0975,
+            "quota": 15000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 180,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/95531"
+          },
+          {
+            "url": "https://zuicool.com/event/83246"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/94f8d8b9b234f8fa94ada83bf8f1e16c6be54e06.jpeg?imageView2/2/w/750"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-15T18:00:00+08:00",
+          "url": "https://reg.zuicool.com/95531",
+          "sourceUrl": "https://reg.zuicool.com/95531",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-65697",
+        "name": "2027怒小咖·怒江大峡谷咖啡越野赛",
+        "province": "云南",
+        "city": "怒江",
+        "district": "泸水市",
+        "place": "景兰咖啡怒江工厂",
+        "race_date": "2027-01-02",
+        "start_at": "08:00",
+        "distances": "",
+        "kinds": "trail",
+        "groups": "40K 组,20K 组,10K 组,5K 组",
+        "scale": "",
+        "fee": "40K 组 499元、20K 组 299元、10K 组 99元、5K 组 49元",
+        "deadline": "2026-12-15T23:59:59+08:00",
+        "reg_start": "",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/65697",
+        "signup_url": "https://reg.zuicool.com/11223",
+        "source": "最酷，2026-12-01"
+      },
+      "guide": "## 赛事与报名\n\n四个组别实际距离分别为 41.8、21.4、10.8 和 5.5 公里。5K 另设一大一小和两大一小套餐，分别为 59 元和 99 元。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "四个组别实际距离分别为 41.8、21.4、10.8 和 5.5 公里。5K 另设一大一小和两大一小套餐，分别为 59 元和 99 元。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "40K 组",
+            "distanceKm": 41.8,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 499,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "20K 组",
+            "distanceKm": 21.4,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 299,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "10K 组",
+            "distanceKm": 10.8,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 99,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "5K 组",
+            "distanceKm": 5.5,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 49,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/11223"
+          },
+          {
+            "url": "https://zuicool.com/event/65697"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-15T23:59:59+08:00",
+          "url": "https://reg.zuicool.com/11223",
+          "sourceUrl": "https://reg.zuicool.com/11223",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-37017",
+        "name": "2027泉州石狮半程马拉松",
+        "province": "福建",
+        "city": "泉州",
+        "district": "石狮市",
+        "place": "泰禾广场附近",
+        "race_date": "2027-01-02",
+        "start_at": "07:30",
+        "distances": "half",
+        "kinds": "",
+        "groups": "半程马拉松",
+        "scale": "12000人",
+        "fee": "半程马拉松 120元",
+        "deadline": "2026-12-10T18:00:00+08:00",
+        "reg_start": "2026-11-18T10:00:00+08:00",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/37017",
+        "signup_url": "https://reg.zuicool.com/94681",
+        "source": "最酷，2026-12-01",
+        "route": "从泰禾广场出发，途经宝岛中路、宝岛路、学府路、峡谷旅游路、石永二路、锦尚外线，在康宴·追光餐厅路口折返，沿原路回到泰禾广场。",
+        "pickup": "领取参赛物品时须出示与报名信息一致的有效证件。具体时间、地点以赛前领物须知为准。"
+      },
+      "guide": "## 赛事与报名\n\n比赛在石狮泰禾广场附近起跑。报名需抽签，组委会预计于 12 月 15 日 18:00 前公布结果。最酷与数字心动为同一场赛事的报名渠道。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "比赛在石狮泰禾广场附近起跑。报名需抽签，组委会预计于 12 月 15 日 18:00 前公布结果。最酷与数字心动为同一场赛事的报名渠道。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "半程马拉松",
+            "distanceKm": 21.0975,
+            "quota": 12000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 120,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/94681"
+          },
+          {
+            "url": "https://zuicool.com/event/37017"
+          },
+          {
+            "url": "https://qz.bendibao.com/xiuxian/20261123/38801.shtm"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/96c0fc8521445eb9bc2328afb7c1f23310d838d1.jpeg?imageView2/2/w/1024"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/d3889709df61ad478e7f417ca5506063ea7ad846.jpeg?imageView2/2/w/1024"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-10T18:00:00+08:00",
+          "opensAt": "2026-11-18T10:00:00+08:00",
+          "url": "https://reg.zuicool.com/94681",
+          "sourceUrl": "https://reg.zuicool.com/94681",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-16011",
+        "name": "杨时故里·2027将乐100越野挑战赛",
+        "province": "福建",
+        "city": "三明",
+        "district": "将乐县",
+        "place": "将乐县人民政府前广场",
+        "race_date": "2027-03-14",
+        "start_at": "06:30",
+        "distances": "",
+        "kinds": "trail",
+        "groups": "50 公里组,33 公里组,20 公里组,6 公里组",
+        "scale": "3000人",
+        "fee": "50 公里 568 元、33 公里 368 元、20 公里 238 元、6 公里 88 元（常规单人价）",
+        "deadline": "2027-01-01T23:59:59+08:00",
+        "reg_start": "2026-12-01T08:00:00+08:00",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/16011",
+        "signup_url": "https://reg.zuicool.com/28562",
+        "source": "最酷，2026-12-01"
+      },
+      "guide": "## 赛事与报名\n\n共设 50、33、20、6 公里四个组别。报名先到先得，额满即止。6 公里组另设一大一小的亲子套餐，常规价 176 元。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "共设 50、33、20、6 公里四个组别。报名先到先得，额满即止。6 公里组另设一大一小的亲子套餐，常规价 176 元。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "50 公里组",
+            "distanceKm": 50,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 568,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "33 公里组",
+            "distanceKm": 33,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 368,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "20 公里组",
+            "distanceKm": 20,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 238,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "6 公里组",
+            "distanceKm": 6,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 88,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/28562"
+          },
+          {
+            "url": "https://zuicool.com/event/16011"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2027-01-01T23:59:59+08:00",
+          "opensAt": "2026-12-01T08:00:00+08:00",
+          "url": "https://reg.zuicool.com/28562",
+          "sourceUrl": "https://reg.zuicool.com/28562",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-76811",
+        "name": "2027人民保险茂名马拉松赛",
+        "province": "广东",
+        "city": "茂名",
+        "district": "",
+        "place": "中国第一滩广场",
+        "race_date": "2027-01-10",
+        "start_at": "07:30",
+        "distances": "full,half",
+        "kinds": "",
+        "groups": "马拉松,半程马拉松",
+        "scale": "12000人",
+        "fee": "马拉松 200元、半程马拉松 180元",
+        "deadline": "2026-12-15T18:00:00+08:00",
+        "reg_start": "",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/76811",
+        "signup_url": "https://reg.zuicool.com/60678",
+        "source": "最酷，2026-12-01",
+        "route": "全程和半程均在中国第一滩广场起终点，途经海城路、润海南路、滨海绿道。全程途经海洋公园碧道和茂名水东湾海洋公园，半程在霞海路折返。以组委会最终公布的路线为准。"
+      },
+      "guide": "## 赛事与报名\n\n赛事设在中国第一滩景区，马拉松与半程马拉松同日举行。最酷当前开放名额先到先得，额满即止。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "赛事设在中国第一滩景区，马拉松与半程马拉松同日举行。最酷当前开放名额先到先得，额满即止。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "马拉松",
+            "distanceKm": 42.195,
+            "quota": 3000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 200,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "半程马拉松",
+            "distanceKm": 21.0975,
+            "quota": 9000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 180,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/60678"
+          },
+          {
+            "url": "https://zuicool.com/event/76811"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/83a32d681623092478322a2eb98dab0d6f3ca283.jpeg?imageView2/2/w/1024"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-15T18:00:00+08:00",
+          "url": "https://reg.zuicool.com/60678",
+          "sourceUrl": "https://reg.zuicool.com/60678",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-28600",
+        "name": "2027眉山仁寿半程马拉松暨跑遍四川（眉山站）",
+        "province": "四川",
+        "city": "眉山",
+        "district": "仁寿县",
+        "place": "仁寿体育场",
+        "race_date": "2027-02-28",
+        "start_at": "08:30",
+        "distances": "half",
+        "kinds": "",
+        "groups": "半程马拉松",
+        "scale": "20000人",
+        "fee": "半程马拉松 200元",
+        "deadline": "2026-12-20T22:00:00+08:00",
+        "reg_start": "2026-11-18T14:00:00+08:00",
+        "draw_at": "2027-01-01T14:00:00+08:00",
+        "event_url": "https://www.sichuanbojiesports.com/races/2027-mei-mountain-ren-shou-half-marathon",
+        "signup_url": "https://reg.zuicool.com/17623",
+        "source": "最酷，2026-12-01",
+        "pay_deadline": "2027-01-03T22:00:00+08:00",
+        "route": "从仁寿体育场出发，初定经仁寿大道、天府仁寿大道、中央商务大道等道路，以最终丈量后的赛道为准。",
+        "pickup": "须本人携带有效身份证件原件并签署参赛声明，不得代领，比赛当天不办理领取。"
+      },
+      "guide": "## 赛事与报名\n\n2 月 28 日 08:30 在仁寿体育场起跑。普通报名采用抽签，2027 年 1 月 1 日 14:00 公布结果。最酷与数字心动为同一场赛事的报名渠道。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "2 月 28 日 08:30 在仁寿体育场起跑。普通报名采用抽签，2027 年 1 月 1 日 14:00 公布结果。最酷与数字心动为同一场赛事的报名渠道。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "半程马拉松",
+            "distanceKm": 21.0975,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 200,
+                "unit": "人"
+              }
+            ],
+            "quota": 20000
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/17623"
+          },
+          {
+            "url": "https://zuicool.com/event/28600"
+          },
+          {
+            "url": "https://www.sichuanbojiesports.com/articles/331"
+          },
+          {
+            "url": "https://www.sichuanbojiesports.com/articles/332"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/23c753b01facf66b88250ee0eb74586237e6c66c.jpeg?imageView2/2/w/1024"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/bd6ff89c19a360da9dfa4fe3cad1583e39686b68.jpeg?imageView2/2/w/1024"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-20T22:00:00+08:00",
+          "opensAt": "2026-11-18T14:00:00+08:00",
+          "url": "https://reg.zuicool.com/17623",
+          "sourceUrl": "https://reg.zuicool.com/17623",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-21905",
+        "name": "2027中缅瑞丽—木姐跨国半程马拉松",
+        "province": "云南",
+        "city": "德宏",
+        "district": "瑞丽市",
+        "place": "姐告金龙御隆湾国际酒店",
+        "race_date": "2027-01-02",
+        "start_at": "09:00",
+        "distances": "half",
+        "kinds": "",
+        "groups": "半程马拉松",
+        "scale": "3000人",
+        "fee": "半程马拉松 160元",
+        "deadline": "2026-12-20T23:59:59+08:00",
+        "reg_start": "2026-11-25T10:00:00+08:00",
+        "draw_at": "2026-12-25",
+        "event_url": "https://zuicool.com/event/21905",
+        "signup_url": "https://reg.zuicool.com/48351",
+        "source": "最酷，2026-12-01",
+        "route": "从姐告金龙御隆湾国际酒店出发，经姐告大国门进入缅甸木姐，由姐告小国门返回，经姐告大桥抵达瑞丽国际文体中心。",
+        "pickup": "参赛物品须本人领取，现场按组委会安排办理出入境通行手续。领物时间和地点由组委会赛前公布。"
+      },
+      "guide": "## 赛事与报名\n\n比赛地点为瑞丽市姐告金龙御隆湾国际酒店。组委会安排跨境赛段，报名及出入境要求以当届规程为准。抽签结果计划于 12 月 25 日公布。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "比赛地点为瑞丽市姐告金龙御隆湾国际酒店。组委会安排跨境赛段，报名及出入境要求以当届规程为准。抽签结果计划于 12 月 25 日公布。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "半程马拉松",
+            "distanceKm": 21.0975,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 160,
+                "unit": "人"
+              }
+            ],
+            "quota": 3000
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/48351"
+          },
+          {
+            "url": "https://zuicool.com/event/21905"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/4300015499a7e046478b88355aca4e344abc05f4.jpeg?imageView2/2/w/750"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-20T23:59:59+08:00",
+          "url": "https://reg.zuicool.com/48351",
+          "sourceUrl": "https://reg.zuicool.com/48351",
+          "entranceVerified": true,
+          "opensAt": "2026-11-25T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-39931",
+        "name": "毛铺杯·2026连云港第八届星空超马",
+        "province": "江苏",
+        "city": "连云港",
+        "district": "",
+        "place": "连云港农商连天下体育公园主广场",
+        "race_date": "2026-12-26",
+        "start_at": "",
+        "distances": "",
+        "kinds": "ultra",
+        "groups": "100K 组,42K 组,21K 组,10K 组",
+        "scale": "",
+        "fee": "100K 组 580元、42K 组 240元、21K 组 119元、10K 组 99元",
+        "deadline": "2026-12-15T18:00:00+08:00",
+        "reg_start": "",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/39931",
+        "signup_url": "https://reg.zuicool.com/30990",
+        "source": "最酷，2026-12-01",
+        "route": "起终点相同，沿振兴绿园健身步道顺时针绕圈，每圈 1.06 公里。"
+      },
+      "guide": "## 赛事与报名\n\n比赛于 12 月 26 日至 27 日在连云港农商连天下体育公园举行。设 100K、42K、21K、10K 四个组别，其中后面三个组别的公布距离为 42.4、21.2、10.6 公里。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "比赛于 12 月 26 日至 27 日在连云港农商连天下体育公园举行。设 100K、42K、21K、10K 四个组别，其中后面三个组别的公布距离为 42.4、21.2、10.6 公里。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "100K 组",
+            "distanceKm": 100,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 580,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "42K 组",
+            "distanceKm": 42.4,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 240,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "21K 组",
+            "distanceKm": 21.2,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 119,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "10K 组",
+            "distanceKm": 10.6,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 99,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/30990"
+          },
+          {
+            "url": "https://zuicool.com/event/39931"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/7882bbe0fc16ded1c729b0df2588e7f0b0028009.jpeg?imageView2/2/w/1024"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-15T18:00:00+08:00",
+          "url": "https://reg.zuicool.com/30990",
+          "sourceUrl": "https://reg.zuicool.com/30990",
+          "entranceVerified": true
+        },
+        "schedule": {
+          "startDate": "2026-12-26",
+          "endDate": "2026-12-27"
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-33794",
+        "name": "2026 FUGA训练赛·安吉年终站",
+        "province": "浙江",
+        "city": "湖州",
+        "district": "安吉县",
+        "place": "天使小镇广场",
+        "race_date": "2026-12-20",
+        "start_at": "09:00",
+        "distances": "",
+        "kinds": "trail",
+        "groups": "23 公里组,16 公里组",
+        "scale": "500人",
+        "fee": "23 公里组 298元、16 公里组 258元",
+        "deadline": "2026-12-13T23:59:59+08:00",
+        "reg_start": "",
+        "draw_at": "",
+        "event_url": "https://zuicool.com/event/33794",
+        "signup_url": "https://reg.zuicool.com/19165",
+        "source": "最酷，2026-12-01"
+      },
+      "guide": "## 赛事与报名\n\n比赛设 23 公里和 16 公里两个组别，12 月 20 日 09:00 在天使小镇广场出发。报名先到先得，额满即止。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "比赛设 23 公里和 16 公里两个组别，12 月 20 日 09:00 在天使小镇广场出发。报名先到先得，额满即止。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "23 公里组",
+            "distanceKm": 23,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 298,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "16 公里组",
+            "distanceKm": 16,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 258,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://reg.zuicool.com/19165"
+          },
+          {
+            "url": "https://zuicool.com/event/33794"
+          },
+          {
+            "url": "https://zc3wp-uploads.bkt.zuicool.com/2026/11/d01c4c30c49374e0c901c1dc52b49eef90b2aa22.png?imageView2/2/w/1000"
+          }
+        ],
+        "registration": {
+          "status": "open",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-12-13T23:59:59+08:00",
+          "url": "https://reg.zuicool.com/19165",
+          "sourceUrl": "https://reg.zuicool.com/19165",
+          "entranceVerified": true
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "organizer-sco-kunming-2026",
+        "name": "2026上合昆明马拉松",
+        "province": "云南",
+        "city": "昆明",
+        "place": "云南海埂会堂",
+        "race_date": "2026-12-06",
+        "start_at": "08:00",
+        "distances": "full,half",
+        "groups": "马拉松,半程马拉松",
+        "reg_start": "2026-11-12T10:00:00+08:00",
+        "deadline": "2026-11-18T18:00:00+08:00",
+        "scale": "20000人",
+        "fee": "马拉松 200元/人、半程马拉松 180元/人",
+        "event_url": "http://www.sco-marathon.com/html/zhinan.html",
+        "route": "马拉松和半程马拉松均在云南海埂会堂起终点。路线经过滇池大坝等滇池沿岸景观。",
+        "source": "上合昆明马拉松组委会，2026-12-01"
+      },
+      "guide": "## 赛事与报名\n\n全程组 8,000 人，半程组 12,000 人。组委会指定数字心动与马拉马拉为合作报名渠道，普通报名已于 11 月 18 日 18:00 截止。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "全程组 8,000 人，半程组 12,000 人。组委会指定数字心动与马拉马拉为合作报名渠道，普通报名已于 11 月 18 日 18:00 截止。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "马拉松",
+            "distanceKm": 42.195,
+            "quota": 8000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 200,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "半程马拉松",
+            "distanceKm": 21.0975,
+            "quota": 12000,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 180,
+                "unit": "人"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "http://www.sco-marathon.com/html/zhinan.html"
+          },
+          {
+            "url": "https://m.kunming.cn/news/c/2026-11-12/14086016.shtml"
+          },
+          {
+            "url": "https://society.yunnan.cn/system/2026/11/11/034193725.shtml"
+          }
+        ],
+        "registration": {
+          "status": "closed",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-11-18T18:00:00+08:00",
+          "opensAt": "2026-11-12T10:00:00+08:00",
+          "sourceUrl": "http://www.sco-marathon.com/html/zhinan.html"
+        }
+      }
+    },
+    {
+      "row": {
+        "id": "zuiku-64432",
+        "name": "2027粤港澳大湾区女子半程马拉松",
+        "province": "广东",
+        "city": "广州",
+        "district": "增城区",
+        "place": "增城广场",
+        "race_date": "2027-01-01",
+        "start_at": "07:30",
+        "distances": "half",
+        "groups": "半程马拉松个人组,半程马拉松闺蜜组",
+        "reg_start": "2026-11-02T10:00:00+08:00",
+        "deadline": "2026-11-22T18:00:00+08:00",
+        "draw_at": "2026-12-01T10:00:00+08:00",
+        "scale": "20000人",
+        "fee": "个人组 198元/人、闺蜜组 368元/组",
+        "event_url": "https://gba-womenmarathon.sport-china.cn/",
+        "source": "赛事组委会，2026-12-01"
+      },
+      "guide": "## 赛事与报名\n\n1 月 1 日 07:30 从增城广场起跑。个人组和双人闺蜜组均为半程马拉松。普通报名已于 11 月 22 日 18:00 截止，12 月 1 日 10:00 公布中签结果。可通过原报名渠道查询，组委会确认无二次抽签。",
+      "details": {
+        "sections": [
+          {
+            "title": "赛事与报名",
+            "text": "1 月 1 日 07:30 从增城广场起跑。个人组和双人闺蜜组均为半程马拉松。普通报名已于 11 月 22 日 18:00 截止，12 月 1 日 10:00 公布中签结果。可通过原报名渠道查询，组委会确认无二次抽签。"
+          }
+        ],
+        "groups": [
+          {
+            "name": "半程马拉松个人组",
+            "distanceKm": 21.0975,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 198,
+                "unit": "人"
+              }
+            ]
+          },
+          {
+            "name": "半程马拉松闺蜜组",
+            "distanceKm": 21.0975,
+            "fees": [
+              {
+                "label": "常规报名费",
+                "amount": 368,
+                "unit": "组"
+              }
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://gba-womenmarathon.sport-china.cn/doc/1110/8656"
+          },
+          {
+            "url": "https://gba-womenmarathon.sport-china.cn/doc/1110/8657"
+          },
+          {
+            "url": "https://mp.weixin.qq.com/s/dA5pZIR9eeqzzYorWpXDtQ"
+          },
+          {
+            "url": "https://mp.weixin.qq.com/s/KdT1Ky9eohV_Vf1ST234Bg"
+          },
+          {
+            "url": "https://zuicool.com/event/64432"
+          }
+        ],
+        "registration": {
+          "status": "closed",
+          "verified": true,
+          "checkedAt": "2026-12-01T09:30:17.418Z",
+          "closesAt": "2026-11-22T18:00:00+08:00",
+          "opensAt": "2026-11-02T10:00:00+08:00",
+          "sourceUrl": "https://gba-womenmarathon.sport-china.cn/doc/1110/8656"
+        }
+      }
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "zuiku-39209",
+      "url": "https://reg.zuicool.com/44223",
+      "previous": "2026-11-20T23:59:59+08:00",
+      "closesAt": "2026-12-10T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-10 23:59（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-98335",
+      "url": "https://reg.zuicool.com/21352",
+      "previous": "2026-12-08",
+      "closesAt": "2026-12-11T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-11 23:59（北京时间），额满情况以报名页显示为准。",
+      "previousClosesAt": "2026-12-08T23:59:59+08:00"
+    },
+    {
+      "id": "zuiku-34162",
+      "url": "https://reg.zuicool.com/20313",
+      "previous": "2026-11-30T23:59:59+08:00",
+      "closesAt": "2026-12-05T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-05 23:59（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-92819",
+      "url": "https://reg.zuicool.com/88559",
+      "previous": "2026-11-30T23:59:59+08:00",
+      "closesAt": "2026-12-24T11:00:00+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-24 11:00（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-69042",
+      "url": "https://reg.zuicool.com/45233",
+      "previous": "2026-11-20T23:59:59+08:00",
+      "closesAt": "2026-12-01T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-01 23:59（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-22160",
+      "url": "https://reg.zuicool.com/78091",
+      "previous": "2026-12-01T23:59:59+08:00",
+      "closesAt": "2026-12-09T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-09 23:59（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-88804",
+      "url": "https://reg.zuicool.com/34490",
+      "previous": "2026-11-18T10:00:00+08:00",
+      "closesAt": "2026-12-15T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2026-12-15 23:59（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-14449",
+      "url": "https://reg.zuicool.com/53683",
+      "previous": "2027-03-01T00:00:00+08:00",
+      "closesAt": "2027-03-01T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2027-03-01 23:59（北京时间），额满情况以报名页显示为准。"
+    },
+    {
+      "id": "zuiku-35270",
+      "url": "https://reg.zuicool.com/41779",
+      "previous": "2027-03-01T23:59:59+08:00",
+      "closesAt": "2027-03-01T23:59:59+08:00",
+      "note": "## 报名时间更新\n\n最酷当前公布的报名截止时间为 2027-03-01 23:59（北京时间），额满情况以报名页显示为准。",
+      "previousClosesAt": "2026-11-30T23:59:59+08:00"
+    }
+  ],
+  "info": [
+    {
+      "id": "caa-1000483000",
+      "expected": {
+        "route": "起点为天河体育中心，终点为海心沙星光大道，路线途经天河、海珠、荔湾和越秀。"
+      },
+      "changes": {
+        "route": "从天河体育中心南广场出发，经体育东路、冼村路、临江大道，沿珠江经过阅江路、滨江东路、滨江西路、人民桥、西堤二马路等赛段，终点为海心沙星光大道。当届调整包括约 3 公里处改经冼村路、阅江中路近琶洲大桥处缩小折返直径、约 41 公里处改经艺术公园及海心沙 5 号桥。"
+      },
+      "sources": [
+        "https://www.guangzhou-marathon.com/",
+        "https://www.nfnews.com/content/n614Jj5G3P.html"
+      ]
+    },
+    {
+      "id": "caa-1000454048",
+      "expected": {
+        "place": "珠海",
+        "route": "",
+        "event_url": ""
+      },
+      "changes": {
+        "place": "横琴金融岛中央公园",
+        "event_url": "https://www.hengqinmarathon.com/",
+        "route": "全马、半马均从横琴金融岛中央公园出发，经汇通五路、荣澳道、环岛东路、横琴大道、中心大道、香江路、天羽道至濠江路。半马在爱琴路折返，经中心大道、琴海北路、汇通五路返回中央公园。全马绕行环岛西路、琴海西路和琴海北路，经濠江路及环岛西路折返点返回中央公园。以组委会最终公布的路线为准。"
+      },
+      "sources": [
+        "https://www.hengqinmarathon.com/",
+        "https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3933793.html",
+        "https://zh.bendibao.com/xiuxian/2026818/106228.shtm"
+      ]
+    }
+  ]
+}
