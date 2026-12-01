@@ -424,7 +424,26 @@
           "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/jLaQ9joarcX788dIgJpeDtEUZibNeIgXfDEOSUPQ3zZvEvvY2FtbeibCzrj7qicvAIfHcibpjVVTRRpmiaIib9LXfPZw/640?wx_fmt=png&from=appmsg",
           "sourceIds": [
             "cq-collection-2026"
-          ]
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "全马参赛物资",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/jLaQ9joarcX788dIgJpeDtEUZibNeIgXfDEOSUPQ3zZvEvvY2FtbeibCzrj7qicvAIfHcibpjVVTRRpmiaIib9LXfPZw/640?wx_fmt=png&from=appmsg",
+          "sourceIds": [
+            "cq-collection-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "route-map",
+          "title": "2026 重马官方赛道图",
+          "url": "https://imgbdb3.bendibao.com/cqbdb/xiuxian/20258/18/2025818105825_96944.jpg",
+          "sourceIds": [
+            "cq-route-bendibao-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -657,7 +676,8 @@
           "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jLaQ9joarcWPv2sZtbVzsZ0AOQFoJ3nyVdSvtmhEExY5oau0mBJkcVic8ZZaYLeG1SB8KG8PvoRcoDnFxYLWZuQ/640?wx_fmt=jpeg&from=appmsg",
           "sourceIds": [
             "cq-collection-2025"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "shirt",
@@ -665,7 +685,35 @@
           "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jLaQ9joarcWPv2sZtbVzsZ0AOQFoJ3nyGkcaBwrUDyq5ACLb0LDbr4aiavJoTyZj4yBbrY4gRBiaU3d6wLhibuMIA/640?wx_fmt=jpeg&from=appmsg",
           "sourceIds": [
             "cq-collection-2025"
-          ]
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "全马参赛物资",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jLaQ9joarcWPv2sZtbVzsZ0AOQFoJ3nyVdSvtmhEExY5oau0mBJkcVic8ZZaYLeG1SB8KG8PvoRcoDnFxYLWZuQ/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "cq-collection-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "迷你跑参赛物资",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/jLaQ9joarcWPv2sZtbVzsZ0AOQFoJ3nyGkcaBwrUDyq5ACLb0LDbr4aiavJoTyZj4yBbrY4gRBiaU3d6wLhibuMIA/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "cq-collection-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "route-map",
+          "title": "2025 重马官方赛道图",
+          "url": "https://mediabluk.cnr.cn/img/cnr/CNRCDP/2024/1205/94c9701ad9373173338929634162878710.jpg?auth=acbeeeb5697a220c506e0a66f3e6ff87",
+          "sourceIds": [
+            "cq-route-cnr-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },

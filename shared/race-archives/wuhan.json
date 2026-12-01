@@ -530,6 +530,35 @@
           "sourceIds": [
             "wh-reg-amend-2026"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026武汉马拉松官方赛道原图（含补给站和高程）",
+          "url": "https://pub.mararun.com/cms/pic/wuhan-cn-key/a7f4f9c956383e6311bd9dbdbc841e63.png",
+          "sourceIds": [
+            "wh-map-2026"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2026 汉马完赛奖牌",
+          "url": "https://dingyue.ws.126.net/2026/0305/09093f65j00tbf33v000nd000go006tg.jpg",
+          "sourceIds": [
+            "wh-kit-2026",
+            "wh-kit-2026-changjiang"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2026 汉马黄色参赛服",
+          "url": "https://dingyue.ws.126.net/2026/0305/050cdce1j00tbf33v000pd000go006tg.jpg",
+          "sourceIds": [
+            "wh-kit-2026",
+            "wh-kit-2026-changjiang"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -891,6 +920,33 @@
           "sourceIds": [
             "wh25-press-course-kit"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025武汉马拉松发布会赛道图",
+          "url": "https://img.cjyun.org/a/10008/202502/29c0fae29b94e7fb1aa33511631245e0.png",
+          "sourceIds": [
+            "wh25-press-course-kit"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2025武汉马拉松黄色参赛服正背面",
+          "url": "https://img.cjyun.org/a/10008/202502/0828897b4e7ef243e61da9ad216b38dd.png",
+          "sourceIds": [
+            "wh25-press-course-kit"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2025武汉马拉松三个组别完赛奖牌",
+          "url": "https://img.cjyun.org/a/10008/202502/17a83be50fc913059105194a409b67a9.png",
+          "sourceIds": [
+            "wh25-press-course-kit"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -1134,6 +1190,15 @@
           "sourceIds": [
             "wh24-press-medal"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2024武汉马拉松赛道图原图",
+          "url": "https://inews.gtimg.com/om_bt/O6Gtm7C2c4DQc5eMAJnnNA97l6uLkpDfsFeWP9NjOprSYAA/641",
+          "sourceIds": [
+            "wh24-press-course"
+          ],
+          "inlineImage": true
         }
       ]
     }
@@ -1596,6 +1661,18 @@
       "accessedAt": "2026-11-20",
       "verifiedAt": "2026-11-20",
       "note": "文中实拍呈现金、银色及不同项目的三款完赛奖牌。"
+    },
+    {
+      "id": "wh-kit-2026-changjiang",
+      "title": "2026武汉马拉松参赛服与完赛奖牌发布",
+      "publisher": "长江日报（网易刊载）",
+      "url": "https://www.163.com/dy/article/KN9687BJ053469LG.html",
+      "publishedAt": "2026-03-05",
+      "verifiedAt": "2026-12-01",
+      "accessedAt": "2026-12-01",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "gaps": [

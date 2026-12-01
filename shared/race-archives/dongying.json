@@ -478,6 +478,15 @@
           "sourceIds": [
             "dy-personal-results-2026"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026 黄河口（东营）马拉松官方赛道图",
+          "url": "https://upcert.gusto.cn/lqNMsp1D8bnIJ1-CBVIKZHIN3Tz5?imageView2/2/w/600/p/75",
+          "sourceIds": [
+            "dy-map-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -700,6 +709,33 @@
           "sourceIds": [
             "dy-route-kit-kuaixun-2025"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025 黄河口（东营）马拉松赛道图",
+          "url": "https://q8.itc.cn/q_70/images03/20250917/2c18e8577bed4b86b9d08b105670a511.jpeg",
+          "sourceIds": [
+            "dy-route-kit-kuaixun-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "全程完赛奖牌正反面",
+          "url": "https://q5.itc.cn/q_70/images03/20250917/012d4d4f28334c30bd8979e2e3c74ee7.png",
+          "sourceIds": [
+            "dy-route-kit-kuaixun-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "半程完赛奖牌正反面",
+          "url": "https://q3.itc.cn/q_70/images03/20250917/95ad35c081c44470a865a22b433e496d.png",
+          "sourceIds": [
+            "dy-route-kit-kuaixun-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },

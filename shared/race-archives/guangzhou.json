@@ -240,6 +240,15 @@
           "sourceIds": [
             "gz-map-2026-publish"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026广州马拉松赛道原图（含补给点和高程）",
+          "url": "https://media.nfnews.com/media-nfh/image/202610/09/34fb96d4698f40f0b5fdfe4b4958700c.png",
+          "sourceIds": [
+            "gz-map-2026-publish"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -269,7 +278,7 @@
         "start": "天河体育中心南广场",
         "finish": "海心沙环岛路",
         "mapUrl": "/marathon/images/race-archives/guangzhou-2025-course.png",
-        "mapSourceUrl": "https://www.guangzhou-marathon.com/subject.html?detailId=7951518221333696&topicId=7810378834711341",
+        "mapSourceUrl": "https://mp.weixin.qq.com/s/ij58IVcyuZUlV3T8DMV9WQ",
         "changes": "延长阅江中路折返距离，取消人民桥下折返，终点移至海心沙环岛路。",
         "analysis": [],
         "sourceIds": [
@@ -482,11 +491,12 @@
         },
         {
           "category": "route-map",
-          "title": "2025广州马拉松赛官方比赛路线图",
-          "url": "https://www.guangzhou-marathon.com/subject.html?detailId=7951518221333696&topicId=7810378834711341",
+          "title": "2025广州马拉松赛道原图（含补给点和高程）",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/KlKQcNdOAUOsXcDRfBKH7gt83tHnreGeHicsicO7NI1Kibt0ldibAms7n8Zjv98qc20jlwsNtsPqbXA9XgbibCJOBFw/640?wx_fmt=png&from=appmsg",
           "sourceIds": [
             "gz-map-2025"
-          ]
+          ],
+          "inlineImage": true
         },
         {
           "category": "route-map",
@@ -495,6 +505,24 @@
           "sourceIds": [
             "gz-course-story-2025"
           ]
+        },
+        {
+          "category": "medal",
+          "title": "2025广马完赛奖牌正反面官方设计图",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUOeaWZibWeLbtZpHdJbaMnQ1h8yFsdlv5MNqwN4jsGuCd2sQPmSogk5EbBRAK3wsUY4ibE21kR9zgiaw/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-official-kit-2025"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2025广马红色参赛服发布会现场",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUOeaWZibWeLbtZpHdJbaMnQ1Qe9MUQtnYttHeyR9KaehiaMrPuic6HIDiaFgmk483fPibiavABvpetZ62MA/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-official-kit-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -733,6 +761,51 @@
           "sourceIds": [
             "gz24-gzdaily-course"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2024广马官方赛道原图（含公里点和补给）",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUPReTcR4rI6UGFwA9p0iauDrTlUaI2w0DVjv97qF48iachwcA9xNOSdZKviaEOe5u9LzvUBYjFeB14xw/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-kit-2024"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "2024广马参赛物资官方清单图",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUPReTcR4rI6UGFwA9p0iauDr9LOdT2nQq2GbS2mDVmGCgJmapCJlRvgNgNca6a8FLFHOLqQCIvaNbw/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-kit-2024"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "finish-kit",
+          "title": "2024广马完赛物资官方清单图",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUPReTcR4rI6UGFwA9p0iauDru0a0Vyr1HiaFZu3qr2yhpglfKf6vGYibOMaPx5TUA0dqcHyE463IzVibA/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-kit-2024"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024广马完赛奖牌正反面官方发布图",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUPReTcR4rI6UGFwA9p0iauDrenZwItr3MjVcn1xGPgb8DOEdDK1bFntHicu5eMtDMjHWNtIx5sBia7RA/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-kit-2024"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2024广马橙红色参赛服发布会现场",
+          "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/KlKQcNdOAUPReTcR4rI6UGFwA9p0iauDrCspx9s1WBju3GibSP3kD65E3zF5vMrgILxZRq6KybFKs2ibnjfMRm67A/640?wx_fmt=jpeg&from=appmsg",
+          "sourceIds": [
+            "gz-kit-2024"
+          ],
+          "inlineImage": true
         }
       ]
     }
@@ -931,13 +1004,13 @@
     {
       "id": "gz-map-2025",
       "title": "2025广州马拉松赛事路线图",
-      "url": "https://www.guangzhou-marathon.com/subject.html?detailId=7951518221333696&topicId=7810378834711341",
-      "publisher": "广州马拉松赛事官网",
-      "publishedAt": "",
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/KlKQcNdOAUOsXcDRfBKH7gt83tHnreGeHicsicO7NI1Kibt0ldibAms7n8Zjv98qc20jlwsNtsPqbXA9XgbibCJOBFw/640?wx_fmt=png&from=appmsg",
+      "publisher": "广州马拉松赛组委会",
       "applicableYears": [
         "2025"
       ],
-      "verifiedAt": "2026-11-20"
+      "verifiedAt": "2026-12-01",
+      "accessedAt": "2026-12-01"
     },
     {
       "id": "gz-kit-2025",

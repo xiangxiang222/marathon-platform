@@ -107,6 +107,24 @@ test('public media requires documented rights and unlicensed cached originals ar
   await request(app).get('/marathon/images/race-archives/beijing-2026-route-044da27499.jpg').expect(404);
 });
 
+test('only reviewed edition-specific image URLs are published for inline display', () => {
+  const resource = (category, path, inlineImage, sourceIds = ['edition']) => ({
+    category, title: path, url: path, inlineImage, sourceIds
+  });
+  const map = 'https://official.example/map';
+  const publicData = publicEdition({
+    year: '2026', route: {}, gear: [], officialResources: [
+      resource('route-map', map, true),
+      resource('shirt', 'https://official.example/announcement.jpg', false),
+      resource('medal', 'http://official.example/medal.png', true),
+      resource('race-kit', 'https://official.example/kit.png', true, ['other']),
+      resource('guide', 'https://official.example/guide.png', true)
+    ]
+  }, { sources: [{ id: 'edition', applicableYears: ['2026'] }, { id: 'other', applicableYears: ['2025'] }] });
+  assert.deepEqual(publicData.officialResources.filter(item => item.inlineImage).map(item => item.url), [map]);
+  assert.equal(publicData.officialResources.length, 4);
+});
+
 test('public registration pages and permanent archives link only to the matching full race', async () => {
   const db = getDb();
   const insert = db.prepare('INSERT INTO races (id,name,city,province,distances,race_date,deadline,place,meet) VALUES (?,?,?,?,?,?,?,?,?)');

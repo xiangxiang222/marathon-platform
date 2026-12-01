@@ -131,6 +131,9 @@
 }
 
 .archive-subnav > button.on { background: var(--archive-tint); color: var(--archive-accent); font-weight: 650; }
+.archive-entry-nav { padding: 3px; background: #eee8ea; border-radius: 11px; }
+.archive-entry-nav > button { min-height: 44px; background: transparent; font-size: 14px; }
+.archive-entry-nav > button.on { background: #fff; }
 .archive-gallery-nav > button { font-size: 12px; }
 .archive-empty { padding: 26px 12px; border-radius: 11px; background: #fff; text-align: center; color: var(--archive-muted); font-size: 14px; }
 
@@ -169,16 +172,22 @@
 }
 
 .archive-metric { min-width: 0; }
-.archive-entry-summary { border-top: 1px solid var(--archive-line); }
 .archive-metric-value { margin-top: 2px; font-size: 15px; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
-.archive-fact { display: grid; grid-template-columns: 75px 1fr; gap: 8px; padding: 7px 0; overflow-wrap: anywhere; }
+.archive-fact { display: grid; grid-template-columns: 75px minmax(0, 1fr); gap: 8px; padding: 7px 0; overflow-wrap: anywhere; }
 .archive-fact > text { color: var(--archive-muted); font-size: 12px; }
 .archive-fact > view { white-space: pre-line; }
+.archive-entry-card { padding: 12px 14px 6px; margin-bottom: 10px; }
+.archive-entry-card > .archive-item-title, .archive-entry-draw > .archive-item-title { padding-bottom: 7px; border-bottom: 1px solid var(--archive-line); }
+.archive-entry-card .archive-fact { font-size: 14px; }
+.archive-entry-card .archive-fact + .archive-fact { border-top: 1px solid var(--archive-line); }
+.archive-entry-card .archive-fact > view { font-weight: 600; }
+.archive-entry-draw > .archive-item-title { padding: 12px 14px 7px; }
 .archive-lottery-year + .archive-lottery-year { margin-top: 8px; }
 .archive-lottery-year .archive-menu-row { border-bottom: 1px solid var(--archive-line); border-radius: 0; }
-.archive-guide-time { margin-bottom: 8px; }
-.archive-guide { padding: 10px 12px; margin-bottom: 8px; }
-.archive-guide .archive-prose { margin: 6px 0 0; }
+.archive-guide-time { margin: 0 2px 10px; }
+.archive-guide .archive-fact { display: block; }
+.archive-guide .archive-fact > view { margin-top: 3px; font-weight: 400; line-height: 1.7; }
+.archive-guide .archive-prose { margin: 8px 0 6px; }
 
 .archive-map { overflow: hidden; margin-bottom: 8px; }
 .archive-photo { display: block; width: 100%; }
@@ -211,10 +220,6 @@
 .archive-gallery-grid.single image { height: min(62vw, 310px); }
 .archive-photo-label { font-size: 13px; margin-top: 4px; }
 .archive-piece-empty { padding: 12px 8px; }
-.archive-page .archive-resource { display: flex; width: 100%; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 0; text-align: left; color: var(--archive-accent); }
-.archive-resource > view { min-width: 0; overflow-wrap: anywhere; }
-.archive-resource > text { flex: none; }
-.archive-resource + .archive-resource { border-top: 1px solid var(--archive-line); }
 .archive-page .archive-album { display: flex; width: 100%; gap: 10px; justify-content: space-between; padding: 8px; margin-bottom: 8px; text-align: left; }
 .archive-album > image { flex: none; width: 66px; height: 66px; border-radius: 6px; background: var(--archive-bg); }
 .archive-album > view { flex: 1; min-width: 0; }

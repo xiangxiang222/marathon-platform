@@ -9,7 +9,7 @@
     <details v-if="mode==='route' && edition"><summary>当届资料入口</summary>
       <p>填入当届原图发布页、成绩公示或参赛指南，并选择适用当届的资料来源。</p>
       <div v-for="(item,index) in edition.officialResources || []" :key="index">
-        <label>类型 <select v-model="item.category"><option value="route-map">赛道图</option><option value="shirt">参赛服</option><option value="medal">奖牌</option><option value="results">成绩公示</option><option value="guide">参赛指南</option></select></label>
+        <label>类型 <select v-model="item.category"><option value="route-map">赛道图</option><option value="shirt">参赛服</option><option value="medal">奖牌</option><option value="race-kit">参赛包</option><option value="finish-kit">完赛包</option><option value="results">成绩公示</option><option value="guide">参赛指南</option></select></label>
         <label>标题 <input v-model="item.title" /></label><label>链接 <input v-model="item.url" type="url" /></label>
         <label>资料来源 <select v-model="item.sourceIds" multiple><option v-for="source in archive.sources" :key="source.id" :value="source.id">{{ source.title || source.id }}</option></select></label>
         <button type="button" @click="edition.officialResources.splice(index,1)">移除入口</button>

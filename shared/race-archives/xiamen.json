@@ -164,6 +164,24 @@
           "sourceIds": [
             "2113599667721293826"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2027厦马全程赛道图",
+          "url": "https://www.xmim.org/file/public/volunteer/20261130/00a7516dc5008fcc935d3f250efb3a2c.jpg",
+          "sourceIds": [
+            "2100796320794628098"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2027厦马「迭跃」完赛奖牌发布海报",
+          "url": "https://www.xmim.org/file/public/volunteer/20261023/99eba81e4dde2bb5fe237256b1af3a2c.png",
+          "sourceIds": [
+            "2113599667721293826"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -530,6 +548,51 @@
           "sourceIds": [
             "2008104708776402946"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026厦马全程赛道图",
+          "url": "https://www.xmim.org/file/public/volunteer/20251226/19e282924f60c24a4706f9730ba058a8.jpg",
+          "sourceIds": [
+            "1968008740563611649"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2026厦马男款蓝色背心与女款玫粉色短袖",
+          "url": "https://www.xmim.org/file/public/volunteer/20260108/6f16cd90111016c63d4e237c87767c74.png",
+          "sourceIds": [
+            "2009262164021878786"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2026厦马「韵动」完赛奖牌正反面",
+          "url": "https://www.xmim.org/file/public/volunteer/20250928/df453641c189c714a6c5779844822099.png",
+          "sourceIds": [
+            "1972276851752071169"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "2026厦马参赛包物品",
+          "url": "https://www.xmim.org/file/public/volunteer/20260105/774a77d2d117fa86a4c4c12a8c005aa6.jpg",
+          "sourceIds": [
+            "2008104708776402946"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "finish-kit",
+          "title": "2026厦马完赛物资与补给实物",
+          "url": "https://www.xmim.org/file/public/volunteer/20260325/fe88a37bfd6fd44f1e64fbc80be665ea.JPG",
+          "sourceIds": [
+            "2036706401130651649"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -815,6 +878,42 @@
           "sourceIds": [
             "1871160873081348098"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2025厦马全程赛道图",
+          "url": "https://www.xmim.org/file/public/volunteer/20241227/d56bc8b5216318a62928f2870fe3ea31.png",
+          "sourceIds": [
+            "1838619639494410242"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2025厦马男、女款参赛T恤",
+          "url": "https://www.xmim.org/file/public/volunteer/20241223/66957c753d9961944e765454ec3b85f4.png",
+          "sourceIds": [
+            "1871160873081348098"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2025厦马「无限」完赛奖牌",
+          "url": "https://www.xmim.org/file/public/volunteer/20240929/fc873b7918d807298a071b3787d801f0.jpg",
+          "sourceIds": [
+            "1840380167564754945"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "2025厦马参赛包物品",
+          "url": "https://www.xmim.org/file/public/volunteer/20241223/66957c753d9961944e765454ec3b85f4.png",
+          "sourceIds": [
+            "1871160873081348098"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -1100,6 +1199,42 @@
           "sourceIds": [
             "1740846203153670145"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2024厦马全程赛道图",
+          "url": "https://www.xmim.org/file/public/volunteer/20240103/ac90816eccc5f749b1462f645ca42547.jpg",
+          "sourceIds": [
+            "1715916650283163649"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "shirt",
+          "title": "2024厦马男、女款参赛T恤",
+          "url": "https://www.xmim.org/file/public/volunteer/20231230/388be76b1c18c2bf3688119470130c7c.png",
+          "sourceIds": [
+            "1740846203153670145"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "medal",
+          "title": "2024厦马「光芒之勋」完赛奖牌",
+          "url": "https://www.xmim.org/file/public/volunteer/20240109/ea1cdb849a5dbd5de0698f61aca279f8.jpg",
+          "sourceIds": [
+            "1744609880382361601"
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "race-kit",
+          "title": "2024厦马参赛包物品",
+          "url": "https://www.xmim.org/file/public/volunteer/20231230/388be76b1c18c2bf3688119470130c7c.png",
+          "sourceIds": [
+            "1740846203153670145"
+          ],
+          "inlineImage": true
         }
       ]
     }

@@ -254,7 +254,10 @@ function validateArchiveInput(body, current, db, id, base) {
       const url = officialResourceUrl(text(resource.url, '入口链接', 2000));
       const sourceIds = refs(resource.sourceIds);
       if (!OFFICIAL_RESOURCE_CATEGORIES.has(category) || !title || !url || !sourceIds.some(id => sourceById.get(id)?.applicableYears?.includes(y))) throw error('资料入口须有类型、标题、有效链接和适用当届的资料来源');
-      return { category, title, url, sourceIds };
+      // Saving a reviewed URL preserves its flag. Editing a source link cannot certify a new image.
+      const reviewedImage = (previous.officialResources || []).some(prior =>
+        prior.inlineImage === true && prior.category === category && officialResourceUrl(prior.url) === url);
+      return { category, title, url, sourceIds, ...(reviewedImage ? { inlineImage: true } : {}) };
     });
     const logistics = Object.fromEntries([
       ['collection', ['time', 'place', 'requirements']], ['transport', ['start', 'finish', 'expo']],

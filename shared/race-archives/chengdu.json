@@ -460,6 +460,15 @@
           "sourceIds": [
             "cd-pickup-2026"
           ]
+        },
+        {
+          "category": "route-map",
+          "title": "2026 成马全程与半程赛道图",
+          "url": "https://file.chengdumarathon.cn/images/20261018/6ad47d7340c547236.jpg",
+          "sourceIds": [
+            "cd-map-2026"
+          ],
+          "inlineImage": true
         }
       ]
     },
@@ -765,7 +774,17 @@
           "url": "https://image.wanda.cn/uploadfile/2025/0518/20250518095101124.png",
           "sourceIds": [
             "cd-medal-wanda-2025"
-          ]
+          ],
+          "inlineImage": true
+        },
+        {
+          "category": "route-map",
+          "title": "2025 成马全程与半程赛道图",
+          "url": "https://file.chengdumarathon.cn/images/20260507/69fbf9e82197a9625.jpg",
+          "sourceIds": [
+            "cd-map-2025"
+          ],
+          "inlineImage": true
         }
       ]
     },
