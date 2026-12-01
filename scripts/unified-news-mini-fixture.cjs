@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { inspectUiPalette } = require('./ui-palette-metrics.cjs');
 const root = path.resolve(__dirname, '..');
 const helper = require('../miniprogram/utils/content');
 const guide = require('../miniprogram/utils/guide-md');
@@ -76,13 +77,17 @@ module.exports = {
   },
   async audit({ page, route, scenario }) {
     const metrics = await page.evaluate(() => {
-      const controls = [...document.querySelectorAll('.journal-search button,.journal-query button,.gender-tabs button,.journal-state button,.journal-shortcuts button,.detail-back')].map(el => ({ cls: el.className, height: el.getBoundingClientRect().height, width: el.getBoundingClientRect().width }));
-      const first = document.querySelector('.journal-row'), filter = document.querySelector('.gender-tabs'), header = document.querySelector('.journal-intro');
-      return { firstRowBottom: first?.getBoundingClientRect().bottom, headerBackground: header && getComputedStyle(header).backgroundImage, controls, filterCenters: filter ? [...filter.children].map(el => { const r = el.getBoundingClientRect(); return r.y + r.height / 2; }) : [], hasPromo: !!document.querySelector('.journal-features,.journal-footer'), text: document.body.innerText, noteCount: document.querySelectorAll('.ranking-note').length, countCount: document.querySelectorAll('.section-caption>span:nth-child(2)').length, state: document.querySelector('.journal-state')?.innerText };
+      const controls = [...document.querySelectorAll('.journal-search button,.journal-query button,.journal-tab,.gender-tabs button,.journal-state button,.journal-shortcuts button,.race-news-service')].map(el => ({ cls: el.className, height: el.getBoundingClientRect().height, width: el.getBoundingClientRect().width }));
+      const first = document.querySelector('.journal-row'), filter = document.querySelector('.gender-tabs');
+      return { firstRowBottom: first?.getBoundingClientRect().bottom, controls, filterCenters: filter ? [...filter.children].map(el => { const r = el.getBoundingClientRect(); return r.y + r.height / 2; }) : [], hasPromo: !!document.querySelector('.journal-features,.journal-footer'), text: document.body.innerText, noteCount: document.querySelectorAll('.ranking-note').length, countCount: document.querySelectorAll('.section-caption>span:nth-child(2)').length, state: document.querySelector('.journal-state')?.innerText };
     });
     const errors = [];
+    const heroSelector = route.endsWith('/news') ? '.journal-intro' : scenario === 'race-detail' ? '.race-news-heading' : '';
+    if (heroSelector) {
+      const { activityHero: hero } = await page.evaluate(inspectUiPalette, heroSelector);
+      if (!hero?.brightReadableSurface) errors.push('News hero needs a bright background and readable dark type: ' + JSON.stringify(hero));
+    }
     if (metrics.hasPromo) errors.push('Oversized promotional content must not return');
-    if (route.endsWith('/news') && !metrics.headerBackground?.includes('rgb(255, 240, 242)')) errors.push('The opening section must retain the original news gradient');
     if (route.endsWith('/news') && !scenario.includes('unavailable') && !(metrics.firstRowBottom < 700)) errors.push('First actual content must appear within the opening screen: ' + metrics.firstRowBottom);
     if (metrics.controls.some(x => x.height < 43.9 || x.width < 43.9)) errors.push('Interactive controls must provide at least 44px targets: ' + JSON.stringify(metrics.controls));
     if (scenario.startsWith('race') && !metrics.text.includes(race.raceName)) errors.push('Recorded race context is visible on both the article and race feed');

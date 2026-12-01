@@ -142,12 +142,15 @@ async function main() {
     const layout = await p.evaluate(() => {
       const row = document.querySelector('.person-row').getBoundingClientRect();
       const controls = [...document.querySelector('.gender-tabs').children].map(el => { const r = el.getBoundingClientRect(); return { center: r.y + r.height / 2, height: r.height }; });
-      return { firstRowBottom: row.bottom, viewportHeight: window.innerHeight, controls, hasPromo: !!document.querySelector('.journal-features,.journal-footer') };
+      return { firstRowBottom: row.bottom, controls, hasPromo: !!document.querySelector('.journal-features,.journal-footer') };
     });
-    assert.ok(layout.firstRowBottom <= layout.viewportHeight, JSON.stringify(layout)); assert.equal(layout.hasPromo, false);
+    assert.ok(layout.firstRowBottom < 700, JSON.stringify(layout)); assert.equal(layout.hasPromo, false);
     assert.ok(Math.max(...layout.controls.map(x => x.center)) - Math.min(...layout.controls.map(x => x.center)) < 3, 'Gender filters stay on one row');
     assert.ok(layout.controls.slice(0, 2).every(x => x.height >= 44), 'Gender filters have 44px tap targets');
-    assert.match(await p.locator('.ranking-note').innerText(), /PB/);
+    const method = p.locator('.ranking-note');
+    assert.equal(await method.locator('p').isVisible(), false);
+    await method.locator('summary').click();
+    assert.match(await method.locator('p').innerText(), /PB/);
     await mobile.ctx.close();
   });
   await check('Unavailable content hides counts and stale notes, offers a friendly retry, then recovers real profiles', async () => {

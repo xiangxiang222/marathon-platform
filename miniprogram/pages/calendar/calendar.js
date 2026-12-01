@@ -22,7 +22,6 @@ Page({
     cells: [],
     dayRaces: [],
     pickedLabel: "",
-    dayNum: "",
     weekday: "",
     ready: false,
     message: "",
@@ -136,9 +135,8 @@ Page({
       cells,
       dayRaces,
       ready, posterError: "",
-      dayNum: facts.day,
       weekday: facts.weekday,
-      pickedLabel: Number(parts[1]) + "月" + Number(parts[2]) + "日" + (ready ? " · " + dayRaces.length + "场" : "")
+      pickedLabel: Number(parts[1]) + "月" + Number(parts[2]) + "日"
     });
   },
   makePoster() {

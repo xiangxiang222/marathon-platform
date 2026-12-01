@@ -2,15 +2,20 @@
   <main class="news-page">
     <header class="topbar">
       <router-link :to="id ? {path:'/news',query:{tab:'race'}} : '/'" aria-label="返回资讯">‹</router-link>
-      <h1>资讯</h1>
+      <span>赛事资讯</span>
       <span></span>
     </header>
-    <div v-if="message" class="news-state" role="alert"><p>{{ message }}</p><button type="button" @click="load">重新加载</button></div>
+    <div v-if="message" class="news-state" role="alert"><p>暂时无法加载资讯</p><button type="button" @click="load">重新加载</button></div>
     <p v-else-if="!ready" class="news-state" role="status">正在加载资讯…</p>
-    <article v-if="id && item" class="news-body">
-      <p class="news-kicker">赛事资讯</p>
-      <h2>{{ item.title }}</h2>
-      <p class="src">{{ contentDate(item.publishedAt) }}</p>
+    <template v-if="id && item">
+      <header class="race-news-heading">
+        <h1>{{ item.title }}</h1>
+        <time v-if="item.publishedAt" :datetime="item.publishedAt">{{ contentDate(item.publishedAt) }}</time>
+      </header>
+      <section v-if="item.raceId" class="race-news-service" aria-label="关联赛事">
+        <router-link class="go" :to="{path:'/races/' + item.raceId,query:{tab:'news'}}"><span><small>关联赛事</small><strong>{{ item.raceName || '查看赛事资讯' }}</strong></span><span aria-hidden="true">›</span></router-link>
+      </section>
+      <article class="news-body">
       <div v-if="blocks.length" class="guide-md">
         <p v-for="block in blocks" :key="block.i" :class="'md md-' + block.kind">
           <span v-if="block.mark" class="md-mark">{{ block.mark }}</span>
@@ -20,8 +25,8 @@
           </template>
         </p>
       </div>
-      <router-link v-if="item.raceId" class="go" :to="{path:'/races/' + item.raceId,query:{tab:'news'}}"><span>{{ item.raceName || '查看赛事资讯' }}</span><span aria-hidden="true">›</span></router-link>
-    </article>
+      </article>
+    </template>
     <template v-else-if="!id">
       <router-link v-for="row in rows" :key="row.id" class="news-line" :to="'/news/' + row.id">
         <b>{{ row.title }}</b>
@@ -91,6 +96,19 @@ watch(id, () => {
 </script>
 
 <style scoped>
-.news-page{padding-bottom:24px;background:var(--bg);color:var(--ink);font-size:14px}.topbar{background:#fff}.topbar h1{font-size:16px;font-weight:600}.news-body{margin:12px;padding:20px 16px;border-radius:12px;background:#fff}.news-kicker{margin:0 0 12px;color:var(--accent);font-size:12px;line-height:1.5}.news-body h2{margin:0 0 16px;font-size:24px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.news-body .src{margin:0;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.8}.news-body .guide-md .md{font-size:16px;line-height:1.9}.news-body .go{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:24px;padding:12px;border-radius:8px;background:var(--field-bg);color:var(--accent);font-size:14px;line-height:1.6}.news-line{display:block;margin:12px 16px 0;padding:14px;border-radius:12px;background:#fff}.news-line b{display:block;font-size:15px;font-weight:600;line-height:1.6}.news-line span{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.7}
-.news-body .go span:first-child{min-width:0;overflow-wrap:anywhere}.news-state{margin:16px;text-align:center;color:var(--muted)}.news-state button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--accent);color:#fff}
+.news-page{--news-purple:#55388c;min-height:100vh;padding-bottom:24px;background:#f8f5fc;color:#22202a;font-size:14px}
+.topbar,.race-news-heading{background:#e8def9;color:#22202a}
+.topbar{display:flex;justify-content:space-between}
+.topbar a:first-child,.topbar>span:last-child{display:flex;align-items:center;width:44px;min-height:44px;color:#22202a}
+.topbar>span:nth-child(2){font-size:16px;font-weight:600}
+.race-news-heading{padding:12px 20px 40px;background:linear-gradient(115deg,#e8def9,#f8f5fc)}
+.race-news-heading h1{margin:0 0 10px;font-size:25px;line-height:1.45;overflow-wrap:anywhere}
+.race-news-heading time{color:#514565;font-size:12px}
+.race-news-service,.news-body,.news-state{margin:12px 16px;padding:16px;border-radius:18px;background:#fff}
+.race-news-service{position:relative;margin-top:-22px;padding:8px 14px;box-shadow:0 8px 25px #39276212}
+.race-news-service .go{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;color:var(--news-purple)}
+.go small,.go strong{display:block;overflow-wrap:anywhere}.go small{font-size:12px}.go strong{font-size:15px;line-height:1.6}
+.news-body .guide-md .md{font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.news-state{text-align:center}.news-state button{min-height:44px;padding:0 18px;border-radius:12px;background:linear-gradient(110deg,#7453b5,#55388c);color:#fff}
+.news-line{display:block;margin:12px 16px 0;padding:14px;border-radius:12px;background:#fff}.news-line b{display:block;font-size:15px;font-weight:600;line-height:1.6}.news-line span{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.7}
 </style>

@@ -6,6 +6,7 @@ const { chromium } = require('playwright-core');
 const root = path.resolve(__dirname, '..'), out = process.env.RACE_RICH_OUTPUT || path.join(root, 'design/previews/race-rich-details-20261117/web');
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'race-rich-ui-'));
 const sample = require('./race-rich-detail-fixture.cjs');
+const { inspectUiPalette } = require('./ui-palette-metrics.cjs');
 const qr = require('../server/node_modules/qrcode');
 let vite, browser, apiServer, savedDb, localApi;
 let persistedPayload;
@@ -204,32 +205,35 @@ const report = { kind: process.env.RACE_RICH_API ? 'Current Vue page with saved 
   assert.deepEqual(serviceFailures, [], 'race service browser scenarios');
   const deskFailures = [];
   const deskCheck = (name, check) => serviceCheck(name, check, deskFailures);
-  await deskCheck('Home uses the original illustrated header with a white title above the search card', async () => {
+  async function brightSurface(selector) {
+    await page.locator(selector).waitFor();
+    const { activityHero } = await page.evaluate(inspectUiPalette, selector);
+    assert.ok(activityHero?.brightReadableSurface, selector + ' requires a bright background with readable dark text: ' + JSON.stringify(activityHero));
+  }
+  await deskCheck('Home opens with a bright search-card scene and a high-contrast title', async () => {
     await page.goto(origin + '/marathon/', { waitUntil: 'networkidle' });
     await page.locator('.race-finder').waitFor();
-    assert.equal(await page.locator('.home-page-title').evaluate(title => getComputedStyle(title).color), 'rgb(255, 255, 255)');
-    assert.match(await page.locator('.home-brand').evaluate(header => getComputedStyle(header, '::before').backgroundImage), /race-archive-art\/beijing-cover\.svg/);
-    await shot('home-390');
+    await brightSurface('.home-brand');
+    await shot('home-bright-390');
     await page.setViewportSize({ width: 320, height: 844 });
-    await shot('home-320');
+    await shot('home-bright-320');
     await page.setViewportSize({ width: 390, height: 844 });
   });
-  await deskCheck('Race detail uses the original dark artwork and retains a white title for photo covers', async () => {
+  await deskCheck('Race detail uses lavender without a photo and reserves white type for photo covers', async () => {
     await openService();
-    assert.match(await page.locator('.race-hero').evaluate(hero => getComputedStyle(hero).backgroundImage), /rgb\(36, 35, 66\)/);
-    await shot('race-390');
+    await brightSurface('.race-hero');
+    await shot('race-bright-390');
     await page.setViewportSize({ width: 320, height: 844 });
-    await shot('race-320');
+    await shot('race-bright-320');
     await page.setViewportSize({ width: 390, height: 844 });
     await openService({ coverSheet: { id: 1, url: '/marathon/api/race-sheets/1' } });
     await page.locator('.race-cover').waitFor();
     assert.equal(await page.locator('#race-title').evaluate(element => getComputedStyle(element).color), 'rgb(255, 255, 255)');
   });
-  await deskCheck('Calendar restores the white header and separates the calendar board from it', async () => {
+  await deskCheck('Calendar keeps strong contrast on a bright scene behind the month controls', async () => {
     await page.goto(origin + '/marathon/calendar', { waitUntil: 'networkidle' });
     await page.locator('.calendar-race-row').waitFor();
-    assert.equal(await page.locator('.calendar .topbar').evaluate(header => getComputedStyle(header).backgroundColor), 'rgb(255, 255, 255)');
-    assert.ok(await page.locator('.calendar-board').evaluate(board => board.getBoundingClientRect().top > board.previousElementSibling.getBoundingClientRect().bottom));
+    await brightSurface('.calendar .topbar');
   });
   await deskCheck('Calendar returns to the Beijing current day, scopes retry and hides stale rows', async () => {
     await page.goto(origin + '/marathon/calendar', { waitUntil: 'networkidle' });
@@ -243,7 +247,7 @@ const report = { kind: process.env.RACE_RICH_API ? 'Current Vue page with saved 
     await page.getByRole('button', { name: '下个月', exact: true }).click();
     const error = page.getByRole('alert'); await error.waitFor();
     assert.equal(await page.locator('.calendar-race-row').count(), 0);
-    assert.equal(await page.getByRole('button', { name: /生成当天长图/ }).count(), 0);
+    assert.equal(await selected.getByRole('button', { name: '生成当天长图', exact: true }).count(), 0);
     calendarFailure = '';
     await error.getByRole('button', { name: '重试', exact: true }).click();
     await page.locator('.calendar-race-row').waitFor();
@@ -265,7 +269,7 @@ const report = { kind: process.env.RACE_RICH_API ? 'Current Vue page with saved 
     newsFailure = true;
     try {
       await openService({}, '?tab=news');
-      const feed = page.getByRole('region', { name: '相关资讯', exact: true });
+      const feed = page.getByRole('region', { name: '本场赛事资讯', exact: true });
       assert.equal(await feed.count(), 1);
       assert.match(await feed.innerText(), /赛事资讯暂时无法加载/);
       assert.equal(await page.locator('.race-service-card').count(), 1);

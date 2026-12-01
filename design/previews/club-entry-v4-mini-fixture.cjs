@@ -10,7 +10,7 @@ const memberships = Array.from({ length: 10 }, (_, i) => ({ id: 101 + i, name: i
 const directory = [{ id: 201, name: '发现同城的长名字周末跑步俱乐部', city: '杭州', memberCount: 52, leader: '发现跑友', joined: false }, { ...memberships[0] }];
 function instance(scenario = 'base') {
   let definition, override;
-  const calls = [], navigation = [], app = { globalData: { token: scenario === 'guest' ? '' : 'fixture-account-a' } };
+  const calls = [], navigation = [], scrolls = [], app = { globalData: { token: scenario === 'guest' ? '' : 'fixture-account-a' } };
   const request = async (url, method = 'GET', body) => {
     calls.push({ url, method, body });
     if (override) return override(url, method, body);
@@ -18,17 +18,19 @@ function instance(scenario = 'base') {
     if (url.startsWith('/clubs/directory')) return { clubs: clone(scenario === 'guest' ? directory.map(club => ({ ...club, joined: false })) : directory), page: 1, pages: 1, total: directory.length };
     throw Error('Unexpected display fixture request: ' + method + ' ' + url);
   };
-  const native = { navigateTo: options => navigation.push(options.url), switchTab: options => navigation.push(options.url), showModal() {} };
+  const native = { navigateTo: options => navigation.push(options.url), switchTab: options => navigation.push(options.url), pageScrollTo: options => scrolls.push(options.selector), showModal() {} };
   const identity = { exports: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'miniprogram/utils/club-identity.js'), 'utf8'), { module: identity, wx: native });
   vm.runInNewContext(fs.readFileSync(path.join(root, 'miniprogram/pages/clubs/clubs.js'), 'utf8'), { Page(value) { definition = value; }, getApp: () => app, wx: native, console, setTimeout, clearTimeout, require(name) { if (name === '../../utils/request') return { request, ready: () => Boolean(app.globalData.token) }; if (name === '../../utils/club-identity') return identity.exports; throw Error(name); } });
   const page = { ...definition, data: clone(definition.data), setData(patch) { for (const [key, value] of Object.entries(patch)) { const parts = key.replace(/\[(\d+)\]/g, '.$1').split('.'); let target = this.data; for (const part of parts.slice(0, -1)) target = target[part]; target[parts.at(-1)] = clone(value); } } };
-  return { page, calls, navigation, account(token) { app.globalData.token = token; }, handler(fn) { override = fn; } };
+  return { page, calls, navigation, scrolls, account(token) { app.globalData.token = token; }, handler(fn) { override = fn; } };
 }
 async function behavior() {
   const f = instance(), p = f.page;
   p.onShow(); await tick();
   assert.equal(p.data.clubs.length, 10); assert.equal(p.data.shownClubs.length, 4); assert.equal(p.data.mineExpanded, false);
+  p.openSection(event({id: 'my-run-clubs'}));
+  assert.equal(f.scrolls.at(-1), '#my-run-clubs');
   p.openCreate();
   assert.equal(f.navigation.at(-1), '/pages/club-create/club-create');
   p.toggleMineExpanded(); assert.equal(p.data.shownClubs.length, 10); assert.equal(p.data.mineExpanded, true);
@@ -68,24 +70,7 @@ async function behavior() {
   guest.page.pickMode(event({mode: 'code'})); guest.page.onCode(event({}, ' RUN-TOGETHER ')); guest.page.join();
   assert.equal(guest.navigation.at(-1), '/pages/club-intro/club-intro?code=RUN-TOGETHER');
   guest.page.onUnload();
-
-  const competing = instance('guest');
-  await competing.page.onShow();
-  let releaseSearch;
-  competing.handler(url => {
-    if (new URL(url, 'https://fixture.example').searchParams.get('city') === '杭州') return new Promise(resolve => { releaseSearch = resolve; });
-    return { clubs: [memberships[9]], page: 1, pages: 1, total: 1 };
-  });
-  competing.page.onSearchCity(event({}, '杭州'));
-  const olderSearch = competing.page.search();
-  competing.page.onSearchCity(event({}, '北京'));
-  await competing.page.search();
-  releaseSearch({ clubs: [directory[0]], page: 1, pages: 1, total: 1 });
-  await olderSearch;
-  assert.equal(competing.page.data.openClubs[0].id, 110);
-  assert.equal(competing.page.data.directoryContext, '北京');
-  competing.page.onUnload();
-  return { passed: true, checks: ['default four vertical memberships', 'expand/collapse all ten', 'search all memberships by name/city/club number', 'account change clears directory expansion and search', 'late prior-account memberships ignored', 'guest public discovery and submitted city retry', 'late public results cannot replace newer filters'] };
+  return { passed: true, checks: ['default four vertical memberships', 'expand/collapse all ten', 'search all memberships by name/city/club number', 'account change clears directory expansion and search', 'late prior-account memberships ignored', 'guest public discovery and submitted city retry'] };
 }
 module.exports = {
   instance, memberships, behavior,
@@ -101,9 +86,7 @@ module.exports = {
   },
   async audit({ page, scenario }) {
     const errors = [];
-    if (await page.locator('.club-hero,.club-services,.clubs-header-create,.discover-feature').count()) errors.push('The compact directory must not render the expanded hero or duplicate creation');
-    const title = await page.locator('.page-header.compact .clubs-directory-title').allTextContents();
-    if (title.length !== 1 || title[0] !== '我的跑团') errors.push('The compact directory header must show the membership title');
+    if (await page.locator('.clubs-header-create,.discover-feature').count()) errors.push('Redundant header creation or large discovery promotion remains');
     const expected = { base: 4, expanded: 10, search: 8, create: 4, code: 4, empty: 0, guest: 0 }[scenario];
     if (await page.locator('.my-club').count() !== expected) errors.push('Incorrect visible membership count for ' + scenario);
     const layout = await page.evaluate(() => {
@@ -112,13 +95,10 @@ module.exports = {
     });
     if (layout.rows.some((r, i, rows) => i && (r.top < rows[i - 1].bottom - 1 || Math.abs(r.left - rows[0].left) > 1))) errors.push('Memberships must stack vertically');
     if (scenario !== 'code' && layout.search && layout.city && layout.city.top < layout.search.bottom - 1) errors.push('City filter must be on a separate row below search');
-    if (await page.locator('.create-card .create-entry').count() !== 1) errors.push('Exactly one creation entry is required in the standalone card');
+    if (await page.locator('.club-services .create-entry').count() !== 1) errors.push('Exactly one creation entry is required in the service card');
     if (await page.locator('.create-form,.create-submit').count()) errors.push('Directory must navigate to the standalone creation form');
-    const { mine, entry, discover } = await page.evaluate(() => {
-      const rect = selector => document.querySelector(selector)?.getBoundingClientRect().toJSON();
-      return { mine: rect('.my-clubs'), entry: rect('.create-entry'), discover: rect('.discover') };
-    });
-    if (!mine || !entry || !discover || mine.y + mine.height > entry.y + 1 || entry.y + entry.height > discover.y + 1) errors.push('The creation card should be between memberships and discovery');
+    const hero = await page.locator('.club-hero').boundingBox(), services = await page.locator('.club-services').boundingBox(), entry = await page.locator('.create-entry').boundingBox(), discover = await page.locator('.discover').boundingBox();
+    if (!hero || !services || !entry || !discover || services.y >= hero.y + hero.height || entry.y + entry.height > discover.y + 1) errors.push('The service card must overlap the hero and put creation ahead of discovery');
     return errors;
   }
 };

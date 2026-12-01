@@ -106,13 +106,13 @@ async function main() {
     assert.match(f.requests().at(-1).url, /^\/news\?/);
     assert.equal(new URL(f.requests().at(-1).url, 'https://fixture.example').searchParams.get('q'), '');
   });
-  await check('Race news keeps the original search layout and shows its associated race', async () => {
+  await check('Race news shows its associated race and separates the service card from the feed', async () => {
     const template = fs.readFileSync(path.join(mini, 'pages/news/news.wxml'), 'utf8');
     const detail = fs.readFileSync(path.join(mini, 'pages/news/detail.wxml'), 'utf8');
-    assert.match(template, /class="journal-intro"[\s\S]*class="journal-search"[\s\S]*value="\{\{draftQuery\}\}"[\s\S]*class="journal-content"[\s\S]*class="journal-tabs"/);
+    assert.match(template, /class="journal-service"[\s\S]*class="journal-tabs"[\s\S]*class="journal-search"/);
     assert.match(template, /class="journal-query"[\s\S]*\{\{query\}\}[\s\S]*bindtap="clearQuery"/);
     assert.match(template, /class="row-meta"[\s\S]*item\.raceName/);
-    assert.match(detail, /class="detail-back" url="\/pages\/race\/race\?id=\{\{item\.raceId\}\}&amp;tab=news/);
+    assert.match(detail, /class="race-news-service"[\s\S]*\/pages\/race\/race\?id=\{\{item\.raceId\}\}&amp;tab=news/);
   });
   await check('Featured entries use real profile photos and target times, cache previews and retain readable image fallbacks', async () => {
     const f = fixture();
@@ -146,6 +146,8 @@ async function main() {
   });
   await check('Male and female filters and Unicode search are encoded', async () => {
     const f = fixture(); f.page.onLoad({ tab: 'athlete' }); f.page.onShow(); await settle(); assert.equal(f.page.data.rows[0].gender, 'men');
+    assert.equal(f.page.data.notesOpen, false);
+    f.page.toggleNotes(); assert.equal(f.page.data.notesOpen, true);
     assert.match(f.page.data.rankingNotice, /历史个人最佳/);
     f.page.setGender(event({ gender: 'women' })); await settle(); assert.equal(f.page.data.rows[0].gender, 'women'); assert.match(f.requests().at(-1).url, /gender=women/);
     f.page.onQuery(event({}, '  张 德顺&  ')); f.page.search(); await settle(); const url = new URL(f.requests().at(-1).url, 'https://fixture.example');
