@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 480" width="720" height="480" fill="none">
+  <title>双奥北京的城市路书</title>
+  <desc>朱墙金瓦和国家速滑馆的冰蓝丝带，在暖色林荫大道两侧相望。原创城市意象插画。</desc>
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1"><stop stop-color="#FDF1D9"/><stop offset=".8" stop-color="#D6EEE7"/></linearGradient>
+    <linearGradient id="glass" x1=".2" y1="0" x2=".6" y2="1"><stop stop-color="#92CDC6"/><stop offset=".65" stop-color="#6BAAA4"/><stop offset="1" stop-color="#417A7C"/></linearGradient>
+    <clipPath id="facade"><path d="M222 228c38-29 107-56 190-58 76-3 154 18 218 9 32-5 54-14 70-24l-9 101c-110 46-344 68-463 36Z"/></clipPath>
+    <g id="tree">
+      <path d="M-2 8h4l1-40h-4Z" fill="#568A78"/><path d="M1-19c-20 0-21-15-14-25-2-9 6-16 11-21 11 5 18 13 15 25 8 12 0 20-12 21Z" fill="#7DAE91"/>
+      <path d="M-2-19c13-4 14-16 12-28 11 15 6 26-12 28Z" fill="#659A82"/>
+    </g>
+    <g id="rider">
+      <path d="m.8-5.8-3 1.8-2.7-.4m8.5-.8 2.1 1.6 2.4-2" stroke="#A87353" stroke-width="1.6" stroke-linecap="round"/><circle cx="1.4" cy="-9.7" r="2.3" fill="#3E625D"/><path d="m0-7-3 7 4 2 4-5-1-3Z" fill="#DF7151"/><path d="m-2 1-3 5-4 2m9-6 6 3 1 4" stroke="#52695D" stroke-width="2.1" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v480H0z"/>
+  <circle cx="181" cy="135" r="48" fill="#FBE4A3"/>
+  <g fill="#FFFAE9"><path d="M-20 91h58q15-13 28-10 14-24 42-20 16 1 28 18 17-3 29 8h51l26 7H-20Z"/><path d="M413 108h56q13-11 24-10 14-17 33-14 14 2 22 13 14-2 25 9h37l11 5H405Z"/></g>
+  <path d="M0 200q74-49 123-33 54 18 99 9 61-20 120 8 57-31 132-19 56 10 123-14 76-25 123-15v118H0Z" fill="#C7DBCA"/>
+  <g fill="#B5D1C6"><path d="M18 218v-39h14v36m9 0v-52h23v56m102-4v-49h10v-8h5v8h11v47m17-4v-51h17v-17h3v17h9v55m19-5v-37h19v-15h5v15h10v41m245-11v-40h18v43m31-21v-51h12v-18h3v18h10v54m57 1v-38h18v45"/></g>
+  <path d="M0 217q47-17 98-7 48-25 103-7 49-13 86 2 79-15 152 0 68-32 145-19 81-34 136-25v104H0Z" fill="#A0BFA7"/>
+
+  <!-- The distant gateway keeps the golden, double-eaved silhouette of the cover. -->
+  <g transform="translate(7 36)">
+    <path d="M0 221h192v40H0Z" fill="#D88462"/>
+    <path d="M24 214h146v12H24Z" fill="#EDB28A"/>
+    <path d="M34 188h125v27H34Z" fill="#B16A50"/>
+    <path d="M49 173h96v19H49Z" fill="#BC7857"/>
+    <path d="M35 173q16 1 31-10l7-6h50q11 13 32 16l-9 5H46Z" fill="#D99B4D"/>
+    <path d="M35 172q13 3 25 1h74q11 0 19-3" stroke="#F4C96E" stroke-width="2.8"/>
+    <path d="M20 191q25 2 41-12h71q18 13 42 11l-11 7H34Z" fill="#E3A253"/>
+    <path d="M17 189q15 5 32 5h98q17-1 28-6" stroke="#F7CE7D" stroke-width="3"/>
+    <path d="M44 199v15m17-15v15m18-15v15m18-15v15m19-15v15m18-15v15m15-15v15" stroke="#EDB98A" stroke-width="3"/>
+    <path d="M0 222h192m-173-6h158" stroke="#F6D9A6" stroke-width="3"/>
+    <path d="M34 259v-7a5 5 0 0 1 10 0v7m18 0v-8a6 6 0 0 1 12 0v8m19 0v-11a8 8 0 0 1 16 0v11m19 0v-8a6 6 0 0 1 12 0v8m18 0v-7a5 5 0 0 1 10 0v7" fill="#AC6951"/>
+  </g>
+  <path d="M0 291q177 3 344-34 198-35 376-41v264H0Z" fill="#BDD0A8"/>
+
+  <!-- An oblique view of the oval, its glazed facade and the continuous external ribbons. -->
+  <path d="M217 234c46-41 116-72 204-73 91-1 141 14 203 9 27-2 53-11 78-19l-13 23c-120 55-345 73-472 60Z" fill="#DFE8D7"/>
+  <path d="M223 229c54-37 124-60 201-61 71-1 137 15 196 10 32-2 61-12 82-24" stroke="#FFF8DF" stroke-width="5"/>
+  <g clip-path="url(#facade)">
+    <path d="M211 149h503v159H211Z" fill="url(#glass)"/>
+    <g stroke="#3A8081" opacity=".55" stroke-width="2"><path d="m236 221 7 78m15-88 6 83m16-96 7 105m14-112 7 110m13-115 8 116m13-121 7 121m14-124 7 126m15-130 7 127m14-133 6 131m16-133 6 131m15-129 6 126m15-127 6 123m16-123 5 116m17-115 5 112m17-113 4 112m17-111 5 108m17-111 4 109m17-110 5 102m17-105 3 100m18-106 3 101m17-111 3 106m18-112 3 105m17-122 4 108"/></g>
+    <g stroke-linecap="round">
+      <path d="M202 231c85-31 133-46 218-37 97 10 196 16 292-30m-512 77c81-28 134-46 220-36 106 13 204 12 292-30m-510 77c85-29 138-45 221-34 106 14 201 8 286-31m-505 76c85-27 148-42 224-32 105 13 197 4 277-31m-500 74c84-23 156-40 225-30 100 14 190 1 271-29m-491 69c89-23 156-34 224-26 103 11 184-1 265-28m-481 65c85-17 156-26 220-21 101 9 183-1 256-23" stroke="#A1D8C9" stroke-width="5.7"/>
+      <path d="M204 237c86-30 137-46 219-37 107 13 203 13 287-29m-508 79c91-31 144-44 224-34 104 15 202 8 281-30m-502 78c92-29 155-40 226-30 100 13 192 3 273-31m-493 80c91-27 157-37 225-28 100 12 182-1 264-28" stroke="#D4F0D9" stroke-width="1.5"/>
+    </g>
+  </g>
+  <path d="M228 294c122 32 356 9 463-36l-1 6c-113 48-337 68-461 38Z" fill="#658C82"/>
+  <path d="M203 311c99 29 261 22 382 4-170 43-307 41-412 16Z" fill="#9DBFA2"/>
+  <use xlink:href="#tree" transform="translate(62 309) scale(.52)"/><use xlink:href="#tree" transform="translate(83 305) scale(.44)"/><use xlink:href="#tree" transform="translate(172 304) scale(.56)"/><use xlink:href="#tree" transform="translate(190 301) scale(.41)"/>
+  <use xlink:href="#tree" transform="translate(646 282) scale(.44)"/><use xlink:href="#tree" transform="translate(668 274) scale(.62)"/>
+  <path d="M0 319c66-8 191-13 198 0 10 21-201 41-220 108v53h742v-77c-122-30-526-38-489-71 33-30 56-38-10-36-86 1-162 7-221 13Z" fill="#F6D9AC"/>
+  <path d="M0 319c72-9 189-13 198 0 10 18-155 47-201 91m262-89c-123 63 219 49 463 117" stroke="#FFF4D7" stroke-width="8"/>
+  <path d="M0 409c55-50 216-68 204-88m72 12c-34 22 119 34 182 43 126 17 203 31 262 49" stroke="#E29367" stroke-width="3"/>
+  <g opacity=".8" fill="#CDAA7E"><ellipse cx="359" cy="385" rx="18" ry="2.1"/><ellipse cx="403" cy="390" rx="16" ry="1.7"/></g>
+  <use xlink:href="#rider" transform="translate(356 365) scale(2.25)"/><use xlink:href="#rider" transform="translate(401 375) scale(1.65)"/>
+</svg>

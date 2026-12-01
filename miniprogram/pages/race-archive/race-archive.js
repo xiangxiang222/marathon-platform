@@ -1,5 +1,6 @@
 const { request } = require('../../utils/request');
 const { landmarkSrc } = require('../../utils/race-landmarks');
+const { beijingFeatures, beijingHistoryPreview, beijingOverview, championPlot } = require('./beijing-overview');
 
 const TABS = [
   { id: 'overview', label: '概况' }, { id: 'entry', label: '参赛' }, { id: 'route', label: '赛道' },
@@ -74,6 +75,20 @@ function indexFor(years, year) {
   return Math.max(0, years.indexOf(String(year)));
 }
 
+function courseRows(stops) {
+  const rows = [];
+  for (let i = 0; i < stops.length; i += 4) {
+    const points = stops.slice(i, i + 4).map((name, j) => ({
+      name, order: i + j + 1,
+      start: i + j === 0,
+      end: i + j === stops.length - 1,
+      turn: j === 3 && i + j < stops.length - 1
+    }));
+    rows.push({ first: i + 1, points });
+  }
+  return rows;
+}
+
 function articleIndex(archive) {
   const titles = new Set();
   const articles = [
@@ -102,7 +117,7 @@ Page({
     galleryYearIndex: 0, storyYearIndex: 0, yearFilters: [], storyYearFilters: [],
     stories: [], activeArticle: null, latestEdition: null, fromRace: null, lotteryRows: [], history: [], visibleHistory: [],
     historyExpanded: false, records: [], entryNotes: [], entryTips: [], entryEvents: [], entryStatus: '',
-    overviewHighlights: [],
+    overviewHighlights: [], beijing: null, championGroup: 'men', introExpanded: false,
     directoryUrl: '/pages/race-catalog/race-catalog'
   },
 
@@ -165,17 +180,32 @@ Page({
         .map(key => key + '=' + encodeURIComponent(this._query[key])).join('&');
       const lotteryRows = this._editions.map(e => ({ year: String(e.year), cells: fields(e.registration, REGISTRATION_METRICS) }))
         .filter(row => row.cells.length);
+      let beijing = null;
+      let championGroup = 'men';
+      if (race.id === 'beijing') {
+        const overview = beijingOverview(this._editions);
+        const men = championPlot(overview.champions.men);
+        const women = championPlot(overview.champions.women);
+        championGroup = men ? 'men' : 'women';
+        beijing = {
+          distance: overview.distanceKm,
+          quota: overview.plannedParticipants?.toLocaleString('en-US') || '',
+          course: courseRows(overview.routeStops),
+          men, women,
+          record: (archive.records || []).find(r => r.category === '赛会纪录' && r.project === '马拉松' && r.time && r.athlete) || null
+        };
+      }
       this.setData({
-        race, archive: { intro: archive.intro || '', positioning: profile.positioning || '', updatedAt: archive.updatedAt || '' },
+        race, beijing, championGroup, introExpanded: false, archive: { intro: archive.intro || '', positioning: profile.positioning || '', updatedAt: archive.updatedAt || '' },
         landmarkSrc: landmarkSrc(race.id), heroUrl: asset(archive.hero?.imageUrl), heroFailed: false,
         waLabel: certification(race.worldAthletics), caaLabel: certification(race.caa), foundingYear: profile.foundingYear || '',
         years, entryYear, entryIndex: indexFor(years, entryYear), routeYear, routeIndex: indexFor(years, routeYear),
         resultsYear, resultsIndex: indexFor(years, resultsYear), yearFilters, storyYearFilters, galleryYear,
         galleryYearIndex: indexFor(yearFilters, galleryYear), storyYear,
         storyYearIndex: indexFor(storyYearFilters, storyYear), latestEdition: this._editions[0] || null,
-        fromRace: linked || null, lotteryRows, history, visibleHistory: history.slice(0, 5), historyExpanded: false,
+        fromRace: linked || null, lotteryRows, history, visibleHistory: beijing ? beijingHistoryPreview(history) : history.slice(0, 5), historyExpanded: false,
         records: archive.records || [], entryNotes: Array.isArray(profile.entryNotes) ? profile.entryNotes : profile.entryNotes ? [profile.entryNotes] : [],
-        overviewHighlights: (archive.highlights || []).slice(0, 3),
+        overviewHighlights: beijing ? beijingFeatures(archive.highlights || []) : (archive.highlights || []).slice(0, 3),
         directoryUrl: '/pages/race-catalog/race-catalog' + (directoryQuery ? '?' + directoryQuery : ''),
         loading: false
       });
@@ -251,6 +281,11 @@ Page({
   },
 
   pickTab(e) { this.switchTab(e.currentTarget.dataset.id); },
+  toggleIntro() { this.setData({ introExpanded: !this.data.introExpanded }); },
+  pickChampionGroup(e) {
+    const group = e.currentTarget.dataset.group;
+    if (['men', 'women'].includes(group) && this.data.beijing?.[group]) this.setData({ championGroup: group });
+  },
   openEdition(e) {
     const { id, year } = e.currentTarget.dataset;
     const selected = String(year);
@@ -262,6 +297,8 @@ Page({
       this.switchTab('updates', { storyYear: selected, storyYearIndex: indexFor(this.data.storyYearFilters, selected) });
     } else if (id === 'route') {
       this.switchTab('route', { routeYear: selected, routeIndex: index });
+    } else if (id === 'results') {
+      this.switchTab('results', { resultsYear: selected, resultsIndex: index, resultNotesExpanded: false });
     }
   },
 
@@ -305,12 +342,14 @@ Page({
   },
 
   openArticle(e) {
-    const article = this._articles.find(item => item.key === e.currentTarget.dataset.key);
+    const { section, index, key } = e.currentTarget.dataset;
+    const overviewItems = section === 'feature' ? this.data.overviewHighlights : section === 'history' ? this.data.visibleHistory : null;
+    const article = overviewItems ? overviewItems[index] : this._articles.find(item => item.key === key);
     if (!article) return;
     this.setData({
       activeArticle: {
-        title: article.title, tag: article.tag || '', date: article.publishedAt || article.editionYear,
-        paragraphs: article.body.split(/\n\s*\n/).map(text => text.trim()).filter(Boolean),
+        title: article.title, tag: article.tag || '', date: article.publishedAt || article.editionYear || article.date || article.year || '',
+        paragraphs: plainText(article.body).split(/\n\s*\n/).map(text => text.trim()).filter(Boolean),
         images: photoList(article.images, null, this._failedImages),
         sources: this._sources.filter(source => (article.sourceIds || []).includes(source.id))
       }
@@ -342,7 +381,9 @@ Page({
   heroError() { this.setData({ heroFailed: true }); },
   toggleHistory() {
     const expanded = !this.data.historyExpanded;
-    this.setData({ historyExpanded: expanded, visibleHistory: expanded ? this.data.history : this.data.history.slice(0, 5) });
+    const { beijing, history } = this.data;
+    const visibleHistory = expanded ? history : beijing ? beijingHistoryPreview(history) : history.slice(0, 5);
+    this.setData({ historyExpanded: expanded, visibleHistory });
   },
   toggleRegistration() { this.setData({ registrationExpanded: !this.data.registrationExpanded }); },
   toggleResultNotes() { this.setData({ resultNotesExpanded: !this.data.resultNotesExpanded }); },

@@ -1,54 +1,181 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
-<title>北京晨光与奔跑 · 原创专题封面插画</title><desc>Original vector design concept, not a photograph or an official Beijing Marathon image. Dark dawn, Beijing architecture, open boulevard and stylised runners. No event marks.</desc>
-<defs>
- <linearGradient id="sky" x1="800" y1="0" x2="800" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#251F22"/><stop offset=".36" stop-color="#49383B"/><stop offset=".69" stop-color="#A55C5B"/><stop offset="1" stop-color="#D49A8B"/></linearGradient>
- <radialGradient id="dawn" cx="0" cy="0" r="1" gradientTransform="translate(1135 420) rotate(90) scale(460 720)" gradientUnits="userSpaceOnUse"><stop stop-color="#F2C9B4" stop-opacity=".65"/><stop offset=".52" stop-color="#CF8A87" stop-opacity=".16"/><stop offset="1" stop-color="#D49C9A" stop-opacity="0"/></radialGradient>
- <linearGradient id="road" x1="900" y1="530" x2="750" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#625A5C"/><stop offset="1" stop-color="#30282C"/></linearGradient>
- <linearGradient id="shade" x1="1000" y1="100" x2="100" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#2E1F24" stop-opacity="0"/><stop offset=".6" stop-color="#24191F" stop-opacity=".3"/><stop offset="1" stop-color="#21191E"/></linearGradient>
- <linearGradient id="wall" x1="550" y1="350" x2="550" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#953E3E"/><stop offset="1" stop-color="#4F2429"/></linearGradient>
- <linearGradient id="roof" x1="550" y1="310" x2="550" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#BA907B"/><stop offset="1" stop-color="#5C4241"/></linearGradient>
- <linearGradient id="lane" x1="1200" y1="560" x2="1140" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#E8C3B3" stop-opacity=".6"/><stop offset="1" stop-color="#D7B6AD" stop-opacity=".12"/></linearGradient>
- <pattern id="tiles" width="11" height="8" patternUnits="userSpaceOnUse"><path d="M0 0V8M5.5 0V8" stroke="#EDB9A4" stroke-opacity=".12"/></pattern>
- <filter id="blur"><feGaussianBlur stdDeviation="19"/></filter>
- <g id="runner"><path d="M-1-49C6-51 13-46 14-39 16-31 10-25 4-25-4-25-9-30-8-37-8-43-6-47-1-49Z" fill="currentColor"/><path d="M-1-21C5-24 12-21 15-14L22 6 38 14 34 23 13 13 5-1-1 18-14 28-22 47-33 43-24 19-11 3-10-8-22 6-36 8-39-1-26-4-16-17C-11-22-7-23-1-21Z" fill="currentColor"/><path d="M-1 15 14 29 22 52 13 56 2 36-12 27Z" fill="currentColor"/></g>
-</defs>
-<path fill="url(#sky)" d="M0 0H1600V900H0z"/><path fill="url(#dawn)" d="M0 0H1600V900H0z"/>
-<circle cx="1160" cy="345" r="74" fill="#EEC7B5" opacity=".35"/><circle cx="1160" cy="345" r="108" fill="#D99A92" opacity=".08"/>
-<path d="M0 428 1600 413M0 460 1600 451" stroke="#D6A5A1" stroke-opacity=".1" stroke-width="2"/>
-<path d="M1020 445V355h24v-55h14v-27h10v27h14v55h23v90m36 0V381h20v-38h15v-15h8v15h17v38h22v64m34 0v-50h41v-68h9v68h30v50m32 0v-83h59v83m31 0v-64h39v-34h15v34h32v64" stroke="#483439" stroke-width="11" opacity=".45"/>
-<path d="M1205 466c28-94 166-120 244-47 21 19 34 40 41 68H1205Z" fill="#675356"/><path d="m1227 440 231 17m-213-41 230 56m-205-76 181 90m-141-95 101 96m-60-99 20 104m47-97-24 98m63-84-43 80m74-57-48 59" stroke="#D4B6AB" stroke-opacity=".25" stroke-width="5"/>
-<path d="M0 533H1600V612H0Z" fill="#4C383C"/>
-<!-- Layered gateway roof, walls and arches are original illustrative geometry. -->
-<path d="M149 508h660v90H149z" fill="url(#wall)"/>
-<path d="M283 402h414v119H283z" fill="#963B3D"/>
-<path d="M315 367h350v57H315z" fill="#742A32"/>
-<path d="M282 380c20 17 42 19 60 14h291c24 2 46-6 64-22l-17 38H305l-23-30Z" fill="url(#roof)"/>
-<path d="M249 429c27 18 60 22 87 18h310c36 0 66-7 93-26l-26 47H273l-24-39Z" fill="url(#roof)"/>
-<path d="M246 426c26 13 47 12 75 9h338c25 1 53-5 78-17" stroke="#CF9F88" stroke-width="4"/>
-<path d="M277 379c18 11 42 12 67 9h284c21 0 45-4 67-17" stroke="#CBA28D" stroke-width="3"/>
-<path d="M314 398h352v11H314zM282 454h430v10H282z" fill="url(#tiles)"/>
-<path d="M299 472h396v47H299z" fill="#752E35"/>
-<path d="M327 473v43m35-43v43m35-43v43m35-43v43m35-43v43m35-43v43m35-43v43m35-43v43m35-43v43m35-43v43m35-43v43" stroke="#C38C79" stroke-opacity=".55" stroke-width="5"/>
-<path d="M353 585v-23a24 24 0 0 1 48 0v23m42 0v-32a29 29 0 0 1 58 0v32m37 0v-23a24 24 0 0 1 48 0v23m34 0v-18a20 20 0 0 1 40 0v18" fill="#39242B"/>
-<path d="M174 506h612v8H174zM152 586h650v11H152z" fill="#C8A494" fill-opacity=".45"/>
-<path d="M149 528h130m435 0h95M149 544h130m435 0h95" stroke="#DEAA94" stroke-opacity=".13" stroke-width="2"/>
-<path d="M0 575h180v45H0zm780 5h142v40H780z" fill="#4B3439"/>
-<path d="M1600 548 985 551 705 900H1600V548Z" fill="url(#road)"/>
-<path d="m1098 551-77 349M1145 551l102 349" stroke="url(#lane)" stroke-width="3"/>
-<path d="m1090 579-7 23m-10 31-9 33m-13 43-13 49m-20 68-18 74" stroke="#E6C9BC" stroke-opacity=".4" stroke-width="4"/>
-<path d="M1600 557 1007 551 645 900" stroke="#B3A2A3" stroke-width="5"/><path d="M1600 579 1034 563 706 900" stroke="#CDB8B6" stroke-opacity=".2" stroke-width="2"/>
-<path d="M0 608c245-29 471 23 731 18l-103 274H0V608Z" fill="#2D2228"/>
-<path d="M1600 576c-118-10-230-11-302-12l218 336h84V576Z" fill="#39272F"/>
-<!-- Diminishing street lights create boulevard depth. -->
-<g stroke="#483039" stroke-width="6"><path d="M866 590V391m-33 0h67m-34 22-22-15m22 15 24-15"/><path d="M941 573V436m-22 0h45m-23 15-16-12m16 12 17-12"/><path d="M990 563V471m-16 0h32"/><path d="M1020 557V495m-11 0h22"/></g>
-<g fill="#DDB5A3"><circle cx="835" cy="385" r="8"/><circle cx="866" cy="381" r="9"/><circle cx="897" cy="385" r="8"/><circle cx="922" cy="431" r="6"/><circle cx="942" cy="427" r="7"/><circle cx="962" cy="431" r="6"/><circle cx="977" cy="467" r="4"/><circle cx="990" cy="464" r="5"/><circle cx="1003" cy="467" r="4"/></g>
-<!-- Stylised runners remain illustrative, with no event identity or likeness. -->
-<use href="#runner" transform="translate(1264 678) scale(.92) rotate(-4)" style="color:#3E252E"/>
-<path d="m1256 657 16-2 11 30-23 4-10-14Z" fill="#D3474D"/><use href="#runner" transform="translate(1158 626) scale(.63) rotate(7)" style="color:#3E2930"/>
-<path d="m1151 613 13-1 6 20-17 3-7-9Z" fill="#F0D8D3"/>
-<use href="#runner" transform="translate(1372 756) scale(1.4) rotate(8)" style="color:#30232C"/>
-<path d="m1356 726 28 1 17 39-32 9-20-21Z" fill="#A4263D"/><use href="#runner" transform="translate(1081 587) scale(.34)" style="color:#71525A"/>
-<path d="m1250 746 58 13m-173-91 43 7m168 162 98 21" stroke="#20141C" stroke-opacity=".4" stroke-width="10" stroke-linecap="round"/>
-<path fill="url(#shade)" d="M0 0H1600V900H0z"/>
-<g fill="#E8C2B6" opacity=".16"><circle cx="278" cy="166" r="1.5"/><circle cx="360" cy="109" r="1"/><circle cx="1378" cy="152" r="1.5"/><circle cx="1488" cy="246" r="1"/><circle cx="1143" cy="92" r="1"/><circle cx="514" cy="190" r="1"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <title>晴日北马 · 北京马拉松专题原创插画</title>
+  <desc>淡青天空下，跑者掠过红墙金瓦的天安门。远处的国家体育场与近处的弧形赛道构成一幅北京跑步风景示意。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#D8F1F2"/><stop offset=".58" stop-color="#F3F7E8"/><stop offset="1" stop-color="#FFF0CB"/>
+    </linearGradient>
+    <linearGradient id="course" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#FFF5D9"/><stop offset="1" stop-color="#F8D7A3"/>
+    </linearGradient>
+    <pattern id="tiles" width="13" height="23" patternUnits="userSpaceOnUse" patternTransform="skewX(-15)">
+      <path d="M2 0V23" stroke="#F9CC75" stroke-width="2"/>
+    </pattern>
+    <pattern id="lattice" width="26" height="33" patternUnits="userSpaceOnUse">
+      <rect width="26" height="33" fill="#B95443"/><path d="M1 33V3h16v30M2 10h15" stroke="#F0A565" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#579E95"/>
+    </pattern>
+    <path id="top-roof" d="M395 347q40 7 68-7 30-12 63-39h250q30 28 65 38 32 12 66 6-22 17-47 20H441q-29-2-46-18Z"/>
+    <path id="lower-roof" d="M348 400q49 11 96-6 18-7 38-19h336q34 22 62 26 33 5 72-6-24 23-62 28H408q-37-3-60-23Z"/>
+    <path id="stadium" d="M1040 478q22-71 115-99 57-17 109-10 110 13 166 84l-18 33-349 9Z"/>
+    <clipPath id="stadium-clip"><use xlink:href="#stadium"/></clipPath>
+    <g id="poplar">
+      <path d="M-3 3v-73h6V3Z" fill="#408982"/>
+      <path d="M-18-40q-5-33 16-80 20 23 22 65 5 36-15 36-16 4-23-21Z" fill="#7AB7A4"/>
+      <path d="M-2-111q16 20 19 53 4 27-10 34 9-31-9-87Z" fill="#5E9F92"/>
+    </g>
+    <g id="lamp" stroke="#468884" stroke-linejoin="round">
+      <path d="M-5 0h10L3-157h-6Z" fill="#518E87" stroke="none"/>
+      <path d="M0-145q-15-7-26-23l-3-6m29 29q15-7 26-23l3-6m-29 18v-32" stroke-width="5"/>
+      <g fill="#FFF2D3" stroke-width="2.5"><circle cx="-29" cy="-177" r="8"/><circle cy="-193" r="9"/><circle cx="29" cy="-177" r="8"/></g>
+    </g>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
+  <circle cx="1244" cy="267" r="127" fill="#FFEBAB"/>
+  <circle cx="1244" cy="267" r="100" fill="#FFDD7D"/>
+  <g fill="#FFFEF3">
+    <path d="M-35 207h97q18-20 51-18 13-29 49-29 41-1 60 32 33-10 54 12h84q24 0 42 8H-35Z"/>
+    <path d="M828 179h43q13-13 34-10 15-26 46-24 31 2 43 25 28-4 43 8h44l26 6H815Z"/>
+    <path d="M1210 283h57q18-13 35-9 12-18 33-17 22 2 33 20 24-3 41 6h93l20 6h-320Z"/>
+  </g>
+  <g stroke="#70A9A5" stroke-width="3.2" stroke-linecap="round">
+    <path d="M1021 237q9-1 15 6 1-9 10-14m28-6q8 0 12 6 2-8 8-10"/>
+  </g>
+  <!-- The distant hills and the skyline share the cool daylight palette. -->
+  <path d="M0 366q115-50 181-36 82 14 161 54 101-29 163 2 125-54 271-10 185 28 341 9 171-40 310-17 118-48 173-37v179H0Z" fill="#C9E4D7"/>
+  <path d="M0 417q162-61 251-31 96 35 187 11 75-8 143 25 138-27 258-7 168-15 286 11 215-32 475-38v121H0Z" fill="#ADCFBD"/>
+  <g fill="#ADCECA">
+    <path d="M930 435V332h22v-59h18v58h17v104m22-1V290h16v-26h12v26h18v143m20 2v-84h25v-39h17v39h16v83m264 3V327h32v108m13 2v-70h27v-32h9v32h16v69m20-2V311h25v124m17 1v-65h30v65"/>
+    <path d="M122 417v-50h36v49m16 0v-73h21v-14h13v14h19v73m42 2v-52h20v-17h14v17h17v49"/>
+  </g>
+  <path d="M0 452q60-46 118-19 57-46 121-9 73-39 140 7 126-23 222 2 140-18 310 7 58-41 117-7 90-42 161-4 150-49 246 7 105-54 165-23v101H0Z" fill="#84B4A1"/>
+
+  <!-- A woven bowl evokes the National Stadium, with the ribs clipped to its outline. -->
+  <use xlink:href="#stadium" fill="#E7B7A1"/>
+  <g clip-path="url(#stadium-clip)">
+    <path d="M1033 454q171-100 408-20v22q-200-67-405 28Z" fill="#AC877D"/>
+    <g stroke="#FBE8CC" stroke-width="10">
+      <path d="m1015 392 461 83m-471-53 414 99m-362-171 320 175m-242-186 174 186m-91-180 52 166m72-174-63 175m147-150-112 147m165-94-133 91m172-49-132 56"/>
+      <path d="m1021 498 343-148m-225 154 279-110m-185 105 221-70"/>
+    </g>
+    <path d="M1044 482q172-30 388-20" stroke="#CF997E" stroke-width="9"/>
+  </g>
+  <path d="M1042 466q36-70 121-88 166-37 264 76" stroke="#FBEACC" stroke-width="5"/>
+
+  <!-- Tian'anmen's two glazed roofs, colonnade, stone balustrade and five arches. -->
+  <path d="M197 479h184v-13h541v14h100v47H197Z" fill="#DD7257"/>
+  <path d="M329 474h635l10 57H316Z" fill="#E57C59"/>
+  <path d="M487 341h330v48H487Z" fill="#B65344"/>
+  <path d="M499 351h306v29H499Z" fill="url(#lattice)"/>
+  <use xlink:href="#top-roof" fill="#E9A349"/>
+  <use xlink:href="#top-roof" fill="url(#tiles)"/>
+  <path d="M398 346q24 11 48 10h408q27 0 53-12-15 17-45 23H440q-24-2-42-21Z" fill="#A35844"/>
+  <path d="M393 343q18 11 43 12h424q27-1 48-15m-382-40h251" stroke="#F9CA70" stroke-width="5" stroke-linecap="round"/>
+  <path d="M515 299q8 4 15 2m244 0q9 1 13-5" stroke="#B87947" stroke-width="3" stroke-linecap="round"/>
+  <path d="M421 416h456v45H421Z" fill="#B95646"/>
+  <path d="M435 426h430v34H435Z" fill="url(#lattice)"/>
+  <use xlink:href="#lower-roof" fill="#F0B052"/>
+  <use xlink:href="#lower-roof" fill="url(#tiles)"/>
+  <path d="M351 400q31 15 62 15h471q32 0 67-18-20 22-60 29H409q-33-2-58-26Z" fill="#AD5C46"/>
+  <path d="M349 396q28 17 64 17h472q35-1 68-21" stroke="#FFDA81" stroke-width="6" stroke-linecap="round"/>
+  <path d="M418 427h461m-461 30h461" stroke="#DE9B64" stroke-width="4"/>
+  <path d="M436 427v33m53-33v33m54-33v33m54-33v33m54-33v33m54-33v33m54-33v33m54-33v33m53-33v33" stroke="#F4BB84" stroke-width="5"/>
+  <g fill="#AA5347">
+    <path d="M430 530v-13a13 13 0 0 1 26 0v13m68 0v-16a15 15 0 0 1 30 0v16m75 0v-21a20 20 0 0 1 40 0v21m75 0v-16a15 15 0 0 1 30 0v16m68 0v-13a13 13 0 0 1 26 0v13"/>
+  </g>
+  <path d="M354 472h592m-571-10h551m-703 21h137m585 0h71" stroke="#FADEAC" stroke-width="5"/>
+  <path d="M380 462v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10m25-10v10" stroke="#FFF0D0" stroke-width="4"/>
+
+  <g>
+    <use xlink:href="#poplar" transform="translate(55 515) scale(1.3)"/>
+    <use xlink:href="#poplar" transform="translate(96 517) scale(.95)"/>
+    <use xlink:href="#poplar" transform="translate(151 520) scale(1.15)"/>
+    <use xlink:href="#poplar" transform="translate(250 521) scale(.83)"/>
+    <use xlink:href="#poplar" transform="translate(286 521) scale(.67)"/>
+    <use xlink:href="#poplar" transform="translate(1482 491) scale(.85)"/>
+    <use xlink:href="#poplar" transform="translate(1513 488) scale(1.06)"/>
+    <use xlink:href="#poplar" transform="translate(1540 490) scale(.7)"/>
+    <use xlink:href="#lamp" transform="translate(179 533) scale(.95)"/>
+    <use xlink:href="#lamp" transform="translate(306 530) scale(.6)"/>
+    <use xlink:href="#lamp" transform="translate(951 514) scale(.48)"/>
+    <use xlink:href="#lamp" transform="translate(992 511) scale(.34)"/>
+  </g>
+  <path d="M0 518q160-13 339 12l448-7q229-9 404-26 234-25 409-5v408H0Z" fill="#9CC9B1"/>
+  <path d="M0 531q208-16 345 2l430-3q250-13 415-32 206-22 410-6" stroke="#F2E7BF" stroke-width="4"/>
+
+  <!-- A winding sunlit avenue and a painted course line carry the eye into the distance. -->
+  <path d="M923 521q443-21 222 20C830 595 413 582 116 674Q45 698 0 729v171h1600V653c-217-17-580-37-503-77 34-17 122-33 166-46 95-29-160-22-340-9Z" fill="url(#course)"/>
+  <path d="M0 701q172-93 539-125 374-33 547-54 75-10-91-3 252-18 139 3-187 33-516 65Q143 637 0 741Z" fill="#EB7B5C"/>
+  <path d="M0 713q156-91 576-132 270-26 432-46-199 30-426 53Q153 635 0 725Z" fill="#FFF5DB"/>
+  <path d="M1325 606q99 8 275 12v52q-135-16-275-28-250-24-248-50 11 14 248 14Z" fill="#ACCCAA"/>
+  <path d="M1187 563q-149 32-49 47 179 27 462 32v11q-398-12-509-45-59-17 96-45Z" fill="#E09767"/>
+  <path d="M0 864q244-139 559-204 174-35 398-66-197 33-368 71Q250 742 0 895Z" fill="#FFFAE7"/>
+  <path d="M156 900q163-103 410-179-196 73-359 179Z" fill="#F2BD82"/>
+  <path d="M0 586q199-22 379-21-202 15-379 44Zm0 31q79-14 180-21-95 12-180 36Z" fill="#78B29F"/>
+  <path d="M0 541q128-8 219 5-97 4-219 23Z" fill="url(#dots)" opacity=".62"/>
+
+  <!-- Three original figures in different phases of a running stride. -->
+  <g transform="translate(1162 558) scale(.4)">
+    <path d="m-4 0-18 31-26 9m44-40 30 23 25 1" stroke="#4F8E88" stroke-width="11" stroke-linecap="round"/>
+    <path d="m10-44 12 7 18-12m-31 9-25 19-16-5" stroke="#B87955" stroke-width="8" stroke-linecap="round"/>
+    <path d="m2-49 18 4-14 41-19-2Z" fill="#E76E55"/><path d="m-12-9 23 2-4 16-25-5Z" fill="#375F64"/>
+    <circle cx="18" cy="-59" r="11" fill="#895A47"/>
+  </g>
+  <g transform="translate(1061 603) scale(.71)">
+    <path d="M-3-4q-15 26-29 35l-39-19" stroke="#AB7355" stroke-width="12" stroke-linecap="round"/>
+    <path d="m-73 8 10 8-5 6-22-10q-2-6 6-6Z" fill="#437776"/>
+    <path d="M-3-3q27 2 37 12l7 42" stroke="#CF9268" stroke-width="13" stroke-linecap="round"/>
+    <path d="m34 49 12-3 6 6 14 1q4 7-3 9l-28-2Z" fill="#E56B51"/>
+    <path d="m9-55-19 17-26 1" stroke="#B7805E" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-4-12 6-34l8-29 15 6-7 29L9 0Z" fill="#388F89"/>
+    <path d="m-3-14 20 6-5 16-14-1-7 5-10-10Z" fill="#3A6266"/>
+    <path d="m21-49 6 17 15-10" stroke="#D29871" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="30" cy="-69" r="11" fill="#D29871"/><path d="M19-68q-7-18 12-17 11 2 10 11l-12-1-4 8Z" fill="#4A625A"/>
+  </g>
+  <g transform="translate(1352 682) scale(1.08)">
+    <path d="m-66 76 114-2 34 4-137 4Z" fill="#DAAD77"/>
+    <path d="M-8-4q24 4 46 17 7 6 5 12l-12 37-12-3 8-36-42-6Z" fill="#AC7255"/>
+    <path d="m21 51 13 7-2 7 12 5q5 5-2 8l-28-6 1-9Z" fill="#E96F55"/>
+    <path d="M-5-8q-6 24-25 42l-45 30-8-8 38-34 19-36Z" fill="#D79A6C"/>
+    <path d="m-79 52 9 11-8 5-4 8q-5 5-10 0l-2-4 7-18Z" fill="#468E84"/>
+    <path d="m1-56-20 19-27 2" stroke="#B17D5E" stroke-width="10" stroke-linecap="round"/>
+    <path d="M17-69q10-1 16 9l-9 25-13 29-30-5 17-40Z" fill="#238A86"/>
+    <path d="m15-68 8 3-4 12-22 29 5-19Z" fill="#B5E2C8"/>
+    <path d="m-17-15 29 5 5 15-9 15-18-9-9 11-13-8Z" fill="#446666"/>
+    <path d="M22-53q4 13 9 19l19-11" stroke="#D79A6C" stroke-width="11" stroke-linecap="round"/>
+    <path d="m49-46 5-5h6l-2 6-7 3Z" fill="#D79A6C"/>
+    <path d="m21-64 5-10 9 4-3 11Z" fill="#BE805D"/>
+    <path d="M26-92q14-7 21 3l2 9 4 5-5 2q-1 10-10 9-10-2-12-10Z" fill="#D79A6C"/>
+    <path d="M27-76q-9-6-7-14 1-11 14-12 12 0 15 12l-15 1-2 9Z" fill="#465C55"/>
+    <path d="M24-92q-15-5-21 9-5 8-15 5 13 13 24 2l12-9Z" fill="#465C55"/>
+  </g>
+
+  <!-- The foreground runner has a warm singlet, a pale bib and a fully extended stride. -->
+  <g transform="translate(723 684) scale(1.55)">
+    <path d="M-106 88q81-7 166-4l72 4q-78 7-190 4Z" fill="#DAA872"/>
+    <path d="M-6-6q25-8 56 7 8 4 13 16l22 49-14 7-30-47-52-7Z" fill="#AB684E"/>
+    <path d="m69 66 13-9 8 7 17-1q7 0 8 6-11 10-29 16l-13-3Z" fill="#348C89"/>
+    <path d="m73 81 13 1q18-5 28-14l3 3q-11 13-32 18l-13-4Z" fill="#FDF2D8"/>
+    <path d="m-7-5-20 31q-10 12-25 19-6 3-14-2l-36-32 8-11 38 23 26-35Z" fill="#CF8E65"/>
+    <path d="m-92 2-10 14-9-3-5 4-9 1q-5-1-4-7l12-16q3-6 9-5l8 6Z" fill="#3A908D"/>
+    <path d="m-130 13 10-15 6-9 6 1-12 22q-4 7-10 5Z" fill="#FEF3D9"/>
+    <path d="M9-67q-6 1-14 10l-22 24-28-6-5 8 32 13q7 1 11-4l32-30Z" fill="#AE6F52"/>
+    <path d="m-53-31-11-3-10-8q-3-5 2-6l10 5 7 1 5 5Z" fill="#AE6F52"/>
+    <path d="m-19-17 35 5 5 15-10 21-19-9-10 8-16-9 8-15Z" fill="#345D63"/>
+    <path d="m-20-12 37 7m-45 19 10 5 11-8" stroke="#63A29D" stroke-width="2.5"/>
+    <path d="M14-77q10-2 19 7l-2 20-13 22-4 19q-20 2-38-8l13-32Z" fill="#E65942"/>
+    <path d="m15-77 9-1q3 9-3 14-5 3-13 2l-12 19-9 28-10-4 12-34Z" fill="#FA8A51"/>
+    <path d="M0-41q10 4 21 4l-4 13q-10 0-22-4Z" fill="#FFF1D0"/>
+    <path d="M3-35q5 2 10 2" stroke="#DB9D72" stroke-width="2.3"/>
+    <path d="M29-66q6 1 7 8l5 16 20-10 5 8-26 18q-6 3-11-3L16-52q-3-9 4-13Z" fill="#D49167"/>
+    <path d="m57-52 6-7q2-3 5 0l-1 3 7-3q3-1 4 3l-4 6-12 6Z" fill="#D49167"/>
+    <path d="m18-76 6-12 12 4-5 15q-7 2-13-7Z" fill="#B87556"/>
+    <path d="M24-103q5-13 19-9 11 3 11 17l5 8-6 2q0 11-9 12-10-1-16-10Z" fill="#D99A70"/>
+    <path d="M22-88q-8-7-6-18 2-12 18-14 14-1 19 9l-2 7-15 1-5 12-4-3-1 8Z" fill="#354F53"/>
+    <path d="M17-109q8-15 23-12l10 4 1 5-20-3Z" fill="#47676A"/>
+    <path d="M23-108q15-2 27 0l14 1q4 2-2 4l-13 2-25-3Z" fill="#F0754F"/>
+  </g>
 </svg>

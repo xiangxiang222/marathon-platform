@@ -295,10 +295,16 @@ function validateArchiveInput(body, current, db, id, base) {
     schemaVersion: 2, raceId: id, updatedAt: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10), intro: text(input.intro, '赛事简介', 12000), introSourceIds: refs(input.introSourceIds),
     profile: { foundingYear: year(input.profile?.foundingYear, '创办年份', true), foundingYearSourceIds: refs(input.profile?.foundingYearSourceIds), positioning: text(input.profile?.positioning, '赛事定位', 3000), positioningSourceIds: refs(input.profile?.positioningSourceIds), entryNotes: text(input.profile?.entryNotes, '报名特点', 6000), entrySourceIds: refs(input.profile?.entrySourceIds) },
     hero: { imageUrl: heroImage, alt: text(input.hero?.alt, '封面说明', 240), mediaRights: heroImage ? rightsFor(heroImage) : undefined },
-    highlights: list(input.highlights, '赛事看点', 20).map(item => { object(item, '赛事看点'); return { title: text(item.title, '看点标题', 160), body: text(item.body, '看点介绍', 4000), applicableYears: applicableYears(item.applicableYears), sourceIds: refs(item.sourceIds) }; }),
+    highlights: list(input.highlights, '赛事看点', 20).map(item => {
+      object(item, '赛事看点');
+      return { title: text(item.title, '看点标题', 160), body: text(item.body, '看点介绍', 4000),
+        ...(item.art ? { art: text(item.art, '插画标识', 40) } : {}),
+        applicableYears: applicableYears(item.applicableYears), sourceIds: refs(item.sourceIds) };
+    }),
     history: list(input.history, '赛事历史', 100).map(item => {
       object(item, '历史节点');
       const result = { ...fields(item, ['title', 'body', 'editionId', 'datePrecision'], '历史节点'), date: partialDate(item.date, '历史时间'), sourceIds: refs(item.sourceIds) };
+      if (item.featured === true) result.featured = true;
       if (!result.title || !result.date || !result.sourceIds.length) throw error('历史节点须有时间、标题和来源');
       return result;
     }),

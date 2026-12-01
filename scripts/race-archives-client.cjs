@@ -160,7 +160,7 @@ async function main() {
         if(await page.locator('.hero-photo').count())assert.ok(await page.locator('.hero-photo').evaluate(image => image.complete && image.naturalWidth > 0), 'Event cover loads');
         else assert.equal(await page.locator('.hero-city').innerText(),race.city,'Unknown city uses readable fallback without a missing asset');
         assert.equal(await page.locator('.archive-history li').count(),Math.min(5,data.archive.history?.length||0));
-        if((data.archive.history?.length||0)>5){await page.locator('.history-section button').click();assert.equal(await page.locator('.archive-history li').count(),data.archive.history.length);}
+        if((data.archive.history?.length||0)>5){await page.locator('.history-section button[aria-expanded]').click();assert.equal(await page.locator('.archive-history li').count(),data.archive.history.length);}
         if(data.archive.profile?.positioning)assert.ok((await page.locator('.page-content').innerText()).includes(data.archive.profile.positioning));
         for (const [tab, label] of [['overview', '概况'], ['entry', '参赛'], ['route', '赛道'], ['results', '成绩'], ['gallery', '图鉴'], ['updates', '动态']]) {
           await page.locator('.main-tabs').getByRole('button', { name: label, exact: true }).click();
@@ -291,6 +291,20 @@ async function main() {
       await tabs.getByRole('button', { name: '概况', exact: true }).click();
       await shortcuts.getByRole('button', { name: '赛事动态', exact: true }).click();
       assert.equal(await page.getByLabel('选择故事年份').inputValue(), latest);
+
+      await tabs.getByRole('button', { name: '概况', exact: true }).click();
+      const groups = page.getByRole('group', { name: '选择冠军组别' });
+      for (const group of ['女子', '男子']) {
+        await groups.getByRole('button', { name: group, exact: true }).click();
+        const champion = row => row.group === group + '冠军' && row.timing === '枪时' && row.time;
+        const edition = [...data.archive.editions].sort((a, b) => a.year - b.year)
+          .find(edition => edition.results?.some(champion));
+        const result = edition.results.find(champion);
+        const chartRow = page.getByRole('button', { name: edition.year + ' 年，' + result.athlete + '，' + result.time + '，查看本届成绩', exact: true });
+        await chartRow.click();
+        assert.equal(await page.getByLabel('选择成绩年份').inputValue(), String(edition.year));
+        await tabs.getByRole('button', { name: '概况', exact: true }).click();
+      }
     });
     await check('explicit presentation fixture for long history, missing art, record evidence and HTTP sources at ' + width,async()=>{
       const edition={year:'2025',date:'2025-03-23',editionName:'2025本地展示夹具',status:'completed',route:{summary:'测试起点 → 测试地标 → 测试终点'},registration:{closes:'2025-02-28 18:00',fee:'200 元',plannedQuota:'12,345 人',lotteryRate:'25%',method:'仅用于测试的2025规则',sourceIds:['fixture-source']},participation:{},results:[],gear:[],logistics:{collection:{place:'测试展馆二楼'},tips:[{title:'测试建议',body:'2025届指南的本地展示测试',kind:'editorial-advice'}]},events:[{project:'马拉松',plannedParticipants:12345,sourceIds:['fixture-source']}]};
@@ -300,7 +314,7 @@ async function main() {
       await page.route('**/marathon/api/race-catalog/wuxi',fixtureRoute);
       await page.goto(origin+'/marathon/race-catalog/wuxi',{waitUntil:'networkidle'});await page.locator('.main-tabs').waitFor();
       assert.equal(await page.locator('.hero-photo').count(),0);assert.equal(await page.locator('.hero-city').innerText(),'测试城市');
-      assert.equal(await page.locator('.archive-history li').count(),5);await page.locator('.history-section button').click();assert.equal(await page.locator('.archive-history li').count(),7);await snapshot(page,'fixture-history',width);
+      assert.equal(await page.locator('.archive-history li').count(),5);await page.locator('.history-section button[aria-expanded]').click();assert.equal(await page.locator('.archive-history li').count(),7);await snapshot(page,'fixture-history',width);
       await page.getByRole('button',{name:'成绩',exact:true}).click();assert.equal(await page.locator('.archive-record strong').innerText(),'02:08:01');await snapshot(page,'fixture-record',width);
       await page.getByRole('button',{name:'参赛',exact:true}).click();
       assert.deepEqual(await page.locator('.entry-summary dt').allTextContents(),['比赛日期','报名截止','计划名额','报名费用']);

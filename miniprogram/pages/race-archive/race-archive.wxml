@@ -14,6 +14,13 @@
   </view>
 </template>
 
+<template name="archive-certifications">
+  <view wx:if="{{waLabel || caaLabel}}" class="archive-hero-badges">
+    <text wx:if="{{waLabel}}">世界田联 {{waLabel}}</text>
+    <text wx:if="{{caaLabel}}">中国田协 {{caaLabel}}</text>
+  </view>
+</template>
+
 <template name="source-list">
   <view wx:for="{{sources}}" wx:key="id" class="archive-source">
     <view class="archive-source-title">{{item.title}}</view>
@@ -32,7 +39,7 @@
   </view>
 </template>
 
-<view class="archive-page">
+<view class="archive-page {{beijing && tab === 'overview' ? 'bj-page' : ''}}">
   <view wx:if="{{message}}" class="archive-state">
     <view>{{message}}</view>
     <button class="archive-secondary" bindtap="load">重新加载</button>
@@ -48,65 +55,87 @@
       <view id="archive-top-a"></view>
       <view id="archive-top-b"></view>
       <view wx:if="{{tab === 'overview'}}" class="archive-hero">
-        <image wx:if="{{heroUrl && !heroFailed}}" class="archive-cover" src="{{heroUrl}}" mode="aspectFill" binderror="heroError" />
+        <view wx:if="{{beijing}}" class="bj-panorama">
+          <image wx:if="{{heroUrl && !heroFailed}}" class="archive-cover" src="{{heroUrl}}" mode="aspectFill" binderror="heroError" />
+          <block wx:else>
+            <image class="archive-cover" src="./beijing-cover.jpg" mode="aspectFill" aria-label="日光下的北京马拉松赛道插画" />
+            <view class="bj-sky-edge" aria-hidden="true"></view>
+          </block>
+        </view>
+        <image wx:elif="{{heroUrl && !heroFailed}}" class="archive-cover" src="{{heroUrl}}" mode="aspectFill" binderror="heroError" />
         <image wx:elif="{{landmarkSrc}}" class="archive-landmark" src="{{landmarkSrc}}" mode="aspectFit" />
         <view class="archive-hero-copy">
           <view wx:if="{{foundingYear}}" class="archive-hero-meta">始于 {{foundingYear}}</view>
           <view class="archive-title">{{race.name}}</view>
-          <view class="archive-hero-badges">
-            <text wx:if="{{waLabel}}">世界田联 {{waLabel}}</text>
-            <text wx:if="{{caaLabel}}">中国田协 {{caaLabel}}</text>
-          </view>
+          <view wx:if="{{beijing && race.tagline}}" class="bj-tagline">{{race.tagline}}</view>
+          <template wx:if="{{!beijing}}" is="archive-certifications" data="{{waLabel, caaLabel}}"/>
         </view>
         <navigator class="archive-directory" url="{{directoryUrl}}">赛事目录 <text>›</text></navigator>
+        <template wx:if="{{beijing}}" is="archive-certifications" data="{{waLabel, caaLabel}}"/>
       </view>
       <view class="archive-body">
         <block wx:if="{{tab === 'overview'}}">
           <navigator wx:if="{{fromRace}}" class="archive-row archive-surface archive-return" url="/pages/race/race?id={{fromRace.id}}">
             <view><view class="archive-meta">返回对应赛事</view><view>{{fromRace.name}}</view></view><text class="archive-chevron">›</text>
           </navigator>
-          <view class="archive-prose archive-intro">{{archive.intro || race.summary || race.tagline}}</view>
-          <view wx:if="{{archive.positioning}}" class="archive-prose">{{archive.positioning}}</view>
-          <view wx:if="{{latestEdition}}" class="archive-surface archive-overview-edition">
-            <view class="archive-row archive-edition-title">
-              <text>{{latestEdition.year}} 年赛事</text>
-              <text wx:if="{{latestEdition.date}}" class="archive-meta">{{latestEdition.date}}</text>
-            </view>
-            <button class="archive-row archive-edition-action archive-edition-route" data-id="route" data-year="{{latestEdition.year}}"
-              bindtap="openEdition" hover-class="archive-edition-pressed">
-              <view>
-                <view>赛道图</view>
-                <view wx:if="{{latestEdition.route.start && latestEdition.route.finish}}" class="archive-meta archive-edition-stops">
-                  <view><text>起点</text><text>{{latestEdition.route.start}}</text></view>
-                  <view><text>终点</text><text>{{latestEdition.route.finish}}</text></view>
+          <block wx:if="{{beijing}}">
+            <include src="./beijing-atlas.wxml"/>
+          </block>
+          <block wx:else>
+            <view class="archive-prose archive-intro">{{archive.intro || race.summary || race.tagline}}</view>
+            <view wx:if="{{archive.positioning}}" class="archive-prose">{{archive.positioning}}</view>
+            <view wx:if="{{latestEdition}}" class="archive-surface archive-overview-edition">
+              <view class="archive-row archive-edition-title">
+                <text>{{latestEdition.year}} 年赛事</text>
+                <text wx:if="{{latestEdition.date}}" class="archive-meta">{{latestEdition.date}}</text>
+              </view>
+              <button class="archive-row archive-edition-action archive-edition-route" data-id="route" data-year="{{latestEdition.year}}"
+                bindtap="openEdition" hover-class="archive-edition-pressed">
+                <view>
+                  <view>赛道图</view>
+                  <view wx:if="{{latestEdition.route.start && latestEdition.route.finish}}" class="archive-meta archive-edition-stops">
+                    <view><text>起点</text><text>{{latestEdition.route.start}}</text></view>
+                    <view><text>终点</text><text>{{latestEdition.route.finish}}</text></view>
+                  </view>
                 </view>
+                <text class="archive-chevron" aria-hidden="true">›</text>
+              </button>
+              <view class="archive-edition-actions">
+                <button class="archive-row archive-edition-action" data-id="shirt" data-year="{{latestEdition.year}}"
+                  bindtap="openEdition" hover-class="archive-edition-pressed">
+                  <text>奖牌与参赛服</text><text class="archive-chevron" aria-hidden="true">›</text>
+                </button>
+                <button class="archive-row archive-edition-action" data-id="stories" data-year="{{latestEdition.year}}"
+                  bindtap="openEdition" hover-class="archive-edition-pressed">
+                  <text>赛事动态</text><text class="archive-chevron" aria-hidden="true">›</text>
+                </button>
               </view>
-              <text class="archive-chevron" aria-hidden="true">›</text>
-            </button>
-            <view class="archive-edition-actions">
-              <button class="archive-row archive-edition-action" data-id="shirt" data-year="{{latestEdition.year}}"
-                bindtap="openEdition" hover-class="archive-edition-pressed">
-                <text>奖牌与参赛服</text><text class="archive-chevron" aria-hidden="true">›</text>
-              </button>
-              <button class="archive-row archive-edition-action" data-id="stories" data-year="{{latestEdition.year}}"
-                bindtap="openEdition" hover-class="archive-edition-pressed">
-                <text>赛事动态</text><text class="archive-chevron" aria-hidden="true">›</text>
-              </button>
             </view>
-          </view>
+          </block>
           <view wx:if="{{history.length}}" class="archive-section">
-            <view class="archive-h3">赛事足迹</view>
+            <view class="{{beijing ? 'bj-heading' : ''}}">
+              <view class="archive-h3">赛事足迹</view><text wx:if="{{beijing}}" class="bj-date">{{history.length}} 个节点</text>
+            </view>
             <view class="archive-surface archive-history">
-              <view wx:for="{{visibleHistory}}" wx:key="index" class="archive-history-node">
-                <text class="archive-meta">{{item.date || item.year}}</text>
-                <view><view class="archive-item-title">{{item.title}}</view><view class="archive-prose">{{item.body}}</view></view>
-              </view>
+              <block wx:if="{{beijing}}">
+                <button wx:for="{{visibleHistory}}" wx:key="title" class="archive-history-node" data-section="history" data-index="{{index}}" bindtap="openArticle">
+                  <text class="archive-meta">{{item.date || item.year}}</text>
+                  <view class="bj-history-title"><text>{{item.title}}</text><text class="bj-feature-arrow" aria-hidden="true">›</text></view>
+                  <view class="archive-prose">{{item.body}}</view>
+                </button>
+              </block>
+              <block wx:else>
+                <view wx:for="{{visibleHistory}}" wx:key="title" class="archive-history-node">
+                  <text class="archive-meta">{{item.date || item.year}}</text>
+                  <view><view class="archive-item-title">{{item.title}}</view><view class="archive-prose">{{item.body}}</view></view>
+                </view>
+              </block>
               <button wx:if="{{history.length > 5}}" class="archive-link" bindtap="toggleHistory" aria-expanded="{{historyExpanded}}">
-                {{historyExpanded ? '收起历史' : '展开其余历史节点'}}
+                {{historyExpanded ? '收起历史' : beijing ? '查看全部 ' + history.length + ' 个节点' : '展开其余历史节点'}}
               </button>
             </view>
           </view>
-          <view wx:if="{{overviewHighlights.length}}" class="archive-section">
+          <view wx:if="{{!beijing && overviewHighlights.length}}" class="archive-section">
             <view class="archive-h3">赛事特点</view>
             <view class="archive-surface">
               <view wx:for="{{overviewHighlights}}" wx:key="title" class="archive-editorial">
@@ -314,7 +343,7 @@
   </block>
 
   <view wx:if="{{activeArticle}}" class="archive-reader" catchtap="stopTap">
-    <view class="archive-reader-bar"><button class="archive-link" bindtap="closeArticle">‹ 返回动态</button></view>
+    <view class="archive-reader-bar"><button class="archive-link" bindtap="closeArticle">‹ {{tab === 'overview' ? '返回概况' : '返回动态'}}</button></view>
     <scroll-view scroll-y class="archive-reader-scroll">
       <view class="archive-reader-body">
         <view wx:if="{{activeArticle.date || activeArticle.tag}}" class="archive-meta">{{activeArticle.date}}<text wx:if="{{activeArticle.tag}}"> · {{activeArticle.tag}}</text></view>

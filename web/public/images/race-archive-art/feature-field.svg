@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="480" viewBox="0 0 720 480" fill="none">
+  <title>一起上场</title>
+  <desc>从起跑队列后方望去，穿不同颜色跑服的跑者沿阳光下的大道汇向远处的起跑门。原创场景插画。</desc>
+  <defs>
+    <linearGradient id="sky" x2=".15" y2="1"><stop stop-color="#D5ECE8"/><stop offset="1" stop-color="#FFF0D1"/></linearGradient>
+    <linearGradient id="road" x1=".8" y1="0" x2=".25" y2="1"><stop stop-color="#FFEDD0"/><stop offset="1" stop-color="#F6C99C"/></linearGradient>
+    <!-- Two strides seen from behind; the singlet colour varies across the field. -->
+    <g id="long">
+      <path d="m-5 0-2 14-6 13m15-26 7 13-1 11" stroke="#B77855" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="m-2-19-6 7-6-4m18-3 6 9 5-5" stroke="#C98862" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="m-7-20 5-3h6l5 3-2 9-1 10H-7l2-10Z" fill="currentColor"/>
+      <path d="m-6-1 12 1 2 8-6 1-2-5-1 5-6-1Z" fill="#3D6669"/>
+      <path d="m-13 26 4 1-3 4h-6q-1-2 5-5Zm19-1 4 1 2 4H5Z" fill="#F6F2D8"/>
+      <path d="M-3-24v-4h6v4l-2 3Z" fill="#B77855"/><ellipse cy="-30" rx="4.2" ry="5" fill="#CE9165"/><path d="M-4-28q-4-9 4-9t4 9l-3 2Z" fill="#4D625B"/>
+    </g>
+    <g id="swing">
+      <path d="M-4 1q-3 9-2 14l5 8M3 1l5 11 6 6" stroke="#A66F52" stroke-width="4.3" stroke-linecap="round"/>
+      <path d="m-4-17-6 9 3 5m12-16 6 8 6-6" stroke="#BA805E" stroke-width="4" stroke-linecap="round"/>
+      <path d="m-6-20 6-3 6 2 3 4-3 6-1 10-11 1 1-12Z" fill="currentColor"/>
+      <path d="m-5-1 11-1 3 7-4 4-4-5-2 4-6-1Z" fill="#537475"/>
+      <path d="m-1 21 3 2-1 6-4 1-1-3Zm13-4 4-2 5 3v3l-5 2Z" fill="#C66548"/>
+      <ellipse cy="-27" rx="4.3" ry="6" fill="#B98159"/><path d="M-5-26q-2-9 6-9t4 10Z" fill="#4A615C"/><path d="M2-30q11-6 11 2 0 5 7 2-3 10-13 2Z" fill="#4A615C"/>
+    </g>
+    <g id="fence" stroke="#69928A" stroke-width="2.7"><path d="M0-25V0m12-26v27m12-28V0m12-30V0m12-31V0"/></g>
+  </defs>
+  <path d="M0 0h720v480H0Z" fill="url(#sky)"/>
+  <g fill="#FFF8E3"><path d="M0 101h88q17-12 33-8 17-23 44-19 17 1 28 17 16-2 32 8h43l13 5H0Z"/><path d="M449 69h43q12-8 20-5 12-15 29-13 15 0 22 12 14-2 25 5h44l12 5H440Z"/></g>
+  <g fill="#BFD3C2"><path d="M0 182v-41h34v41m18-4v-48h28v48m103-3v-45h15v-9h7v9h13v45m37 10v-41h27v42m197-6v-59h14v-16h6v16h20v56m50 5v-47h23v49m30-4v-40h18v48m37-6v-55h23v58"/></g>
+  <path d="M0 166q32-8 55-3 27-22 53-9 40-16 61 2 37-12 68 6 36-12 64 6 35-9 64 6 34-12 63 0 42-18 73-5 36-28 75-14 38-15 64-5 54-22 100-7v81H0Z" fill="#9FBEA4"/>
+  <path d="M0 184q38-23 74-11 28-10 51-2 40-10 74 1l70 11h164q33-15 66-7 42-18 77-9 46-26 89-14 35-14 75-16v82H0Z" fill="#82A58F"/>
+  <!-- A shallow gate and the lines of crowd barriers draw the eye to the start. -->
+  <path d="m239 140 8-6 231-4 9 5-7 51-8 1 1-41-218 3 1 46-10-1Z" fill="#AD715A"/>
+  <path d="m245 137 232-4-1 12-222 5 2 42-9 2Zm229 7h9l-2 43-7-1Z" fill="#E38961"/>
+  <path d="m247 138 229-4" stroke="#F6C291" stroke-width="3"/>
+  <g stroke="#728F80" stroke-width="2"><path d="m124 202 1-62m60 50 1-46m353 45 1-49m54 57 1-66"/></g>
+  <g fill="#E5845F"><path d="m125 139 19 3-19 12Zm469-8 21-4-21 16Z"/></g>
+  <g fill="#F4CA7A"><path d="m186 145 14 3-14 9Zm354-5 17-2-17 10Z"/></g>
+  <path d="M0 202q300-33 720-35v313H0Z" fill="url(#road)"/>
+  <path d="m0 218 249-34 49-1Q131 219 0 249Zm720-27-267-10h-15q135 13 282 38Z" fill="#F7EAD0"/>
+  <path d="M0 292q136-70 272-105Q133 239 0 320Zm720 6L468 188q130 39 252 85Z" fill="#E5B589"/>
+  <path d="M0 224q136-24 250-40m470 23-249-23" stroke="#FDF4D9" stroke-width="4.5"/>
+  <g color="#729F90">
+    <use xlink:href="#long" transform="translate(281 184) scale(.35)"/><use xlink:href="#swing" transform="translate(305 187) scale(.4)"/><use xlink:href="#long" transform="translate(324 185) scale(.39)"/>
+    <use xlink:href="#long" transform="translate(390 185) scale(.45)"/><use xlink:href="#swing" transform="translate(405 182) scale(.37)"/><use xlink:href="#long" transform="translate(441 185) scale(.44)"/>
+  </g>
+  <g color="#DA8466">
+    <use xlink:href="#swing" transform="translate(252 191) scale(.54)"/><use xlink:href="#long" transform="translate(350 193) scale(.57)"/><use xlink:href="#long" transform="translate(424 194) scale(.51)"/>
+    <use xlink:href="#swing" transform="translate(490 197) scale(.57)"/><use xlink:href="#long" transform="translate(197 202) scale(.64)"/>
+  </g>
+  <use xlink:href="#long" color="#578E87" transform="translate(302 207) scale(.74)"/><use xlink:href="#swing" color="#E6AE5F" transform="translate(370 211) scale(.8)"/>
+  <use xlink:href="#long" color="#ECAF65" transform="translate(465 205) scale(.7)"/><use xlink:href="#swing" color="#659E90" transform="translate(532 214) scale(.83)"/>
+  <use xlink:href="#long" color="#CF735C" transform="translate(187 230) scale(.97)"/><use xlink:href="#swing" color="#EDB653" transform="translate(246 226) scale(.95)"/>
+  <use xlink:href="#long" color="#528D85" transform="translate(401 231) scale(1.0)"/><use xlink:href="#swing" color="#DB8661" transform="translate(466 245) scale(1.19)"/>
+  <use xlink:href="#long" color="#EBB766" transform="translate(584 252) scale(1.3)"/><use xlink:href="#swing" color="#689B8E" transform="translate(117 266) scale(1.5)"/>
+  <use xlink:href="#long" color="#DA7354" transform="translate(310 256) scale(1.26)"/><use xlink:href="#swing" color="#93AA7D" transform="translate(382 272) scale(1.55)"/>
+  <path d="m140 460 94-6 19 3-95 7Zm153-37 96-5 28 4-109 7Zm159 20 87-6 23 3-90 8Z" fill="#D7A379"/>
+
+  <!-- The foreground trio are drawn individually, with asymmetrical arm and foot positions. -->
+  <g transform="translate(219 333)">
+    <path d="M-14-1q2 26-1 47l-13 41 10 4q17-32 20-44l3-42Z" fill="#AF7556"/>
+    <path d="M6 0q15 12 20 30 2 7-3 18l-14 27-11-3 11-36-17-24Z" fill="#CD9165"/>
+    <path d="m-27 83 10 3-2 12-10 7-8-3 3-8Z" fill="#CB6A50"/><path d="m-36 98 7 3 10-6-1 5-11 7-8-4Z" fill="#FFF2D4"/>
+    <path d="m-2 67 13 4-4 13-9 4-7-5Z" fill="#F3DDAC"/><path d="m-8 79 8 5 8-6-2 7-8 6-8-7Z" fill="#DB785A"/>
+    <path d="m-16-54-18 23 6 20-6 3-12-21q-2-5 1-10l22-27Zm35-5 12 17 8-7 6 5-13 18q-3 2-7-2L11-46Z" fill="#CD9165"/>
+    <path d="m-18-15 30 2 9 17-4 12-16-2-4-7-3 12-19-3-3-12Z" fill="#426B6C"/>
+    <path d="m-8-74-9 3-9 15 9 12 1 28q12 7 31 2l-4-22 9-19-5-12-14-6Z" fill="#DFA748"/>
+    <path d="m-8-73 4 13 5 1 8-14-6-2Z" fill="#EEC976"/><path d="m-20-55 6 9 2 25" stroke="#F3CC79" stroke-width="3"/>
+    <path d="M-8-81v10q6 5 12 0v-11Z" fill="#BB7B51"/><ellipse cx="-2" cy="-89" rx="13" ry="15" fill="#C99369"/><path d="M-14-85q-5-25 13-26 16 0 14 21l-6 6-14 1Z" fill="#475953"/>
+    <path d="M-13-98q-10-3-14 10-3 9-9 7 2 9 13 6 7-2 9-12Z" fill="#475953"/>
+  </g>
+  <g transform="translate(487 325)">
+    <path d="M-12 2q-8 18-5 40l13 39 12-3-9-38 7-31Z" fill="#B57A58"/>
+    <path d="m10 1 9 18 7 21 19 9-2 10-26-7q-5-2-7-9L-2 16Z" fill="#D2966D"/>
+    <path d="m-6 78 13-4 5 12-2 9-14-1-1-6Z" fill="#E88C66"/><path d="M-5 89q7 5 16 1l-1 6-14 1Z" fill="#FEEDD1"/>
+    <path d="m36 46 10 1 8-5 6 4-3 11-9 6-9-6Z" fill="#568A80"/><path d="m53 44 5-2 5 5-4 11-9 6-3-3 9-7Z" fill="#EDE8C7"/>
+    <path d="m-14-56-12 18-13-10-6 6 18 19q4 3 7-1l18-20Zm26 0 17 20-3 20 7 2 9-24q1-3-1-6L24-64Z" fill="#D2966D"/>
+    <path d="m-17-15 31-1 8 16-1 14-17 2-5-8-4 9-17-2 1-14Z" fill="#507C7A"/>
+    <path d="m-13-74-14 10 5 17 6 6-2 25q13 6 34 1l-3-25 10-12-4-15-13-7Z" fill="#4C978B"/>
+    <path d="m-23-61 7-7 9 6 16 34-2 12-7 1Z" fill="#80B29B"/>
+    <path d="m-8-82 1 11 12 2 3-12Z" fill="#B77D5A"/><ellipse cx="0" cy="-88" rx="13" ry="15" fill="#D0966D"/>
+    <path d="M-14-88q-6-19 13-20 16-2 15 16l-6 6-14 3Z" fill="#49615C"/><path d="M-16-94q15-9 31-4l7 3-2 2-30 3Z" fill="#F2CA80"/>
+  </g>
+  <g transform="translate(349 355)">
+    <path d="M-17-2q-9 19-6 39l10 34-6 15 12 4 11-18-6-40 7-22Z" fill="#A56A54"/>
+    <path d="M5-2q12 15 20 35l7 20-7 26-12-3 3-24L-4 20Z" fill="#BC805F"/>
+    <path d="m-15 83 12 4-3 12-8 11-9-2-1-7Z" fill="#478A82"/><path d="m-23 103 8 4 8-9-2 7-7 8-9-4Z" fill="#F9EDCA"/>
+    <path d="m14 70 12 5 1 11-13 2-8-8Z" fill="#E8DDAE"/><path d="m7 77 7 5 13-2 1 5-14 5-9-9Z" fill="#669E8F"/>
+    <path d="M-17-64q-7 0-12 9l-15 24-12-10-7 7 16 17q5 5 11-1l21-22Z" fill="#AD7257"/>
+    <path d="m19-66 17 13 9 17-12 25-9-3 7-22-16-13Z" fill="#BC805F"/>
+    <path d="m-15-20 32 1 10 19-2 17-18 3-7-12-4 11-21-5 2-20Z" fill="#395F65"/>
+    <path d="m-15-18 32 1m-41 25 15 3" stroke="#71968B" stroke-width="2.5"/>
+    <path d="m-10-81-15 8-8 14 5 11 7 5 2 23q15 8 37 3l-2-26 13-9 1-12-16-12Z" fill="#DA694D"/>
+    <path d="m-14-79 5 13 12 7-3-18 6 1 6 13-4 14-15-8-16-13Z" fill="#F09667"/>
+    <path d="m-15-37 28 3-1 12-25-3Z" fill="#F7E7C2"/>
+    <path d="m-7-89-2 11q6 6 14 4l3-11Z" fill="#A66C53"/>
+    <path d="M-14-98q0-16 14-17 16 1 17 15l-3 11-7 5-13-3Z" fill="#BE8668"/>
+    <path d="M-14-97q-7-19 6-24 12-6 23 4 7 5 4 17l-5 9-3-9-13-1-7 8Z" fill="#3A5555"/>
+    <path d="M-14-105q12-8 31-1l1 4-33-1Z" fill="#C26951"/>
+  </g>
+</svg>
