@@ -968,6 +968,7 @@ function open() {
     }
   });
   tx(RACES);
+  require("./race-calendar-update").installRaceCalendarUpdate(handle);
   require("./legal").installLegal(handle);
   require("./race-history").installRaceHistory(handle);
   require("./activity-templates").installActivityTemplates(handle);
