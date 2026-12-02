@@ -154,7 +154,7 @@ onBeforeUnmount(()=>{disposed=true;resetPrivate();clearTimeout(noticeTimer);wind
 
 
 /* Match the neutral surfaces and single brand accent used by the main tabs. */
-.history-page { --history-ink:#1a1a1a; --history-muted:#777; --history-line:#f5f5f5; --history-surface:#f5f5f5; }
+.history-page { --history-ink:var(--ink); --history-muted:var(--muted); --history-line:var(--line); --history-surface:var(--field-bg); }
 .history-header { border-bottom:0; }
 .back-link { display:flex; align-items:center; justify-content:flex-start; min-width:32px; min-height:44px; color:var(--history-ink); }
 .history-header h1 { letter-spacing:normal; }

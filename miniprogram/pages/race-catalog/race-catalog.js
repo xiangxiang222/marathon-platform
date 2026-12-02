@@ -1,9 +1,12 @@
 const { request } = require('../../utils/request');
 const { landmarkSrc } = require('../../utils/race-landmarks');
+function queryText(value) {
+  try { return decodeURIComponent(value || ''); } catch { return value || ''; }
+}
 function certification(v) { return v && v.label ? v.label + (v.year ? ' · ' + v.year : '') : '待核实'; }
 Page({
   data: { q: '', wa: '', caa: '', waOptions: ['全部标牌'], caaOptions: ['全部认证'], waIndex: 0, caaIndex: 0, races: [], loading: true, message: '', selectionNote: '' },
-  onLoad(query) { this._seq = 0; this._disposed = false; this.setData({ q: query.q || '', wa: query.wa || '', caa: query.caa || '' }); this.load(); },
+  onLoad(query) { this._seq = 0; this._disposed = false; this.setData({ q: queryText(query.q), wa: queryText(query.wa), caa: queryText(query.caa) }); this.load(); },
   onUnload() { this._disposed = true; this._seq++; },
   onQ(e) { this.setData({ q: e.detail.value }); },
   pickWa(e) { const index = Number(e.detail.value); this.setData({ waIndex: index, wa: index ? this.data.waOptions[index] : '' }); this.load(); },

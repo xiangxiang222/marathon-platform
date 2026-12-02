@@ -38,3 +38,23 @@ test('announcements without verified names do not appear as people and non-A rac
   assert.equal(normalizeClock('2小时34分钟06秒'),'2:34:06');assert.equal(normalizeClock('123X'),'');
   assert.equal(paceFor('6:00'),'8:32');
 });
+test('a cancelled assignment retains its original group and never reads as service', () => {
+  const race = roster();
+  race.pacerGroups[0].members[0].assignmentStatus = 'cancelled';
+  const person = toPacerPeople({ profiles: [race] }).profiles.find(row => row.gender === 'men');
+  for (const text of [person.bio, person.article.lead, person.article.body]) {
+    assert.match(text, /已取消/);
+    assert.match(text, /3:00/);
+    assert.doesNotMatch(text, /已担任|入选.*阵容/);
+  }
+  assert.equal(person.completedPacerRaceCount, 0);
+});
+test('assembled group describes the actual clock and does not invent a missing departure zone', () => {
+  const race = roster();
+  race.pacerGroups[0].members[0].assignmentStatus = 'assembled';
+  race.pacerGroups[0].timingBasis = '枪时';
+  const person = toPacerPeople({ profiles: [race] }).profiles.find(row => row.gender === 'men');
+  assert.doesNotMatch(person.article.lead, /从区出发|undefined/);
+  assert.match(person.article.body, /枪时/);
+  assert.doesNotMatch(person.article.body, /六小时/);
+});

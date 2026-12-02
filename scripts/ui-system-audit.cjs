@@ -8,7 +8,7 @@ const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 const out = path.resolve(ROOT, process.env.UI_AUDIT_OUT || 'design/previews/bright-ui-20261111');
-const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#173e3a').toLowerCase();
+const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#593c91').toLowerCase();
 if (!/^#[0-9a-f]{6}$/.test(expectedAccent)) throw new Error('UI_EXPECTED_ACCENT must be a six-digit hex color');
 const selected = process.argv.slice(2);
 const modes = selected.length ? selected : ['web', 'admin', 'mini'];
@@ -37,7 +37,7 @@ async function admin() {
   const vite = await createServer({ root: path.join(ROOT, 'web'), configFile: path.join(ROOT, 'web/vite.config.js'), cacheDir: path.join(temporary, 'vite-cache'), server: { host: '127.0.0.1', port: 0, strictPort: false, proxy: {} } });
   try {
     await vite.listen();
-    const env = { UI_EXPECTED_ACCENT: process.env.ADMIN_UI_EXPECTED_ACCENT || '#ff1838', MARATHON_PREVIEW_URL: 'http://127.0.0.1:' + vite.httpServer.address().port + '/marathon' };
+    const env = { UI_EXPECTED_ACCENT: process.env.ADMIN_UI_EXPECTED_ACCENT || '#593c91', MARATHON_PREVIEW_URL: 'http://127.0.0.1:' + vite.httpServer.address().port + '/marathon' };
     await run('design/previews/admin-browser-regression.cjs', 'admin', 'admin-browser-report.json', env);
     await run('design/previews/admin-ui-full-audit.cjs', 'admin', 'admin-ui-full-audit-report.json', env);
   } finally {

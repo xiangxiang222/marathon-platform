@@ -8,7 +8,7 @@
 .service-page :is(.topbar,.activity-nav) { min-height:56px; height:auto; padding:6px 16px; background:#fff; border-bottom:1px solid var(--line); backdrop-filter:none; }
 .service-page :is(.topbar,.activity-nav) h1 { font-size:16px; font-weight:600; }
 .service-page :is(.topbar,.activity-nav)>a { min-width:44px; min-height:44px; }
-.service-page :is(.block,.detail-panel,.utility-panel,.form-section,.event-heading,.success-panel,.club-form-panel,.intro-card,.intro-benefits,.editor-card,.editor-library,.editor-preview) { border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:none; background:#fff; }
+.service-page :is(.block,.detail-panel,.utility-panel,.form-section,.event-heading,.success-panel,.club-form-panel,.intro-card,.intro-benefits,.editor-card,.editor-library,.editor-preview) { border:1px solid var(--line); border-radius:var(--radius-card); padding:16px; box-shadow:none; background:#fff; }
 .service-page :is(.block,.form-section,.detail-panel,.utility-panel) { margin-top:12px; }
 .service-page :is(.block,.detail-panel,.utility-panel,.club-form-panel) h2 { margin-top:0; font-size:18px; font-weight:600; line-height:1.5; }
 .service-page :is(.block,.detail-panel,.club-form-panel) h3 { font-size:15px; font-weight:600; }
@@ -37,7 +37,7 @@
 .service-page .club-form-panel h2 { font-size:18px; }
 .service-page :is(.club-form-note,.club-private-tag,.same-name,.decision) { background:var(--field-bg); border-color:var(--line); color:var(--muted); border-radius:8px; }
 .service-page .preview-track,.service-page .intro-track { display:none; }
-.service-page .preview-card { padding:16px; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:none; }
+.service-page .preview-card { padding:16px; border:1px solid var(--line); border-radius:var(--radius-card); background:#fff; box-shadow:none; }
 .service-page .preview-card h3 { font-size:18px; }
 .service-page .preview-letter { width:40px; height:40px; border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:18px; }
 .service-page .intro-card { display:grid; grid-template-columns:48px minmax(0,1fr); gap:4px 12px; }
@@ -54,10 +54,10 @@
 .service-page .intro-features :is(svg,.feature-mark) { color:var(--muted); }
 .service-page .intro-status { border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
 .service-page .intro-dock { padding:10px 16px calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#fff; }
-.service-page :is(.intro-share-dialog,.share-sheet,.template-save-dialog,.confirm-dialog) { border-radius:12px; }
+.service-page :is(.intro-share-dialog,.share-sheet,.template-save-dialog,.confirm-dialog) { border-radius:var(--radius-card); }
 .service-page .intro-share-dialog h2 { font-size:18px; }
 .service-page .activity-content { padding:16px; }
-.service-page .event-hero { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; min-height:0; padding:16px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+.service-page .event-hero { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; min-height:0; padding:16px; background:#fff; border:1px solid var(--line); border-radius:var(--radius-card); }
 .service-page .hero-track { display:none; }
 .service-page .hero-meta { grid-column:1/-1; justify-content:space-between; }
 .service-page .hero-meta span { padding:2px 6px; border:0; border-radius:4px; background:var(--field-bg); color:var(--muted); font-weight:400; }
@@ -85,7 +85,7 @@
 .service-page .step-panel { padding:0; border:0; border-radius:0; background:transparent; }
 .service-page .step-heading { margin:0 0 20px; padding:0 0 16px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
 .service-page .step-heading h2 { margin-top:6px; font-size:24px; }
-.service-page .template-library { margin-bottom:24px; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.service-page .template-library { margin-bottom:24px; padding:16px; border:1px solid var(--line); border-radius:var(--radius-card); background:#fff; }
 .service-page .template-library-heading { align-items:flex-start; gap:8px; }
 .service-page .template-library-heading h3 { font-size:15px; }
 .service-page .templates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; padding:0; overflow:visible; }
@@ -101,7 +101,7 @@
 .service-page .saved-template-use strong { font-size:14px; }
 .service-page .form-section-title { margin:20px 0 12px; }
 .service-page .form-section-title h3 { font-size:15px; }
-.service-page .form-grid { gap:16px 12px; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+.service-page .form-grid { gap:16px 12px; padding:16px; border:1px solid var(--line); border-radius:var(--radius-card); background:#fff; }
 .service-page label.field { gap:8px; }
 .service-page label.field>span { font-size:14px; font-weight:400; }
 .service-page .permanent-groups { margin-top:0; padding:0 0 20px; border:0; border-bottom:1px solid var(--line); background:transparent; }
@@ -136,7 +136,7 @@
 @media (max-width:350px) { .service-page .event-hero { gap:10px; }.service-page .event-hero h2 { font-size:22px; }.service-page .hero-km { font-size:30px; }.service-page .templates { grid-template-columns:repeat(2,minmax(0,1fr)); }.service-page .permanent-group-list { grid-template-columns:minmax(0,1fr); } }
 
 /* Dialogs retain this route scope when rendered outside the main element. */
-.template-modal .template-sheet { padding:24px 16px 16px; border-radius:12px; background:#fff; color:#1a1a1a; }
+.template-modal .template-sheet { padding:24px 16px 16px; border-radius:var(--radius-card); background:#fff; color:#1a1a1a; }
 .template-modal .template-sheet h2 { font-size:18px; font-weight:600; }
 .template-modal .template-sheet :is(button,input) { min-height:44px; border-radius:8px; font-size:14px; }
 .service-page .training-library-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
@@ -146,9 +146,9 @@
 .service-page .journal-editor form { padding:16px; }
 .service-page .journal-editor .editor-actions { gap:8px; }
 .service-page .journal-editor .editor-preview p { font-size:16px; line-height:1.8; }
-.intro-share-overlay .intro-share-dialog { padding-right:16px; padding-left:16px; border-radius:12px 12px 0 0; }
+.intro-share-overlay .intro-share-dialog { padding-right:16px; padding-left:16px; border-radius:var(--radius-card) 12px 0 0; }
 .intro-share-overlay .share-close { min-width:44px; min-height:44px; }
-.intro-share-overlay .share-copy { min-height:44px; border-radius:8px; color:#fff; background:var(--guide-ink); }
+.intro-share-overlay .share-copy { min-height:44px; border-radius:8px; color:#fff; background:var(--accent); }
 
 .service-page.club-detail-page .block { margin:12px 16px; }
 
@@ -217,22 +217,28 @@
 .service-form .preview-card footer { margin-top:16px; padding-top:12px; }
 .service-form .preview-distance-line { margin:8px 0; font-size:14px; color:var(--muted); }
 .service-form .template-library { margin:16px 0; }
-.service-form .journal-editor>form { border:0; background:#fff; padding:16px; border-radius:12px; }
+.service-form .journal-editor>form { border:0; background:#fff; padding:16px; border-radius:var(--radius-card); }
 .service-form .journal-editor form .form-task-section>label { display:grid; gap:8px; margin-top:16px; color:var(--ink); font-size:14px; }
-.service-form .editor-task-header { display:flex; gap:16px; justify-content:space-between; align-items:flex-start; padding:16px; margin-bottom:12px; border-radius:12px; background:linear-gradient(135deg,var(--guide-tint),#fff); }
+.service-form .editor-task-header { display:flex; gap:16px; justify-content:space-between; align-items:flex-start; padding:16px; margin-bottom:12px; border-radius:var(--radius-card); background:linear-gradient(135deg,var(--guide-tint),#fff); }
 .service-form .editor-task-header h1 { margin:0; font-size:24px; }
 .service-form .editor-task-header p { font-size:14px; color:var(--muted); line-height:1.7; }
 .service-form .editor-task-header .club-form-eyebrow { margin:0 0 8px; font-size:12px; }
 .service-form .editor-draft-state { flex:none; padding:4px 8px; border-radius:4px; color:var(--accent); background:var(--accent-soft); font-size:12px; }
-.service-form .editor-list { margin-top:12px; border:0; border-radius:12px; padding:16px; background:#fff; }
+.service-form .editor-list { margin-top:12px; border:0; border-radius:var(--radius-card); padding:16px; background:#fff; }
 .service-form .editor-list>button { display:flex; width:100%; justify-content:space-between; gap:12px; min-height:56px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; text-align:left; font-size:15px; }
 .service-form .editor-list small { flex:none; font-size:12px; color:var(--muted); }
 .service-form :is(.create-task-form,.club-edit-page form) { background:transparent; }
 .service-form .create-task-form,.service-form.club-edit-page form.club-form-panel { padding:0; border:0; background:transparent; }
-.service-form .create-task-form>.form-task-section,.service-form.club-edit-page form.club-form-panel>.form-task-section { padding:16px; margin-bottom:12px; border:0; border-radius:12px; background:#fff; }
+.service-form .create-task-form>.form-task-section,.service-form.club-edit-page form.club-form-panel>.form-task-section { padding:16px; margin-bottom:12px; border:0; border-radius:var(--radius-card); background:#fff; }
 .service-form .create-task-form>.club-form-hint,.service-form.club-edit-page form.club-form-panel>.club-form-hint { padding:0 4px; }
 .service-form .create-task-form>.club-form-primary { margin-top:12px; }
-.service-form .form-page-heading { padding:16px; margin-bottom:12px; border-radius:12px; background:linear-gradient(135deg,var(--guide-tint),#fff); }
+.service-form .form-page-heading { padding:16px; margin-bottom:12px; border-radius:var(--radius-card); background:linear-gradient(135deg,var(--guide-tint),#fff); }
 .service-form .form-page-heading .club-form-eyebrow { margin:0 0 8px; }
 .service-form .form-page-heading .club-form-title { margin:0; }
 .service-form .form-page-heading .club-form-lead { margin:10px 0 0; }
+
+
+.service-page :is(.club-form-header,.step-heading,.service-heading) { color:var(--ink); }
+.service-page .event-hero, .service-page .intro-card { border:0; border-radius:20px; background:var(--destination-wash); }
+.service-page :is(.template-library,.preview-card,.activity-content) { border-color:var(--line); }
+.service-page :is(.sticky-join,.intro-dock) { border-top-color:var(--line); }

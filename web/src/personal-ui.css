@@ -2,14 +2,14 @@
 .exercise,.mine,.runner-page,.history-page,.achievement-studio,.feedback-page,.legal-page,.look-page,.privacy-rights,.runner-dashboard {
   color:var(--ink);font-size:14px;font-weight:400;line-height:1.5;
 }
-.feedback-page {padding-right:16px;padding-left:16px;background:#f5f5f5}
-.feedback-card {box-shadow:none;border:1px solid #eee;border-radius:12px;background:#fff}
-.feedback-page dialog {border:1px solid #eee;border-radius:12px;box-shadow:none}
-.feedback-page .feedback-hero {padding:20px 16px;border:1px solid #eee;border-radius:12px;background:#fff}
+.feedback-page {padding-right:16px;padding-left:16px;background:var(--bg)}
+.feedback-card {box-shadow:none;border:1px solid var(--line);border-radius:12px;background:#fff}
+.feedback-page dialog {border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.feedback-page .feedback-hero {padding:20px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .feedback-page .feedback-hero h2 {font-size:20px;font-weight:600}
-.feedback-page .hero-stats {border-top:1px solid #eee;background:#fff}
+.feedback-page .hero-stats {border-top:1px solid var(--line);background:#fff}
 .feedback-page .hero-stats b {font-size:20px;font-weight:600}
-.feedback-page .primary {border-radius:8px;background:var(--guide-ink);color:#fff;min-height:44px}
+.feedback-page .primary {border-radius:8px;background:var(--accent);color:#fff;min-height:44px}
 .legal-page .legal-hero {padding:20px 0;background:transparent}
 .legal-page .legal-hero h1 {font-size:24px;font-weight:600}
 .legal-page .legal-hero p {font-size:14px;line-height:1.8;color:#777}
@@ -20,10 +20,10 @@
 
 
 .privacy-rights>header p,.legal-page :deep(.legal-text p),.legal-page :deep(.legal-text li){font-size:16px;line-height:1.8}
-.not-found{padding:40px 16px;background:#f5f5f5;color:#1a1a1a}
+.not-found{padding:40px 16px;background:var(--bg);color:#1a1a1a}
 .not-found h1{font-size:24px;font-weight:600}
 .not-found .missing-code{font-size:40px;color:#999}
-.not-found .primary{min-height:44px;border-radius:8px;background:var(--guide-ink)}
+.not-found .primary{min-height:44px;border-radius:8px;background:var(--accent)}
 .not-found .secondary{min-height:44px;border-radius:8px}
 
 /* Nav bleeds match the shared 16px page gutter. */
@@ -51,7 +51,7 @@
 .mine .club-line{max-width:none;margin:4px 0 0;font-size:12px;line-height:1.6;color:#777}
 .mine .role{display:inline-block;margin-top:5px;padding:1px 5px;border-radius:3px;background:var(--accent-soft);color:var(--accent);font-size:12px}
 .mine .account-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:12px 0 14px;border-top:0;gap:0;background:rgba(255,255,255,.65)}
-.mine .account-stats>*{display:flex;flex-direction:column;align-items:center;min-height:44px;padding:0;border:0;border-right:1px solid #eee;border-radius:0;background:transparent}
+.mine .account-stats>*{display:flex;flex-direction:column;align-items:center;min-height:44px;padding:0;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent}
 .mine .account-stats>*:last-child{border-right:0}
 .mine .account-stats b{font-size:23px;font-weight:600;line-height:1.3;color:var(--ink)}
 .mine .account-stats span{margin-top:4px;font-size:12px;color:#777}
@@ -123,7 +123,7 @@
 .exercise .target-copy strong{font-size:14px}
 .exercise .target-summary .progress{height:4px;margin:8px 0;background:#eee}
 .exercise .target-summary p{margin:0;font-size:12px}
-.exercise .target-prompt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:8px 0 0;border:0;border-top:1px solid #eee;border-radius:0;background:transparent;text-align:left}
+.exercise .target-prompt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:8px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:left}
 .exercise .target-mark{display:none}
 .exercise .target-prompt>span{flex:1;min-width:0}
 .exercise .target-prompt strong{font-size:13px;font-weight:500}
@@ -160,7 +160,7 @@
 .exercise .record-data b{font-size:18px}}
 
 /* Runner archive: compact data summaries, record lists and image collections. */
-.runner-page,.history-page{padding:0 16px 24px;background:#f5f5f5}
+.runner-page,.history-page{padding:0 16px 24px;background:var(--bg)}
 .runner-header,.history-header{display:flex;align-items:center;gap:10px;min-height:72px;height:auto;margin:0 -16px;padding:12px 16px;background:linear-gradient(110deg,var(--guide-tint),#fff 84%)}
 .runner-header h1,.history-header h1{margin:0;font-size:24px;font-weight:600}
 .runner-header .eyebrow,.runner-header .header-icon,.history-header .eyebrow{display:none}
@@ -209,7 +209,7 @@
 .runner-page .career-splits span{font-size:12px}
 .runner-page .career-duration{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#777}
 .runner-page .career-duration b{font-size:14px;font-weight:500;color:#333}
-.runner-page .runner-achievement-entry{margin:12px 0 0;padding:10px 0 0;border-top:1px solid #eee;gap:8px}
+.runner-page .runner-achievement-entry{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);gap:8px}
 .runner-page .runner-achievement-entry>span{font-size:12px}
 .runner-page .runner-achievement-entry>a{font-size:12px;min-height:36px}
 .runner-page .history-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
@@ -237,7 +237,7 @@
 .runner-page .passport-metrics{margin:16px 0 0;padding:0;gap:12px}
 .runner-page .passport-metrics b{font-size:26px;font-weight:600}
 .runner-page .passport-metrics span{font-size:12px;margin-top:4px}
-.runner-page .passport-bottom{margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:12px}
+.runner-page .passport-bottom{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
 .runner-page .city-stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .runner-page .city-stamps>button{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:14px;border:0;border-radius:12px;background:#fff;text-align:left}
 .runner-page .city-stamps>button.selected{background:var(--guide-tint);box-shadow:inset 0 0 0 1px var(--guide-line)}
@@ -276,7 +276,7 @@
 .runner-page .privacy-note{font-size:12px;line-height:1.6;margin:14px 0}
 .runner-page .text-link{font-size:12px;min-height:36px}
 /* Team member identity keeps the group context; its content is organized by task. */
-.club-member-page{background:#f5f5f5}
+.club-member-page{background:var(--bg)}
 .club-member-page .member-topbar{min-height:60px;padding:0 16px;grid-template-columns:44px 1fr 64px;background:#fff;font-size:16px}
 .club-member-page .profile-header-scope{font-size:12px;color:#999;font-weight:400;white-space:nowrap}
 .club-member-page .member-profile{margin:12px 16px 0;padding:16px 16px 0;border-radius:12px;background:linear-gradient(115deg,var(--guide-tint),#fff 80%);overflow:hidden}
@@ -313,7 +313,7 @@
 .club-member-page .content-filters button.on{background:var(--guide-tint);color:var(--guide-ink)}
 .club-member-page .profile-race-card h3{font-size:15px;margin:7px 0}
 .club-member-page .profile-race-card p,.club-member-page .race-card-meta,.club-member-page .race-card-bottom{font-size:12px}
-.club-member-page .race-status{background:#f5f5f5;color:#777}
+.club-member-page .race-status{background:var(--bg);color:#777}
 .club-member-page .race-status.mint,.club-member-page .race-status.peach{background:var(--guide-tint);color:var(--guide-ink)}
 .club-member-page .race-card-bottom{margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0}
 .club-member-page .race-card-bottom b{font-size:12px;font-weight:500}
@@ -322,7 +322,7 @@
 .club-member-page .profile-achievement-entry small{font-size:12px}
 .club-member-page .pb-grid{gap:0}
 .club-member-page .pb-card{padding:0 12px 0 0;border:0;border-radius:0;background:transparent}
-.club-member-page .pb-card+.pb-card{border-left:1px solid #eee;padding-left:14px}
+.club-member-page .pb-card+.pb-card{border-left:1px solid var(--line);padding-left:14px}
 .club-member-page .pb-card strong{font-size:24px;color:#1a1a1a}
 .club-member-page .pb-card p,.club-member-page .pb-card small{font-size:12px}
 .club-member-page .personal-volume{padding:14px 0 0;border:0;background:transparent}
@@ -394,7 +394,7 @@
 .history-page .source-facts h3{font-size:15px}
 .history-page .source-facts p{font-size:12px}
 .history-page .import-options{gap:8px}
-.history-page .file-action{min-height:76px;border:0;border-radius:8px;background:#f5f5f5;padding:12px}
+.history-page .file-action{min-height:76px;border:0;border-radius:8px;background:var(--bg);padding:12px}
 .history-page .file-copy b{font-size:15px}
 .history-page .file-copy small{font-size:12px}
 .history-page .import-step{margin-bottom:14px}
@@ -440,7 +440,7 @@
 .achievement-studio .poster-placeholder{padding:28px 12px;min-height:160px}
 .achievement-studio .poster-placeholder>svg{display:none}
 .achievement-studio .poster-placeholder h2{font-size:18px}
-.achievement-studio .poster-actions{border-top:1px solid #eee;background:#fff}
+.achievement-studio .poster-actions{border-top:1px solid var(--line);background:#fff}
 .achievement-studio .primary-action{border-radius:8px;min-height:44px}
 @media(max-width:350px){.runner-page .runner-nav a{font-size:12px;padding:10px 4px}
 .runner-page .training-distance,.runner-page .career-count{font-size:32px}
@@ -455,3 +455,9 @@
 .history-page .review-score{display:block}
 .achievement-studio .selection-row>strong{font-size:16px}
 .achievement-studio .selection-row{gap:7px}}
+
+
+.feedback-page .feedback-hero { border:0; border-radius:18px; background:var(--destination-wash); }
+.feedback-page .hero-stats { border-radius:12px; }
+.legal-page .legal-hero { padding-block:24px; }
+.runner-page .runner-primary,.not-found .primary { border-radius:999px; background:var(--accent); }

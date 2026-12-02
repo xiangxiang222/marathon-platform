@@ -1,5 +1,5 @@
 <template>
-  <main class="journal-page" :class="{'athlete-journal':tab==='athlete','news-journal':!clubId && tab!=='athlete'}" :data-tab="tab" :style="newsTheme && {'--news-paper':newsTheme.paper,'--news-accent':newsTheme.accent}">
+  <main class="journal-page" :class="{'athlete-journal':tab==='athlete','news-journal':!clubId && tab!=='athlete'}" :data-tab="tab">
     <header class="journal-top"><router-link :to="clubId ? '/clubs/' + clubId : '/'" aria-label="返回">‹</router-link><span>{{ clubId ? '跑团资讯' : '跑圈资讯' }}</span><router-link v-if="clubId && canManage" :to="'/clubs/' + clubId + '/news/manage'" class="publish-link">发布</router-link><span v-else class="top-spacer" aria-hidden="true"></span></header>
     <section class="journal-intro">
       <template v-if="tab==='athlete'">

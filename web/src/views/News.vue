@@ -93,18 +93,18 @@ watch(id, () => {
 
 <style scoped>
 :global(.stage:has(> .news-page)) {width:min(100%,940px);padding-bottom:0}
-.news-page {min-height:100vh;padding:0 0 48px;background:#f9f4eb;color:#261e1b}
-.topbar {background:var(--guide-paper);display:flex;align-items:center;justify-content:space-between;max-width:820px;margin:auto;padding:14px 22px;border-bottom:1px solid #d7c9bb;font-size:14px}
-.topbar a {width:42px;min-height:40px;display:grid;place-items:center;color:var(--guide-ink);font:32px/1 Georgia,serif;text-decoration:none}
-.news-body {max-width:780px;margin:0 auto;padding:34px clamp(20px,5vw,52px) 42px}
-.dispatch-opening {border-top:3px solid var(--guide-ink);border-bottom:1px solid #cbbcac;padding:18px 0 20px}
-.news-kicker {margin:0 0 16px;color:#963d32;font-size:14px}
-.news-body h1 {margin:0;font:700 clamp(29px,4vw,52px)/1.25 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.025em;overflow-wrap:anywhere}
-.dispatch-when {display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13px;color:#67564c;font-variant-numeric:tabular-nums}
+.news-page {min-height:100vh;padding:0 0 48px;background:var(--bg);color:var(--ink)}
+.topbar {background:white;display:flex;align-items:center;justify-content:space-between;max-width:820px;margin:auto;padding:14px 22px;border-bottom:1px solid var(--line);font-size:14px}
+.topbar a {width:42px;min-height:40px;display:grid;place-items:center;color:var(--guide-ink);font:32px/1 var(--font);text-decoration:none}
+.news-body {max-width:780px;background:white;border-radius:18px;margin:16px auto;padding:24px clamp(20px,5vw,52px) 42px}
+.dispatch-opening {border-bottom:1px solid var(--line);padding:18px 0 20px}
+.news-kicker {margin:0 0 16px;color:var(--accent);font-size:14px}
+.news-body h1 {margin:0;font:700 clamp(29px,4vw,52px)/1.25 var(--font);letter-spacing:-.025em;overflow-wrap:anywhere}
+.dispatch-when {display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .guide-md {margin:28px 0 36px;line-height:1.95;font-size:17px;overflow-wrap:anywhere}
 .guide-md p {margin:0 0 1.2em;white-space:pre-line}
 .md-h1,.md-h2,.md-h3 {font-weight:700}
-.go {display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-block:1px solid #cbbcac;color:#65342c;text-decoration:none;font-weight:600}
-.go small {display:block;margin-bottom:5px;color:#79675b;font-size:12px;font-weight:400}
+.go {display:flex;align-items:center;justify-content:space-between;padding:17px 0;border-block:1px solid var(--line);color:var(--accent);text-decoration:none;font-weight:600}
+.go small {display:block;margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:400}
 .news-line,.empty,.hint,.err {display:block;padding:14px 18px;color:inherit}.news-line span {display:block;font-size:12px}
 </style>

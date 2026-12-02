@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "shenzhen",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-02",
   "intro": "深圳马拉松创办于2013年。近年线路从市民中心沿深南大道展开，再进入深圳湾与前海，将现代城市大道、滨海休闲带和宝安终点连接起来。2024年为两万人全马，2025年规程计划扩至三万人；2026年比赛仍在筹备日期内，档案明确区分已发生的成绩与尚待确认的安排。",
   "introSourceIds": [
     "sz-history-2024",
@@ -155,7 +155,42 @@
           "sourceUrl": "https://shenzhenmarathon.org.cn/subject.html?detailId=6991596822309459&topicId=6990421074973494",
           "attribution": "依据深圳马拉松组委会官方路线图绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "沿深南大道向西",
+            "location": "深圳市民中心",
+            "fact": "从市民中心起跑，沿深南大道向西。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-regulations-2026",
+              "sz-map-2026"
+            ]
+          },
+          {
+            "title": "把湾区折返分开记",
+            "location": "深圳湾运动公园、前海石公园",
+            "fact": "望海路与深圳湾运动公园一带有折返，全程在前海石公园一带还要再折返。",
+            "analysis": "不要把第一次见到湾岸当成终点将至。用不同折返地标拆分后程。",
+            "focus": true,
+            "sourceIds": [
+              "sz-regulations-2026",
+              "sz-map-2026"
+            ]
+          },
+          {
+            "title": "抵达宝安海岸",
+            "location": "海滨广场",
+            "fact": "本届终点为宝安区海滨广场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-regulations-2026",
+              "sz-map-2026"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "官网或马拉马拉APP预报名；超额抽签；另设大众精英和历届完赛选手通道。",
@@ -222,10 +257,12 @@
           ]
         },
         "transport": {
-          "start": "",
-          "finish": "",
+          "start": "12月6日2/8、3、4、10、11、14号线提前至05:30运营。市民中心站C、D、E、F口05:30–08:30关闭，福田站及岗厦北站亦有临时封口。",
+          "finish": "宝华站B1、C口05:30–14:00只进不出。跑者可用短信兑换比赛日虚拟地铁票，支持往返各一次。",
           "expo": "",
-          "sourceIds": []
+          "sourceIds": [
+            "sz-metro-2026"
+          ]
         },
         "raceDay": {
           "startTime": "07:00发令；05:30—06:45检录。",
@@ -309,7 +346,42 @@
           "sourceUrl": "https://sz.bendibao.com/xiuxian/20251030/993942.htm",
           "attribution": "依据深圳马拉松组委会赛道图 · 深圳本地宝刊载绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "沿深南大道向西",
+            "location": "深圳市民中心",
+            "fact": "从市民中心起跑，沿深南大道向西。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-regulations-2025",
+              "sz-route-bendibao-2025"
+            ]
+          },
+          {
+            "title": "把湾区折返分开记",
+            "location": "深圳湾运动公园、前海石公园",
+            "fact": "望海路与深圳湾运动公园一带有折返，全程在前海石公园一带还要再折返。",
+            "analysis": "不要把第一次见到湾岸当成终点将至。用不同折返地标拆分后程。",
+            "focus": true,
+            "sourceIds": [
+              "sz-regulations-2025",
+              "sz-route-bendibao-2025"
+            ]
+          },
+          {
+            "title": "抵达宝安海岸",
+            "location": "海滨广场",
+            "fact": "本届终点为宝安区海滨广场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-regulations-2025",
+              "sz-route-bendibao-2025"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "个人预报名后抽签，中签后缴费；按空缺安排候补。",
@@ -571,6 +643,38 @@
         "analysis": [],
         "sourceIds": [
           "sz-report-2024"
+        ],
+        "roadbook": [
+          {
+            "title": "出发地点",
+            "location": "深圳市民中心",
+            "fact": "本届从深圳市民中心起跑。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-report-2024"
+            ]
+          },
+          {
+            "title": "沿途地标",
+            "location": "本届路线摘要",
+            "fact": "从深圳市民中心沿深南大道出发，经锦绣中华民俗村、世界之窗、深圳湾滨海休闲带、南头古城和前海石公园，至宝安海滨广场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-report-2024"
+            ]
+          },
+          {
+            "title": "终点位置",
+            "location": "宝安区海滨广场",
+            "fact": "本届终点资料记为宝安区海滨广场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sz-report-2024"
+            ]
+          }
         ]
       },
       "registration": {
@@ -1093,6 +1197,17 @@
         "2025"
       ],
       "verifiedAt": "2026-11-20"
+    },
+    {
+      "id": "sz-metro-2026",
+      "publisher": "深圳马拉松组委会",
+      "title": "深马当日地铁运营临时调整，这份免费乘车攻略快收好！",
+      "url": "https://shenzhenmarathon.org.cn/contentDetail.html?detailId=9136702585296940&topicId=6990423356675002&appKey=shenzhenMarathon",
+      "publishedAt": "2026-11-29",
+      "verifiedAt": "2026-12-02",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "gaps": [
@@ -1139,6 +1254,28 @@
       "resolution": "只采用进入全马时代及该年2万人、获金标的明确历史信息，不写首次引入全马项目。",
       "sourceIds": [
         "sz-history-2024"
+      ]
+    }
+  ],
+  "artDirection": {
+    "accent": "#2E80A7",
+    "secondary": "#39A29B",
+    "paper": "#F2F6F4",
+    "caption": "原创城市插画 · 深圳市民中心与城市天际线",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/shenzhen.jpg"
+  },
+  "news": [
+    {
+      "id": "sz-metro-2026-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-11-29",
+      "tag": "起点交通",
+      "title": "12月6日深马多线地铁提前至5:30，市民中心站四个出口临时关闭",
+      "summary": "起点附近有通行调整，跑者可凭短信兑换比赛日往返两程的地铁票。",
+      "body": "2026年12月6日去深马起点，先看线路，再看出口。比赛日地铁2/8、3、4、10、11和14号线提前至5时30分运营。市民中心站在5时30分至8时30分临时关闭C、D、E、F四个出口，提前开车并不代表这四个出口也提前开放。\n\n参赛者可用收到的短信兑换码，在深圳地铁App或微信小程序领取虚拟票。票在比赛当日可乘车两次。赛前先完成兑换，再按当日开放的出入口去起点；返程要保留第二次乘车的额度。",
+      "sourceIds": [
+        "sz-metro-2026"
       ]
     }
   ]

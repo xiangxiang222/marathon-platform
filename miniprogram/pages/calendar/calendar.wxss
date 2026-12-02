@@ -2,32 +2,32 @@
 .calendar-board { border-top: 2px solid var(--brand); border-bottom: 1px solid var(--brand); }
 .nav { display: flex; align-items: center; justify-content: space-between; min-height: 80px; }
 .month-type { flex: none; white-space: nowrap; display: flex; align-items: baseline; gap: 10px; }
-.month-type .ym { font: 650 41px/1.1 var(--serif); letter-spacing: -1px; color: var(--brand); }
-.month-type .year { font: 500 20px/1 var(--serif); color: var(--brass); }
+.month-type .ym { font: 650 41px/1.1 var(--sans); letter-spacing: -1px; color: var(--brand); }
+.month-type .year { font: 500 20px/1 var(--sans); color: var(--brass); }
 .cal-turns { flex: none; width: 91px; display: flex; gap: 3px; }
-.cal-turns button { flex: none; width: 44px; max-width: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--brand); font: 28px/1 Georgia, serif; }
+.cal-turns button { flex: none; width: 44px; max-width: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 0; background: transparent; color: var(--brand); font: 28px/1 var(--sans); }
 .week,.grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
 .week { border-top: 1px solid var(--brand); border-bottom: 1px solid var(--border); padding: 8px 0; font-size: 12px; text-align: center; color: var(--text-secondary); }
 .end { color: var(--brick); }
 .cell { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0; min-height: 62px; padding: 4px 0 3px; border-bottom: 1px solid var(--border); }
 .cell:nth-last-child(-n+7) { border-bottom: 0; }
-.num { min-height: 23px; color: var(--text); font: 600 18px/23px var(--serif); }
+.num { min-height: 23px; color: var(--text); font: 600 18px/23px var(--sans); }
 .out .num, .out .lunar { opacity: .5; }
 .today .num { color: var(--brick); }
 .cell.picked { background: var(--brand); }
-.picked .num,.picked .lunar,.picked .count { color: #fffaf0; }
+.picked .num,.picked .lunar,.picked .count { color: var(--surface); }
 .lunar,.count { font-size: 10px; line-height: 16px; text-align: center; }
 .lunar { color: var(--text-secondary); }
 .count { color: var(--brand); font-weight: 600; }
 .list { margin: 12px 0 0; }
-.list>.picked { padding: 12px 0; border-bottom: 2px solid var(--brand); font: 650 21px/1.4 var(--serif); }
+.list>.picked { padding: 12px 0; border-bottom: 2px solid var(--brand); font: 650 21px/1.4 var(--sans); }
 .race { display: block; padding: 15px 0; border-bottom: 1px solid var(--border); }
 .name { font-size: 16px; font-weight: 600; line-height: 1.5; }
 .meta,.personal-race-meta { margin-top: 5px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
 .personal-race-meta { display: flex; gap: 12px; color: var(--brick); }
 .empty { padding: 28px 0; font-size: 14px; text-align: center; color: var(--text-secondary); }
-.poster-btn { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 14px; background: #e5e8da; }
-.poster-day { font: 650 34px/1.1 var(--serif); color: var(--brand); }
+.poster-btn { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 14px; background: var(--brand-soft); }
+.poster-day { font: 650 34px/1.1 var(--sans); color: var(--brand); }
 .poster-copy { flex: 1; min-width: 0; }
 .poster-title,.poster-sub { display: block; }
 .poster-title { font-size: 14px; font-weight: 600; }
@@ -38,3 +38,17 @@
 .poster-scroll { flex: 1; height: 0; padding: 24rpx 40rpx 8rpx; box-sizing: border-box; }
 .poster-img { width: 100%; border-radius: 4px; }
 .poster-hint { padding: 16rpx 0 calc(24rpx + env(safe-area-inset-bottom)); color: white; font-size: 12px; text-align: center; }
+
+.cal { padding: 12px 12px 24px; }
+.calendar-board { padding: 0 9px 11px; border: 0; border-radius: 20px; background: var(--surface); }
+.nav { min-height: 78px; padding: 0 6px; }
+.month-type .ym { color: var(--text); }
+.month-type .year { color: var(--text-secondary); font-size: 17px; }
+.cal-turns button { border: 0; border-radius: 50%; background: var(--page-bg); }
+.week { border: 0; }
+.cell { border: 0; padding-top: 5px; }
+.cell.picked { border-radius: 13px; background: var(--action-fill); }
+.cell.today:not(.picked) .num { color: var(--brand); border-bottom: 2px solid var(--brand); }
+.list { padding: 4px 16px; background: var(--surface); border-radius: 17px; }
+.list>.picked { padding: 15px 0 8px; border-bottom: 0; color: var(--text); font-size: 18px; }
+.poster-btn { border-radius: 15px; background: var(--brand-soft); }

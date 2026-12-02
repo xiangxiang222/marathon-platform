@@ -59,6 +59,10 @@ test('saved facts and future editions persist in SQLite and immediately feed pub
   finally { secondHandle.close(); }
   const publicDetail = (await request(app).get(API + '/race-catalog/beijing').expect(200)).body;
   assert.equal(publicDetail.archive.intro, value.archive.intro);
+  assert.deepEqual(publicDetail.archive.artDirection, baseline.archive.artDirection);
+  assert.deepEqual(publicDetail.archive.editions[0].route.roadbook, baseline.archive.editions[0].route.roadbook);
+  const revisedRoute = collection => collection.editions.find(edition => edition.year === '2025').route.revision;
+  assert.deepEqual(revisedRoute(publicDetail.archive), revisedRoute(baseline.archive));
   assert.equal(publicDetail.latestYear, '2027');
   assert.equal(publicDetail.archive.news[0].body, '这是手工编辑的完整正文');
   assert.equal(publicDetail.race.worldAthletics.label, baseline.race.worldAthletics.label);
@@ -66,6 +70,20 @@ test('saved facts and future editions persist in SQLite and immediately feed pub
   assert.equal(publicList.races[0].latestYear, '2027');
   assert.equal(publicList.races[0].tagline, value.race.tagline);
   assert.equal(fs.readFileSync(sharedFile, 'utf8'), shared);
+});
+
+test('changing the course does not publish commentary from an older route', async () => {
+  const value = (await request(app).get(editor + '/guangzhou').set(auth).expect(200)).body;
+  const edition = value.archive.editions.find(item => item.year === '2026');
+  assert.ok(edition.route.roadbook.length);
+  assert.equal(edition.route.revision.previousYear, '2025');
+  edition.route.finish = '本地测试新终点';
+  await request(app).put(editor + '/guangzhou').set(auth).send(value).expect(200);
+  const detail = (await request(app).get(API + '/race-catalog/guangzhou').expect(200)).body;
+  const updated = detail.archive.editions.find(item => item.year === '2026');
+  assert.equal(updated.route.finish, edition.route.finish);
+  assert.ok(!updated.route.roadbook?.length);
+  assert.equal(updated.route.revision, undefined);
 });
 
 test('uploaded gallery images require confirmation, preserve ordered captions and remain scoped to one race', async () => {

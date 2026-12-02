@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "lanzhou",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-02",
   "intro": "兰州马拉松创办于2011年，以黄河风情线和亚高原城市体验形成鲜明识别。中山铁桥、白塔山、黄河楼与沿途市民助威，把竞赛带入兰州的城市生活。近年奥体中心成为赛事起点，2026年中国籍男女赛会纪录同时更新，终点牛肉面与黄河文化纪念物则留下另一种完赛记忆。",
   "introSourceIds": [
     "lz-history",
@@ -208,7 +208,45 @@
           "sourceUrl": "https://www.lzmarathon.com/news/detailNews.html?id=2469",
           "attribution": "依据兰州马拉松组委会赛道线路图绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "从南岸出发",
+            "location": "兰州奥体中心",
+            "fact": "两个项目共用奥体中心起点。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-regulations-2026",
+              "lz-course-map-2026",
+              "lz-course-original-2026"
+            ]
+          },
+          {
+            "title": "全马过金雁大桥",
+            "location": "金雁大桥至黄河北岸",
+            "fact": "全马过金雁大桥至北岸折返，半马沿南岸跑进。",
+            "analysis": "过桥后还要沿河推进，见到对岸的回程队伍时，按本侧公里标志控制节奏。",
+            "focus": true,
+            "sourceIds": [
+              "lz-regulations-2026",
+              "lz-course-map-2026",
+              "lz-course-original-2026"
+            ]
+          },
+          {
+            "title": "过银滩大桥回南岸",
+            "location": "银滩黄河大桥",
+            "fact": "全马经银滩黄河大桥回到南岸。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-regulations-2026",
+              "lz-course-map-2026",
+              "lz-course-original-2026"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "超额时抽签及候补；中签后提交体检报告，审核通过再缴费。",
@@ -628,7 +666,45 @@
           "sourceUrl": "https://m.lz.bendibao.com/xiuxian/70911.shtm",
           "attribution": "依据兰州马拉松组委会赛道图 · 兰州本地宝刊载绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "出发地点",
+            "location": "兰州奥体中心／奥体中路",
+            "fact": "本届从兰州奥体中心／奥体中路起跑。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-registration-2025",
+              "lz-report-2025",
+              "lz25-course-reprint"
+            ]
+          },
+          {
+            "title": "沿途地标",
+            "location": "本届路线摘要",
+            "fact": "从奥体中心片区奥体中路起跑，沿黄河风情线经过中山铁桥、白塔山、黄河楼等景观。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-registration-2025",
+              "lz-report-2025",
+              "lz25-course-reprint"
+            ]
+          },
+          {
+            "title": "终点位置",
+            "location": "全马：兰州奥体中心",
+            "fact": "本届终点资料记为全马：兰州奥体中心。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-registration-2025",
+              "lz-report-2025",
+              "lz25-course-reprint"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "先抽签后缴费；全马和半马中签后先提交体检报告，再在指定时限缴费，设候补与分阶段退出退款。",
@@ -1044,7 +1120,45 @@
           "sourceUrl": "https://lz.bendibao.com/xiuxian/202447/66171.shtm",
           "attribution": "依据兰州马拉松组委会赛道图 · 兰州本地宝刊载绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "从南岸出发",
+            "location": "兰州奥体中心",
+            "fact": "两个项目共用奥体中心起点。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-report-2024",
+              "lz-competition-rules-2024",
+              "lz24-course-reprint"
+            ]
+          },
+          {
+            "title": "全马过金雁大桥",
+            "location": "金雁大桥至黄河北岸",
+            "fact": "全马过金雁大桥至北岸折返，半马沿南岸跑进。",
+            "analysis": "过桥后还要沿河推进，见到对岸的回程队伍时，按本侧公里标志控制节奏。",
+            "focus": true,
+            "sourceIds": [
+              "lz-report-2024",
+              "lz-competition-rules-2024",
+              "lz24-course-reprint"
+            ]
+          },
+          {
+            "title": "过银滩大桥回南岸",
+            "location": "银滩黄河大桥",
+            "fact": "全马经银滩黄河大桥回到南岸。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "lz-report-2024",
+              "lz-competition-rules-2024",
+              "lz24-course-reprint"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "赛事官网等渠道报名后抽签；全马、半马中签者须先提交体检材料再缴费。",
@@ -1738,6 +1852,17 @@
       "applicableYears": [
         "2026"
       ]
+    },
+    {
+      "id": "lz-pb-list-2026",
+      "publisher": "兰州马拉松组委会",
+      "title": "PB名单公示｜致每一位在兰马突破自我的勇者：这份荣耀，值得被珍藏",
+      "url": "https://www.lzmarathon.com/news/detailNews.html?id=5142",
+      "publishedAt": "2026-05-27",
+      "verifiedAt": "2026-12-02",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "gaps": [
@@ -1774,6 +1899,28 @@
       "sourceIds": [
         "lz-report-2026",
         "lz-podium-2026"
+      ]
+    }
+  ],
+  "artDirection": {
+    "accent": "#D99D3C",
+    "secondary": "#B65742",
+    "paper": "#FAF2DF",
+    "caption": "原创城市插画 · 兰州中山铁桥与白塔山",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/lanzhou.jpg"
+  },
+  "news": [
+    {
+      "id": "lz-pb-list-2026-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-05-27",
+      "tag": "赛后统计",
+      "title": "2026兰马公布PB名单，3347名全马选手刷新个人最好",
+      "summary": "组委会将全马和半马的个人突破分别统计。",
+      "body": "2026兰马赛后核定了刷新个人最好成绩的选手名单。全马组有3,347人，半马组有1,396人，两组相加为4,743人。“个人最好”比较的是每位跑者在同一距离上自己的历史表现，因此全马和半马要分别看。\n\n3,347和1,396能说明各有多少人取得突破，却不能直接说明哪一个项目更容易跑出PB。计算全马的比例，需要取全马实际完赛人数作分母；半马也要对应半马的完赛人数。报名总数和两个项目合计的规模都不能代替它们。",
+      "sourceIds": [
+        "lz-pb-list-2026"
       ]
     }
   ]

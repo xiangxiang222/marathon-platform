@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "hangzhou",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "intro": "杭州马拉松始于1987年，其历史与西湖桂花国际马拉松、国际友好西湖马拉松赛相连。西湖、秋日桂花和钱塘江是杭马长期的城市记忆；2026年线路再连接京杭大运河，跨江改走彭埠大桥。档案按年保留项目计划、终点与报名机制变化，让经典景观与实际参赛安排分开阅读。",
   "introSourceIds": [
     "hz-report-2024",
@@ -240,6 +240,54 @@
           "sourceUrl": "https://hm.zhetiyu.cn/rich-text?id=2061724559532855297",
           "attribution": "依据杭州马拉松组委会比赛路线图绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
+        },
+        "roadbook": [
+          {
+            "title": "从黄龙转向西湖",
+            "location": "黄龙、杨公堤",
+            "fact": "从黄龙片区出发，经西湖、杨公堤一带向江岸行进。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "hz-map-2026",
+              "hz-route-2026",
+              "hz26-additional"
+            ]
+          },
+          {
+            "title": "记住当年跨江的桥",
+            "location": "彭埠大桥",
+            "fact": "2026 届全马取道彭埠大桥跨越钱塘江。",
+            "analysis": "过桥只是换岸，仍需跑向奥体中心。过桥前先检查步幅，下桥后再按体感提速。",
+            "focus": true,
+            "sourceIds": [
+              "hz-map-2026",
+              "hz-route-2026",
+              "hz26-additional"
+            ]
+          },
+          {
+            "title": "沿江奔向大莲花",
+            "location": "杭州奥体中心体育场",
+            "fact": "全马终点设在杭州奥体中心体育场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "hz-map-2026",
+              "hz-route-2026",
+              "hz26-additional"
+            ]
+          }
+        ],
+        "revision": {
+          "previousYear": "2025",
+          "before": "经复兴大桥跨过钱塘江，抵达杭州奥体中心体育场。",
+          "after": "改经彭埠大桥跨江，延长之江路段，加入江河汇、大运河，终点仍为杭州奥体中心体育场。",
+          "sourceIds": [
+            "hz25-route",
+            "hz-route-2026",
+            "hz-map-2026"
+          ]
         }
       },
       "registration": {
@@ -653,7 +701,45 @@
           "sourceUrl": "https://hm.zhetiyu.cn/newsDetail/2061738364427276289",
           "attribution": "依据杭州马拉松组委会比赛路线调整公告绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "从黄龙转向西湖",
+            "location": "黄龙、杨公堤",
+            "fact": "从黄龙片区出发，经西湖、杨公堤一带向江岸行进。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "hz-preview-2025",
+              "hz-recap-2025",
+              "hz25-route"
+            ]
+          },
+          {
+            "title": "记住当年跨江的桥",
+            "location": "复兴大桥",
+            "fact": "2025 届全马取道复兴大桥跨越钱塘江。",
+            "analysis": "过桥只是换岸，仍需跑向奥体中心。过桥前先检查步幅，下桥后再按体感提速。",
+            "focus": true,
+            "sourceIds": [
+              "hz-preview-2025",
+              "hz-recap-2025",
+              "hz25-route"
+            ]
+          },
+          {
+            "title": "沿江奔向大莲花",
+            "location": "杭州奥体中心体育场",
+            "fact": "全马终点设在杭州奥体中心体育场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "hz-preview-2025",
+              "hz-recap-2025",
+              "hz25-route"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "先预报名、再抽签，中签后缴费并上传体检报告；设置候补序号。",
@@ -1022,6 +1108,44 @@
           "hz-report-2024",
           "hz-recap-2024",
           "hz-routes-rules-2024"
+        ],
+        "roadbook": [
+          {
+            "title": "从黄龙转向西湖",
+            "location": "黄龙、杨公堤",
+            "fact": "从黄龙片区出发，经西湖、杨公堤一带向江岸行进。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "hz-report-2024",
+              "hz-recap-2024",
+              "hz-routes-rules-2024"
+            ]
+          },
+          {
+            "title": "记住当年跨江的桥",
+            "location": "复兴大桥",
+            "fact": "2024 届全马取道复兴大桥跨越钱塘江。",
+            "analysis": "过桥只是换岸，仍需跑向奥体中心。过桥前先检查步幅，下桥后再按体感提速。",
+            "focus": true,
+            "sourceIds": [
+              "hz-report-2024",
+              "hz-recap-2024",
+              "hz-routes-rules-2024"
+            ]
+          },
+          {
+            "title": "沿江奔向大莲花",
+            "location": "杭州奥体中心体育场",
+            "fact": "全马终点设在杭州奥体中心体育场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "hz-report-2024",
+              "hz-recap-2024",
+              "hz-routes-rules-2024"
+            ]
+          }
         ]
       },
       "registration": {
@@ -1570,6 +1694,17 @@
       "applicableYears": [
         "2024"
       ]
+    },
+    {
+      "id": "hz-team-results-26",
+      "publisher": "杭州马拉松组委会",
+      "title": "2026吉利汽车杭州马拉松跑团赛中赛成绩排名公示",
+      "url": "https://hm.zhetiyu.cn/newsDetail/2118313859029463041",
+      "publishedAt": "2026-11-05",
+      "verifiedAt": "2026-12-02",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "gaps": [
@@ -1614,6 +1749,28 @@
         "hz-registration-2026",
         "hz-recap-2025",
         "hz25-cancel"
+      ]
+    }
+  ],
+  "artDirection": {
+    "accent": "#D19B36",
+    "secondary": "#4C8A87",
+    "paper": "#F7F3E8",
+    "caption": "原创城市插画 · 杭州西湖三潭印月",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/hangzhou.jpg"
+  },
+  "news": [
+    {
+      "id": "hz-team-results-26-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-11-05",
+      "tag": "成绩公示",
+      "title": "2026杭马跑团成绩另行公示，可与个人榜分别查询",
+      "summary": "组委会在11月3日公示个人成绩后，于11月5日单独发布跑团排名。",
+      "body": "回看2026杭马成绩，有两次单独的公示。个人成绩在11月3日公布，11月5日发布的是跑团赛中赛排名。查自己跑了多久，用个人成绩表；想知道整支队伍排在哪一名，要按跑团名找11月5日的公告。\n\n这两天是发布结果的日期，同一场比赛不必有两个比赛日。赛后给队友整理成绩时，可以把个人名次和跑团名次分别写明，免得把领队或队内最快选手的个人名次误填成全队成绩。",
+      "sourceIds": [
+        "hz-team-results-26"
       ]
     }
   ]

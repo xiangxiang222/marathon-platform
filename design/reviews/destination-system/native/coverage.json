@@ -1,0 +1,174 @@
+{
+  "environment": "微信开发者工具，390 像素宽，原生构建。跑团、账号、成员和活动使用隔离的合成账号及团内数据。城市、赛历、资讯使用项目内实际公开内容。",
+  "routes": [
+    {
+      "path": "pages/races/races",
+      "capture": "home.png"
+    },
+    {
+      "path": "pages/sport/sport",
+      "capture": "sport.png"
+    },
+    {
+      "path": "pages/calendar/calendar",
+      "capture": "calendar.png"
+    },
+    {
+      "path": "pages/clubs/clubs",
+      "capture": "clubs.png"
+    },
+    {
+      "path": "pages/club-create/club-create"
+    },
+    {
+      "path": "pages/club-edit/club-edit"
+    },
+    {
+      "path": "pages/mine/mine",
+      "capture": "mine.png"
+    },
+    {
+      "path": "pages/runner/runner",
+      "capture": "runner.png"
+    },
+    {
+      "path": "pages/achievement-poster/achievement-poster"
+    },
+    {
+      "path": "pages/history/history"
+    },
+    {
+      "path": "pages/race/race",
+      "capture": "race.png"
+    },
+    {
+      "path": "pages/race-catalog/race-catalog",
+      "capture": "catalog.png"
+    },
+    {
+      "path": "pages/club/club",
+      "capture": "club.png"
+    },
+    {
+      "path": "pages/club-intro/club-intro"
+    },
+    {
+      "path": "pages/mileage/mileage"
+    },
+    {
+      "path": "pages/partner/partner"
+    },
+    {
+      "path": "pages/feed/feed"
+    },
+    {
+      "path": "pages/activity/activity",
+      "capture": "activity.png"
+    },
+    {
+      "path": "pages/activity-create/activity-create"
+    },
+    {
+      "path": "pages/signup/signup"
+    },
+    {
+      "path": "pages/album/album"
+    },
+    {
+      "path": "pages/call/call"
+    },
+    {
+      "path": "pages/meetup/meetup"
+    },
+    {
+      "path": "pages/internal/internal"
+    },
+    {
+      "path": "pages/privacy/privacy"
+    },
+    {
+      "path": "pages/legal/legal"
+    },
+    {
+      "path": "pages/feedback/feedback"
+    },
+    {
+      "path": "pages/club-identity/club-identity"
+    },
+    {
+      "path": "pages/club-report/club-report"
+    },
+    {
+      "path": "pages/training-groups/training-groups"
+    },
+    {
+      "path": "pages/member-profile/member-profile"
+    },
+    {
+      "path": "pages/radar/radar",
+      "capture": "radar.png"
+    },
+    {
+      "path": "pages/race-archive/race-archive",
+      "capture": "beijing-overview.png"
+    },
+    {
+      "path": "pages/news/news",
+      "capture": "news.png"
+    },
+    {
+      "path": "pages/news/detail",
+      "capture": "article.png"
+    },
+    {
+      "path": "pages/news/editor",
+      "capture": "editor.png"
+    }
+  ],
+  "archiveTests": {
+    "cities": [
+      "beijing",
+      "shanghai",
+      "xiamen",
+      "wuxi",
+      "wuhan",
+      "guangzhou",
+      "chongqing",
+      "dongying",
+      "hengshuihu",
+      "xian",
+      "taiyuan",
+      "changsha",
+      "chengdu",
+      "dalian",
+      "lanzhou",
+      "shenzhen",
+      "hangzhou"
+    ],
+    "tabs": [
+      "overview",
+      "entry",
+      "route",
+      "results",
+      "gallery",
+      "updates"
+    ],
+    "viewsValidated": 102,
+    "checks": [
+      "实际打开页签",
+      "当前选中态",
+      "点按高度和文案颜色"
+    ]
+  },
+  "layoutTests": {
+    "environment": "WXML/WXSS 浏览器源镜像，使用场景数据",
+    "routes": 36,
+    "scenes": 51,
+    "widths": [
+      320,
+      390
+    ],
+    "passed": 102,
+    "total": 102
+  }
+}

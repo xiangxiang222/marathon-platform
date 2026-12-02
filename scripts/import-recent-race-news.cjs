@@ -110,10 +110,39 @@ function importRecentRaceNews(db,raw,options={}){
   };
   return opts.dryRun?execute():db.transaction(execute).immediate();
 }
+// On an existing installation, only replace copy that still matches the last
+// import. Removed articles, drafts, independent contributions and later edits
+// are outside this update. IDs, original publication dates and links survive.
+function reviseManagedRaceNews(db, articles) {
+  if (!tableExists(db, STATE)) return 0;
+  const stateByUrl = db.prepare('SELECT * FROM '+STATE+' WHERE source_url=?');
+  const newsById = db.prepare('SELECT * FROM news WHERE id=?');
+  const updateNews = db.prepare('UPDATE news SET title=?, summary=?, body=?, updated_at=? WHERE id=?');
+  const updateState = db.prepare('UPDATE '+STATE+' SET applied_hash=?, source_refs=?, updated_at=? WHERE news_id=? AND source_key=?');
+  return db.transaction(() => {
+    const stamp = new Date().toISOString();
+    let changed = 0;
+    for (const article of articles) {
+      const sourceUrl = new URL(article.sourceUrl).href;
+      const state = stateByUrl.get(sourceUrl);
+      if (!state) continue;
+      const current = newsById.get(state.news_id);
+      if (!current || current.url !== sourceUrl || hash(current) !== state.applied_hash) continue;
+      const summary = article.summary || summaryOf(article.body);
+      const refs = article.sourceRefs ? JSON.stringify(article.sourceRefs) : state.source_refs;
+      if (current.title === article.title && current.body === article.body && current.summary === summary && refs === state.source_refs) continue;
+      updateNews.run(article.title, summary, article.body, stamp, current.id);
+      updateState.run(hash(newsById.get(current.id)), refs, stamp, current.id, state.source_key);
+      changed++;
+    }
+    return changed;
+  }).immediate();
+}
+
 if(require.main===module){
   const args=process.argv.slice(2),value=key=>{const at=args.indexOf(key);return at<0?'':args[at+1];};
   const database=value('--database')||process.env.MARATHON_DB||path.join(__dirname,'../server/data/app.sqlite'),file=value('--input')||path.join(__dirname,'../shared/recent-race-news-20261112.json');
   const Database=require('../server/node_modules/better-sqlite3'),db=new Database(path.resolve(database),{readonly:!args.includes('--apply'),fileMustExist:true});
   try{db.pragma('busy_timeout = 10000');const raw=JSON.parse(fs.readFileSync(file,'utf8'));const options={editionDispatch:args.includes('--edition-dispatch'),dryRun:!args.includes('--apply'),backupFile:value('--backup'),...(value('--since')?{since:value('--since')}:{ }),...(value('--until')?{until:value('--until')}:{ }),...(value('--now')?{now:value('--now')}:{ }),...(value('--mapping')?{mapping:JSON.parse(fs.readFileSync(value('--mapping'),'utf8'))}:{})};console.log(JSON.stringify(importRecentRaceNews(db,Array.isArray(raw)?raw:raw.articles,options),null,2));}finally{db.close();}
 }
-module.exports={importRecentRaceNews,isMock,matchRace};
+module.exports={importRecentRaceNews,isMock,matchRace,reviseManagedRaceNews};

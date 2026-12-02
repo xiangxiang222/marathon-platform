@@ -1,6 +1,6 @@
 {
   "raceId": "beijing",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "intro": "1981 年秋天，第一届北京国际马拉松赛在天安门广场起跑。从专业选手的邀请赛，到数万跑者同场的全程马拉松，北马的起跑线见证了中国路跑的变化。",
   "highlights": [
     {
@@ -77,6 +77,52 @@
         "sourceIds": [
           "bj-reg-2026",
           "bj-map-2026"
+        ],
+        "roadbook": [
+          {
+            "title": "沿长安街向西",
+            "location": "天安门广场至复兴路",
+            "fact": "从天安门广场东侧路起跑，经长安街接上复兴路。",
+            "analysis": "起跑人群最密时先跟随所在分区，把第一次配速检查放在通过起点之后。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2026",
+              "bj-map-2026"
+            ]
+          },
+          {
+            "title": "记住转向海淀的节点",
+            "location": "玲珑路、蓝靛厂",
+            "fact": "赛道经玲珑路、蓝靛厂向海淀方向延伸。",
+            "analysis": "从直道转入街区，过弯前先看人流，出弯后逐渐回到巡航节奏。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2026",
+              "bj-map-2026"
+            ]
+          },
+          {
+            "title": "到冰丝带还要留一段",
+            "location": "学院路至国家速滑馆",
+            "fact": "过学院路后进入国家速滑馆区域，后程仍有转向。",
+            "analysis": "把速滑馆当作检查步幅的标志。连续变向时放小步幅，进入景观大道再决定是否加速。",
+            "focus": true,
+            "sourceIds": [
+              "bj-reg-2026",
+              "bj-map-2026"
+            ]
+          },
+          {
+            "title": "跑向本届终点",
+            "location": "奥林匹克公园中心区景观大道",
+            "fact": "全马终点为奥林匹克公园中心区景观大道。",
+            "analysis": "抵达奥林匹克区域后仍以终点拱门和计时毯为准。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2026",
+              "bj-map-2026"
+            ]
+          }
         ]
       },
       "registration": {
@@ -99,7 +145,8 @@
           "bj-draw-2026",
           "bj-review-2026",
           "bj-second-draw-2026"
-        ]
+        ],
+        "payment": "首轮于9月28日公布后开放缴费。补录缴费于10月8日22:00截止。"
       },
       "participation": {
         "planned": "32000人（竞赛规程计划规模）",
@@ -215,7 +262,10 @@
           "category": "参赛服",
           "name": "2026参赛服",
           "description": "红色参赛服，男款为背心，女款为短袖。胸前图案以“北马”二字为主，“马”字化作奔马并勾出数字“2026”，右侧点缀“丙午”印章。",
-          "items": ["男款背心", "女款短袖"],
+          "items": [
+            "男款背心",
+            "女款短袖"
+          ],
           "imageUrl": "",
           "sourceUrl": "https://mp.weixin.qq.com/s/mWbR8RYU0pSlZ7IOd4Y0pQ",
           "sourceIds": [
@@ -417,7 +467,67 @@
           "bj-reg-2025",
           "bj-route-release-2025",
           "bj-btime-release-2025"
-        ]
+        ],
+        "roadbook": [
+          {
+            "title": "沿长安街向西",
+            "location": "天安门广场至复兴路",
+            "fact": "从天安门广场东侧路起跑，经长安街接上复兴路。",
+            "analysis": "起跑人群最密时先跟随所在分区，把第一次配速检查放在通过起点之后。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2025",
+              "bj-route-release-2025",
+              "bj-btime-release-2025"
+            ]
+          },
+          {
+            "title": "记住转向海淀的节点",
+            "location": "玲珑路、蓝靛厂",
+            "fact": "赛道经玲珑路、蓝靛厂向海淀方向延伸。",
+            "analysis": "从直道转入街区，过弯前先看人流，出弯后逐渐回到巡航节奏。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2025",
+              "bj-route-release-2025",
+              "bj-btime-release-2025"
+            ]
+          },
+          {
+            "title": "到冰丝带还要留一段",
+            "location": "学院路至国家速滑馆",
+            "fact": "过学院路后进入国家速滑馆区域，后程仍有转向。",
+            "analysis": "把速滑馆当作检查步幅的标志。连续变向时放小步幅，进入景观大道再决定是否加速。",
+            "focus": true,
+            "sourceIds": [
+              "bj-reg-2025",
+              "bj-route-release-2025",
+              "bj-btime-release-2025"
+            ]
+          },
+          {
+            "title": "跑向本届终点",
+            "location": "奥林匹克公园中心区景观大道",
+            "fact": "全马终点为奥林匹克公园中心区景观大道。",
+            "analysis": "抵达奥林匹克区域后仍以终点拱门和计时毯为准。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2025",
+              "bj-route-release-2025",
+              "bj-btime-release-2025"
+            ]
+          }
+        ],
+        "revision": {
+          "previousYear": "2024",
+          "before": "18—24 公里经过海淀南路、知春路，后半程有三个折返点。",
+          "after": "取消海淀南路、知春路段，延长北四环辅路；后半程折返点减至一个，新增国家速滑馆内部道路。",
+          "sourceIds": [
+            "bj-reg-2024",
+            "bj-route-release-2025",
+            "bj-btime-release-2025"
+          ]
+        }
       },
       "registration": {
         "method": "官网及官方合作平台个人报名，超额后抽签；直通资格按当届规则审核。",
@@ -560,7 +670,10 @@
           "category": "参赛服",
           "name": "2025参赛服",
           "description": "男款为背心，女款为短袖。服装以宝石红为主色，正面融入北京传统建筑的庑殿顶与冲刺带，背面印有“乙巳”书法和蛇形数字“2025”。",
-          "items": ["男款背心", "女款短袖"],
+          "items": [
+            "男款背心",
+            "女款短袖"
+          ],
           "imageUrl": "",
           "sourceUrl": "https://item.btime.com/425tibc5stg848b2vpld7485nm0",
           "sourceIds": [
@@ -690,7 +803,9 @@
           "category": "route-map",
           "title": "2025北马全程赛道图原图（含补给点与高程示意）",
           "url": "https://p2.ssl.cdn.btime.com/t11a477708f9fe4af8f4a446a3b.jpg?size=1132x1600",
-          "sourceIds": ["bj-btime-release-2025"],
+          "sourceIds": [
+            "bj-btime-release-2025"
+          ],
           "inlineImage": true
         },
         {
@@ -757,7 +872,67 @@
           "bj-reg-2024",
           "bj-release-2024",
           "bj-map-media-2024"
-        ]
+        ],
+        "roadbook": [
+          {
+            "title": "沿长安街向西",
+            "location": "天安门广场至复兴路",
+            "fact": "从天安门广场东侧起跑，经长安街接上复兴路。",
+            "analysis": "起跑人群最密时先跟随所在分区，把第一次配速检查放在通过起点之后。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2024",
+              "bj-release-2024",
+              "bj-map-media-2024"
+            ]
+          },
+          {
+            "title": "记住转向海淀的节点",
+            "location": "玲珑路、蓝靛厂",
+            "fact": "赛道经玲珑路、蓝靛厂向海淀方向延伸。",
+            "analysis": "从直道转入街区，过弯前先看人流，出弯后逐渐回到巡航节奏。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2024",
+              "bj-release-2024",
+              "bj-map-media-2024"
+            ]
+          },
+          {
+            "title": "海淀的街区转换",
+            "location": "海淀南路、知春路",
+            "fact": "该届路线经海淀南路、知春路向奥林匹克区域推进。",
+            "analysis": "在路口前选择能保持行进方向的位置，减少连续斜切。",
+            "focus": true,
+            "sourceIds": [
+              "bj-reg-2024",
+              "bj-release-2024",
+              "bj-map-media-2024"
+            ]
+          },
+          {
+            "title": "跑向本届终点",
+            "location": "奥林匹克公园中心区景观大道",
+            "fact": "全马终点为奥林匹克公园中心区景观大道。",
+            "analysis": "抵达奥林匹克区域后仍以终点拱门和计时毯为准。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2024",
+              "bj-release-2024",
+              "bj-map-media-2024"
+            ]
+          }
+        ],
+        "revision": {
+          "previousYear": "2023",
+          "before": "由天安门广场起跑，终点设在奥林匹克中心区庆典广场。",
+          "after": "起点拱门向北前移约 100 米，在天安门广场东侧路集结后直线出发。终点设在奥林匹克公园中心区景观大道。",
+          "sourceIds": [
+            "bj-reg-2023",
+            "bj-release-2024",
+            "bj-reg-2024"
+          ]
+        }
       },
       "registration": {
         "method": "官网及官方合作平台个人报名，超额后抽签；直通资格按当届规则审核。",
@@ -891,7 +1066,10 @@
           "category": "参赛服",
           "name": "2024参赛服",
           "description": "红色设计，正面将跑者和北京地标剪影融入“BEIJING”字母。男款为背心，女款为短袖T恤。",
-          "items": ["男款背心", "女款短袖"],
+          "items": [
+            "男款背心",
+            "女款短袖"
+          ],
           "imageUrl": "",
           "sourceUrl": "https://tyj.beijing.gov.cn/bjsports/gzdt84/jtdt/543439442/index.html",
           "sourceIds": [
@@ -1011,7 +1189,9 @@
           "category": "route-map",
           "title": "2024北马全程赛道图原图（含公里标与补给点）",
           "url": "https://dingyue.ws.126.net/2024/1029/0f42a043j00sm4fqg002md000hs00r5g.jpg",
-          "sourceIds": ["bj-map-media-2024"],
+          "sourceIds": [
+            "bj-map-media-2024"
+          ],
           "inlineImage": true
         },
         {
@@ -1070,6 +1250,56 @@
           "bj-reg-2023",
           "bj-release-2023",
           "bj-map-notice-2023"
+        ],
+        "roadbook": [
+          {
+            "title": "沿长安街向西",
+            "location": "天安门广场至复兴路",
+            "fact": "从天安门广场起跑，经长安街接上复兴路。",
+            "analysis": "起跑人群最密时先跟随所在分区，把第一次配速检查放在通过起点之后。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2023",
+              "bj-release-2023",
+              "bj-map-notice-2023"
+            ]
+          },
+          {
+            "title": "记住转向海淀的节点",
+            "location": "玲珑路、蓝靛厂",
+            "fact": "赛道经玲珑路、蓝靛厂向海淀方向延伸。",
+            "analysis": "从直道转入街区，过弯前先看人流，出弯后逐渐回到巡航节奏。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2023",
+              "bj-release-2023",
+              "bj-map-notice-2023"
+            ]
+          },
+          {
+            "title": "海淀的街区转换",
+            "location": "海淀南路、知春路",
+            "fact": "该届路线经海淀南路、知春路向奥林匹克区域推进。",
+            "analysis": "在路口前选择能保持行进方向的位置，减少连续斜切。",
+            "focus": true,
+            "sourceIds": [
+              "bj-reg-2023",
+              "bj-release-2023",
+              "bj-map-notice-2023"
+            ]
+          },
+          {
+            "title": "跑向本届终点",
+            "location": "奥林匹克中心区庆典广场",
+            "fact": "全马终点为奥林匹克中心区庆典广场。",
+            "analysis": "抵达奥林匹克区域后仍以终点拱门和计时毯为准。",
+            "focus": false,
+            "sourceIds": [
+              "bj-reg-2023",
+              "bj-release-2023",
+              "bj-map-notice-2023"
+            ]
+          }
         ]
       },
       "registration": {
@@ -1177,7 +1407,10 @@
           "category": "参赛服",
           "name": "2023参赛服",
           "description": "发布会展示了北马传统红色的参赛服，包括背心和短袖两种款式。",
-          "items": ["背心", "短袖"],
+          "items": [
+            "背心",
+            "短袖"
+          ],
           "imageUrl": "",
           "sourceUrl": "https://www.beijing-marathon.com/subject.html?detailId=7838141151201938&topicId=7793646850104219",
           "sourceIds": [
@@ -1274,7 +1507,9 @@
           "category": "route-map",
           "title": "2023北马全程赛道图原图（含补给点与高程示意）",
           "url": "https://rs-channel.huanqiucdn.cn/imageDir/92a0df031f60c9f855aa623fc4fefc84.png",
-          "sourceIds": ["bj-map-notice-2023"],
+          "sourceIds": [
+            "bj-map-notice-2023"
+          ],
           "inlineImage": true
         },
         {
@@ -2196,6 +2431,17 @@
       "applicableYears": [
         "1999"
       ]
+    },
+    {
+      "id": "bj-feedback-26",
+      "publisher": "北京马拉松组委会",
+      "title": "我在你身边·听你说｜这一届北马，你有什么想说的？",
+      "url": "https://mp.weixin.qq.com/s/5gnQD4zvbqhubrHXZhOxag",
+      "publishedAt": "2026-10-22",
+      "verifiedAt": "2026-12-02",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "schemaVersion": 2,
@@ -2501,6 +2747,28 @@
         "editions.2027"
       ],
       "reason": "2027 年比赛安排待核验。"
+    }
+  ],
+  "artDirection": {
+    "accent": "#B9272C",
+    "secondary": "#65B9D5",
+    "paper": "#F7F1E8",
+    "caption": "原创插画 · 长安街与奥林匹克公园",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/beijing.jpg"
+  },
+  "news": [
+    {
+      "id": "bj-feedback-26-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-10-22",
+      "tag": "跑者服务",
+      "title": "北马优化存取包动线后，向2026届跑者征集反馈",
+      "summary": "组委会在赛后问卷中继续向参赛者、服务人员和观众征求意见。",
+      "body": "2026年10月18日北马结束后，组委会在10月22日向选手、服务人员和观众征求意见。上一轮反馈集中在两件很实际的事：取包时怎样走得更顺，以及需要时能不能找到移动厕所。当届调整了存取包通行路线，也增加了移动厕位。\n\n跑者可以在赛事问卷或官方文章评论区留下经历。如果回忆的是存包，写清是起跑前交包还是完赛后领包；如果是厕位，指出发生在哪一段。这样的反馈能让下一轮组织者找到具体位置，也给看老照片的人留下一份当年的现场记录。",
+      "sourceIds": [
+        "bj-feedback-26"
+      ]
     }
   ]
 }

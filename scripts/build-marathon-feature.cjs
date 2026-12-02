@@ -43,7 +43,7 @@ const athletes=roster.athletes.map(r=>{
 });
 for(const gender of ['men','women']){const list=athletes.filter(p=>p.gender===gender);assert.equal(list.length,20);assert.equal(new Set(list.map(p=>p.worldAthleticsId)).size,20);for(let i=1;i<list.length;i++)assert.ok(sec(list[i-1].personalBest)<=sec(list[i].personalBest));}
 assert.equal(new Set(athletes.map(p=>p.id)).size,40);
-const output={version:1,collectionId:'china-marathon-20261117',title:'赛道人物：中国马拉松运动员档案',asOf:AS_OF,rankingBasis:'世界田联 CHN 归属运动员、认可全程马拉松个人最好成绩（PB），按性别分别升序；每人一项成绩。',rankingNotice:'中国马拉松人物专题 · 男女各20人，按认可全马PB排序，非综合实力榜。资料截止2026-11-17；相同PB并列，边界以更早取得该PB者优先入选。',activityRule:'现役口径：2024-11-17至2026-11-17在任一正式田径或路跑比赛有实际参赛记录，所查公开资料未见退出竞技马拉松公告；离开专业队但继续正式竞赛者计入。CHN为公开竞赛归属，不推定现国家队身份。',rankingStatus:roster.rankingStatus,coverage:{men:20,women:20,total:40,withArticles:athletes.length,withPhotos:athletes.filter(p=>p.avatar).length},sources:roster.sources||[],athletes};
+const output={version:1,collectionId:'china-marathon-20261117',title:'赛道人物：中国马拉松运动员档案',asOf:AS_OF,rankingBasis:'世界田联 CHN 归属运动员、认可全程马拉松个人最好成绩（PB），按性别分别升序；每人一项成绩。',rankingNotice:'男子、女子分别按认可的全马个人最好成绩排序，资料截至2026年11月17日。同成绩并列；处于收录边界时，以较早跑出该成绩者优先。',activityRule:'现役口径：2024-11-17至2026-11-17在任一正式田径或路跑比赛有实际参赛记录，所查公开资料未见退出竞技马拉松公告；离开专业队但继续正式竞赛者计入。CHN为公开竞赛归属，不推定现国家队身份。',rankingStatus:roster.rankingStatus,coverage:{men:20,women:20,total:40,withArticles:athletes.length,withPhotos:athletes.filter(p=>p.avatar).length},sources:roster.sources||[],athletes};
 const reviewDir=path.join(DIR,'profiles');fs.mkdirSync(reviewDir,{recursive:true});
 const index=['# 赛道人物 · 40人档案审稿目录','','资料截止2026-11-17。篇幅随公开材料调整；每篇的引注可直达原始来源。','','完整口径与排除依据见 [名单审计](ranking-audit.md)。',''];
 for(const p of athletes){

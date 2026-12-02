@@ -79,15 +79,6 @@ const FINDER_PROJECTS = [
 ];
 const HOME_FILTERS = { kind: "", city: "", month: "", full: false, half: false, ten: false, meet: "", status: "upcoming" };
 
-function homeDock(active) {
-  if (typeof wx.setTabBarStyle === "function") wx.setTabBarStyle(active
-    ? { color: "#565360", selectedColor: "#593c91", backgroundColor: "#ffffff", borderStyle: "white" }
-    : { color: "#66695e", selectedColor: "#173e3a", backgroundColor: "#f5f0e6", borderStyle: "black" });
-  if (typeof wx.setTabBarItem === "function") wx.setTabBarItem({
-    index: 0, selectedIconPath: active ? "images/destination/races-on.png" : "images/races-on.png"
-  });
-}
-
 const KINDS = [
   { short: "全部赛事", kind: "" },
   { short: "路跑", kind: "road" },
@@ -244,7 +235,6 @@ Page({
   },
   onShow() {
     this._visible = true;
-    homeDock(true);
     this._viewVersion = (this._viewVersion || 0) + 1;
     const token = accountToken();
     if (this._seenToken !== token) {
@@ -268,7 +258,7 @@ Page({
     this.loadCatalog();
     this.loadEdition();
   },
-  onHide() { homeDock(false); this._visible = false; this.loadSeq = (this.loadSeq || 0) + 1; this._viewVersion = (this._viewVersion || 0) + 1; },
+  onHide() { this._visible = false; this.loadSeq = (this.loadSeq || 0) + 1; this._viewVersion = (this._viewVersion || 0) + 1; },
   onUnload() { this.onHide(); this._editionSeq = (this._editionSeq || 0) + 1; },
   loadEdition() {
     const seq = this._editionSeq = (this._editionSeq || 0) + 1;

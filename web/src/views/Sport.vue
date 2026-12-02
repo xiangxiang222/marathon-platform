@@ -151,7 +151,7 @@ onBeforeUnmount(() => { clearTimeout(queryTimer); loadSeq++; });
 .directory-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.directory-count{flex:none;white-space:nowrap}
 @media(min-width:760px){.my-clubs,.pending-clubs{margin:0 24px 12px}.create-club{margin:0 24px 12px}.discover{margin:0 24px 12px}.my-club{min-height:72px}.club-quick-actions{gap:8px}}
 @media(max-width:350px){.club-main{gap:8px}.club-quick-actions{gap:2px}.club-quick-actions a>span{width:40px}}
-.club-directory-cover{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;min-height:105px;margin:0 16px 14px;padding:15px 18px;border-bottom:2px solid #96512e;background:#f6efe5;color:#292820}.directory-cover-copy{z-index:1}.directory-cover-copy h1{margin:0;font:650 clamp(25px,4vw,40px)/1.25 Georgia,"Songti SC",serif}.directory-cover-art{position:absolute;right:3%;top:0;width:43%;height:100%;object-fit:contain;object-position:right}.directory-jumps{display:flex;gap:7px;margin:6px 0 0}.directory-jumps a{display:inline-flex;align-items:center;min-height:38px;padding:0 9px;border:1px solid #bda990;border-radius:2px;background:#fcf8f0;color:#573b29;font-size:12px}.guest-directory{display:flex;flex-direction:column}.guest-directory .club-directory-cover{order:-2}.guest-directory .discover{order:-1}.guest-directory>header{order:-3}.guest-directory .create-club{order:2}#my-clubs,#discover-clubs{scroll-margin-top:10px}@media(min-width:760px){.club-directory-cover{min-height:144px;margin-inline:24px;padding:20px 28px}}
+.club-directory-cover{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;min-height:105px;margin:0 16px 14px;padding:15px 18px;border:0;border-radius:22px;background:var(--destination-wash);color:var(--ink)}.directory-cover-copy{z-index:1}.directory-cover-copy h1{margin:0;font:650 clamp(25px,4vw,40px)/1.25 var(--font)}.directory-cover-art{position:absolute;right:3%;top:0;width:43%;height:100%;object-fit:contain;object-position:right}.directory-jumps{display:flex;gap:7px;margin:6px 0 0}.directory-jumps a{display:inline-flex;align-items:center;min-height:38px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);font-size:12px}.guest-directory{display:flex;flex-direction:column}.guest-directory .club-directory-cover{order:-2}.guest-directory .discover{order:-1}.guest-directory>header{order:-3}.guest-directory .create-club{order:2}#my-clubs,#discover-clubs{scroll-margin-top:10px}@media(min-width:760px){.club-directory-cover{min-height:144px;margin-inline:24px;padding:20px 28px}}
 
 @media (min-width: 760px) {
   :global(.stage:has(> .clubs-page)), :global(.stage:has(> .clubs-page) > .dock) { width: min(100%, 1000px); }
@@ -177,9 +177,14 @@ onBeforeUnmount(() => { clearTimeout(queryTimer); loadSeq++; });
   .my-reports-link { grid-area: reports; }
 }
 
-.clubs-page .club-directory-cover { margin-top: 10px; border-bottom: 2px solid var(--guide-ink); }
-.clubs-page :is(.my-clubs, .directory-tools, .search-results) { background: var(--guide-sheet); border-radius: 2px; }
+.clubs-page .club-directory-cover { margin-top: 10px; border: 0; }
+.clubs-page :is(.my-clubs, .directory-tools, .search-results) { background: var(--guide-sheet); border-radius: var(--radius-card); }
 .clubs-page .directory-heading h2,.clubs-page .my-clubs h2 { font: 700 23px/1.4 var(--guide-serif); }
-.clubs-page .create-club { border: 1px solid var(--guide-line); border-radius: 2px; background: var(--guide-sheet); }
+.clubs-page .create-club { border: 1px solid var(--guide-line); border-radius: var(--radius-card); background: var(--guide-sheet); }
 .clubs-page .create-icon { width:48px; height:48px; }
+.clubs-page .directory-cover-art { right:0; width:52%; object-fit:cover; mix-blend-mode:multiply; mask-image:linear-gradient(to right, transparent, black 32%); }
+.clubs-page .directory-jumps a { min-height:44px; padding-inline:12px; }
+.clubs-page .directory-jumps a:first-child { background:var(--accent); color:#fff; border-color:transparent; }
+.clubs-page .club-directory-cover { min-height:clamp(156px,18vw,200px); }
+.clubs-page .discover { border:0; border-radius:var(--radius-card); background:white; }
 </style>

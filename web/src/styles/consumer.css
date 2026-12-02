@@ -1,41 +1,10 @@
-/* The consumer edition shares one ink and paper stock across navigation and tools. */
-body:has(.stage:not([data-scene="admin"])),
-.stage:not([data-scene="admin"]) {
-  --guide-ink: #173e3a;
-  --guide-muted: #59685f;
-  --guide-paper: #f5f0e6;
-  --guide-sheet: #fffaf0;
-  --guide-line: #c6c7b9;
-  --guide-tint: #e4e9db;
-  --guide-copper: #a4442e;
-  --guide-serif: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
-  --ink: var(--guide-ink);
-  --ink-secondary: #42584f;
-  --muted: var(--guide-muted);
-  --bg: var(--guide-paper);
-  --card: var(--guide-sheet);
-  --field-bg: #faf7ee;
-  --chip: #ebe8dd;
-  --line: var(--guide-line);
-  --accent: var(--guide-ink);
-  --accent-soft: var(--guide-tint);
-  --brand-header: var(--guide-ink);
-  --action-fill: var(--guide-ink);
-  --red: #a4372e;
-  --radius-card: 4px;
-  --radius-control: 3px;
-  --card-shadow: none;
-  color: var(--ink);
-}
-body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
-.stage:not([data-scene="admin"]) .ui-identity { background: var(--guide-tint); }
 /* Shared consumer controls. Page styles own layout; this layer keeps interactive
    states, type and surfaces consistent across the complete route inventory. */
-.stage[data-ui="jd"] :is(.primary, .club-primary, .runner-primary, .action-primary, .login-go) {
+.stage[data-ui="destination"] :is(.primary, .club-primary, .runner-primary, .action-primary, .login-go) {
   min-height: 44px;
   padding: 10px 20px;
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--action-fill);
   box-shadow: none;
   color: #fff;
@@ -44,7 +13,7 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   line-height: 1.5;
   text-align: center;
 }
-.stage[data-ui="jd"] :is(.secondary, .club-secondary, .runner-secondary, .action-secondary) {
+.stage[data-ui="destination"] :is(.secondary, .club-secondary, .runner-secondary, .action-secondary) {
   min-height: 44px;
   padding: 10px 18px;
   border: 1px solid var(--line);
@@ -55,7 +24,7 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   font-weight: 500;
   line-height: 1.5;
 }
-.stage[data-ui="jd"] :is(.primary, .club-primary, .runner-primary, .action-primary, .secondary, .club-secondary, .runner-secondary, .action-secondary):disabled {
+.stage[data-ui="destination"] :is(.primary, .club-primary, .runner-primary, .action-primary, .secondary, .club-secondary, .runner-secondary, .action-secondary):disabled {
   border-color: var(--line);
   background: var(--disabled-bg);
   color: var(--disabled-ink);
@@ -63,14 +32,14 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   box-shadow: none;
   cursor: not-allowed;
 }
-.stage[data-ui="jd"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
+.stage[data-ui="destination"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
   min-width: 0;
   max-width: 100%;
   color: var(--ink);
   font-size: 14px;
   caret-color: var(--accent);
 }
-.stage[data-ui="jd"] :is(.auth-form, .editor, .history-fields, .create-form, .form-grid, .result-form, .signup-form, .filter-form) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+.stage[data-ui="destination"] :is(.auth-form, .editor, .history-fields, .create-form, .form-grid, .result-form, .signup-form, .filter-form) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
   min-height: 44px;
   padding: 11px 12px;
   border: 1px solid var(--line);
@@ -78,20 +47,20 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   background: var(--field-bg);
   box-shadow: none;
 }
-.stage[data-ui="jd"] :is(.auth-form, .editor, .history-fields, .create-form, .form-grid, .result-form, .signup-form) label {
+.stage[data-ui="destination"] :is(.auth-form, .editor, .history-fields, .create-form, .form-grid, .result-form, .signup-form) label {
   color: var(--ink-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
-.stage[data-ui="jd"] :is(.sheet, .surface, .panel, .block, .club-panel, .history-card, .dash-card, .runner-card, .card) {
+.stage[data-ui="destination"] :is(.sheet, .surface, .panel, .block, .club-panel, .history-card, .dash-card, .runner-card, .card) {
   border-radius: var(--radius-card);
   box-shadow: var(--card-shadow);
 }
-.stage[data-ui="jd"] :is(.main-tabs, .club-tabs, .runner-tabs, .history-nav, .subtabs) button {
+.stage[data-ui="destination"] :is(.main-tabs, .club-tabs, .runner-tabs, .history-nav, .subtabs) button {
   min-height: 44px;
   font-size: 14px;
 }
-.stage[data-ui="jd"] :is(.chips, .choices, .statuses, .tag-picker) button {
+.stage[data-ui="destination"] :is(.chips, .choices, .statuses, .tag-picker) button {
   min-height: 36px;
   border:1px solid var(--line);
   background:var(--card);
@@ -99,22 +68,22 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   padding: 7px 12px;
   font-size: 13px;
 }
-.stage[data-ui="jd"] :is(.chips, .choices, .statuses, .tag-picker) button.on {
+.stage[data-ui="destination"] :is(.chips, .choices, .statuses, .tag-picker) button.on {
   color: var(--accent);
   background: var(--accent-soft);
   border-color: var(--accent);
 }
-.stage[data-ui="jd"] :is(.hint, .footnote, .subtle, .field-note, .muted, .empty-copy) {
+.stage[data-ui="destination"] :is(.hint, .footnote, .subtle, .field-note, .muted, .empty-copy) {
   color: var(--muted);
   line-height: 1.75;
 }
-.stage[data-ui="jd"] :is(.empty-state, .guest-state) {
+.stage[data-ui="destination"] :is(.empty-state, .guest-state) {
   padding: 30px 22px;
   text-align: center;
 }
-.stage[data-ui="jd"] :is(.empty-state, .guest-state) :is(h2, h3) { line-height: 1.5; }
-.stage[data-ui="jd"] :is(.empty-state, .guest-state) p { font-size: 13px; line-height: 1.85; }
-.stage[data-ui="jd"] :is(.load-error, .error-banner, .error-strip) {
+.stage[data-ui="destination"] :is(.empty-state, .guest-state) :is(h2, h3) { line-height: 1.5; }
+.stage[data-ui="destination"] :is(.empty-state, .guest-state) p { font-size: 13px; line-height: 1.85; }
+.stage[data-ui="destination"] :is(.load-error, .error-banner, .error-strip) {
   padding: 13px 14px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -123,7 +92,7 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   font-size: 14px;
   line-height: 1.6;
 }
-.stage[data-ui="jd"] :is(dialog:not(.poster-dialog):not(.preview-dialog)) {
+.stage[data-ui="destination"] :is(dialog:not(.poster-dialog):not(.preview-dialog)) {
   max-width: min(430px, calc(100vw - 28px));
   max-height: calc(100dvh - 40px);
   padding: 22px;
@@ -133,28 +102,28 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
   background: #fff;
   overscroll-behavior: contain;
 }
-.stage[data-ui="jd"] dialog::backdrop { background: rgba(0, 0, 0, .4); }
-.stage[data-ui="jd"] :is(dialog h2, .section-heading h2) { font-size: 18px; line-height: 1.5; }
-.stage[data-ui="jd"] dialog p { font-size: 13px; line-height: 1.85; }
-.stage[data-ui="jd"] :is(.detail-back, .back-link, .club-back) { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
-.stage[data-ui="jd"] :is(.bottom-actions, .fixed-actions, .signup-footer) { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+.stage[data-ui="destination"] dialog::backdrop { background: rgba(0, 0, 0, .4); }
+.stage[data-ui="destination"] :is(dialog h2, .section-heading h2) { font-size: 18px; line-height: 1.5; }
+.stage[data-ui="destination"] dialog p { font-size: 13px; line-height: 1.85; }
+.stage[data-ui="destination"] :is(.detail-back, .back-link, .club-back) { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; }
+.stage[data-ui="destination"] :is(.bottom-actions, .fixed-actions, .signup-footer) { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
 @media (prefers-reduced-motion: reduce) {
-  .stage[data-ui="jd"] *, .stage[data-ui="jd"] *::before, .stage[data-ui="jd"] *::after {
+  .stage[data-ui="destination"] *, .stage[data-ui="destination"] *::before, .stage[data-ui="destination"] *::after {
     animation-duration: .01ms;
     transition-duration: .01ms;
     scroll-behavior: auto;
   }
 }
 
-.stage[data-ui="jd"] button small { font-size: 12px; }
+.stage[data-ui="destination"] button small { font-size: 12px; }
 
 /* Legacy surface names share the same neutral treatment across destinations. */
-.stage[data-ui="jd"] :is(.surface-sky, .surface-mint, .surface-lilac, .surface-sun, .surface-peach) { background: var(--card); border-color: var(--line); }
-.stage[data-ui="jd"] :is(.detail-back, .back-link, .club-back) { color: var(--ink-secondary); }
-.stage[data-ui="jd"] :is(.bottom-actions, .fixed-actions, .signup-footer) { border-top-color: var(--line); box-shadow: none; }
+.stage[data-ui="destination"] :is(.surface-sky, .surface-mint, .surface-lilac, .surface-sun, .surface-peach) { background: var(--card); border-color: var(--line); }
+.stage[data-ui="destination"] :is(.detail-back, .back-link, .club-back) { color: var(--ink-secondary); }
+.stage[data-ui="destination"] :is(.bottom-actions, .fixed-actions, .signup-footer) { border-top-color: var(--line); box-shadow: none; }
 
 /* Content roles shared by full-page templates. */
-.ui-identity { padding:16px; background:linear-gradient(135deg,#fff0f2,#fffafa); color:var(--ink); }
+.ui-identity { padding:16px; background:var(--destination-wash); color:var(--ink); }
 .ui-surface { margin-bottom:12px; padding:16px; border:0; border-radius:12px; background:var(--card); }
 .ui-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; font-size:18px; font-weight:600; }
 .ui-status-summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
@@ -164,3 +133,13 @@ body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
 .ui-form-section { margin:0 0 12px; padding:16px; border:0; border-radius:12px; background:var(--card); }
 .ui-metric { font-size:32px; line-height:1.2; font-weight:600; font-variant-numeric:tabular-nums; }
 .ui-caption { font-size:12px; line-height:1.6; color:var(--muted); }
+
+
+.stage[data-ui="destination"] { background:var(--bg); }
+.stage[data-ui="destination"] :where(.topbar,.journal-top,.profile-topbar,.legal-topbar) { background:var(--card); border-bottom-color:var(--line); }
+.stage[data-ui="destination"] :is(.service-page,.club-member-page,.race-page,.runner-page,.look-page,.history-page,.achievement-studio,.feedback-page,.legal-page,.not-found) { background-color:var(--bg); }
+.stage[data-ui="destination"] :where(.club-form-panel,.template-library,.history-card,.form-section,.feedback-card,.sheet) { border-radius:var(--radius-card); }
+@media(min-width:760px) {
+  .stage:not(.wide):has(> :is(.service-page,.club-member-page,.runner-page,.look-page,.history-page,.feedback-page,.race-page,.journal-page:not(.news-journal):not(.athlete-journal):not(.runner-reader))) { --service-column:760px; width:min(100%,var(--service-column)); }
+  .feedback-page .feedback-bottom { border-radius:var(--radius-card) var(--radius-card) 0 0; box-shadow:0 -4px 18px rgb(45 35 65 / .05); }
+}

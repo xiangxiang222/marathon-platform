@@ -544,14 +544,14 @@ async function main() {
     assert.equal(f.helper.decorate(total).training.comparisonText, "");
     const mine = fixture("mine"); mine.page.toggleHelp(); assert.equal(mine.page.data.helpOpen, true); mine.page.toggleHelp(); assert.equal(mine.page.data.helpOpen, false);
   });
-  await check("Native service icons use the shared colorful Web artwork and every referenced asset exists", async () => {
+  await check("Native service icons use the shared service artwork and every referenced asset exists", async () => {
     const f = fixture();
     for (const entry of f.helper.VIEWS) {
       assert.equal(entry.icon, "/images/runner/" + entry.key + ".png");
       const png = fs.readFileSync(path.join(mini, entry.icon));
       assert.ok(png.readUInt32BE(16) >= 96); assert.equal(png.readUInt32BE(16), png.readUInt32BE(20));
       const svg = fs.readFileSync(path.join(mini, "images/runner/" + entry.key + ".svg"), "utf8");
-      assert.equal(svg, fs.readFileSync(path.join(root, "web/public/images/runner/" + entry.key + ".svg"), "utf8"), "shared colorful artwork for " + entry.key);
+      assert.equal(svg, fs.readFileSync(path.join(root, "web/public/images/runner/" + entry.key + ".svg"), "utf8"), "shared service artwork for " + entry.key);
     }
     for (const file of ["pages/mine/mine.wxml", "pages/runner/runner.wxml"]) {
       const markup = fs.readFileSync(path.join(mini, file), "utf8");

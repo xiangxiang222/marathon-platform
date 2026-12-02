@@ -54,7 +54,6 @@ const active = (item) => item.to === "/" ? route.path === "/" : route.path.start
   font-size: 12px;
   line-height: 1.25;
 }
-.item.on { color: var(--guide-ink); font-weight: 700; }
-.item.on::before { content: ""; position: absolute; top: 0; left: 50%; width: 30px; height: 2px; transform: translateX(-50%); background: currentColor; }
+.item.on { color: var(--accent); font-weight: 650; }
 .glyph { display: block; width: 26px; height: 26px; }
 </style>

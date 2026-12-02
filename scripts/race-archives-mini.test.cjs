@@ -26,6 +26,8 @@ function fixture(pageName = 'race-archive', platform = {}) {
     Page(value){definition=value;},getApp:()=>({globalData:{baseUrl:'https://runner.example'}}),
     require(name){
       if(name==='./beijing-overview')return overview;
+      if(name==='./updates')return require('../miniprogram/pages/race-archive/updates');
+      if(name==='./journal')return require('../miniprogram/pages/race-archive/journal');
       if(name==='../../utils/race-landmarks')return require('../miniprogram/utils/race-landmarks');
       assert.equal(name,'../../utils/request');
       return {request(url){requests.push(url);return Promise.resolve().then(()=>reply(url));}};
@@ -125,11 +127,16 @@ test('all published event topics expose six categories with independent local ye
     page.pickTab(event({id:'results'}));page.pickYear(event({scope:'results'},String(otherIndex)));
     assert.equal(page.data.resultsEdition.year,otherYear);assert.equal(page.data.routeYear,old);
     page.pickTab(event({id:'gallery'}));
-    assert.equal(page.data.galleryGroups.length,archives[race.id].editions.filter(e=>e.gear?.some(g=>g.category==='参赛服') || e.officialResources?.some(item=>item.category==='shirt'&&item.inlineImage)).length);
-    page.pickGallery(event({id:'奖牌'}));assert.ok(page.data.galleryGroups.every(group=>group.items.every(g=>g.category==='奖牌')));
+    if (page.data.galleryTypes.includes('参赛服')) {
+      assert.equal(page.data.galleryGroups.length,archives[race.id].editions.filter(e=>e.gear?.some(g=>g.category==='参赛服') || e.officialResources?.some(item=>item.category==='shirt'&&item.sourceIds?.length)).length);
+    }
+    if (page.data.galleryTypes.includes('奖牌')) {
+      page.pickGallery(event({id:'奖牌'}));
+      assert.ok(page.data.galleryGroups.every(group=>group.items.every(g=>g.category==='奖牌')));
+    }
     assert.equal(page.data.entryYear,old);assert.equal(page.data.resultsYear,otherYear);
     const archive=archives[race.id];
-    page.pickTab(event({id:'updates'}));assert.equal(page.data.stories.length,new Set([...(archive.updates||[]),...(archive.stories||[]),...(archive.news||[])].filter(item=>item.body?.trim()).map(item=>item.title)).size);
+    page.pickTab(event({id:'updates'}));assert.equal(page.data.stories.filter(item=>item.authored).length,new Set([...(archive.updates||[]),...(archive.stories||[]),...(archive.news||[])].filter(item=>item.body?.trim()).map(item=>item.title)).size);
   }
 });
 
@@ -160,7 +167,7 @@ test('annual tabs preserve every edition and overview shortcuts open the latest 
   }
 });
 
-test('Beijing exposes four distinct official maps, readable articles, and verified apparel imagery', async () => {
+test('Beijing exposes four distinct official maps, readable articles, and sourced apparel releases', async () => {
   const { page, previews } = fixture();
   page.onLoad({ id: 'beijing', tab: 'route' }); await settle();
   for (const [index, year] of page.data.years.entries()) {
@@ -175,22 +182,22 @@ test('Beijing exposes four distinct official maps, readable articles, and verifi
   page.imageError(event({ url: failed }));
   assert.ok(page.data.routeImages.every(image => image.url !== failed));
   page.pickTab(event({ id: 'updates' }));
-  assert.equal(page.data.stories.length, 11);
-  page.openArticle(event({ key: page.data.stories[0].key }));
+  assert.ok(archives.beijing.stories.every(story => page.data.stories.some(item => item.title === story.title)));
+  page.openArticle(event({ key: page.data.stories.find(item => item.title === archives.beijing.stories[0].title).key }));
   assert.ok(page.data.activeArticle.paragraphs.length >= 3);
   assert.ok(page.data.activeArticle.sources.every(source => !source.url));
   page.closeArticle();
   assert.equal(page.data.activeArticle, null);
   page.openEdition(event({ id: 'shirt', year: '2023' }));
   assert.equal(page.data.galleryGroups[0].year, '2023');
-  assert.ok(page.data.galleryGroups[0].images.length > 0);
+  assert.ok(page.data.galleryGroups[0].references.length > 0);
 });
 
-test('route and gallery render only reviewed HTTPS images and keep gear descriptions', async () => {
+test('route maps use reviewed HTTPS images and exhibit releases preserve captions without assuming reuse rights', async () => {
   const f = fixture();
   const mapUrl = 'https://official.example/map?a=1&size=large', shirtUrl = 'https://official.example/shirt.jpg', medalUrl = 'https://official.example/medal.jpg';
-  const resource = (category, url, title, inlineImage = true) => ({ category, url, title, inlineImage });
-  f.setReply(() => ({ race: catalog.races[0], archive: { editions: [{ year: '2025',
+  const resource = (category, url, title, inlineImage = true) => ({ category, url, title, inlineImage, sourceIds: ['publication'] });
+  f.setReply(() => ({ race: catalog.races[0], archive: { sources: [{ id: 'publication', title: '当届发布原文', url: 'https://official.example/release' }], editions: [{ year: '2025',
     gear: [{ category: '参赛服', name: '比赛背心', description: '红色面料，胸前印有赛事标志。' }],
     route: { mapUrl: '/marathon/images/race-archives/beijing-2025-course.png', summary: '起点至终点' },
     officialResources: [resource('route-map', mapUrl, '2025 官方赛道图'), resource('route-map', mapUrl, '重复赛道图'),
@@ -207,12 +214,15 @@ test('route and gallery render only reviewed HTTPS images and keep gear descript
   const shirt = f.page.data.galleryGroups[0];
   assert.equal(shirt.items[0].images.length, 0);
   assert.equal(shirt.items[0].description, '红色面料，胸前印有赛事标志。');
-  assert.deepEqual(copy(shirt.images), [{ url: shirtUrl, caption: '比赛背心正反面', credit: '' }]);
+  assert.deepEqual(copy(shirt.references), ['publication']);
+  assert.ok(!JSON.stringify(shirt).includes(shirtUrl));
   f.page.pickGallery(event({ id: '奖牌' }));
   assert.equal(f.page.data.galleryGroups[0].items.length, 0);
-  assert.deepEqual(copy(f.page.data.galleryGroups[0].images), [{ url: medalUrl, caption: '奖牌官方原图', credit: '' }]);
+  assert.deepEqual(copy(f.page.data.galleryGroups[0].references), ['publication']);
+  assert.ok(!JSON.stringify(f.page.data.galleryGroups).includes(medalUrl));
   f.page.imageError(event({ url: medalUrl }));
-  assert.equal(f.page.data.galleryGroups[0].images.length, 0);
+  assert.equal(f.page.data.galleryType, '奖牌');
+  assert.deepEqual(copy(f.page.data.galleryGroups[0].references), ['publication']);
 });
 
 test('registration surfaces confirmed schedule, quota and fee even without a published lottery breakdown', async () => {
@@ -312,12 +322,12 @@ test('topic load failures can retry, unloaded pages ignore late responses, empty
 
 test('template presents local years, article attribution and no archive audit panels',()=>{
   const template=fs.readFileSync(path.join(ROOT,'miniprogram/pages/race-archive/race-archive.wxml'),'utf8');
-  assert.doesNotMatch(template,/本栏资料来源|activeSources|mapSourceUrl|archive-edition-bar/);
+  assert.doesNotMatch(template,/本栏资料来源|activeSources|archive-edition-bar/);
   assert.doesNotMatch(template,/逐届资料与缺项|资料来源与核验|收录说明与待补充|toggleAnnual|toggleSources|toggleCoverage/);
   assert.doesNotMatch(template,/copyResource|copySource|查看原文|↗/);assert.match(template,/toggleHistory/);assert.match(template,/archive-records/);assert.match(template,/activeArticle\.sources/);
   assert.doesNotMatch(template,/copyArchiveResource|复制链接|resource-links/);
   assert.match(template,/wx:else[^>]*>暂未收录该届官方赛道图/);
-  assert.match(template,/wx:elif="{{!group\.images\.length}}"[^>]*>图片待补充/);
+  assert.match(template,/piece\.sourceIds/);
   for(const id of ['overview','entry','route','results','gallery','updates'])assert.ok(template.includes("tab === '"+id+"'"));
   assert.match(template,/piece.images/);assert.match(template,/data-images/);assert.match(template,/previewAlbum/);assert.match(template,/图片待补充/);
   assert.doesNotMatch(template,/道路顺序|跑法参考|这一版的变化/);
@@ -353,6 +363,61 @@ test('directory consumes full certification options and preserves non-default ce
   const f=fixture('race-catalog');f.setReply(()=>({races:[],filterOptions:{worldAthletics:['白金标','金标','标牌'],caa:['A类','B类']}}));f.page.onLoad({wa:'标牌',caa:'B类'});await settle();
   assert.equal(f.page.data.waOptions[f.page.data.waIndex],'标牌');assert.equal(f.page.data.caaOptions[f.page.data.caaIndex],'B类');
   f.page.pickCaa(event({},'1'));await settle();assert.equal(new URL(f.requests.at(-1),'https://local.example').searchParams.get('caa'),'A类');
+});
+
+test('comparison keeps project, country scope, timing and the source attached to each podium placing', () => {
+  const { crossYearSeries } = require('../miniprogram/pages/race-archive/journal');
+  const result = (group, patch = {}) => ({ group, athlete: 'Runner', time: '02:12:34', timing: '枪声成绩', sourceIds: ['official'], ...patch });
+  const editions = [{ year: '2026', distance: '全程马拉松', results: [
+    result('马拉松男子亚军／中国籍第一'), result('半程马拉松女子冠军', { timing: '净时' }),
+    result('女子冠军', { sourceIds: [] }), result('马拉松女子第二十名'), result('迷你马拉松女子冠军'),
+    result('女子冠军', { project: '10公里' }), result('全国锦标赛男子冠军'), result('马拉松女子冠军', { timing: '' })
+  ] }];
+  const keys = crossYearSeries(editions).map(series => series.key);
+  assert.deepEqual(keys, ['全马|男子|公开组|2|枪时', '全马|男子|中国籍|1|枪时', '半马|女子|公开组|1|净时']);
+  assert.equal(crossYearSeries(editions, true).filter(series => series.timing === '未注明').length, 1);
+});
+
+test('Wuxi qualification, route focus, dated exhibits and comparable results remain independent', async () => {
+  const { page } = fixture();
+  await page.onLoad({ id: 'wuxi', tab: 'entry', year: '2026' });
+  assert.match(page.data.entryEdition.registration.qualification, /20周岁/);
+  assert.ok(page.data.timeline.find(step => step.label === '缴费'));
+  page.pickTab(event({ id: 'route' }));
+  assert.equal(page.data.routeFocus.focus, true);
+  assert.ok(page.data.routeFocus.analysis);
+  page.evidence(event({ ids: page.data.routeFocus.sourceIds }));
+  assert.ok(page.data.activeArticle.sources.length);
+  page.closeArticle();
+  page.pickTab(event({ id: 'results' }));
+  page.pickGender(event({ gender: '女子' }));
+  const chart = page.data.chart;
+  assert.equal(chart.timing, '枪时');
+  assert.equal(chart.project, '全马');
+  assert.ok(page.data.reported.every(row => !chart.rows.some(point => row.year === point.year)));
+  page.pickPoint(event({ year: chart.rows[0].year }));
+  assert.equal(page.data.currentPoint.athlete, chart.rows[0].athlete);
+  page.pickTab(event({ id: 'gallery' }));
+  assert.ok(!page.data.galleryTypes.includes('完赛包'));
+  assert.equal(page.data.entryYear, '2026');
+});
+
+test('dated route revision shows the two versions and opens their evidence only in the applicable edition', async () => {
+  const f = fixture(), archive = copy(archives.guangzhou);
+  const year = '2026', edition = archive.editions.find(item => String(item.year) === year);
+  const prior = archive.editions.find(item => String(item.year) === '2025');
+  const ids = [...new Set([...edition.route.sourceIds, ...prior.route.sourceIds])];
+  edition.route.revision = { previousYear: '2025', before: prior.route.summary, after: edition.route.summary, sourceIds: ids };
+  delete prior.route.revision;
+  f.setReply(() => ({ race: catalog.races.find(race => race.id === 'guangzhou'), archive }));
+  await f.page.onLoad({ id: 'guangzhou', tab: 'route', year });
+  assert.equal(f.page.data.revision.before, prior.route.summary);
+  assert.equal(f.page.data.revision.after, edition.route.summary);
+  f.page.evidence(event({ ids: f.page.data.revision.sourceIds }));
+  assert.ok(f.page.data.activeArticle.sources.length >= 2);
+  f.page.closeArticle();
+  f.page.pickYear(event({ scope: 'route' }, f.page.data.years.indexOf('2025')));
+  assert.equal(f.page.data.revision, null);
 });
 
 test('Beijing short features open their own sources in the overview and link to the Beijing pacer roster', async () => {

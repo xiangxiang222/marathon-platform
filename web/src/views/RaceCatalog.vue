@@ -49,10 +49,11 @@ onBeforeUnmount(()=>sequence++);load();
 .catalogue-index { background:var(--guide-paper);color:var(--guide-ink); }
 .catalogue-index :is(.archive-header,.archive-intro) { background:var(--guide-paper);border-bottom:1px solid var(--guide-line); }
 .catalogue-index .archive-intro h1 { font:700 clamp(30px,5vw,48px)/1.2 var(--guide-serif); }
-.catalogue-index .archive-search { border-color:var(--guide-line);border-radius:3px;background:var(--guide-sheet); }
-.catalogue-index .archive-search button { border-radius:2px;background:var(--guide-ink); }
-.catalogue-index .archive-directory-card { background:var(--guide-sheet);border-radius:2px;border-top:2px solid var(--guide-ink); }
-.catalogue-index .archive-city-action { color:var(--guide-ink); }
+.catalogue-index .archive-search { border-color:var(--guide-line);border-radius:18px;background:var(--guide-sheet); }
+.catalogue-index .archive-search button { border-radius:999px;background:var(--accent); }
+.catalogue-index .archive-directory-card { background:var(--guide-sheet);border-radius:16px;border:1px solid var(--line); }
+.catalogue-index .archive-city-action { color:var(--accent); }
 .catalogue-index .archive-city-landmark { background:transparent; }
 .catalogue-index :is(.archive-list-heading h2,.archive-city-copy h2) {font-family:var(--guide-serif);color:var(--guide-ink);}
+.catalogue-index .archive-intro { background:var(--destination-wash); border:0; }
 </style>

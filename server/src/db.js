@@ -974,7 +974,12 @@ function open() {
   require("./activity-templates").installActivityTemplates(handle);
   require("./training-groups").installTrainingGroups(handle);
   require("./content").installContent(handle);
+  require("./content-copy-review").applyReviewedArticleCopy(handle);
   require("./participation").installParticipation(handle);
+  require("../../scripts/import-recent-race-news.cjs").reviseManagedRaceNews(handle, [
+    ...require("../../shared/race-news-edition-desk.json").articles,
+    ...require("../../shared/recent-race-news-20261112.json")
+  ]);
   migrateLegacyAvatars(handle);
   return handle;
 }

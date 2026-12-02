@@ -1,3 +1,11 @@
+<template name="quota-bars">
+            <view wx:if="{{rows.length}}" class="journal-section overview-trend">
+              <view class="archive-h3">全马计划名额</view>
+              <view wx:for="{{rows}}" wx:key="year" class="quota-row" data-ids="{{item.sourceIds}}" data-title="{{item.year}} 届全马计划名额" bindtap="evidence">
+                <text>{{item.year}}</text><view class="quota-base"><view style="width:{{item.width}}%"></view></view><text>{{item.label}}</text>
+              </view>
+            </view>
+</template>
 <template name="metric-grid">
   <view class="archive-metrics">
     <view wx:for="{{cells}}" wx:key="label" class="archive-metric">
@@ -22,8 +30,8 @@
 </template>
 
 <template name="source-list">
-  <view wx:for="{{sources}}" wx:key="id" class="archive-source">
-    <view class="archive-source-title">{{item.title}}</view>
+  <view wx:for="{{sources}}" wx:key="id" class="archive-source" role="button" data-id="{{item.id}}" bindtap="showCitation">
+    <view class="archive-source-title">{{item.title}} ›</view>
     <view class="archive-meta">{{item.publisher}}<text wx:if="{{item.publishedAt}}"> · {{item.publishedAt}}</text></view>
   </view>
 </template>
@@ -39,7 +47,7 @@
   </view>
 </template>
 
-<view class="archive-page {{beijing && tab === 'overview' ? 'bj-page' : ''}}">
+<view class="archive-page {{themeClass}}" style="{{themeStyle}}">
   <view wx:if="{{message}}" class="archive-state">
     <view>{{message}}</view>
     <button class="archive-secondary" bindtap="load">重新加载</button>
@@ -59,21 +67,24 @@
           <image wx:if="{{heroUrl && !heroFailed}}" class="archive-cover" src="{{heroUrl}}" mode="aspectFill" binderror="heroError" />
           <block wx:else>
             <image class="archive-cover" src="./beijing-cover.jpg" mode="aspectFill" aria-label="日光下的北京马拉松赛道插画" />
-            <view class="bj-sky-edge" aria-hidden="true"></view>
+            <view class="bj-sky-edge" aria-hidden="true"></view><text class="cover-signature">原创城市插画</text>
           </block>
         </view>
-        <image wx:elif="{{heroUrl && !heroFailed}}" class="archive-cover" src="{{heroUrl}}" mode="aspectFill" binderror="heroError" />
+        <image wx:elif="{{heroUrl && !heroFailed}}" class="journal-cover full-art" src="{{heroUrl}}" mode="aspectFill" binderror="heroError" />
+        <image wx:elif="{{journalCover && !journalCoverFailed}}" class="journal-cover {{hasCoverArtwork ? 'full-art' : 'landmark-art'}}" src="{{journalCover}}" mode="{{hasCoverArtwork ? 'aspectFill' : 'aspectFit'}}" binderror="journalCoverError" />
         <image wx:elif="{{landmarkSrc}}" class="archive-landmark" src="{{landmarkSrc}}" mode="aspectFit" />
         <view class="archive-hero-copy">
           <view wx:if="{{foundingYear}}" class="archive-hero-meta">始于 {{foundingYear}}</view>
           <view class="archive-title">{{race.name}}</view>
-          <view wx:if="{{beijing && race.tagline}}" class="bj-tagline">{{race.tagline}}</view>
+          <view wx:if="{{race.tagline}}" class="bj-tagline">{{race.tagline}}</view>
+          <view wx:if="{{!beijing && (!heroUrl || heroFailed)}}" class="cover-credit">{{coverCaption || '原创城市插画'}}</view>
           <template wx:if="{{!beijing}}" is="archive-certifications" data="{{waLabel, caaLabel}}"/>
         </view>
         <navigator class="archive-directory" url="{{directoryUrl}}">赛事目录 <text>›</text></navigator>
         <template wx:if="{{beijing}}" is="archive-certifications" data="{{waLabel, caaLabel}}"/>
       </view>
       <view class="archive-body">
+        <view wx:if="{{tab !== 'overview'}}" class="journal-byline">{{race.name}}<view></view><text>{{tab === 'entry' ? '报名手册' : tab === 'route' ? '赛道路书' : tab === 'results' ? '成绩档案' : tab === 'gallery' ? '历届收藏' : '编辑选读'}}</text></view>
         <block wx:if="{{tab === 'overview'}}">
           <navigator wx:if="{{fromRace}}" class="archive-row archive-surface archive-return" url="/pages/race/race?id={{fromRace.id}}">
             <view><view class="archive-meta">返回对应赛事</view><view>{{fromRace.name}}</view></view><text class="archive-chevron">›</text>
@@ -83,7 +94,11 @@
           </block>
           <block wx:else>
             <view class="archive-prose archive-intro">{{archive.intro || race.summary || race.tagline}}</view>
-            <view wx:if="{{archive.positioning}}" class="archive-prose">{{archive.positioning}}</view>
+            <view wx:if="{{overviewFigures.length}}" class="archive-surface archive-overview-facts">
+              <view wx:for="{{overviewFigures}}" wx:key="label"><text class="archive-meta">{{item.label}}</text><view class="figure-number">{{item.value}}</view></view>
+            </view>
+
+            <template is="quota-bars" data="{{rows: quotaTrend}}"/>
             <view wx:if="{{latestEdition}}" class="archive-surface archive-overview-edition">
               <view class="archive-row archive-edition-title">
                 <text>{{latestEdition.year}} 年赛事</text>
@@ -92,7 +107,7 @@
               <button class="archive-row archive-edition-action archive-edition-route" data-id="route" data-year="{{latestEdition.year}}"
                 bindtap="openEdition" hover-class="archive-edition-pressed">
                 <view>
-                  <view>赛道图</view>
+                  <view>赛道路书与地图</view>
                   <view wx:if="{{latestEdition.route.start && latestEdition.route.finish}}" class="archive-meta archive-edition-stops">
                     <view><text>起点</text><text>{{latestEdition.route.start}}</text></view>
                     <view><text>终点</text><text>{{latestEdition.route.finish}}</text></view>
@@ -100,6 +115,7 @@
                 </view>
                 <text class="archive-chevron" aria-hidden="true">›</text>
               </button>
+              <button class="archive-row archive-edition-action" data-year="{{latestEdition.year}}" bindtap="setEntryYear"><text>查看报名资格与费用</text><text>›</text></button>
               <view class="archive-edition-actions">
                 <button class="archive-row archive-edition-action" data-id="shirt" data-year="{{latestEdition.year}}"
                   bindtap="openEdition" hover-class="archive-edition-pressed">
@@ -125,7 +141,7 @@
                 </button>
               </block>
               <block wx:else>
-                <view wx:for="{{visibleHistory}}" wx:key="title" class="archive-history-node">
+                <view wx:for="{{visibleHistory}}" wx:key="title" class="archive-history-node" data-section="history" data-index="{{index}}" bindtap="openArticle">
                   <text class="archive-meta">{{item.date || item.year}}</text>
                   <view><view class="archive-item-title">{{item.title}}</view><view class="archive-prose">{{item.body}}</view></view>
                 </view>
@@ -138,7 +154,7 @@
           <view wx:if="{{!beijing && overviewHighlights.length}}" class="archive-section">
             <view class="archive-h3">赛事特点</view>
             <view class="archive-surface">
-              <view wx:for="{{overviewHighlights}}" wx:key="title" class="archive-editorial">
+              <view wx:for="{{overviewHighlights}}" wx:key="title" class="archive-editorial" data-section="feature" data-index="{{index}}" bindtap="openArticle">
                 <view class="archive-item-title">{{item.title}}</view><view class="archive-prose">{{item.body}}</view>
               </view>
             </view>
@@ -160,7 +176,19 @@
             <button class="{{entrySection === 'guide' ? 'on' : ''}}" data-id="guide" bindtap="pickEntrySection" aria-pressed="{{entrySection === 'guide'}}">参赛指南</button>
           </view>
           <block wx:if="{{entryEdition && entrySection === 'registration'}}">
-            <view wx:if="{{entrySummary.length}}" class="archive-surface archive-entry-card">
+            <view wx:if="{{entryEdition.registration.qualification || entryEdition.registration.method || entryEdition.registration.fee}}" class="decision-panel">
+              <view class="archive-meta">{{entryYear}} 届 · 报名前核对</view>
+              <view class="decision-title">我能报名吗？</view>
+              <view wx:if="{{entryEdition.registration.qualification}}" class="decision-rule">{{entryEdition.registration.qualification}}</view>
+              <view wx:if="{{entryEdition.registration.fee}}" class="decision-fee">{{entryEdition.registration.fee}}</view>
+              <view wx:for="{{paths}}" wx:key="label" class="path-row"><text>{{item.label}}</text><view>{{item.value}}</view></view>
+              <button class="citation" wx:if="{{entryEdition.registration.sourceIds.length}}" data-ids="{{entryEdition.registration.sourceIds}}" data-title="{{entryYear}} 届报名规程与公告" bindtap="evidence">报名依据 ›</button>
+            </view>
+            <view wx:if="{{timeline.length}}" class="journal-section">
+              <view class="archive-h3">从报名到发枪</view>
+              <view wx:for="{{timeline}}" wx:key="label" class="journal-step"><text>{{item.label}}</text><view>{{item.value}}</view></view>
+            </view>
+            <view wx:if="{{entrySummary.length && !timeline.length}}" class="archive-surface archive-entry-card">
               <view class="archive-item-title">报名概况</view>
               <template is="fact-list" data="{{facts: entrySummary}}" />
             </view>
@@ -168,7 +196,7 @@
               <view class="archive-item-title">报名与中签数据</view>
               <template is="metric-grid" data="{{cells: entryMetrics}}" />
             </view>
-            <view wx:elif="{{!entrySummary.length}}" class="archive-empty">本届报名资料尚未收录</view>
+            <view wx:elif="{{!entrySummary.length && !paths.length && !timeline.length && !entryFacts.length}}" class="archive-empty">本届报名资料尚未收录</view>
             <view wx:if="{{entryFacts.length || entryEvents.length || entryEdition.registration.method || entryEdition.registration.lotteryNote || entryEdition.registration.note || entryNotes.length}}" class="archive-disclosures">
               <button class="archive-disclosure" bindtap="toggleRegistration" aria-expanded="{{registrationExpanded}}">
                 <text>报名规则与数据说明</text><text class="archive-meta">{{registrationExpanded ? '收起' : '展开'}}</text>
@@ -185,6 +213,7 @@
                 <view wx:for="{{entryNotes}}" wx:key="*this" class="archive-prose">{{item}}</view>
               </view>
             </view>
+            <template is="quota-bars" data="{{rows: quotaTrend}}"/>
             <view wx:if="{{lotteryRows.length > 1}}" class="archive-section">
               <view class="archive-h3">其他届次报名与中签</view>
               <block wx:for="{{lotteryRows}}" wx:key="year">
@@ -211,11 +240,27 @@
 
         <block wx:elif="{{tab === 'route'}}">
           <view class="archive-section-head">
-            <view class="archive-h2">赛道图</view>
+            <view class="archive-h2">分段路书</view>
             <picker wx:if="{{years.length}}" range="{{years}}" value="{{routeIndex}}" data-scope="route" bindchange="pickYear">
               <view class="archive-select">{{routeYear}} 年<text class="archive-caret"></text></view>
             </picker>
           </view>
+          <view wx:if="{{roadbook.length}}" class="journal-route">
+            <scroll-view scroll-x class="route-strip"><button wx:for="{{roadbook}}" wx:key="index" class="route-pill {{routeStep === index ? 'on' : ''}}" data-index="{{index}}" bindtap="pickRouteStep">{{item.title}}</button></scroll-view>
+            <view class="archive-meta">{{routeYear}} 届 · {{routeFocus.focus ? '重点赛段' : '赛段'}}</view>
+            <view class="decision-title">{{routeFocus.title}}</view><view wx:if="{{routeFocus.location !== routeFocus.title && routeFocus.location !== routeFocus.fact}}" class="archive-meta">{{routeFocus.location}}</view>
+            <view class="archive-prose">{{routeFocus.fact}}</view>
+            <view wx:if="{{routeFocus.analysis}}" class="segment-analysis"><text>路书分析</text>{{routeFocus.analysis}}</view>
+            <button wx:if="{{routeFocus.sourceIds.length}}" class="citation" data-ids="{{routeFocus.sourceIds}}" data-title="{{routeFocus.title}}" bindtap="evidence">赛段出处 ›</button>
+          </view>
+          <view wx:if="{{revision}}" class="journal-section revision">
+            <view class="archive-h3">{{revision.previousYear}} 至 {{routeYear}} 年路线变化</view>
+            <view class="journal-step"><text>{{revision.previousYear}} 年</text><view>{{revision.before}}</view></view>
+            <view class="journal-step"><text>{{routeYear}} 年</text><view>{{revision.after}}</view></view>
+            <button wx:if="{{revision.sourceIds.length}}" class="citation" data-ids="{{revision.sourceIds}}" data-title="{{revision.previousYear}} 至 {{routeYear}} 年路线对照" bindtap="evidence">两届路线出处 ›</button>
+          </view>
+          <view wx:elif="{{routeEdition.route.changes}}" class="journal-section"><view class="archive-h3">本届路线变化</view><view class="archive-prose">{{routeEdition.route.changes}}</view></view>
+          <view class="archive-h3">官方赛道图</view>
           <block wx:if="{{routeImages.length}}">
             <view wx:for="{{routeImages}}" wx:key="url" class="archive-map archive-surface">
               <image class="archive-photo" src="{{item.url}}" mode="widthFix" data-url="{{item.url}}" data-images="{{routeImages}}"
@@ -227,9 +272,20 @@
             </view>
           </block>
           <view wx:else class="archive-empty">暂未收录该届官方赛道图</view>
+          <button wx:if="{{routeEdition.route.mapSourceUrl}}" class="citation" data-url="{{routeEdition.route.mapSourceUrl}}" bindtap="openMapLink">组委会或发布方路线原文 ›</button>
+          <view wx:if="{{!routeImages.length && diagram.length}}" class="editor-map">
+            <image src="{{diagram[0].url}}" mode="widthFix" class="archive-photo" data-url="{{diagram[0].url}}" data-images="{{diagram}}" bindtap="previewImage" binderror="imageError" lazy-load />
+            <view class="archive-meta">{{routeYear}} 届 · 编辑绘制路线示意，可点开放大</view>
+          </view>
           <view wx:if="{{routeEdition.route.summary}}" class="archive-surface">
             <view class="archive-item-title">沿途道路</view>
             <view class="archive-prose">{{routeEdition.route.summary}}</view>
+          </view>
+          <view wx:if="{{routeEdition.logistics.transport.start || routeEdition.logistics.transport.finish || routeEdition.logistics.raceDay.aidStations}}" class="journal-section">
+            <view class="archive-h3">抵达、补给与离场</view>
+            <view wx:if="{{routeEdition.logistics.transport.start}}" class="journal-step"><text>起点</text><view>{{routeEdition.logistics.transport.start}}</view></view>
+            <view wx:if="{{routeEdition.logistics.raceDay.aidStations}}" class="journal-step"><text>补给站</text><view>{{routeEdition.logistics.raceDay.aidStations}}</view></view>
+            <view wx:if="{{routeEdition.logistics.transport.finish}}" class="journal-step"><text>终点</text><view>{{routeEdition.logistics.transport.finish}}</view></view>
           </view>
         </block>
 
@@ -240,25 +296,45 @@
               <view class="archive-select">{{resultsYear}} 年<text class="archive-caret"></text></view>
             </picker>
           </view>
+          <view wx:if="{{chart}}" class="comparison">
+            <view class="comparison-head"><view class="archive-h3">历届同名次成绩</view><view class="switch-gender"><button wx:for="{{genders}}" wx:key="*this" data-gender="{{item}}" class="{{chartGender === item ? 'on' : ''}}" bindtap="pickGender">{{item}}</button></view></view>
+            <picker range="{{chartLabels}}" value="{{chartIndex}}" bindchange="pickSeries"><view class="chart-select">{{chartLabels[chartIndex]}} ﹀</view></picker>
+            <block wx:if="{{chart.timing !== '未注明'}}">
+            <view class="comparison-axis"><text>年份</text><view><text>{{chart.from}}</text><text>{{chart.to}}</text></view><text>时:分:秒</text></view>
+            <button wx:for="{{chartYears}}" wx:key="year" class="comparison-row {{resultsYear === item.year ? 'is-selected' : ''}}" data-year="{{item.year}}" bindtap="pickPoint">
+              <text>{{item.year}}</text><view class="plot-track"><view wx:if="{{item.time}}" class="plot-point {{chartGender === '女子' ? 'diamond' : ''}}" style="left:{{item.position}}%"></view></view><text>{{item.time || '—'}}</text>
+            </button>
+            <view wx:if="{{fastestPoint}}" class="archive-meta">同口径已收录样本最快 · {{fastestPoint.year}} 年 {{fastestPoint.time}}</view>
+            <view wx:if="{{currentPoint}}" class="point-caption"><text>{{currentPoint.year}} · {{currentPoint.athlete}}</text><view>{{currentPoint.group}} · {{chart.timing}} {{currentPoint.time}}</view><button class="citation" data-ids="{{currentPoint.sourceIds}}" data-title="{{currentPoint.athlete}} · {{currentPoint.year}}" bindtap="evidence">成绩出处 ›</button></view>
+            <view wx:else class="point-caption">{{resultsYear}} 届缺少同口径成绩</view>
+            </block>
+            <view wx:if="{{reported.length}}" class="reported-table">
+              <view class="archive-item-title">计时口径未注明的历届名次</view>
+              <view class="archive-meta">{{chart.project}} · {{chart.gender}}{{chart.scope}}第 {{chart.rank}} 名</view>
+              <view wx:for="{{reported}}" wx:key="year" class="published-row" role="button" data-ids="{{item.sourceIds}}" data-title="{{item.year}} · {{item.group}}" bindtap="evidence"><text>{{item.year}}</text><view>{{item.athlete}}</view><text>{{item.time}} ›</text></view>
+            </view>
+          </view>
+          <view wx:if="{{records.length}}" class="archive-section archive-records">
+            <view class="archive-h3">赛会纪录</view>
+            <view class="archive-surface archive-results">
+              <view wx:for="{{records}}" wx:key="index" class="archive-result record-plaque" data-title="{{item.category}}" data-ids="{{item.sourceIds}}" bindtap="evidence">
+                <view class="metal-crown" aria-hidden="true"><view></view></view>
+                <view class="archive-result-time">{{item.time}}</view>
+                <view class="archive-athlete">{{item.athlete}}</view>
+                <view class="archive-meta">{{item.project}} · {{item.group}} · {{item.category}}<text wx:if="{{item.achievedAt || item.editionId}}"> · {{item.achievedAt || item.editionId}}</text></view>
+              </view>
+            </view>
+          </view>
+          <view class="archive-h3">{{resultsYear}} 届名次</view>
           <view wx:if="{{resultsEdition.results.length}}" class="archive-surface archive-results">
             <view class="archive-results-date archive-meta">{{resultsEdition.date || resultsYear + ' 年'}}</view>
             <view wx:for="{{resultsEdition.results}}" wx:key="key" class="archive-result">
               <view class="archive-result-time">{{item.time}}</view>
               <view class="archive-athlete">{{item.athlete}}</view>
-              <view class="archive-meta">{{item.group}}</view>
+              <view class="archive-meta" data-ids="{{item.sourceIds}}" data-title="{{item.athlete}}" bindtap="evidence">{{item.group}} · {{item.timing || '计时口径未注明'}} ›</view>
             </view>
           </view>
           <view wx:else class="archive-empty">{{resultsEdition.coverage.upcoming ? '本届尚未开赛' : '本届成绩暂未收录'}}</view>
-          <view wx:if="{{records.length}}" class="archive-section archive-records">
-            <view class="archive-h3">赛会纪录</view>
-            <view class="archive-surface archive-results">
-              <view wx:for="{{records}}" wx:key="index" class="archive-result">
-                <view class="archive-result-time">{{item.time}}</view>
-                <view class="archive-athlete">{{item.athlete}}</view>
-                <view class="archive-meta">{{item.group || item.category}}<text wx:if="{{item.achievedAt || item.editionId}}"> · {{item.achievedAt || item.editionId}}</text></view>
-              </view>
-            </view>
-          </view>
           <view wx:if="{{resultFacts.length}}" class="archive-section">
             <view class="archive-h3">参赛与完赛</view>
             <view class="archive-surface"><template is="metric-grid" data="{{cells: resultFacts}}" /></view>
@@ -295,15 +371,16 @@
             <view wx:for="{{galleryGroups}}" wx:for-item="group" wx:key="year" class="archive-exhibit">
               <view class="archive-exhibit-year">{{group.year}} 年</view>
               <view class="archive-surface">
-                <template wx:if="{{group.images.length}}" is="gallery-photos" data="{{photos: group.images, label: galleryType}}" />
+                <button wx:if="{{group.references.length && !group.items.length}}" class="citation exhibit-reference" data-ids="{{group.references}}" data-title="{{group.year}} 届 · {{galleryType}}发布资料" bindtap="evidence">查看当届发布资料 ›</button>
                 <view wx:for="{{group.items}}" wx:for-item="piece" wx:key="id" class="archive-exhibit-piece">
                   <view class="archive-item-title">{{piece.name}}</view>
+                  <button wx:if="{{piece.sourceIds.length}}" class="citation" data-ids="{{piece.sourceIds}}" data-title="{{group.year}} · {{piece.name}}" bindtap="evidence">{{group.year}} 届展品出处 ›</button>
                   <view wx:if="{{piece.labels}}" class="archive-meta">{{piece.labels}}</view>
                   <view wx:if="{{piece.description}}" class="archive-prose">{{piece.description}}</view>
                   <template wx:if="{{piece.images.length}}" is="gallery-photos" data="{{photos: piece.images, label: piece.name}}" />
-                  <view wx:elif="{{!group.images.length}}" class="archive-empty archive-piece-empty">图片待补充</view>
+
                 </view>
-                <view wx:if="{{!group.images.length && !group.items.length}}" class="archive-empty archive-piece-empty">图片待补充</view>
+
               </view>
             </view>
             <view wx:if="{{!galleryGroups.length}}" class="archive-empty">图片待补充</view>
@@ -326,7 +403,12 @@
               <view class="archive-select">{{storyYear ? storyYear + ' 年' : '全部年份'}}<text class="archive-caret"></text></view>
             </picker>
           </view>
-          <button wx:for="{{stories}}" wx:key="key" class="archive-story archive-surface" data-key="{{item.key}}" bindtap="openArticle">
+          <button wx:if="{{featured}}" class="lead-story" data-key="{{featured.key}}" bindtap="openArticle">
+            <image wx:if="{{featured.image || journalCover || landmarkSrc}}" class="lead-illustration" src="{{featured.image.url || journalCover || landmarkSrc}}" mode="{{featured.image || hasCoverArtwork ? 'aspectFill' : 'aspectFit'}}" />
+            <view class="archive-meta">{{featured.editionYear}} 届 · {{featured.image ? '报道' : '编辑选读 · 城市插画'}}</view>
+            <view class="lead-title">{{featured.title}}</view><view class="archive-story-summary">{{featured.summary}}</view>
+          </button>
+          <button wx:for="{{otherStories}}" wx:key="key" class="archive-story archive-surface" data-key="{{item.key}}" bindtap="openArticle">
             <view class="archive-story-copy">
               <view class="archive-meta">{{item.publishedAt || item.editionYear}}<text wx:if="{{item.tag}}"> · {{item.tag}}</text></view>
               <view class="archive-story-title">{{item.title}}</view>
@@ -337,13 +419,14 @@
           <view wx:if="{{!stories.length}}" class="archive-empty">暂无该年份的赛事动态</view>
         </block>
 
+        <button wx:if="{{pageSourceIds.length}}" class="citation footer-citation" data-ids="{{pageSourceIds}}" bindtap="evidence">查看本页出处 ›</button>
         <view wx:if="{{archive.updatedAt}}" class="archive-footer archive-meta">资料更新 {{archive.updatedAt}}</view>
       </view>
     </scroll-view>
   </block>
 
   <view wx:if="{{activeArticle}}" class="archive-reader" catchtap="stopTap">
-    <view class="archive-reader-bar"><button class="archive-link" bindtap="closeArticle">‹ {{tab === 'overview' ? '返回概况' : '返回动态'}}</button></view>
+    <view class="archive-reader-bar"><button class="archive-link" bindtap="closeArticle">‹ 返回赛事档案</button></view>
     <scroll-view scroll-y class="archive-reader-scroll">
       <view class="archive-reader-body">
         <view wx:if="{{activeArticle.date || activeArticle.tag}}" class="archive-meta">{{activeArticle.date}}<text wx:if="{{activeArticle.tag}}"> · {{activeArticle.tag}}</text></view>

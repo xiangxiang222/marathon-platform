@@ -358,7 +358,7 @@ Page({
     const options = {
       title: "导入运动数据前确认",
       content: "完整运动文件可能包含 GPS 轨迹、心率等敏感个人信息。你同意本次临时上传并解析该文件，仅保存运动摘要与去重信息，不保留原文件、GPS 轨迹和心率。跑量及相关截图按你所在跑团的规则展示。取消不会上传，也不影响基本浏览。可在数据来源页阅读隐私政策与权限说明。",
-      confirmText: "同意导入", cancelText: "取消", confirmColor: "#e1251b",
+      confirmText: "同意导入", cancelText: "取消", confirmColor: "#593c91",
       success: (answer) => {
         if (!this.deviceSession(token) || selection !== this._fileSequence) return;
         this._activityConsentPending = false;
