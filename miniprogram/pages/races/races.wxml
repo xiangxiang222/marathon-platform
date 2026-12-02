@@ -34,7 +34,7 @@
 
   <view wx:if="{{!searching && (edition.cover || edition.news || edition.athlete)}}" class="home-edition">
     <swiper wx:if="{{edition.cover}}" class="edition-pager" current="{{coverIndex}}" autoplay="{{false}}" disable-touch="{{edition.covers.length < 2}}" duration="{{220}}" bindchange="onCoverSwipe">
-      <swiper-item wx:for="{{edition.covers}}" wx:for-item="cover" wx:key="url" class="edition-slide">
+      <swiper-item wx:for="{{edition.covers}}" wx:for-item="cover" wx:key="url" item-id="{{cover.url}}" class="edition-slide">
         <navigator class="edition-cover {{!cover.image || cover.imageFailed ? 'text-cover' : ''}}" url="{{cover.url}}" aria-label="{{cover.title}} {{cover.dateLabel}}，查看赛事">
           <image wx:if="{{cover.image && !cover.imageFailed}}" class="cover-art" webp="{{true}}" src="{{cover.image}}" data-src="{{cover.image}}" binderror="coverImageError" mode="aspectFill" aria-hidden="true" />
           <view class="cover-haze" aria-hidden="true"></view>

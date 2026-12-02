@@ -230,7 +230,9 @@ Page({
   },
   pickCoverCity(e) { this.selectCover(Number(e.currentTarget.dataset.index)); },
   onCoverSwipe(e) {
-    if (e.detail.source === 'touch') this.selectCover(e.detail.current);
+    const { current, currentItemId, source } = e.detail;
+    const cover = this.data.edition.covers[current];
+    if (cover && source !== 'autoplay' && (!currentItemId || currentItemId === cover.url)) this.selectCover(current);
   },
   coverImageError(e) {
     const { edition, coverIndex } = this.data;
