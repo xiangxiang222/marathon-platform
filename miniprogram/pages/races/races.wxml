@@ -3,7 +3,7 @@
     <view style="height: {{statusBarHeight}}px;"></view>
     <view class="home-nav" style="height: {{navHeight}}px; padding-right: {{headerRight}}px;">
       <view class="tongpao tongpao-inverse"><view class="tongpao-mark" aria-hidden="true"></view><text>同跑</text></view>
-      <navigator class="home-calendar-link" url="/pages/calendar/calendar" aria-label="{{todayLabel + '，查看赛事日历'}}"><view class="calendar-mark"></view><text>{{todayLabel}}</text><text aria-hidden="true">›</text></navigator>
+      <text class="home-date">{{todayLabel}}</text>
     </view>
   </view>
   <view class="home-header">
@@ -24,26 +24,12 @@
           <image class="quick-icon" src="/images/quick-radar.png" mode="aspectFit" />
           <text>拿奖雷达</text>
         </navigator>
-        <navigator class="quick-entry" open-type="switchTab" url="/pages/clubs/clubs">
-          <image class="quick-icon" src="/images/quick-clubs.png" mode="aspectFit" />
-          <text>发现跑团</text>
-        </navigator>
         <navigator class="quick-entry" url="/pages/news/news">
           <image class="quick-icon" src="/images/quick-news.png" mode="aspectFit" />
           <text>跑圈资讯</text>
         </navigator>
       </view>
     </block>
-  </view>
-
-  <view wx:if="{{!searching}}" class="home-discover">
-    <navigator url="/pages/calendar/calendar" class="discover-calendar">
-      <view class="discover-copy"><text class="discover-kicker">赛事日历</text><text class="discover-title">近期赛历</text><text class="discover-sub">{{races.length && races[0].raceDate || '选择你的比赛日'}}</text><text class="discover-race-name">{{races.length && races[0].name || '按日期查找，安排下一场比赛'}}</text></view><image class="calendar-art" src="/images/quick-calendar.png" mode="aspectFit" />
-    </navigator>
-    <view class="discover-side">
-      <navigator url="/pages/news/news?tab=athlete" class="discover-person"><view><text class="discover-card-title">见证中国速度</text><text class="discover-card-sub">赛季成绩 · 人物履历</text></view><image src="/images/quick-radar.png" mode="aspectFit" /></navigator>
-      <navigator url="/pages/news/news" class="discover-news"><view><text class="discover-card-title">跑圈新鲜事</text><text class="discover-card-sub">资讯 · 官兔 · 跑团</text></view><image src="/images/quick-news.png" mode="aspectFit" /></navigator>
-    </view>
   </view>
 
   <view wx:if="{{!searching}}" class="home-race-catalog">

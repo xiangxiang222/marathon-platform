@@ -11,7 +11,7 @@
     "start": "node server/src/index.js",
     "build": "npm run build --prefix web",
     "test": "npm test --prefix server",
-    "test:runner-workflows": "node --test --test-concurrency=1 --require ./server/test/setup-env.js server/test/runner-workflow-personal.test.js server/test/runner-workflow-people.test.js scripts/club-runner-workflow.test.cjs scripts/race-news-desk.test.cjs scripts/race-news-calendar-link.test.cjs && npm run build && node --test --require ./server/test/setup-env.js scripts/runner-workflows-web-check.cjs",
+    "test:runner-workflows": "node --test --test-concurrency=1 --require ./server/test/setup-env.js server/test/runner-workflow-personal.test.js server/test/runner-workflow-people.test.js scripts/club-runner-workflow.test.cjs scripts/race-news-desk.test.cjs scripts/race-news-calendar-link.test.cjs scripts/home-navigation-mini.test.cjs server/test/public-calendar-scope.test.js && npm run build && node --test --require ./server/test/setup-env.js scripts/runner-workflows-web-check.cjs scripts/home-navigation-web.test.cjs",
     "test:client": "node design/previews/run-client-regressions.cjs",
     "test:admin:ui": "node design/previews/admin-browser-regression.cjs && node design/previews/admin-ui-full-audit.cjs",
     "test:mini": "node design/previews/mini-native-check.cjs",

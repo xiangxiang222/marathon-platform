@@ -134,7 +134,7 @@ async function load() {
   ready.value = false;
   loadError.value = "";
   try {
-    const data = await api("/races?status=all&month=" + key);
+    const data = await api("/races?scope=public&status=all&month=" + key);
     if (seq !== loadSeq || key !== monthKey()) return;
     races.value = data.races || [];
     ready.value = true;
