@@ -4,7 +4,7 @@
       <div class="home-brand">
         <h1 class="home-page-title">赛事</h1>
         <div class="home-brand-row">
-          <BrandWordmark inverse />
+          <BrandWordmark />
           <span class="home-date">{{ todayLabel }}</span>
         </div>
         <form class="home-search" role="search" @submit.prevent="submitSearch">
@@ -15,14 +15,39 @@
       </div>
       <nav v-if="!searching" class="home-shortcuts" aria-label="常用功能">
         <router-link v-for="item in quickLinks" :key="item.to" :to="item.to">
-          <img :src="item.icon" alt="" />
+          <svg v-if="item.icon === 'news'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4h15v16H5a2 2 0 0 1-2-2z"/><path d="M18 8h3v10a2 2 0 0 1-2 2M6.5 8h8m-8 4h8m-8 4h5"/></svg>
+          <RunnerIcon v-else :name="item.icon" />
           <span>{{ item.label }}</span>
         </router-link>
       </nav>
     </section>
+    <section v-if="!searching && (cover || brief || athlete)" class="home-edition" :class="{ 'without-cover': !cover, 'cover-only': !brief && !athlete }" aria-label="本期赛事与人物">
+      <router-link v-if="cover" class="edition-cover" :class="{ 'long-title': coverTitle.length > 11 }" :to="coverUrl">
+        <img v-if="cover.cityKey && !coverImageFailed" class="cover-art" :src="coverArt" alt="" @error="coverImageFailed=true" />
+        <div class="cover-copy">
+          <span class="cover-kicker">{{ cover.edition ? cover.edition + ' · ' : '' }}{{ cover.kind === 'archive' ? '赛事档案' : '本期赛事' }}</span>
+          <h2>{{ coverTitle }}</h2>
+          <div v-if="cover.date || coverDistances" class="cover-facts"><time v-if="cover.date" :datetime="cover.date">{{ cover.date.slice(5).replace('-', '.') }}<small>比赛日</small></time><span v-if="coverDistances">{{ coverDistances }}</span></div>
+          <span class="cover-action">{{ cover.kind === 'archive' ? '翻阅赛事档案' : '查看本届赛事' }}<span aria-hidden="true">↗</span></span>
+        </div>
+        <small v-if="cover.cityKey && !coverImageFailed" class="art-credit">城市插画</small>
+      </router-link>
+      <div v-if="brief || athlete" class="edition-side">
+        <router-link v-if="brief" class="edition-news" :to="'/news/' + encodeURIComponent(brief.id)">
+          <div class="side-heading"><span>赛事快讯</span><span class="side-arrow" aria-hidden="true">↗</span></div>
+          <h3>{{ brief.title }}</h3>
+          <div v-if="brief.city || brief.date" class="dispatch-facts"><span>{{ brief.city }}</span><time v-if="brief.date" :datetime="brief.date">{{ brief.date.slice(0,10).replaceAll('-', '.') }}</time></div>
+        </router-link>
+        <router-link v-if="athlete" class="edition-athlete" :to="'/news/profiles/' + encodeURIComponent(athlete.id)">
+          <img v-if="!athleteImageFailed" class="athlete-art" :src="athleteArtwork" alt="" @error="athleteImageFailed=true" />
+          <div class="side-heading"><span>赛道人物</span><span class="side-arrow" aria-hidden="true">↗</span></div>
+          <h3>{{ athlete.name }}</h3>
+          <span v-if="athlete.pb" class="athlete-mark"><b>{{ athlete.pb }}</b><small>全马 PB</small></span>
+        </router-link>
+      </div>
+    </section>
     <section v-if="!searching" class="home-catalog" aria-labelledby="catalog-heading">
       <div class="catalog-heading"><h2 id="catalog-heading">热门赛事档案</h2><router-link class="catalog-all" to="/race-catalog">全部档案 ›</router-link></div>
-      <p class="catalog-intro">历年路线、中签与完赛记忆</p>
       <div v-if="catalogError" class="catalog-error" role="status"><span>赛事档案暂时无法加载</span><button type="button" @click="loadCatalog">重试</button></div>
       <p v-else-if="catalogLoading" class="catalog-note" role="status">正在加载赛事档案…</p>
       <p v-else-if="!catalogRaces.length" class="catalog-note">赛事档案整理中</p>
@@ -120,9 +145,7 @@ import { api } from "../api";
 import BrandWordmark from "../components/BrandWordmark.vue";
 import RaceCard from "../components/RaceCard.vue";
 import Pager from "../components/Pager.vue";
-import calendarIcon from "../assets/quick/calendar.svg";
-import radarIcon from "../assets/quick/radar.svg";
-import newsIcon from "../assets/quick/news.svg";
+import RunnerIcon from "../components/RunnerIcon.vue";
 import filterIcon from "../assets/race-actions/filter.svg";
 import { regions as places } from "../regions";
 import { landmarkUrl } from "../race-landmarks";
@@ -152,11 +175,36 @@ const reminders = ref([]);
 const reminderIndex = ref(0);
 const currentReminder = computed(() => reminders.value[reminderIndex.value % reminders.value.length] || null);
 const quickLinks = [
-  { to: "/calendar", label: "赛事日历", icon: calendarIcon },
-  { to: "/radar", label: "拿奖雷达", icon: radarIcon },
-  { to: "/news", label: "跑圈资讯", icon: newsIcon }
+  { to: "/calendar", label: "赛事日历", icon: "calendar" },
+  { to: "/radar", label: "拿奖雷达", icon: "honors" },
+  { to: "/news", label: "跑圈资讯", icon: "news" }
 ];
-const catalogRaces = ref([]), catalogLoading = ref(true), catalogError = ref(false);
+const edition = ref({});
+const cover = computed(() => edition.value.cover);
+const brief = computed(() => edition.value.news);
+const athlete = computed(() => edition.value.athlete);
+const coverImageFailed = ref(false), athleteImageFailed = ref(false);
+const coverTitle = computed(() => String(cover.value?.title || '').replace(/^\d{4}年?\s*/, ''));
+const coverUrl = computed(() => cover.value?.kind === 'archive'
+  ? '/race-catalog/' + encodeURIComponent(cover.value.archiveId)
+  : '/races/' + encodeURIComponent(cover.value?.raceId || ''));
+const coverArt = computed(() => import.meta.env.BASE_URL + 'images/home-edition/' + encodeURIComponent(cover.value.cityKey) + '.webp');
+const athleteArtwork = import.meta.env.BASE_URL + 'images/home-edition/racing-shoe.webp';
+const coverDistances = computed(() => {
+  const values = cover.value?.distances;
+  const labels = {full:'全马', half:'半马', '10k':'10 公里'};
+  return (Array.isArray(values) ? values : String(values || '').split(/[,，]/)).map(item => labels[item] || item).filter(Boolean).join(' / ');
+});
+async function loadHomeEdition() {
+  try {
+    edition.value = await api('/home/edition');
+    coverImageFailed.value = false;
+  } catch {
+    edition.value = {};
+  }
+}
+const catalogCandidates = ref([]), catalogLoading = ref(true), catalogError = ref(false);
+const catalogRaces = computed(() => catalogCandidates.value.filter(race => race.id !== cover.value?.archiveId).slice(0,3));
 const failedLandmarks = ref({});
 function commonCertificationYear(race) { const year = race.worldAthletics?.year; return year && year === race.caa?.year ? year : ''; }
 function certificationLabel(value) {
@@ -169,7 +217,9 @@ async function loadCatalog() {
   try {
     const data = await api("/race-catalog");
     const featured = data.featuredIds || ['beijing', 'shanghai', 'xiamen'];
-    catalogRaces.value = featured.map(id => (data.races || []).find(race => race.id === id)).filter(Boolean).slice(0, 3);
+    const races = data.races || [];
+    const selected = featured.map(id => races.find(race => race.id === id)).filter(Boolean);
+    catalogCandidates.value = [...selected, ...races.filter(race => !featured.includes(race.id))];
   } catch {
     catalogError.value = true;
   } finally {
@@ -394,6 +444,7 @@ function removeFilter(key) {
 onMounted(() => {
   if (trackKinds.some((item) => item.kind === route.query.kind)) trackKind.value = route.query.kind;
   loadCatalog();
+  loadHomeEdition();
   load();
   loadReminders();
   window.addEventListener('race-follow-changed', loadReminders);
@@ -418,47 +469,6 @@ onUnmounted(() => { reminderRequest++; window.removeEventListener('race-follow-c
 </script>
 
 <style scoped>
-.home-page { padding-bottom: 16px; }
-.home-catalog { margin: 24px 16px 0; }
-.catalog-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.catalog-heading h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.5; }
-.catalog-all { display: flex; flex: none; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px; }
-.catalog-intro { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-.catalog-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.catalog-race { display: flex; min-width: 0; flex-direction: column; align-items: center; padding: 12px 4px 0; overflow: hidden; border: 1px solid #eaeaea; border-radius: 12px; background: #fff; text-align: center; transition: border-color .15s ease; }
-@media (hover: hover) { .catalog-race:hover { border-color: #ffbac5; } }
-.catalog-race:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.catalog-landmark { display: flex; align-items: center; justify-content: center; width: 80px; max-width: 100%; height: 64px; margin-bottom: 8px; }
-.catalog-landmark img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.catalog-landmark>span { color: #555; font-size: 18px; font-weight: 600; }
-.catalog-race h3 { margin: 0; max-width: 100%; font-size: 15px; font-weight: 600; line-height: 24px; white-space: nowrap; }
-.catalog-certifications { display: grid; gap: 2px; width: 100%; margin-top: 8px; color: #666; font-size: 12px; line-height: 18px; }
-.catalog-certifications>span { display: block; overflow-wrap: anywhere; }
-.catalog-certifications small { display: block; font-size: 12px; }
-.catalog-certification-year { margin-top: 4px; color: #777; font-size: 12px; line-height: 18px; }
-.catalog-card-footer { display: flex; align-items: center; justify-content: center; gap: 6px; align-self: stretch; min-height: 36px; margin: 12px 4px 0; border-top: 1px solid #f0f0f0; color: #777; font-size: 12px; line-height: 18px; }
-.catalog-card-arrow { color: var(--accent); font-size: 18px; }
-.catalog-note { margin: 0; padding: 20px 16px; border-radius: 12px; background: #fff; color: var(--muted); font-size: 12px; line-height: 1.8; }
-.catalog-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: #fff; color: var(--muted); font-size: 12px; }
-.catalog-error button { min-width: 44px; min-height: 44px; color: var(--accent); font-size: 14px; }
-@media (min-width: 600px) { .catalog-list { gap: 12px; }.catalog-race { padding-top: 16px; }.catalog-landmark { width: 96px; height: 76px; } }
-@media (prefers-reduced-motion: reduce) { .catalog-race { transition: none; } }
-.home-top { background: #fff; }
-.home-brand { position: relative; overflow: hidden; padding: 4px 0 16px; background: radial-gradient(ellipse at 100% 25%,#ff536a 0,transparent 70%),var(--brand-header); }
-.home-brand::before,.home-brand::after { position: absolute; top: 16px; right: -80px; width: 240px; height: 240px; border: 1px solid #ffffff29; border-radius: 50%; content: ''; pointer-events: none; }
-.home-brand::after { top: 32px; right: -64px; width: 208px; height: 208px; }
-.home-page-title { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
-.home-brand-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 4px; }
-.home-date { color: #fff; font-size: 12px; line-height: 1.5; white-space: nowrap; }
-.home-search { display: flex; align-items: center; height: 46px; margin: 0 12px; padding: 0 3px 0 12px; border: 1px solid #fff; border-radius: 10px; background: #fff; }
-.home-brand .home-search { position: relative; z-index: 1; }
-.home-search > svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #888; stroke-width: 1.6; stroke-linecap: round; }
-.home-search input { width: 0; min-width: 0; flex: 1; height: 38px; margin-left: 8px; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 14px; font-weight: 400; outline: none; }
-.home-search button { display: flex; align-items: center; justify-content: center; flex: 0 0 56px; width: 56px; height: 44px; min-height: 44px; min-width: 0; padding: 0; border-radius: 7px; background: transparent; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; }
-.home-search button > span { display: flex; align-items: center; justify-content: center; width: 56px; height: 34px; border-radius: 7px; background: var(--accent); }
-.home-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 12px; padding: 0 0 10px; }
-.home-shortcuts a { display: flex; min-width: 0; min-height: 76px; padding-top:12px; gap:8px; flex-direction: column; align-items: center; color: #444; font-size: 12px; line-height: 20px; }
-.home-shortcuts img { display: block; width: 44px; height: 44px; }
 .deadline-banner { display: flex; align-items: center; gap: 8px; min-height: 49px; margin: 10px 12px 0; padding: 8px 12px; border-radius: 10px; background: #fff; }
 .deadline-icon { flex: none; width: 24px; height: 24px; color: var(--accent); }
 .deadline-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -533,3 +543,4 @@ onUnmounted(() => { reminderRequest++; window.removeEventListener('race-follow-c
 .home-results>.load-error button{flex:none;min-width:44px;min-height:44px;color:#e62b4b}
 @media(max-width:350px){.race-meet-categories{gap:11px}.filter-hint{font-size:12px}.home-filters .filter-bar>button{gap:4px;padding-right:5px;padding-left:5px;font-size:12px}.home-filter-sheet .status-sheet{padding-right:16px;padding-left:16px}.home-filter-sheet .loc,.home-filter-sheet .selection-layout{grid-template-columns:82px minmax(0,1fr)}.city-content,.month-content{padding-right:12px;padding-left:12px}}
 </style>
+<style scoped src="../home-edition.css"></style>
