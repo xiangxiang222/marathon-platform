@@ -4,6 +4,29 @@ const request = require("supertest");
 const { app } = require("../src/index");
 const { getDb } = require("../src/db");
 
+test("race finder combines a city keyword, race month and distance while classic text search stays broad", async () => {
+  const db = getDb();
+  const rows = [
+    ["destination-dec-full","2026-12-06","full"],
+    ["destination-dec-half","2026-12-12","half"],
+    ["destination-jan-full","2027-01-01","full"]
+  ];
+  const insert = db.prepare("INSERT INTO races(id,name,city,race_date,distances,province,deadline,place) VALUES(?, '海湾赛', '杉湾', ?, ?, '', '', '')");
+  const route = "/marathon/api/races";
+  try {
+    for (const row of rows) insert.run(...row);
+    const filters = {scope:"public", status:"all", q:"杉湾", month:"2026-12", distance:"full"};
+    const submitted = await request(app).get(route).query({...filters, finder:1}).expect(200);
+    assert.deepEqual(submitted.body.races.map(r => r.id), ["destination-dec-full"]);
+    const noMatches = await request(app).get(route).query({...filters, finder:1, month:"2027-01", distance:"half"}).expect(200);
+    assert.equal(noMatches.body.total, 0);
+    const classic = await request(app).get(route).query(filters).expect(200);
+    assert.equal(classic.body.total, 3);
+  } finally {
+    for (const [id] of rows) db.prepare("DELETE FROM races WHERE id=?").run(id);
+  }
+});
+
 test("public discovery filters marked examples before search, pagination, calendar facets and reminders", async () => {
   const db = getDb();
   const tomorrow = new Date(Date.now() + 32 * 3600_000).toISOString().slice(0, 10);

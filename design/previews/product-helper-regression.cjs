@@ -23,6 +23,7 @@ vm.runInNewContext(source, {
   },
   Page: (definition) => { pageDefinition = definition; },
   wx: fakeWx,
+  getApp: () => ({ globalData: { baseUrl: "https://runner.example" } }),
   Date,
   clearTimeout,
   setTimeout
@@ -130,16 +131,22 @@ async function run() {
   assert.equal(page.data.filterTags.length, 0);
   await apply("pickCity", { name: "北京" }, { city: "北京" });
   await apply("setMeet", { meet: "offline" }, { city: "北京", meet: "offline" });
-  page.data.q = "北马";
-  await page.load();
-  await settle();
-  assert.equal(lastParams().get("q"), "北马");
-  assert.equal(lastParams().get("status"), "all");
-  assert.equal(lastParams().get("scope"), "public", "homepage search uses the public calendar");
-  assert.deepEqual([...lastParams().keys()].sort(), ["page", "q", "scope", "status"], "search ignores active filters");
-  page.data.q = "";
-  await page.load();
-  assert.equal(lastParams().get("city"), "北京", "clearing search restores applied filters");
+  const beforeFinder = raceRequests().length;
+  page.onQ({detail:{value:"北马"}});
+  page.openFinderMonth();
+  page.pickFinderMonth(event({value:currentYear + "-11"}));
+  page.openFinderProject();
+  page.pickFinderProject(event({value:"full"}));
+  assert.equal(raceRequests().length,beforeFinder,"editing finder fields waits for explicit submission");
+  await page.submitFinder();
+  assert.deepEqual(Object.fromEntries(lastParams()), {scope:"public",finder:"1",q:"北马",status:"all",month:currentYear + "-11",distance:"full",page:"1"});
+  await page.resetFinder();
+  assert.equal(page.data.searching,false);
+  assert.equal(page.data.finderQ,"");
+  assert.equal(page.data.finderProject,"");
+  assert.equal(page.data.finderMonth,"");
+  assert.equal(lastParams().get("city"), "北京", "returning home restores the separate race directory filters");
+  assert.equal(lastParams().get("meet"), "offline");
   await page.clearFilters();
   await settle();
   assert.deepEqual(Object.fromEntries(lastParams()), { scope: "public", status: "upcoming", page: "1" });
@@ -218,7 +225,7 @@ async function run() {
   assert.equal(size.width, 750);
   assert.ok(size.height < 32768);
   assert.ok(calls.some((line) => String(line).includes("前 350 条")));
-  console.log(JSON.stringify({ passed: true, checks: ["mini independent filters apply and close immediately", "mini province and year only browse", "mini reopening preserves selection", "mini distance options stay exclusive", "mini individual tags and clear all", "mini filter update restores scroll", "mini search ignores and restores filters", "dynamic twelve-month year grid", "meetup share route", "privacy consent resolver", "long result poster dimensions and large-result limit"] }, null, 2));
+  console.log(JSON.stringify({ passed: true, checks: ["mini independent filters apply and close immediately", "mini province and year only browse", "mini reopening preserves selection", "mini distance options stay exclusive", "mini individual tags and clear all", "mini filter update restores scroll", "explicit finder combines three fields and restores directory filters on reset", "dynamic twelve-month year grid", "meetup share route", "privacy consent resolver", "long result poster dimensions and large-result limit"] }, null, 2));
 }
 
 run().catch((error) => { console.error(error); process.exitCode = 1; });

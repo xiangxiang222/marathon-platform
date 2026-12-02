@@ -1,31 +1,48 @@
 <view class="page mini-races-races" style="{{pageFloor ? 'min-height:' + pageFloor + 'px' : ''}}">
-  <view class="home-navigation">
+  <view class="home-navigation {{navSolid ? 'nav-solid' : ''}}">
     <view style="height: {{statusBarHeight}}px;"></view>
     <view class="home-nav" style="height: {{navHeight}}px; padding-right: {{headerRight}}px;">
       <view class="tongpao"><view class="tongpao-mark" aria-hidden="true"></view><text>同跑</text></view>
       <text class="home-date">{{todayLabel}}</text>
     </view>
   </view>
-  <view class="home-header">
-    <view class="home-search-area">
-    <view class="search">
-      <view class="lens"></view>
-      <input class="search-input" placeholder-class="search-placeholder" placeholder="搜赛事名称或城市" value="{{q}}" bindinput="onQ" bindconfirm="load" confirm-type="search" aria-label="搜赛事名称或城市" />
-      <button class="find" bindtap="load" aria-label="搜索赛事"><text>搜索</text></button>
+  <view class="destination-hero {{searching ? 'destination-hero-compact' : ''}}">
+    <image wx:for="{{heroFailed ? [] : heroImages}}" wx:key="src" class="destination-photo" src="{{item.src}}" data-src="{{item.src}}" webp="{{true}}" mode="aspectFill" bindload="heroReady" binderror="heroError" aria-hidden="true" />
+    <view class="destination-shade" aria-hidden="true"></view>
+    <view wx:if="{{!searching}}" class="destination-intro">
+      <text class="destination-title">下一站，去哪跑？</text>
+      <view wx:if="{{heroLoaded}}" class="destination-location"><view class="location-pin" aria-hidden="true"></view>{{heroLocation}}</view>
     </view>
+  </view>
+  <view class="home-header">
+    <view class="finder">
+      <label for="race-query" class="finder-label">赛事 / 城市</label>
+      <view class="finder-query">
+        <input id="race-query" class="search-input" placeholder-class="finder-placeholder" placeholder="输入赛事名称或城市" value="{{finderQ}}" bindinput="onQ" bindconfirm="submitFinder" confirm-type="search" aria-label="赛事名称或城市" />
+        <view class="finder-glass" aria-hidden="true"></view>
+      </view>
+      <view class="finder-fields">
+        <button class="finder-field" bindtap="openFinderMonth" aria-label="选择比赛月份，{{finderMonthLabel}}">
+          <text class="finder-label">比赛月份</text><view class="finder-value">{{finderMonthLabel}}<view class="finder-chevron" aria-hidden="true"></view></view>
+        </button>
+        <button class="finder-field" bindtap="openFinderProject" aria-label="选择参赛项目，{{finderProjectLabel}}">
+          <text class="finder-label">参赛项目</text><view class="finder-value">{{finderProjectLabel}}<view class="finder-chevron" aria-hidden="true"></view></view>
+        </button>
+      </view>
+      <button class="find" bindtap="submitFinder">查找赛事</button>
     </view>
     <block wx:if="{{!searching}}">
       <view class="quick-entries">
         <navigator class="quick-entry" url="/pages/calendar/calendar">
-          <image class="quick-icon" src="/images/field-guide/calendar.png" mode="aspectFit" aria-hidden="true" />
+          <image class="quick-icon" src="/images/destination/calendar.png" mode="aspectFit" aria-hidden="true" />
           <text>赛事日历</text>
         </navigator>
         <navigator class="quick-entry" url="/pages/radar/radar">
-          <image class="quick-icon" src="/images/field-guide/radar.png" mode="aspectFit" aria-hidden="true" />
+          <image class="quick-icon" src="/images/destination/radar.png" mode="aspectFit" aria-hidden="true" />
           <text>拿奖雷达</text>
         </navigator>
         <navigator class="quick-entry" url="/pages/news/news">
-          <image class="quick-icon" src="/images/field-guide/news.png" mode="aspectFit" aria-hidden="true" />
+          <image class="quick-icon" src="/images/destination/news.png" mode="aspectFit" aria-hidden="true" />
           <text>跑圈资讯</text>
         </navigator>
       </view>
@@ -33,32 +50,37 @@
   </view>
 
   <view wx:if="{{!searching && (edition.cover || edition.news || edition.athlete)}}" class="home-edition">
+    <view wx:if="{{edition.cover}}" class="edition-heading">
+      <view class="section-title">近期赛场</view>
+      <view wx:if="{{edition.covers.length > 1}}" class="cover-cities">
+        <scroll-view class="cover-city-scroll" scroll-x scroll-into-view="{{'cover-city-' + coverIndex}}" show-scrollbar="{{false}}">
+          <view class="cover-city-options" role="group" aria-label="切换同日赛事">
+            <button wx:for="{{edition.covers}}" wx:key="url" id="cover-city-{{index}}"
+              class="cover-city-option {{index === coverIndex ? 'selected' : ''}}" data-index="{{index}}"
+              bindtap="pickCoverCity" aria-pressed="{{index === coverIndex}}" aria-label="{{item.city || item.displayTitle}}，{{item.title}}">
+              {{item.city || item.displayTitle}}
+            </button>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
     <swiper wx:if="{{edition.cover}}" class="edition-pager" current="{{coverIndex}}" autoplay="{{false}}" disable-touch="{{edition.covers.length < 2}}" duration="{{220}}" bindchange="onCoverSwipe">
       <swiper-item wx:for="{{edition.covers}}" wx:for-item="cover" wx:key="url" item-id="{{cover.url}}" class="edition-slide">
         <navigator class="edition-cover {{!cover.image || cover.imageFailed ? 'text-cover' : ''}}" url="{{cover.url}}" aria-label="{{cover.title}} {{cover.dateLabel}}，查看赛事">
           <image wx:if="{{cover.image && !cover.imageFailed}}" class="cover-art" webp="{{true}}" src="{{cover.image}}" data-src="{{cover.image}}" binderror="coverImageError" mode="aspectFill" aria-hidden="true" />
           <view class="cover-haze" aria-hidden="true"></view>
           <view class="cover-copy">
-            <view class="edition-label"><text class="edition-rule" aria-hidden="true"></text>当期赛场</view>
+            <view wx:if="{{cover.dateLabel}}" class="cover-date">{{cover.dateLabel}}</view>
             <view class="cover-title {{cover.compact ? 'compact' : ''}}">
-              <block wx:if="{{cover.splitTitle}}"><text class="cover-city-heading">{{cover.city}}</text><text class="cover-discipline">{{cover.discipline}}</text></block>
-              <text wx:else>{{cover.displayTitle}}</text>
+              <text>{{cover.displayTitle}}</text>
             </view>
             <view wx:if="{{cover.showCity}}" class="cover-city">{{cover.city}}</view>
-            <view wx:if="{{cover.dateLabel}}" class="cover-date">{{cover.dateLabel}}</view>
+            <view class="cover-open">看赛事 <text aria-hidden="true">›</text></view>
           </view>
           <text wx:if="{{cover.image && !cover.imageFailed}}" class="art-credit">城市插画</text>
         </navigator>
       </swiper-item>
     </swiper>
-    <view wx:if="{{edition.covers.length > 1}}" class="cover-cities">
-      <text class="cover-cities-label">同日开跑</text>
-      <scroll-view class="cover-city-scroll" scroll-x scroll-into-view="{{'cover-city-' + coverIndex}}" show-scrollbar="{{false}}">
-        <view class="cover-city-options" role="group" aria-label="切换赛事封面">
-          <button wx:for="{{edition.covers}}" wx:key="url" id="cover-city-{{index}}" class="cover-city-option {{index === coverIndex ? 'selected' : ''}}" data-index="{{index}}" bindtap="pickCoverCity" aria-pressed="{{index === coverIndex}}" aria-label="{{item.city || item.displayTitle}}，{{item.title}}">{{item.displayTitle || item.city}}</button>
-        </view>
-      </scroll-view>
-    </view>
     <view wx:if="{{edition.news || edition.athlete}}" class="edition-stories {{edition.news && edition.athlete ? '' : 'solo'}}">
       <navigator wx:if="{{edition.news}}" class="edition-news" url="{{edition.news.url}}" aria-label="{{edition.news.title}}，查看赛事快讯">
         <view class="edition-label">赛事快讯</view>
@@ -112,6 +134,7 @@
 
   <view class="results">
     <view class="results-head"><text class="results-title">{{searching ? '搜索结果' : '全部赛事'}}</text><text class="total">{{loaded ? (searching ? '' : statusLabel + ' · ') + total + ' 场' : '正在加载赛事'}}</text></view>
+    <button wx:if="{{searching}}" class="reset-finder" bindtap="resetFinder">清空条件，返回首页</button>
     <view wx:if="{{!searching}}" class="filter-tools" style="top:{{statusBarHeight + navHeight}}px">
       <view class="kind-options" role="group" aria-label="赛事类型"><button wx:for="{{kinds}}" wx:key="kind" class="kind-tab {{kind === item.kind ? 'on' : ''}}" aria-pressed="{{kind === item.kind}}" data-kind="{{item.kind}}" bindtap="setKind">{{item.short}}</button></view>
       <view class="filter-panel"><button class="filter-chip {{city ? 'on' : ''}}" data-sheet="city" bindtap="openSheet" aria-label="比赛地点"><text>{{cityLabel}}</text><view class="chip-arrow" aria-hidden="true"></view></button><button class="filter-chip {{month ? 'on' : ''}}" data-sheet="time" bindtap="openSheet" aria-label="比赛时间"><text>{{monthLabel}}</text><view class="chip-arrow" aria-hidden="true"></view></button><button class="filter-chip filter-more {{advancedCount ? 'on' : ''}}" data-sheet="status" bindtap="openSheet" aria-label="更多筛选"><image class="filter-art" src="/images/race-actions/filter.png" aria-hidden="true" mode="aspectFit"/>筛选<text wx:if="{{advancedCount}}" class="filter-count">{{advancedCount}}</text></button></view>
@@ -130,8 +153,10 @@
 
 <view wx:if="{{sheet}}" class="dim" bindtap="closeSheet" catchtouchmove="noop"></view>
 <view wx:if="{{sheet}}" class="drop">
-  <view class="sheet-head"><view><view class="sheet-title">{{sheet === 'city' ? '想去哪里跑' : sheet === 'time' ? '选个比赛时间' : '找到心仪赛事'}}</view><text class="sheet-help">点选即生效，自动收起</text></view><button bindtap="closeSheet" aria-label="关闭筛选"><view class="sheet-close" aria-hidden="true"></view></button></view>
+  <view class="sheet-head"><view><view class="sheet-title">{{sheet === 'city' ? '想去哪里跑' : sheet === 'time' || sheet === 'finderMonth' ? '比赛月份' : sheet === 'finderProject' ? '参赛项目' : '找到心仪赛事'}}</view><text wx:if="{{sheet !== 'finderMonth' && sheet !== 'finderProject'}}" class="sheet-help">点选即生效，自动收起</text></view><button bindtap="closeSheet" aria-label="关闭筛选"><view class="sheet-close" aria-hidden="true"></view></button></view>
   <view wx:if="{{sheet === 'city'}}" class="panel-columns" style="height:{{panelHeight}}px"><scroll-view class="panel-menu" aria-label="省份导航" scroll-y><button wx:for="{{provinces}}" wx:key="name" class="menu-option {{item.on ? 'on' : ''}}" data-name="{{item.name}}" bindtap="pickProvince" aria-pressed="{{item.on}}">{{item.label}}</button></scroll-view><scroll-view class="panel-options" scroll-y><view class="choice-grid"><button wx:for="{{cities}}" wx:key="name" class="pick {{item.on ? 'on' : ''}}" data-name="{{item.name}}" bindtap="pickCity" aria-pressed="{{item.on}}">{{item.label}}</button></view></scroll-view></view>
   <view wx:elif="{{sheet === 'time'}}" class="panel-columns time-columns" style="height:{{panelHeight}}px"><scroll-view class="panel-menu" aria-label="年份导航" scroll-y><button wx:for="{{years}}" wx:key="year" class="menu-option {{item.on ? 'on' : ''}}" data-year="{{item.year}}" bindtap="pickYear" aria-pressed="{{item.on}}">{{item.year}}年</button></scroll-view><scroll-view class="panel-options" scroll-y><button class="pick unlimited {{month ? '' : 'on'}}" bindtap="clearMonth">不限时间</button><view class="choice-grid month-grid"><button wx:for="{{months}}" wx:key="value" class="pick {{item.on ? 'on' : ''}}" data-value="{{item.value}}" bindtap="pickMonth" aria-pressed="{{item.on}}">{{item.m}}月</button></view></scroll-view></view>
+  <view wx:elif="{{sheet === 'finderMonth'}}" class="panel-columns time-columns" style="height:300px"><scroll-view class="panel-menu" aria-label="年份" scroll-y><button wx:for="{{years}}" wx:key="year" class="menu-option {{item.on ? 'on' : ''}}" data-year="{{item.year}}" bindtap="pickYear" aria-pressed="{{item.on}}">{{item.year}}年</button></scroll-view><scroll-view class="panel-options" scroll-y><button class="pick unlimited {{!finderMonth ? 'on' : ''}}" bindtap="pickFinderMonth">不限月份</button><view class="choice-grid month-grid"><button wx:for="{{months}}" wx:key="value" class="pick {{item.value === finderMonth ? 'on' : ''}}" data-value="{{item.value}}" bindtap="pickFinderMonth" aria-pressed="{{item.value === finderMonth}}">{{item.m}}月</button></view></scroll-view></view>
+  <view wx:elif="{{sheet === 'finderProject'}}" class="project-options" role="group" aria-label="参赛项目"><button wx:for="{{finderProjects}}" wx:key="value" class="project-option {{finderProject === item.value ? 'on' : ''}}" bindtap="pickFinderProject" data-value="{{item.value}}" aria-pressed="{{finderProject === item.value}}">{{item.label}}<text wx:if="{{finderProject === item.value}}" aria-hidden="true">✓</text></button></view>
   <scroll-view wx:else class="more-options" scroll-y><view class="option-group"><view class="option-label">赛事形式</view><view class="choice-grid three-grid" role="group" aria-label="赛事形式"><button wx:for="{{meets}}" wx:key="meet" class="pick {{meet === item.meet ? 'on' : ''}}" data-meet="{{item.meet}}" bindtap="setMeet" aria-pressed="{{meet === item.meet}}">{{item.short}}</button></view></view><view class="option-group"><view class="option-label">比赛距离</view><view class="choice-grid distance-grid" role="group" aria-label="比赛距离"><button wx:for="{{distances}}" wx:key="value" class="pick {{distance === item.value ? 'on' : ''}}" data-value="{{item.value}}" bindtap="setDistance" aria-pressed="{{distance === item.value}}">{{item.label}}</button></view></view><view class="option-group"><view class="option-label">公开赛事状态</view><view class="choice-grid three-grid"><button wx:for="{{statusOptions}}" wx:key="value" class="pick {{item.on ? 'on' : ''}}" data-value="{{item.value}}" bindtap="pickStatus" aria-pressed="{{item.on}}">{{item.label}}</button></view></view></scroll-view>
 </view>

@@ -216,9 +216,10 @@ async function main() {
   });
   await check('Search ignores active filters without losing them after clearing the query',async()=>{
     await chooseCity('北京','北京全市',{city:'北京'});
-    const search=page.getByRole('textbox',{name:'搜索赛事名称或城市',exact:true});
-    const r=await action(()=>search.fill('云上越野'),{q:'云上越野',status:'all'});assert.deepEqual(r.data.races.map(r=>r.id),['home-trail']);assert.ok(!r.query.city&&!r.query.kind&&!r.query.month&&!r.query.meet&&!r.query.distance);
-    await action(()=>search.fill(''),{city:'北京'});await reset();
+    const search=page.getByRole('searchbox',{name:'搜索赛事名称或城市',exact:true});
+    await search.fill('云上越野');
+    const r=await action(()=>search.press('Enter'),{q:'云上越野',status:'all'});assert.deepEqual(r.data.races.map(r=>r.id),['home-trail']);assert.ok(!r.query.city&&!r.query.kind&&!r.query.month&&!r.query.meet&&!r.query.distance);
+    await action(()=>page.locator('.results-back').click(),{city:'北京'});await reset();
   });
   await check('Following remains independent from the card navigation and personal plan',async()=>{
     const row=listing.locator('.race-card-shell').filter({hasText:entries[3][1]});
@@ -254,7 +255,8 @@ async function main() {
       await more();await page.keyboard.press('Escape');
       await page.waitForFunction(value=>!document.querySelector('.home-filter-sheet')&&document.body.style.overflow===value,originalOverflow);
       assert.equal(await listing.getByRole('button',{name:'更多筛选',exact:true}).evaluate(element=>document.activeElement===element),true,'Escape restores focus to the filter trigger');
-      await action(()=>page.getByRole('textbox',{name:'搜索赛事名称或城市',exact:true}).fill('云上越野'),{q:'云上越野'});await shot('home-list-search',width);
+      await page.locator('.finder-keyword').fill('云上越野');
+      await action(()=>page.locator('.finder-submit').click(),{q:'云上越野'});await shot('home-list-search',width);
     }
     for(const [width,height] of [[320,780],[390,844]]){
       await page.setViewportSize({width,height});await page.goto(home,{waitUntil:'networkidle'});await more();

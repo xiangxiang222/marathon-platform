@@ -49,7 +49,7 @@ test('the race-home edition opens a particular race, report and athlete at three
       const coverBox = await cover.boundingBox(), briefBox = await brief.boundingBox();
       if (width === 1440) {
         assert.ok(briefBox.x >= coverBox.x + coverBox.width - 1);
-        assert.ok((await page.locator('.home-results').boundingBox()).y < 940);
+        assert.ok(await page.locator('.race-finder').isVisible());
       } else {
         assert.ok(briefBox.y >= coverBox.y + coverBox.height - 1);
       }
@@ -73,12 +73,13 @@ test('the race-home edition opens a particular race, report and athlete at three
         await page.goBack();
         await edition.waitFor();
       }
-      const search = page.getByRole('textbox', {name:'搜索赛事名称或城市'});
+      const search = page.getByRole('searchbox', {name:'搜索赛事名称或城市'});
       await search.fill('朝阳');
+      await search.press('Enter');
       await page.getByRole('heading',{name:'搜索结果'}).waitFor();
       assert.equal(await edition.count(),0);
       await page.locator('.race-card').filter({hasText:'朝阳'}).first().waitFor();
-      await search.fill('');
+      await page.getByRole('button', {name: '返回首页'}).click();
       await edition.waitFor();
       if (width === 390) {
         await page.route('**/api/home/edition', route => route.fulfill({json:{cover:null,news:null,athlete:null}}));
@@ -146,6 +147,8 @@ test('same-day editions let runners choose a city, swipe and return to its own r
       await page.keyboard.press('Enter');
       assert.equal(await sh.getAttribute('aria-pressed'),'true');
       assert.equal(await cover.locator('h2').innerText(),'上海马拉松');
+      assert.match(await page.locator('.destination-photo').getAttribute('src'),/shanghai-harbor\.webp$/);
+      assert.ok((await page.locator('.hero-city').innerText()).includes('上海'));
       assert.match(await cover.locator('img').getAttribute('src'),/shanghai\.webp$/);
       assert.match(await cover.getAttribute('href'),/races\/caa-1000479094$/);
       assert.equal(await report.locator('h3').innerText(),'上海比赛日出行提示');
@@ -159,6 +162,7 @@ test('same-day editions let runners choose a city, swipe and return to its own r
         assert.equal(await cover.locator('h2').innerText(),'上海马拉松');
       }
       if (width === 320) {
+        await cover.scrollIntoViewIfNeeded();
         const box = await cover.boundingBox();
         const cdp = await page.context().newCDPSession(page);
         const point = {x:box.x+40,y:box.y+100};
@@ -169,6 +173,8 @@ test('same-day editions let runners choose a city, swipe and return to its own r
         await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
         await page.getByRole('heading',{name:'深圳马拉松',exact:true}).first().waitFor();
         assert.equal(await cover.locator('h2').innerText(),'深圳马拉松');
+        assert.match(await page.locator('.destination-photo').getAttribute('src'),/shenzhen-harbor\.webp$/);
+        assert.match(await page.locator('.hero-city').innerText(),/深圳湾公园/);
         assert.equal(await report.locator('h3').innerText(),'深圳比赛日出行提示');
       }
       covers = [cities[0],{...cities[1],news:null}];
@@ -182,4 +188,41 @@ test('same-day editions let runners choose a city, swipe and return to its own r
       assert.equal(await cover.locator('h2').innerText(),'深圳马拉松');
     } finally { await page.close(); }
   }
+});
+
+test('destination finder intersects the chosen keyword, month and distance and supports back', async t => {
+  let origin = process.env.HOME_EDITION_ORIGIN;
+  if (!origin) {
+    assert.equal(process.env.NODE_ENV, 'test');
+    const {app} = require('../server/src/index');
+    const server = await new Promise(resolve => {
+      const handle = app.listen(0, '127.0.0.1', () => resolve(handle));
+    });
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    origin = 'http://127.0.0.1:' + server.address().port;
+  }
+  const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:390,height:844}});
+  await page.goto(origin + '/marathon/');
+  await page.locator('.destination-hero').waitFor({timeout:3000});
+  await page.locator('.finder-keyword').fill('深圳');
+  await page.locator('.finder-month').selectOption('2026-12');
+  await page.locator('.finder-project').selectOption('full');
+  const request = page.waitForRequest(req => {
+    const url = new URL(req.url());
+    return url.pathname.endsWith('/api/races') && ['finder','q','month','distance','status'].every((key,i) => url.searchParams.get(key) === ['1','深圳','2026-12','full','all'][i]);
+  });
+  await page.locator('.finder-submit').click();
+  await request;
+  await page.getByRole('heading',{name:'搜索结果'}).waitFor();
+  assert.match(await page.locator('.finder-summary').innerText(),/2026年12月/);
+  await page.reload();
+  assert.equal(await page.locator('.finder-project').inputValue(),'full');
+  await page.locator('.results-back').click();
+  await page.locator('.home-shortcuts').waitFor();
+  assert.equal(await page.locator('.finder-keyword').inputValue(),'');
+  await page.goBack();
+  await page.getByRole('heading',{name:'搜索结果'}).waitFor();
+  assert.equal(await page.locator('.finder-month').inputValue(),'2026-12');
 });
