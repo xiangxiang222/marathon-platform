@@ -434,7 +434,7 @@ async function main() {
     const signedInCard = markup.slice(markup.indexOf('<view class="logbook">'), markup.indexOf('<view wx:if="{{!nickname && (showAccount'));
     assert.ok(!signedInCard.includes('bindtap="logout"'), "Account card stays focused on the runner");
     assert.match(markup.split('<view class="mine-page')[0], /class="header-settings(?: nav-settings)?" bindtap="openSettings" aria-label="设置"/);
-    const settings = markup.slice(markup.indexOf(`<view wx:if="{{mainTab === 'settings'}}"`), markup.indexOf('  <block wx:else>'));
+    const settings = markup.match(/<(?:view|block) wx:if="{{mainTab === 'settings'}}"[^>]*>([\s\S]*?)<block wx:else>/)?.[1] || "";
     assert.match(settings, /<button wx:if="{{nickname}}" class="logout" bindtap="logout">退出登录<\/button>/);
     assert.equal((markup.match(/bindtap="logout"/g) || []).length, 1, "One signed-in-only logout entrance in settings");
     const f = fixture("mine");

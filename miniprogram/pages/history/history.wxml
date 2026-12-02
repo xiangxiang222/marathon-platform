@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="history-page mini-history-history">
   <view wx:if="{{section === 'history'}}" class="page-heading"><view class="page-title">我的参赛记录</view><view class="subtitle">历史成绩、城市与比赛照片</view></view>
   <view wx:if="{{!ready}}" class="card empty"><view class="section-title">把你的比赛，慢慢找回来</view><view class="muted">{{error || '登录后整理自己的参赛经历、成绩与回忆。新跑史和资料仅自己可见。'}}</view><button class="primary" bindtap="login">登录，打开我的跑史</button></view>
@@ -85,4 +87,5 @@
       <view class="bottom-actions"><button class="secondary" disabled="{{!!busy}}" bindtap="openAdd">手动补一场</button><button class="secondary" bindtap="copyWebUrl">复制网页版地址</button></view><view class="privacy-note">资料仅用于你主动发起的整理。不会查询身份证或向团内自动公开。</view>
     </block>
   </block>
+</view>
 </view>

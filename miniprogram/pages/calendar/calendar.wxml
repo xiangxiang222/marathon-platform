@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="cal mini-calendar-calendar">
   <view class="calendar-board">
   <view class="nav">
@@ -50,4 +52,5 @@
     </scroll-view>
     <view class="poster-hint">长按图片可以保存</view>
   </view>
+</view>
 </view>

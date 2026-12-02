@@ -7,6 +7,7 @@ function accountKey() {
 }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { club: null, clubInitial: "团", restricted: false, ready: false, loading: true, applying: false, error: "", shareOpen: false, timelineGuide: false },
   onLoad(query = {}) {
     this.disposed = false;

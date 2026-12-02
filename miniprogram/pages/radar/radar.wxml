@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="radar-page">
 <view wx:if="{{!selected}}" class="radar-mode"><button class="{{pane==='guide'?'mode-on':''}}" data-pane="guide" bindtap="switchPane">赛事奖项</button><button class="{{pane==='personal'?'mode-on':''}}" data-pane="personal" bindtap="switchPane">{{loggedIn?'个人选赛':'模拟选赛'}}</button></view>
 <view wx:if="{{pane==='guide'}}" class="prize-guide">
@@ -164,4 +166,5 @@
 <view class="method-note">近三届同计时口径奖励线的中位数作为参考。目标成绩用于情景比较，PB 不等于本场必然表现；今年已知选手与历年榜单分开统计。</view>
 </block>
 </block>
+</view>
 </view>

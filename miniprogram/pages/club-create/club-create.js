@@ -12,6 +12,7 @@ function accountKey() {
   return app && app.globalData ? String(app.globalData.token || "") : "";
 }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   ...logoMethods,
   data: { ...EMPTY, ready: false },
   onLoad(query = {}) { this._continueRequested = query.continue === "1"; },

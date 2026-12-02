@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <page-header title="跑团" compact></page-header>
 <view class="clubs-page mini-clubs-clubs {{ready ? '' : 'guest-directory'}}">
   <view class="club-directory-cover"><view class="directory-cover-copy"><view class="directory-cover-title">跑团</view><view class="directory-jumps"><button data-section="discover-clubs" bindtap="jumpToSection">发现跑团 ↓</button><button data-section="my-clubs" bindtap="jumpToSection">我的跑团 ↓</button></view></view><image class="directory-cover-art" src="./art/run-club.jpg" mode="aspectFit" aria-hidden="true" /></view>
@@ -55,4 +57,5 @@
   </view>
 
   <navigator wx:if="{{ready}}" class="private-reports-link" url="/pages/club-report/club-report">跑团身份反馈与申诉 ›</navigator>
+</view>
 </view>

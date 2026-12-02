@@ -1,6 +1,7 @@
 const { request } = require("../../utils/request");
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { shareExpanded: false, managerExpanded: false, meetup: null, members: [], forUser: "", forName: "", message: "", loading: true },
   selectDetailMember(e) {
     const member = this.data.members[Number(e.detail.value)];

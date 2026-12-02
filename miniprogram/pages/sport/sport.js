@@ -28,6 +28,7 @@ function monthVisuals(month, summary) {
 }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     ready: false,
     recordOpen: false,
@@ -54,6 +55,8 @@ Page({
     message: ""
   },
   onShow() {
+    const appearance = getApp().appearance;
+    if (appearance) appearance.syncTabBar();
     const app = getApp();
     const ready = !!(app && app.globalData && app.globalData.token);
     if (ready && app.globalData.openRunEditor) { this.setData({ recordOpen: true }); delete app.globalData.openRunEditor; }

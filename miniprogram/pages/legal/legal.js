@@ -9,6 +9,7 @@ function shape(document) {
   return { ...document, sections: (document.sections || []).map((section, index) => ({ ...section, anchor: "legal-section-" + index, paragraphs: (section.paragraphs || []).map(segments), items: (section.items || []).map(segments), rows: section.table ? (section.table.rows || []).map(row => row.map((cell, col) => ({ label: section.table.columns[col], segments: segments(cell) }))) : [] })) };
 }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { catalog: null, selected: null, documentId: "privacy", loading: false, message: "", localCopy: false, ready: false, requestTypes: Object.entries(TYPES).map(([id, title]) => ({ id, title })), type: "access", typeIndex: 0, detail: "", requests: [], requestMessage: "", submitting: false, requestsLoading: false },
   onLoad(query = {}) { this.disposed = false; this.hidden = false; this.account = accountKey(); this.setData({ documentId: query.doc || "privacy" }); if (bundled && Array.isArray(bundled.documents)) this.apply(bundled, true); },
   onShow() { this.hidden = false; this.syncAccount(); this.load(); if (this.data.documentId === "rights") this.loadRequests(); },

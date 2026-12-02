@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="member-profile mp-page">
   <view wx:if="{{loading && !profile}}" class="mp-empty">正在打开团友主页…</view>
   <view wx:if="{{message}}" class="mp-error">{{message}}<button class="mp-text-action" bindtap="load">重试</button></view>
@@ -46,4 +48,5 @@
     </block>
     <view class="mp-footnote">团内成员可见 · 跑量按本团计入规则统计 · 北京时间</view>
   </block>
+</view>
 </view>

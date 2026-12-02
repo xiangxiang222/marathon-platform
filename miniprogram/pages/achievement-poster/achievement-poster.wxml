@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="achievement-studio">
   <view class="studio-heading studio-summary"><view class="studio-title">制作成绩海报</view><view class="studio-subtitle">选择成绩与版式，保存后分享。</view></view>
   <view wx:if="{{!ready}}" class="studio-state"><view class="state-symbol">↗</view><view class="state-title">先打开你的跑者档案</view><view>{{error || '登录后，用自己的成绩制作一张海报。'}}</view><button class="studio-primary" bindtap="login">去登录</button></view>
@@ -26,4 +28,5 @@
     <view class="studio-bottom"><view wx:if="{{saveMessage}}" class="studio-save-message" role="status">{{saveMessage}}<button wx:if="{{needsSetting}}" bindtap="openAlbumSettings">去设置 ›</button></view><view class="studio-bottom-actions"><button class="studio-outline" disabled="{{!posterPath || generating || saving}}" bindtap="previewPoster">查看大图</button><button class="studio-primary" loading="{{saving}}" disabled="{{!posterPath || generating || saving}}" bindtap="savePoster">{{saving ? '正在保存' : pageCount > 1 ? '保存第 ' + pageNumber + ' 张' : saved ? '再次保存海报' : '保存到相册'}}</button></view><view class="studio-save-caption">保存后，自行选择分享到朋友圈</view></view>
   </block>
   <canvas type="2d" id="achievement-canvas" class="studio-canvas" aria-hidden="true"></canvas>
+</view>
 </view>

@@ -15,6 +15,7 @@ function iso(parts) {
 }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     weeks: WEEKS,
     year: 2026,

@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="runner-page mini-runner-runner {{view === 'devices' ? 'devices-page' : ''}}">
   <view wx:if="{{view !== 'devices'}}" class="page-heading"><view class="eyebrow">个人档案</view><view class="page-title">{{currentView.title}}</view></view>
   <scroll-view wx:if="{{view !== 'devices'}}" class="view-scroll" scroll-x enhanced show-scrollbar="{{false}}">
@@ -88,4 +90,5 @@
   </block>
 
   <view wx:if="{{uploadOpen}}" class="modal-mask" catchtouchmove="noop" bindtap="closeUpload"><view class="upload-sheet" catchtap="noop"><view class="sheet-handle"></view><view class="section-head"><view class="section-title">添加{{galleryKind === 'certificate' ? '成绩证书' : galleryKind === 'medal' ? '奖牌照片' : galleryKind === 'video' ? '赛事视频' : '赛事照片'}}</view><button class="close-button" disabled="{{uploading}}" bindtap="closeUpload" aria-label="关闭上传">×</button></view><view class="muted">和一场完赛关联，只放进你自己的收藏。</view><text class="field-label">选择比赛与项目</text><picker range="{{payload.resultOptions}}" value="{{uploadIndex}}" bindchange="pickUploadResult"><view class="result-picker">{{payload.resultOptions[uploadIndex]}}<text>⌄</text></view></picker><view class="small-note">{{galleryKind === 'video' ? '支持 MP4 / WebM，单个视频不超过 40MB。' : '支持 JPG / PNG / WebP，单张图片不超过 8MB。'}}</view><view wx:if="{{uploadMessage}}" class="upload-message">{{uploadMessage}}</view><button class="primary" loading="{{uploading}}" disabled="{{uploading}}" bindtap="chooseUpload">{{uploading ? '正在上传' : '选择文件并上传'}}</button></view></view>
+</view>
 </view>

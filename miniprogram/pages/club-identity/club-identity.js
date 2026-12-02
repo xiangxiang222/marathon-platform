@@ -6,6 +6,7 @@ function accountKey() {
 const EMPTY = { club: null, verification: null, organization: "", scope: "", sourceUrl: "", evidence: "", contact: "", profileName: "", profileCity: "", profileIntro: "", moderationNote: "", message: "", saving: false, loaded: false };
 const STATUS = { pending: "待核验", supplement: "待补充", needs_info: "待补充", verified: "已核验", rejected: "未通过", revoked: "已撤销", review: "复核中" };
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { ...EMPTY, ready: false, loading: true, statusLabel: "未申请" },
   onLoad(query = {}) { this.clubId = String(query.id || ""); this.disposed = false; this.hidden = false; },
   onShow() {

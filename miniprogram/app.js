@@ -1,6 +1,8 @@
 const { baseUrl } = require("./config");
 const { networkAvatar } = require("./utils/avatar");
 
+const { createAppearance } = require("./utils/appearance");
+
 App({
   globalData: {
     baseUrl,
@@ -12,6 +14,8 @@ App({
     privacyReferrers: []
   },
   onLaunch() {
+    this.appearance = createAppearance(wx);
+    this.appearance.start();
     this.globalData.token = wx.getStorageSync("marathon_token") || "";
     this.globalData.nickname = wx.getStorageSync("marathon_name") || "";
     this.globalData.avatar = networkAvatar(wx.getStorageSync("marathon_avatar"), baseUrl);

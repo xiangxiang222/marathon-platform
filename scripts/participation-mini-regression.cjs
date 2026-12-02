@@ -243,6 +243,12 @@ async function main() {
   checks.push('Outing responses after route or account changes cannot write private data; guest login returns to the race outing flow');
   assert.match(markup, /mode="date"/); assert.match(markup, /mode="time"/); assert.match(markup, /北京时间/); assert.match(markup, /本场同行/);
   assert.match(fs.readFileSync(path.join(root, 'miniprogram/pages/club/club.wxml'), 'utf8'), /clubId=\{\{club.id\}\}.*outings=1/);
+  const raceStyles = fs.readFileSync(path.join(root, 'miniprogram/pages/race/race.wxss'), 'utf8');
+  assert.ok(!/\.collapsed \.plan-action\s*\{[^}]*position:\s*absolute/.test(raceStyles), 'A collapsed plan action must occupy its own space beside the status');
+  for (const disclosure of ['share-toggle', 'outings-toggle']) {
+    const button = markup.match(new RegExp('class="' + disclosure + '"[\\s\\S]*?</button>'))?.[0];
+    assert.ok(button?.includes('收起') && button.includes('展开'), disclosure + ' exposes its status to sighted readers');
+  }
   console.log(JSON.stringify({ passed: true, kind: 'Current mini-program Page VM acceptance, not device testing', checks }, null, 2));
 }
 module.exports = { fixture, race, statuses, event, settle };

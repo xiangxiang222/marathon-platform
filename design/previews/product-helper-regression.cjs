@@ -180,6 +180,7 @@ async function run() {
     require(name) {
       if (name === "./config") return { baseUrl: "https://example.test" };
       if (name === "./utils/avatar") return { networkAvatar: (value) => value || "" };
+      if (name === "./utils/appearance") return require(path.join(root, "miniprogram/utils/appearance"));
       throw new Error("Unexpected module " + name);
     },
     App: (definition) => { appDefinition = definition; },

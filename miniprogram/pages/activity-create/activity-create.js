@@ -19,6 +19,7 @@ function groupDraft(group, index) {
   return { key: "g" + index, name: String(group.name || ""), pace: String(group.pace || ""), capacity: String(group.capacity || 0), kind, kindIndex: KIND_IDS.indexOf(kind), enabled: true, ...(Number(group.trainingGroupId) > 0 ? { trainingGroupId: Number(group.trainingGroupId) } : {}) };
 }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { loading: true, club: null, step: 1, templates: TYPES, presets: PRESETS, kindNames: KIND_NAMES, draft: emptyDraft(), groups: [], savedDraft: null, savedAt: "", message: "", busy: false, copying: false, typeName: "自由安排", titlePlaceholder: TYPES[3].titleHint, previewTime: "", today: new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), clubTemplates: [], trainingGroups: [], trainingOptions: [], trainingGroupError: "", templatesLoading: false, templatesError: "", templateMode: false, editingTemplateId: 0, editingTemplateVersion: 0, selectedTemplateId: "", templateName: "", templateSheetOpen: false, templateBusy: false, templateMessage: "", templateTiming: { durationMinutes: "", signupLeadMinutes: "", cancelLeadMinutes: "" }, extraOpen: false, detailsOpen: false, successMessage: "" },
   onLoad(query) {
     this.disposed = false;

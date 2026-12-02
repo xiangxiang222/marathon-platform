@@ -6,6 +6,7 @@ const LABELS = { draft: '草稿', published: '已发布', archived: '已下架' 
 function blank(source) { return { title: '', summary: '', body: '', source: source || '', sourceUrl: '', rights: 'original', category: 'club', status: 'draft' }; }
 function token() { const app = getApp(); return app && app.globalData ? app.globalData.token || '' : ''; }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { loading: true, allowed: false, club: null, draft: blank(), rows: [], message: '', success: '', saving: false, listLoading: false, page: 1, pages: 1, total: 0, rightsIndex: 0, rightsNames: ['原创文章', '授权转载', '公众号 / 原文推荐'], filterIndex: 0, statusNames: ['全部内容', '草稿', '已发布', '已下架'], preview: false, previewBlocks: [], statusLabel: '草稿' },
   onLoad(query) {
     this.clubId = String(query.club || query.clubId || query.id || '');

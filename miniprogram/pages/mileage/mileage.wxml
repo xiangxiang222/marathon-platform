@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="pad mini-mileage-mileage">
   <mileage-board id="mileage-board" club-id="{{clubId}}" />
   <button class="mileage-tools-toggle" bindtap="toggleTools"><text>跑步动态、报表与计入规则</text><text>{{toolsOpen ? '收起 −' : '展开 ＋'}}</text></button>
@@ -51,4 +53,5 @@
 
   <view class="card" wx:if="{{board.owner}}"><view class="title">导出跑量报表</view><button class="ghost {{includeEmpty ? 'on' : ''}}" bindtap="toggleEmpty">没有记录的成员也导出</button><button class="btn" bindtap="exportSheet">复制{{kind === 'week' ? '周' : kind === 'year' ? '年' : '月'}}报表</button></view>
   </block><view wx:if="{{toolsOpen && message}}" class="err">{{message}}</view>
+</view>
 </view>

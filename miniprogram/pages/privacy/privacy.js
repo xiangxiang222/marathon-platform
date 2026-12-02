@@ -1,4 +1,5 @@
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     contractName: "小程序用户隐私保护指引",
     pending: false,

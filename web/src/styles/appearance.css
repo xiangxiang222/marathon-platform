@@ -1,0 +1,71 @@
+html[data-font-size="large"] {font-size:112.5%}
+html[data-font-size="xlarge"] {font-size:131.25%}
+html[data-font-size="xxlarge"] {font-size:150%}
+html[data-theme="light"] {color-scheme:light}
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --night-card:#26232d;
+  --night-subtle:#1e1b23;
+  --night-tint:#322b40;
+  --night-line:#494350;
+  --night-ink:#f1edf5;
+  --night-muted:#c2bacb;
+  --night-accent:#d6b9ff;
+  --night-action:#62448d;
+  --bg:#18161c; --card:var(--night-card); --ink:var(--night-ink); --muted:var(--night-muted);
+  --ink-secondary:#e0d9e8; --chip:var(--night-tint); --line:var(--night-line);
+  --accent:var(--night-accent); --accent-soft:var(--night-tint); --field-bg:#2d2934;
+  --action-fill:var(--night-action); --disabled-bg:#36313a; --disabled-ink:#aaa0b0;
+  --destination-wash:linear-gradient(115deg,#332940,#29242f 65%,#25222c);
+  --destination-fill:linear-gradient(105deg,#75579e,#5d447e);
+}
+
+/* The logbook illustration sits directly on its cover. Match its paper and lettering. */
+html[data-theme="dark"] .mine .log-cover {
+  background:linear-gradient(110deg,#282335,#30283d 70%,#3c2f49);
+}
+html[data-theme="dark"] .mine .log-sign {
+  background:var(--card);
+  color:var(--accent);
+  border-color:var(--muted);
+}
+html[data-theme="dark"] .dock .glyph {
+  filter:brightness(0) saturate(100%) invert(81%) sepia(6%) saturate(530%) hue-rotate(226deg);
+}
+html[data-theme="dark"] .dock .on .glyph {
+  filter:brightness(0) saturate(100%) invert(81%) sepia(26%) saturate(759%) hue-rotate(211deg);
+}
+html[data-theme="dark"] .clubs-page .directory-cover-art {
+  mix-blend-mode:normal;
+  mask-image:linear-gradient(to right,transparent,black 65%);
+  opacity:.8;
+}
+html[data-theme="dark"] :is(.news-journal .news-cover-image,.athlete-journal .athlete-plate) {
+  mix-blend-mode:normal;
+  border-radius:14px;
+  mask-image:none;
+}
+
+@media(max-width:600px) {
+  html:not([data-font-size="standard"]) .mine .main-tabs {
+    display:flex;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  html:not([data-font-size="standard"]) .mine .main-tabs button {
+    flex:1 0 auto;
+    width:auto;
+    padding-inline:10px;
+    height:auto;
+    min-height:44px;
+    white-space:nowrap;
+  }
+  html:not([data-font-size="standard"]) .calendar .month {flex-wrap:wrap}
+  html:not([data-font-size="standard"]) .calendar .month-heading {flex-wrap:wrap}
+  html:not([data-font-size="standard"]) .calendar .month-heading>* {white-space:nowrap}
+  html:not([data-font-size="standard"]) .calendar .month-tools {margin-inline-start:auto}
+  /* Seven dates must fit every row; the selected day's list below uses full reader size. */
+  html:not([data-font-size="standard"]) .calendar .num {font-size:min(1.25rem,7.2vw)}
+  html:not([data-font-size="standard"]) .calendar :is(.count,.lunar) {font-size:min(.75rem,4.3vw)}
+  html:not([data-font-size="standard"]) .mine .log-copy {max-width:74%}
+}

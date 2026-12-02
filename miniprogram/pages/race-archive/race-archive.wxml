@@ -1,3 +1,4 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <template name="quota-bars">
             <view wx:if="{{rows.length}}" class="journal-section overview-trend">
               <view class="archive-h3">全马计划名额</view>
@@ -46,7 +47,7 @@
     </view>
   </view>
 </template>
-
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="archive-page {{themeClass}}" style="{{themeStyle}}">
   <view wx:if="{{message}}" class="archive-state">
     <view>{{message}}</view>
@@ -444,4 +445,5 @@
       </view>
     </scroll-view>
   </view>
+</view>
 </view>

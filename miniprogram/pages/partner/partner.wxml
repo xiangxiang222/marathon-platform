@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="pad mini-partner-partner" wx:if="{{view}}">
   <view class="card partner-identity">
     <view class="partner-heading"><view class="partner-label">跑团合作</view><view class="title">{{view.grade.label}}</view></view>
@@ -49,4 +51,5 @@
     <view wx:if="{{message}}" class="src">{{message}}</view>
     <button wx:if="{{message}}" class="btn" bindtap="load">重试</button>
   </view>
+</view>
 </view>

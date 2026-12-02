@@ -206,7 +206,7 @@
 .result-switch button { min-width: 40px; padding: 0 8px; border-bottom: 2px solid transparent; color: var(--muted); text-align: center; font-size: 13px; }
 .result-switch button[aria-pressed=true] { border-color: var(--red); color: var(--red); font-weight: 700; }
 .chart { margin: 24px 0 12px; }
-.chart-axis, .chart-row { display: grid; grid-template-columns: 34px minmax(0,1fr) 69px; align-items: center; column-gap: clamp(6px, 1.5vw, 14px); }
+.chart-axis, .chart-row { display: grid; grid-template-columns: 2.125rem minmax(0,1fr) 4.3125rem; align-items: center; column-gap: clamp(6px, 1.5vw, 14px); }
 .chart-axis, .chart-axis b { color: var(--muted); font-size: 12px; font-weight: 400; }
 .chart-axis > div { display: flex; justify-content: space-between; gap: 2px; }
 .chart-axis > span:last-child, .chart-row > span:last-child { text-align: right; }
@@ -276,4 +276,13 @@
   .archive-history time b { font-size: 18px; }
   .archive-history li > div { padding-left: 13px; }
   .archive-history h3 { font-size: 16px; }
+}
+
+html[data-theme="dark"] .beijing-atlas {
+  --ink: #e9f3ee;
+  --muted: #b9cac6;
+  --red: #f6ac99;
+  --route: #87cabc;
+  --sky: #233437;
+  --rule: #455650;
 }

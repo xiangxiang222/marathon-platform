@@ -15,6 +15,7 @@ function wechatCode() {
 }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     mainTab: "overview",
     showAccount: false, todayLabel: "", agenda: [], hasAgenda: false,
@@ -80,6 +81,8 @@ Page({
     this.setData({ showAccount: !open, authOpen: false, wechatRegistrationRequired: false });
   },
   onShow() {
+    const appearance = getApp().appearance;
+    if (appearance) appearance.syncTabBar();
     const date = new Date(Date.now()+8*3600000);
     this.setData({ todayLabel: (date.getUTCMonth()+1) + "月" + date.getUTCDate() + "日 周" + "日一二三四五六"[date.getUTCDay()] });
     request("/legal").then(data => { if (data.version && data.version !== legalVersion) { legalVersion = data.version; this.setData({ legalAccepted: false }); } }).catch(() => {});
@@ -120,6 +123,9 @@ Page({
     }).catch(() => {
       if (sequence === this._feedbackSequence && token === getApp().globalData.token) this.setData({ feedbackUnread: 0 });
     });
+  },
+  openAppearance(e) {
+    wx.navigateTo({ url: "/pages/settings/appearance?panel=" + e.currentTarget.dataset.panel });
   },
   openSettings() {
     this._settingsReturn = this.data.mainTab === "settings" ? "overview" : this.data.mainTab;

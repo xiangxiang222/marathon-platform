@@ -4,6 +4,7 @@ const { renderAchievementPoster } = require("../../utils/achievement-poster");
 const account = () => String((getApp().globalData || {}).token || "");
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     ready: false, loading: true, error: "", modes: MODES, mode: "pb", styles: STYLES, style: "cream", quotes: QUOTES, quoteIndex: 0,
     years: ["全部年份"], yearIndex: 0, year: "", showName: true, showRace: true, showDate: true, showCity: false,

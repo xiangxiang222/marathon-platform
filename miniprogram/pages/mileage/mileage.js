@@ -2,6 +2,7 @@ const { request } = require("../../utils/request");
 const { today, number } = require("../../utils/mileage-board");
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     clubId: "", toolsOpen: false, toolRanges: [{id:"today",name:"日"},{id:"week",name:"周"},{id:"month",name:"月"},{id:"year",name:"年"},{id:"all",name:"累计"}],
     board: null,

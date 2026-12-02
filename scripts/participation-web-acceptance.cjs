@@ -110,6 +110,41 @@ async function main() {
   page.on('pageerror', error => report.errors.push(error.message));
   const racePath = origin + '/marathon/races/' + raceId;
 
+  await check('Empty plan, privacy, outings and sharing remain readable with large type on narrow screens', async () => {
+    for (const [width, fontSize] of [[320, 'xxlarge'], [390, 'standard']]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(racePath, { waitUntil: 'networkidle' });
+      await page.evaluate(value => localStorage.setItem('tongpao.appearance.v1', JSON.stringify({fontSize:value, theme:value === 'xxlarge' ? 'dark' : 'light'})), fontSize);
+      await page.reload({ waitUntil:'networkidle' });
+      const plan = page.locator('.race-plan');
+      await plan.locator('.plan-action').waitFor();
+      assert.equal((await plan.locator('.plan-action').innerText()).trim(), '添加计划');
+      const base = await plan.locator('.plan-action').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+      if (fontSize === 'xxlarge') assert.ok(base >= 18, 'Appearance setting enlarges the actual plan control');
+      const privacy = await plan.locator('.plan-privacy').boundingBox();
+      const action = await plan.locator('.plan-action').boundingBox();
+      assert.ok(privacy.y + privacy.height <= action.y || privacy.x + privacy.width <= action.x, 'Privacy and action overlap');
+      for (const selector of ['.outings-fold-toggle', '.share-toggle']) {
+        const toggle = page.locator(selector);
+        assert.ok((await toggle.innerText()).includes('展开'), selector + ' lacks a visible closed-state label');
+        await toggle.click();
+        assert.ok((await toggle.innerText()).includes('收起'), selector + ' lacks a visible open-state label');
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        await toggle.click();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+        assert.ok(await toggle.evaluate(el => {
+          const [copy,state] = el.children;
+          return copy.getBoundingClientRect().right <= state.getBoundingClientRect().left && el.scrollWidth <= el.clientWidth + 1;
+        }), selector + ' content overlaps the action');
+      }
+      await plan.evaluate(el => {
+        const header = document.querySelector('.race-page .topbar').offsetHeight;
+        const tabs = document.querySelector('.race-page .tabs').offsetHeight;
+        scrollTo(0, el.getBoundingClientRect().top + scrollY - header - tabs - 20);
+      });
+      await page.screenshot({path:path.join(out, 'race-controls-' + width + '.png')});
+    }
+  });
   await check('List follows independently without navigating or creating a plan', async () => {
     await page.goto(origin + '/marathon/', { waitUntil: 'networkidle' });
     const row = page.locator('.race-card-shell').filter({ hasText: '合成同行马拉松' });
@@ -330,8 +365,8 @@ async function main() {
     await stateButton.evaluate(button => button.click());
     assert.equal(requests, 1);
     await page.locator('header.topbar a').first().click();
-    await page.getByRole('textbox', { name: '搜索赛事名称或城市' }).fill('合成另一场马拉松');
-    await page.getByRole('button', { name: '搜索', exact: true }).click();
+    await page.getByRole('searchbox', { name: '搜索赛事名称或城市' }).fill('合成另一场马拉松');
+    await page.getByRole('button', { name: '查找赛事', exact: true }).click();
     await page.locator('.race-card').filter({ hasText: '合成另一场马拉松' }).click();
     await page.waitForURL('**/races/' + otherId);
     release();

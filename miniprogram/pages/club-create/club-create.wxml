@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="create-page mini-club-create-club-create service-page service-form">
   <view class="create-heading"><view class="page-title">一起跑，从这里开始</view><view class="page-description">填写跑团资料，邀请同频的跑友一起出发。</view></view>
   <view wx:if="{{!ready}}" class="create-panel login-panel">
@@ -27,4 +29,5 @@
     <view wx:if="{{foundingMessage}}" class="message" role="alert">{{foundingMessage}}</view>
     <button class="primary create-submit" loading="{{creating}}" disabled="{{creating || logoPreparing}}" bindtap="create">{{creating ? '正在创建' : duplicates.length ? '继续创建跑团' : '创建跑团'}}</button>
   </block>
+</view>
 </view>

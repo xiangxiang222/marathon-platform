@@ -224,3 +224,18 @@
 @media print {
   :global(.stage:has(> .home-page) > .dock) { display: none; }
 }
+
+html[data-theme="dark"] .edition-cover::after {
+  background: linear-gradient(90deg,#211e29f5,#211e29cf 30%,#211e2952 58%,transparent 83%);
+}
+html[data-theme="dark"] .edition-cover { color: var(--ink); }
+html[data-theme="dark"] .cover-action { color: var(--ink); border-color: #afa3b9; background: #302b3abe; }
+html[data-theme="dark"] .art-credit { background: #292530dd; color: #f5eff9; }
+html[data-theme="dark"] .athlete-art { mix-blend-mode: normal; }
+html[data-theme="dark"] .race-finder { border-color: var(--line); }
+html[data-font-size="xxlarge"] .finder-field :is(input,select) { height: auto; min-height: 32px; }
+@media (max-width:680px) {
+  html[data-font-size="xxlarge"] .hero-heading { align-items: flex-start; flex-direction: column; }
+  html[data-font-size="xxlarge"] .hero-heading h1 { white-space: normal; overflow-wrap: anywhere; }
+  html[data-font-size="xxlarge"] .home-shortcuts a { flex-direction: column; padding: 8px 2px; text-align: center; }
+}

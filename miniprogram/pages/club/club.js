@@ -27,6 +27,7 @@ const PRIVATE_EMPTY = {
 };
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     activeTab: "overview",
     activityKind: "training",

@@ -3,6 +3,7 @@ const { RANGES, today, canAdvance, shiftDate } = require("../../utils/mileage-bo
 const { TABS, RACE_FILTERS, decorate } = require("../../utils/member-profile");
 const token = () => String((getApp().globalData || {}).token || "");
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { profile: null, tabs: TABS, activeTab: "profile", raceFilters: RACE_FILTERS, raceFilter: "all", shownRaces: [], ranges: RANGES, range: "month", date: today(), today: today(), canNext: false, loading: true, message: "", editing: false, introduction: "", saving: false, editMessage: "" },
   onLoad(query) { this.clubId = String(query.club || ""); this.userId = String(query.user || ""); this._alive = true; this.setData({ activeTab: TABS.some(t => t.id === query.tab) ? query.tab : "profile", range: RANGES.some(r => r.id === query.range) ? query.range : "month", date: /^\d{4}-\d{2}-\d{2}$/.test(query.date || "") && query.date <= today() ? query.date : today() }); wx.hideShareMenu(); },
   onShow() { this._alive = true; this.load(); },

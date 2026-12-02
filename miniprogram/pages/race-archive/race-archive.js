@@ -25,6 +25,20 @@ const MEDIA_PATH = /^\/marathon\/(?:api\/race-archive-media\/(?:beijing|shanghai
 const REMOTE_IMAGE = /^https:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::\d{1,5})?(?:[/?#][^\s\\\x00-\x1f\x7f]*)?$/i;
 const GEAR_MEDIA = { 参赛服: 'shirt', 奖牌: 'medal', 参赛包: 'race-kit', 完赛包: 'finish-kit' };
 
+function cityPalette(art) {
+  const colors = [];
+  for (const [name, key] of [['accent', 'accent'], ['bg', 'paper'], ['secondary', 'secondary']]) {
+    const value = art[key];
+    if (!/^#[0-9a-f]{6}$/i.test(value || '')) continue;
+    colors.push('--city-' + name + ':' + value);
+    if (name === 'accent') {
+      const light = value.slice(1).match(/../g).map(hex => Math.round(158 + 0.38 * parseInt(hex, 16)));
+      colors.push('--city-night-accent:rgb(' + light.join(',') + ')');
+    }
+  }
+  return colors.join(';');
+}
+
 function asset(value) {
   const url = String(value || '');
   const landmark = /^\/images\/race-landmarks\/([a-z]+)\.svg$/.exec(url);
@@ -124,6 +138,7 @@ function articleIndex(archive) {
 }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     race: null, archive: null, tabs: TABS, tab: 'overview', scrollTarget: 'archive-top-a', loading: true, message: '',
     landmarkSrc: '', heroUrl: '', heroFailed: false, waLabel: '', caaLabel: '', foundingYear: '', years: [],
@@ -219,9 +234,7 @@ Page({
       this._archive = archive;
       this._sourceMap = new Map((archive.sources || []).map(source => [source.id, source]));
       const art = archive.artDirection || {};
-      const themeStyle = [['accent', 'accent'], ['bg', 'paper'], ['secondary', 'secondary']]
-        .filter(([, key]) => /^#[0-9a-f]{6}$/i.test(art[key] || ''))
-        .map(([name, key]) => '--archive-' + name + ':' + art[key]).join(';');
+      const themeStyle = cityPalette(art);
       const mainEvent = this._editions[0]?.events?.find(item => /^(全马|全程马拉松|马拉松)$/.test(item.project || item.name));
       const overviewFigures = fields({ distance: mainEvent?.distanceKm && mainEvent.distanceKm + ' km',
         planned: mainEvent?.plannedParticipants && mainEvent.plannedParticipants.toLocaleString('en-US') + ' 人'
