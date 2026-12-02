@@ -17,7 +17,7 @@ test('home shows today as text and one shortcut per destination, with clubs in t
   const links = [...home.matchAll(/<navigator\b[^>]*\burl="([^"]+)"/g)].map(match => match[1]);
   for (const [,url] of shortcuts) assert.equal(links.filter(link => link === url).length, 1, url);
   assert.ok(!links.includes('/pages/clubs/clubs'));
-  assert.ok(!links.includes('/pages/news/news?tab=athlete'));
+  assert.ok(links.includes('/pages/news/news?tab={{item.tab}}'));
   const manifest = JSON.parse(readFileSync(join(mini,'app.json'), 'utf8'));
   assert.equal(manifest.tabBar.list.find(tab => tab.text === '跑团').pagePath, 'pages/clubs/clubs');
   for (const plate of ['calendar','radar','news']) {
@@ -92,7 +92,7 @@ test('runners can still open the athlete directory from running news', async () 
   assert.ok(requests.some(item => new URL(item.url, 'https://example.test').searchParams.get('type') === 'athlete'));
 });
 
-test('the current edition links three real stories to their details and its city art to the configured server', async () => {
+test('the current edition links its race and report alongside both profile directories', async () => {
   const edition = {
     cover: {kind:'race',cityKey:'shenzhen',archiveId:'shenzhen',edition:'2026',title:'2026深圳马拉松',city:'深圳',date:'2026-12-06',raceId:'race-深圳',distances:['全马']},
     news: {id:37,title:'深圳公布赛事路线',date:'2026-11-28',raceId:'race-深圳',city:'深圳'},
@@ -102,20 +102,25 @@ test('the current edition links three real stories to their details and its city
   page.onShow();
   await settle();
   assert.equal(requests.filter(item=>item.url === '/home/edition').length,1);
-  const {cover,news,athlete} = page.data.edition;
+  const {cover,news} = page.data.edition;
   assert.equal(cover.url, '/pages/race/race?id='+encodeURIComponent('race-深圳'));
   assert.equal(cover.image, 'https://runner.example/marathon/images/home-edition/shenzhen.webp');
   assert.equal(cover.displayTitle, '深圳马拉松');
   assert.equal(cover.dateLabel, '2026.12.06');
   assert.equal(news.url, '/pages/news/detail?type=race&id=37');
-  assert.equal(athlete.url, '/pages/news/detail?type=profile&id=pb-1');
-  assert.equal(athlete.pb, '2:06:57');
-  assert.match(home, /wx:if="{{!searching && \(edition.cover \|\| edition.news \|\| edition.athlete\)}}" class="home-edition"/);
+  assert.deepEqual(Array.from(page.data.profileDirectories, entry => entry.tab), ['athlete', 'pacer']);
+  for (const {tab} of page.data.profileDirectories) {
+    const directory = fixture('news');
+    directory.page.onLoad({tab});
+    assert.equal(directory.page.data.tab,tab);
+    assert.equal(directory.page.data.isProfile,true);
+  }
+  assert.match(home, /wx:if="{{!searching}}" class="home-edition"/);
   assert.ok(home.indexOf('class="quick-entries"') < home.indexOf('class="home-edition"'));
   assert.ok(home.indexOf('class="home-edition"') < home.indexOf('class="home-race-catalog"'));
   assert.doesNotMatch(css, /\.edition-headline\s*\{[^}]*line-clamp/, 'The full reported news headline must remain visible on small screens');
   assert.ok(home.includes('url="{{cover.url}}"'));
-  for (const slot of ['news','athlete']) assert.ok(home.includes('url="{{edition.'+slot+'.url}}"'));
+  assert.ok(home.includes('url="{{edition.news.url}}"'));
   page.coverImageError(event({src:cover.image}));
   assert.equal(page.data.edition.cover.imageFailed, true);
   assert.equal(page.data.edition.cover.url,cover.url);
@@ -157,7 +162,7 @@ test('archive covers carry their edition and absent or failed stories leave the 
   await page.loadEdition();
   assert.equal(page.data.edition.cover,null);
   assert.equal(page.data.edition.news.url,'/pages/news/detail?type=race&id=a%2Fb');
-  assert.equal(page.data.edition.athlete,null);
+  assert.equal(page.data.profileDirectories.length,2);
   reply = Promise.reject(Error('offline'));
   await page.loadEdition();
   assert.equal(page.data.edition.news.title,'赛事新闻');
@@ -176,7 +181,7 @@ test('same-day city buttons and swipes select one matching cover, race link, art
   assert.equal(page.data.edition.cover.url,'/pages/race/race?id=sh26');
   assert.ok(page.data.edition.cover.image.endsWith('/shanghai.webp'));
   assert.equal(page.data.edition.news.url,'/pages/news/detail?type=race&id=8');
-  assert.equal(page.data.edition.athlete.pb,'2:08:30');
+  assert.equal(page.data.profileDirectories.length,2);
   page.onCoverSwipe({detail:{current:0,currentItemId:page.data.edition.cover.url,source:''}});
   assert.equal(page.data.coverIndex,1,'a change for a stale slide cannot select another race');
   page.onCoverSwipe({detail:{current:0,currentItemId:page.data.edition.covers[0].url,source:''}});

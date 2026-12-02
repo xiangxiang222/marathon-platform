@@ -51,8 +51,8 @@
     </block>
   </view>
 
-  <view wx:if="{{!searching && (edition.cover || edition.news || edition.athlete)}}" class="home-edition">
-    <view wx:if="{{edition.cover}}" class="edition-heading">
+  <view wx:if="{{!searching}}" class="home-edition">
+    <view wx:if="{{edition.cover || edition.news}}" class="edition-heading">
       <view class="section-title">近期赛场</view>
       <view wx:if="{{edition.covers.length > 1}}" class="cover-cities">
         <scroll-view class="cover-city-scroll" scroll-x scroll-into-view="{{'cover-city-' + coverIndex}}" show-scrollbar="{{false}}">
@@ -83,18 +83,16 @@
         </navigator>
       </swiper-item>
     </swiper>
-    <view wx:if="{{edition.news || edition.athlete}}" class="edition-stories {{edition.news && edition.athlete ? '' : 'solo'}}">
-      <navigator wx:if="{{edition.news}}" class="edition-news" url="{{edition.news.url}}" aria-label="{{edition.news.title}}，查看赛事快讯">
-        <view class="edition-label">赛事快讯</view>
-        <view class="edition-headline">{{edition.news.title}}</view>
-        <view wx:if="{{edition.news.date}}" class="edition-dateline">{{edition.news.date}}</view>
-      </navigator>
-      <navigator wx:if="{{edition.athlete}}" class="edition-athlete" url="{{edition.athlete.url}}" aria-label="{{edition.athlete.name}}，个人最好成绩 {{edition.athlete.pb}}，查看运动员档案">
-        <image class="edition-shoe" webp="{{true}}" src="{{edition.athlete.image}}" mode="aspectFit" aria-hidden="true" />
-        <view class="edition-label">赛道人物</view>
-        <view class="edition-name">{{edition.athlete.name}}</view>
-        <view class="edition-pb">{{edition.athlete.pb}}</view>
-        <view class="edition-dateline">个人最好成绩</view>
+    <navigator wx:if="{{edition.news}}" class="edition-news" url="{{edition.news.url}}" aria-label="{{edition.news.title}}，查看赛事快讯">
+      <view class="edition-label">赛事快讯</view>
+      <view class="edition-headline">{{edition.news.title}}</view>
+      <view wx:if="{{edition.news.date}}" class="edition-dateline">{{edition.news.date}}</view>
+    </navigator>
+    <view class="profile-directories" aria-label="人物档案">
+      <navigator wx:for="{{profileDirectories}}" wx:key="tab" url="/pages/news/news?tab={{item.tab}}" class="profile-directory">
+        <image class="directory-art" src="{{imageRoot + item.image}}" mode="aspectFill" lazy-load aria-hidden="true" />
+        <view class="directory-title">{{item.title}}</view>
+        <view class="directory-meta">{{item.description}} <text aria-hidden="true">›</text></view>
       </navigator>
     </view>
   </view>

@@ -31,8 +31,8 @@
         </router-link>
       </nav>
     </section>
-    <section v-if="!searching && (cover || brief || athlete)" class="home-edition" :class="{ 'without-cover': !cover, 'cover-only': !brief && !athlete }" aria-label="本期赛事与人物">
-      <div class="edition-heading"><h2>近期赛场</h2>
+    <section v-if="!searching" class="home-edition" :class="{ 'without-cover': !cover }" aria-label="本期赛事与人物">
+      <div v-if="cover || brief" class="edition-heading"><h2>近期赛场</h2>
         <div v-if="covers.length > 1" class="cover-picker" role="group" aria-label="同日赛事封面">
           <span class="picker-caption">同日开跑</span>
           <div class="picker-cities">
@@ -57,18 +57,18 @@
         </router-link>
 
       </div>
-      <div v-if="brief || athlete" class="edition-side">
+      <div class="edition-side">
         <router-link v-if="brief" class="edition-news" :to="'/news/' + encodeURIComponent(brief.id)">
           <div class="side-heading"><span>赛事快讯</span><span class="side-arrow" aria-hidden="true">↗</span></div>
           <h3>{{ brief.title }}</h3>
           <div v-if="brief.city || brief.date" class="dispatch-facts"><span>{{ brief.city }}</span><time v-if="brief.date" :datetime="brief.date">{{ brief.date.slice(0,10).replaceAll('-', '.') }}</time></div>
         </router-link>
-        <router-link v-if="athlete" class="edition-athlete" :to="'/news/profiles/' + encodeURIComponent(athlete.id)">
-          <img v-if="!athleteImageFailed" class="athlete-art" :src="athleteArtwork" alt="" @error="athleteImageFailed=true" />
-          <div class="side-heading"><span>赛道人物</span><span class="side-arrow" aria-hidden="true">↗</span></div>
-          <h3>{{ athlete.name }}</h3>
-          <span v-if="athlete.pb" class="athlete-mark"><b>{{ athlete.pb }}</b><small>全马 PB</small></span>
-        </router-link>
+        <nav class="profile-directories" aria-label="人物档案">
+          <router-link v-for="entry in profileDirectories" :key="entry.tab" class="profile-directory" :to="{path:'/news',query:{tab:entry.tab}}">
+            <img :src="imageRoot + entry.image" alt="" loading="lazy" @error="$event.target.hidden = true" />
+            <h3>{{ entry.title }}</h3><span>{{ entry.description }} <i aria-hidden="true">›</i></span>
+          </router-link>
+        </nav>
       </div>
     </section>
     <section v-if="!searching" class="home-catalog" aria-labelledby="catalog-heading">
@@ -169,6 +169,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { api } from "../api";
 import BrandWordmark from "../components/BrandWordmark.vue";
+import profileDirectories from "../../../miniprogram/utils/profile-directories.js";
 import RaceCard from "../components/RaceCard.vue";
 import HomePlanDialog from "../components/HomePlanDialog.vue";
 import filterIcon from "../assets/race-actions/filter.svg";
@@ -237,8 +238,7 @@ const cover = computed(() => covers.value.find(item => item.raceId === chosenRac
 const heroCityKey = computed(() => cover.value?.cityKey === 'shanghai' ? 'shanghai' : 'shenzhen');
 const heroPlace = computed(() => heroCityKey.value === 'shanghai' ? '上海 · 黄浦江' : '深圳湾公园');
 const brief = computed(() => covers.value.length > 1 ? cover.value.news : edition.value.news);
-const athlete = computed(() => edition.value.athlete);
-const failedCovers = ref({}), athleteImageFailed = ref(false);
+const failedCovers = ref({});
 function shortCoverTitle(item) {
   return String(item?.title || '').replace(/^\d{4}年?\s*/, '');
 }
@@ -268,7 +268,7 @@ const coverUrl = computed(() => cover.value?.kind === 'archive'
   ? '/race-catalog/' + encodeURIComponent(cover.value.archiveId)
   : '/races/' + encodeURIComponent(cover.value?.raceId || ''));
 const coverArt = computed(() => import.meta.env.BASE_URL + 'images/home-edition/' + encodeURIComponent(cover.value.cityKey) + '.webp');
-const athleteArtwork = import.meta.env.BASE_URL + 'images/home-edition/racing-shoe.webp';
+const imageRoot = import.meta.env.BASE_URL + 'images/';
 const coverDistances = computed(() => {
   const values = cover.value?.distances;
   const labels = {full:'全马', half:'半马', '10k':'10 公里'};

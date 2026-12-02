@@ -29,7 +29,7 @@ function homeCover(cover, artRoot) {
 }
 
 function editionView(data, origin, selectedUrl) {
-  const { cover, news, athlete } = data || {};
+  const { cover, news } = data || {};
   const artRoot = origin.replace(/\/$/, '') + '/marathon/images/home-edition/';
   const choices = Array.isArray(data?.covers) ? data.covers : [];
   const covers = choices.flatMap(item => {
@@ -44,8 +44,7 @@ function editionView(data, origin, selectedUrl) {
   return {
     coverIndex: index,
     edition: {
-      covers, cover: covers[index] || null, news: covers[index]?.news || (covers.length < 2 ? homeNews(news) : null),
-      athlete: athlete?.id && athlete.name && athlete.pb ? { name: athlete.name, pb: athlete.pb, image: artRoot + 'racing-shoe.webp', url: '/pages/news/detail?type=profile&id=' + encodeURIComponent(athlete.id) } : null
+      covers, cover: covers[index] || null, news: covers[index]?.news || (covers.length < 2 ? homeNews(news) : null)
     }
   };
 }
@@ -161,7 +160,8 @@ Page({
     kinds: KINDS,
     meets: MEETS,
     races: [],
-    edition: { covers: [], cover: null, news: null, athlete: null },
+    profileDirectories: require("../../utils/profile-directories").default,
+    edition: { covers: [], cover: null, news: null },
     coverIndex: 0,
     catalogRaces: [],
     catalogLoading: false,
@@ -192,7 +192,7 @@ Page({
     statusOptions: []
   },
   onLoad() {
-    this.setData(navigationMetrics());
+    this.setData({ ...navigationMetrics(), imageRoot: (getApp().globalData.baseUrl || "").replace(/\/$/, "") + "/marathon/images/" });
     this.selectPhoto();
   },
   selectPhoto(city) {
