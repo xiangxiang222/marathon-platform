@@ -151,9 +151,20 @@ function resultsFor(userId, now = new Date()) {
   );
 }
 
-function remindable(now = new Date()) {
+function calendarRows(scope) {
+  const rows = getDb().prepare("SELECT * FROM races ORDER BY race_date, id").all();
+  if (scope !== "public") return rows;
+  const exampleTag = /^\s*(?:【(?:模拟|体验|测试)】|\[(?:模拟|体验|测试)\])/u;
+  return rows.filter(row =>
+    row.id !== "closed-sample" && !row.id.startsWith("radar-demo-") &&
+    !/^account-experiences-v1-(?:plan|history)-\d+$/.test(row.id) &&
+    ![row.name, row.source, row.organizer].some(value => exampleTag.test(value || ""))
+  );
+}
+
+function remindable(now = new Date(), scope) {
   const items = [];
-  for (const row of getDb().prepare("SELECT * FROM races").all()) {
+  for (const row of calendarRows(scope)) {
     const race = presentRace(row, now);
     for (const hit of reminderHits(race)) {
       items.push({
@@ -243,7 +254,8 @@ mountArchiveEditor(app, { BASE, getDb, requireAdmin, oneUpload, baseline: archiv
 
 app.get(BASE + "/api/races", (req, res) => {
   const now = new Date();
-  let rows = getDb().prepare("SELECT * FROM races ORDER BY race_date, id").all().map((row) => presentRace(row, now));
+  const catalog = calendarRows(req.query.scope);
+  let rows = catalog.map((row) => presentRace(row, now));
   const q = String(req.query.q || "").trim();
   const city = String(req.query.city || "").trim();
   const month = String(req.query.month || "").trim();
@@ -271,8 +283,8 @@ app.get(BASE + "/api/races", (req, res) => {
   if (!q && status === "soon") rows = rows.filter((r) => r.regStatus === "未开始");
   if (!q && status === "closed") rows = rows.filter((r) => r.regStatus === "已结束");
   if (!q && status === "unannounced") rows = rows.filter((r) => r.regStatus === "报名时间未录入");
-  const cities = [...new Set(getDb().prepare("SELECT city FROM races ORDER BY city").all().map((r) => r.city))];
-  const months = [...new Set(getDb().prepare("SELECT race_date FROM races ORDER BY race_date").all().map((r) => r.race_date.slice(0, 7)))];
+  const cities = [...new Set(catalog.map(row => row.city))].sort();
+  const months = [...new Set(catalog.map(row => row.race_date.slice(0, 7)))];
   const paged = slicePage(rows, req.query);
   const user = userFrom(req);
   const follows = new Set(user ? getDb().prepare('SELECT race_id FROM race_follows WHERE user_id=?').all(user.id).map(row => row.race_id) : []);
@@ -444,7 +456,7 @@ app.get(BASE + "/api/today", (req, res) => {
 });
 
 app.get(BASE + "/api/reminders", (req, res) => {
-  const reminders = remindable();
+  const reminders = remindable(new Date(), req.query.scope);
   const user = userFrom(req);
   const plans = user ? plansFor(user.id) : [];
   res.json({

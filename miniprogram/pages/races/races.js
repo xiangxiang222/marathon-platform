@@ -305,7 +305,7 @@ Page({
     const keepScroll = this._keepScroll; this._keepScroll = null;
     const q = (this.data.q || "").trim();
     const seq = (this.loadSeq = (this.loadSeq || 0) + 1);
-    const params = [];
+    const params = ["scope=public"];
     if (q) {
       params.push("q=" + encodeURIComponent(q), "status=all");
     } else {
@@ -317,7 +317,7 @@ Page({
       if (this.data.distance) params.push("distance=" + this.data.distance);
     }
     params.push("page=" + (this.data.page || 1));
-    request("/reminders")
+    request("/reminders?scope=public")
       .then((data) => {
         const reminders = (data.reminders || []).slice(0, 3).map((item) => ({
           ...item,

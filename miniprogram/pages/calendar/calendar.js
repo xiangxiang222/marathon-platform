@@ -73,7 +73,7 @@ Page({
     const seq = this._loadSeq = (this._loadSeq || 0) + 1, token = accountToken();
     const key = this.year + "-" + String(this.month).padStart(2, "0");
     this.setData({ ready: false, message: "" });
-    request("/races?status=all&month=" + key)
+    request("/races?scope=public&status=all&month=" + key)
       .then((data) => {
         if (this._disposed || seq !== this._loadSeq || token !== accountToken() || key !== this.year + "-" + String(this.month).padStart(2, "0")) return;
         this.races = data.races || [];

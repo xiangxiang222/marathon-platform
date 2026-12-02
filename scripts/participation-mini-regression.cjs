@@ -33,7 +33,7 @@ function fixture(name = 'race', handler) {
       return { outing: presentOuting(outing) };
     }
     if (url.endsWith('/news')) return { news: [] };
-    if (url === '/reminders') return {};
+    if (url === '/reminders?scope=public') return {};
     if (url.startsWith('/races?')) return { races: [{ ...race, following: state.following, myStatus: state.status }] };
     if (url === '/races/' + race.id) return { race: copy(race), statuses, following: state.following, myStatus: state.status, sharedClubIds: state.sharedClubIds, companionNote: state.note,
       clubs: [{ id: 7, name: '合成跑团', mates: [{ userId: 2, nickname: '团友', status: '确认参赛', note: '一起合影' }] }, { id: 8, name: '周末跑团', mates: [] }], myResults: state.results };
