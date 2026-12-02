@@ -131,26 +131,36 @@ Page({
     });
   },
   makePoster() {
-    const races = (this.races || []).filter((race) => race.raceDate === this.picked);
+    const date = this.picked;
+    const races = (this.races || []).filter((race) => race.raceDate === date);
     if (!races.length) return;
-    const parts = this.picked.split("-").map(Number);
+    const parts = date.split("-").map(Number);
     const lunar = lunarLabel(parts[0], parts[1], parts[2]);
+    const generation = this._posterGeneration = (this._posterGeneration || 0) + 1;
+    const current = () => !this._disposed && this.picked === date && this._posterGeneration === generation;
+    const showError = () => { if (current()) this.setData({ message: "这张图没有生成，请重试" }); };
     this.createSelectorQuery()
       .select("#day-poster")
       .fields({ node: true })
       .exec((res) => {
+        if (!current()) return;
         const canvas = res && res[0] && res[0].node;
-        if (!canvas) {
-          this.setData({ message: "这张图没有生成" });
-          return;
+        if (!canvas) return showError();
+        try {
+          const { width, height } = renderDayPoster(canvas, { date, lunar, races });
+          wx.canvasToTempFilePath({
+            canvas,
+            width,
+            height,
+            destWidth: width,
+            destHeight: height,
+            fileType: "png",
+            success: (file) => { if (current()) this.setData({ posterPath: file.tempFilePath, message: "" }); },
+            fail: showError
+          });
+        } catch {
+          showError();
         }
-        renderDayPoster(canvas, { date: this.picked, lunar, races });
-        wx.canvasToTempFilePath({
-          canvas,
-          fileType: "png",
-          success: (file) => this.setData({ posterPath: file.tempFilePath, message: "" }),
-          fail: () => this.setData({ message: "这张图没有生成" })
-        });
       });
   },
   closePoster() {
