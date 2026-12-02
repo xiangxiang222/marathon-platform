@@ -50,6 +50,21 @@ test('a verified postponement preserves the prior calendar date and publishes th
   }
 })
 
+test('race news distinguishes cancelled editions and the rescheduled cold-region start', () => {
+  const articles = require('../shared/race-news-edition-desk.json').articles
+  const byRace = new Map(articles.map(row => [row.race.raceId, row]))
+  for (const id of ['zuiku-71615', 'zuiku-85293']) {
+    const article = byRace.get(id)
+    assert.match(article.title, /取消/)
+    assert.match(article.body, /退款|退回|退还|退费/)
+  }
+  assert.match(byRace.get('zuiku-58029').title, /暂缓/)
+  assert.match(byRace.get('zuiku-16011').body, /2027年3月14日/)
+  const coldRace = byRace.get('zuiku-96415')
+  assert.match(coldRace.body, /10时50分发枪/)
+  assert.match(coldRace.body, /13时50分/)
+})
+
 test('2026 Xingyi and Guangzhou youth trail reports keep each start and cutoff with its group', () => {
   const articles = require('../shared/race-news-edition-desk.json').articles
   const xingyi = articles.find(row => row.race.raceId === 'zuiku-33292')
