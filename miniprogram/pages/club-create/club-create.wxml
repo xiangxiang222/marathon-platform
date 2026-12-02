@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="create-page mini-club-create-club-create service-page service-form">
   <view class="create-heading"><view class="page-title">一起跑，从这里开始</view><view class="page-description">填写跑团资料，邀请同频的跑友一起出发。</view></view>

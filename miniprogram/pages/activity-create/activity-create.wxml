@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="page mini-activity-create-activity-create service-page service-form">
   <view wx:if="{{loading}}" class="loading">正在准备这一次相聚…</view>

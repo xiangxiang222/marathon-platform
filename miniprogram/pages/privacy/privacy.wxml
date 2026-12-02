@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="privacy-page mini-privacy-privacy">
   <view class="privacy-card">

@@ -1,3 +1,5 @@
+html[data-font-size="small"] {font-size:87.5%}
+html[data-font-size="standard"] {font-size:93.75%}
 html[data-font-size="large"] {font-size:112.5%}
 html[data-font-size="xlarge"] {font-size:131.25%}
 html[data-font-size="xxlarge"] {font-size:150%}
@@ -47,12 +49,12 @@ html[data-theme="dark"] :is(.news-journal .news-cover-image,.athlete-journal .at
 }
 
 @media(max-width:600px) {
-  html:not([data-font-size="standard"]) .mine .main-tabs {
+  html[data-font-size$="large"] .mine .main-tabs {
     display:flex;
     overflow-x:auto;
     scrollbar-width:none;
   }
-  html:not([data-font-size="standard"]) .mine .main-tabs button {
+  html[data-font-size$="large"] .mine .main-tabs button {
     flex:1 0 auto;
     width:auto;
     padding-inline:10px;
@@ -60,12 +62,12 @@ html[data-theme="dark"] :is(.news-journal .news-cover-image,.athlete-journal .at
     min-height:44px;
     white-space:nowrap;
   }
-  html:not([data-font-size="standard"]) .calendar .month {flex-wrap:wrap}
-  html:not([data-font-size="standard"]) .calendar .month-heading {flex-wrap:wrap}
-  html:not([data-font-size="standard"]) .calendar .month-heading>* {white-space:nowrap}
-  html:not([data-font-size="standard"]) .calendar .month-tools {margin-inline-start:auto}
+  html[data-font-size$="large"] .calendar .month {flex-wrap:wrap}
+  html[data-font-size$="large"] .calendar .month-heading {flex-wrap:wrap}
+  html[data-font-size$="large"] .calendar .month-heading>* {white-space:nowrap}
+  html[data-font-size$="large"] .calendar .month-tools {margin-inline-start:auto}
   /* Seven dates must fit every row; the selected day's list below uses full reader size. */
-  html:not([data-font-size="standard"]) .calendar .num {font-size:min(1.25rem,7.2vw)}
-  html:not([data-font-size="standard"]) .calendar :is(.count,.lunar) {font-size:min(.75rem,4.3vw)}
-  html:not([data-font-size="standard"]) .mine .log-copy {max-width:74%}
+  html[data-font-size$="large"] .calendar .num {font-size:min(1.25rem,7.2vw)}
+  html[data-font-size$="large"] .calendar :is(.count,.lunar) {font-size:min(.75rem,4.3vw)}
+  html[data-font-size$="large"] .mine .log-copy {max-width:74%}
 }

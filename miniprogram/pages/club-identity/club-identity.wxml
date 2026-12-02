@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="identity-page mini-club-identity-club-identity service-page service-form">
   <view class="hero"><view class="eyebrow">跑团核验</view><view class="title">跑团身份</view><view class="copy">核验页面与真实组织的管理授权关系。创建、邀请和约跑均不需要先核验。</view></view>

@@ -16,7 +16,7 @@
 .today .num { color: var(--brick); }
 .cell.picked { background: var(--brand); }
 .picked .num,.picked .lunar,.picked .count { color: var(--surface); }
-.lunar,.count { font-size: 0.625rem; line-height: 16px; text-align: center; }
+.lunar,.count { font-size: max(10px,0.625rem); line-height: 16px; text-align: center; }
 .lunar { color: var(--text-secondary); }
 .count { color: var(--brand); font-weight: 600; }
 .list { margin: 12px 0 0; }

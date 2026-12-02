@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="radar-page">
 <view wx:if="{{!selected}}" class="radar-mode"><button class="{{pane==='guide'?'mode-on':''}}" data-pane="guide" bindtap="switchPane">赛事奖项</button><button class="{{pane==='personal'?'mode-on':''}}" data-pane="personal" bindtap="switchPane">{{loggedIn?'个人选赛':'模拟选赛'}}</button></view>

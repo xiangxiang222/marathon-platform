@@ -53,16 +53,18 @@ test('every native route binds page metadata and the shared appearance class',()
   for (const route of routes){
     const view=fs.readFileSync(path.join(root,route+'.wxml'),'utf8')
     assert.match(view,/^<page-meta\b/,route)
+    assert.ok(view.includes("reading.rootFont || '15px'"),route)
     assert.match(view,/appearanceClass/,route)
     assert.match(fs.readFileSync(path.join(root,route+'.js'),'utf8'),/page-appearance/,route)
   }
 })
 test('each supported size sets both the root type scale and the article preview size', () => {
   const {appearance} = fixture()
-  for (const [fontSize, pixels] of Object.entries({standard:16, large:18, xlarge:21, xxlarge:24})) {
+  for (const [fontSize, pixels] of Object.entries({small:14, standard:15, medium:16, large:18, xlarge:21, xxlarge:24})) {
     appearance.change({fontSize})
     const view = appearance.current()
     assert.equal(view.rootFont, pixels + 'px')
+    assert.equal(view.appearanceClass.includes('appearance-enlarged'), pixels > 16)
     assert.ok(view.pageStyle.includes('--font-body:' + pixels + 'px;'))
   }
 })
@@ -81,5 +83,37 @@ test('tab items use packaged, contrasting icons for either appearance', () => {
         assert.ok(fs.existsSync(path.join(root, asset)), asset)
       }
     }
+  }
+})
+
+test('new installs and legacy standard preferences share the 15px default', () => {
+  for (const stored of [undefined, {theme:'dark',fontSize:'standard'}, {fontSize:'retired'}]) {
+    const {appearance}=fixture([['tongpao_appearance_v1',stored]])
+    assert.equal(appearance.current().rootFont, '15px')
+    assert.equal(appearance.current().sizeLabel, '默认')
+  }
+  const {appearance,storage}=fixture()
+  appearance.change({fontSize:'small'})
+  assert.equal(fixture(storage).appearance.current().rootFont,'14px')
+})
+
+test('font slider exposes every size and opens on the current choice', () => {
+  const {appearance}=fixture()
+  const vm=require('node:vm')
+  const source=fs.readFileSync(path.join(root,'pages/settings/appearance.js'),'utf8')
+  const template=fs.readFileSync(path.join(root,'pages/settings/appearance.wxml'),'utf8')
+  assert.match(template,/max="{{sizes.length - 1}}"/)
+  let page
+  vm.runInNewContext(source,{
+    require:()=>require('../miniprogram/utils/appearance'),getApp:()=>({appearance}),
+    wx:{setNavigationBarTitle(){}},Page:definition=>{page=definition}
+  })
+  page.setData=patch=>Object.assign(page.data,patch)
+  page.onLoad({panel:'font'})
+  assert.equal(page.data.sliderIndex,1)
+  for(const [index,id] of ['small','standard','medium','large','xlarge','xxlarge'].entries()){
+    page.slideSize({detail:{value:index}})
+    assert.equal(appearance.current().fontSize,id)
+    assert.equal(page.data.sizes[index].id,id)
   }
 })

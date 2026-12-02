@@ -47,7 +47,7 @@
 .home-brand-row :deep(.tongpao-mark) { color: #fff; }
 .home-date { padding-left: 18px; border-left: 1px solid #ffffff55; color: #fff; font-size: 13px; }
 .hero-heading { align-items: flex-end; justify-content: space-between; gap: 16px; }
-.hero-heading h1 { white-space: nowrap; font-size: clamp(42px,4.3vw,64px); font-weight: 640; letter-spacing: -.07em; line-height: 1.16; }
+.hero-heading h1 { white-space: nowrap; font-size: clamp(42px,calc(1.625rem + 2.5vw),64px); font-weight: 640; letter-spacing: -.07em; line-height: 1.16; }
 .hero-city { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 1px; padding: 4px 9px; border-radius: 16px; background: #27324060; font-size: 12px; }
 .hero-city svg { width: 14px; height: 14px; }
 .race-finder { position: relative; margin: -44px var(--gutter) 0; padding: 25px 28px; border: 1px solid #fffffff2; border-radius: 23px; background: #fff; box-shadow: 0 6px 24px #29203e0c; }
@@ -95,8 +95,8 @@
 .edition-cover::after { position: absolute; z-index: -1; inset: 0; content: ''; background: linear-gradient(90deg,#f9f4e9f5 0%,#f9f4e9d0 25%,#f9f4e944 52%,transparent 72%); }
 .cover-copy { display: flex; flex-direction: column; align-items: flex-start; max-width: 70%; padding: clamp(19px,2.4vw,34px); }
 .cover-kicker { color: #625c59; font-size: 12px; font-weight: 600; letter-spacing: .065em; }
-.cover-copy h2 { margin-top: 6px; font-size: clamp(28px,3vw,45px); line-height: 1.2; letter-spacing: -.055em; overflow-wrap: anywhere; }
-.long-title .cover-copy h2 { font-size: clamp(24px,2.5vw,35px); }
+.cover-copy h2 { margin-top: 6px; font-size: clamp(28px,calc(1.25rem + 1.6vw),45px); line-height: 1.2; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.long-title .cover-copy h2 { font-size: clamp(24px,calc(1rem + 1.25vw),35px); }
 .cover-facts, .athlete-mark, .dispatch-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
 .cover-facts { margin-top: 8px; color: #454047; }
 .cover-facts time { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -165,7 +165,7 @@
   .home-brand-row :deep(.tongpao) { font-size: 20px; }
   .home-date { padding-left: 10px; font-size: 12px; }
   .hero-heading { gap: 6px; }
-  .hero-heading h1 { font-size: clamp(32px,8.3vw,45px); letter-spacing: -.065em; }
+  .hero-heading h1 { font-size: clamp(32px,calc(1.5rem + 2.2vw),45px); letter-spacing: -.065em; }
   .hero-city { padding: 3px 7px; font-size: 12px; }
   .race-finder { margin-top: -30px; padding: 11px 17px 16px; border-radius: 19px; }
   .finder-controls { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; }
@@ -194,7 +194,7 @@
   .edition-cover { min-height: clamp(165px,42vw,240px); }
   .cover-copy { padding: 18px; max-width: 75%; }
   .cover-kicker { font-size: 12px; }
-  .cover-copy h2 { margin-top: 4px; font-size: clamp(24px,6.4vw,32px); }
+  .cover-copy h2 { margin-top: 4px; font-size: clamp(24px,calc(1.25rem + 1.3vw),32px); }
   .cover-facts { margin-top: 3px; }
   .cover-action { margin-top: 11px; padding: 4px 10px; }
   .edition-side { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); grid-template-rows: auto; gap: 8px; }
