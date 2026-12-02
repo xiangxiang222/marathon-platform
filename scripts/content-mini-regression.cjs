@@ -224,7 +224,7 @@ async function main() {
     assert.equal(f.helper.decorate(person, 0, 1, 'sh').pacerTarget, '3:15');
     assert.equal(f.helper.decorate(person, 0, 1, 'sh').pacerTargetLabel, '时:分 · 完赛目标');
     const unknown = f.helper.decorate(person, 0, 1, 'undocumented');
-    assert.equal(unknown.pacerTarget, '查看履历');
+    assert.equal(unknown.pacerTarget, '查看任务');
     assert.equal(unknown.pacerTargetLabel, '配速任务');
     assert.equal(f.helper.decorate({ primaryTargetTime: '2:45:00' }, 0, 1).pacerTargetLabel, '时:分:秒 · 完赛目标');
     const markup = fs.readFileSync(path.join(mini, 'pages/news/news.wxml'), 'utf8'); assert.match(markup, /位官兔/); assert.match(markup, /item\.raceBadges/); assert.doesNotMatch(markup, /item\.avatar \|\| item\.photo \|\| item\.coverUrl/);

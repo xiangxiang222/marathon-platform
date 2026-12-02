@@ -35,7 +35,7 @@ function buildPacerArticle(person, { asOf } = {}) {
     const departure = first.departureZone ? '，从' + first.departureZone + '区出发' : '';
     paragraphs.push(raceDay + '。本组目标为' + first.targetTime + departure + '。');
     if (first.timingBasis === '枪时') paragraphs.push('本组采用枪时。计时从发令枪响开始，等候通过起点的时间也计入目标。');
-    if (first.timingBasis === '净时') paragraphs.push('本组采用净时。计时从跑者通过起点计时毯开始。');
+    if (['净时', '净计时'].includes(first.timingBasis)) paragraphs.push('本组采用' + first.timingBasis + '。计时从跑者通过起点计时毯开始。');
     if (first.pace) paragraphs.push('按42.195公里计算，全程平均每公里约' + first.pace + '。');
     if (first.publicNoticeTargetTime && first.publicNoticeTargetTime !== first.targetTime)
       paragraphs.push(person.name + '最初公示在' + first.publicNoticeTargetTime + '组，赛前集结时调整到' + first.targetTime + '组。');

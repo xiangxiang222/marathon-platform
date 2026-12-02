@@ -57,3 +57,14 @@ test('headlines and teasers do not reappear as body paragraphs or generated race
     assert.equal(new Set(fees).size, fees.length, title + ' repeats the same price');
   }
 });
+
+test('entry reports keep eligibility, fare periods and group-specific race days attached to their editions', () => {
+  const dispatches = require('../../shared/race-news-edition-desk.json').articles;
+  const pick = raceId => dispatches.find(article => article.race.raceId === raceId).body;
+  assert.match(pick('zuiku-48445'), /269元[\s\S]*16\.1公里/);
+  assert.match(pick('zuiku-19766'), /168元是个人早鸟价，298元既是个人常规价，也是一大一小家庭包的早鸟价[\s\S]*598元/);
+  assert.match(pick('caa-1000452036'), /24个月[\s\S]*两次10公里[\s\S]*资格测试/);
+  assert.match(pick('zuiku-65890'), /早鸟报名分别为39元、49元[\s\S]*常规价分别为49元、59元/);
+  const zhenjiang = dispatches.find(article => article.race.name.includes('第八届镇江南山越野赛'));
+  assert.match(zhenjiang.body, /17公里在5日[\s\S]*42和28公里都在6日/);
+});
