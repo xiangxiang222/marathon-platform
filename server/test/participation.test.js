@@ -52,6 +52,30 @@ test('following and personal registration are independent, private and idempoten
   assert.equal((await request(app).get(f.detail).set(f.runner.auth)).body.following, true);
 });
 
+test('the list stores one personal project and status-only edits preserve it', async () => {
+  const f = await fixture();
+  const list = async auth => (await request(app).get(API + '/races?q=璧山').set(auth).expect(200)).body.races.find(race => race.id === 'bishan');
+  const initial = await list(f.runner.auth);
+  assert.ok(initial.planProjects.length > 0);
+  assert.equal(initial.myProject, '');
+  await request(app).put(f.plan).set(f.runner.auth).send({status: '想跑'}).expect(200);
+  assert.equal((await list(f.runner.auth)).myProject, '');
+
+  const project = initial.planProjects.at(-1);
+  await request(app).put(f.plan).set(f.runner.auth).send({status: '已报名', project}).expect(200);
+  await request(app).put(f.plan).set(f.runner.auth).send({status: '中签'}).expect(200);
+  await request(app).put(f.plan).set(f.runner.auth).send({status: '完赛', project: '赛事没有的项目'}).expect(400);
+  const saved = await list(f.runner.auth);
+  assert.deepEqual([saved.myStatus, saved.myProject], ['中签', project]);
+  const detail = (await request(app).get(f.detail).set(f.runner.auth).expect(200)).body;
+  assert.equal(detail.myProject, project);
+  const me = (await request(app).get(API + '/me').set(f.runner.auth).expect(200)).body;
+  assert.equal(me.plans.find(plan => plan.race.id === 'bishan').project, project);
+  assert.equal((await list(f.outsider.auth)).myProject, '');
+  await request(app).delete(f.plan).set(f.runner.auth).expect(200);
+  assert.equal((await list(f.runner.auth)).myProject, '');
+});
+
 test('only selected clubs receive plan, companionship, results, profile and reminder data', async () => {
   const f = await fixture();
   await request(app).put(f.plan).set(f.runner.auth).send({ status: '中签' }).expect(200);

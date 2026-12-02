@@ -2,8 +2,12 @@ const STATUSES = ["想跑", "已报名", "待抽签", "中签", "未中签", "�
 
 function installParticipation(db) {
   db.transaction(() => {
-    if (!db.prepare('PRAGMA table_info(plans)').all().some(column => column.name === 'companion_note')) {
+    const columns = db.prepare('PRAGMA table_info(plans)').all().map(column => column.name);
+    if (!columns.includes('companion_note')) {
       db.exec("ALTER TABLE plans ADD COLUMN companion_note TEXT NOT NULL DEFAULT ''");
+    }
+    if (!columns.includes('project')) {
+      db.exec("ALTER TABLE plans ADD COLUMN project TEXT NOT NULL DEFAULT ''");
     }
     db.exec(`CREATE TABLE IF NOT EXISTS race_follows (
       user_id INTEGER NOT NULL, race_id TEXT NOT NULL, created_at TEXT NOT NULL,

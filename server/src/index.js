@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const express = require("express");
 const { getDb } = require("./db");
-const { presentRace, summarizeRace, inChannel, summarizeMarks, cardTitle, shareText, reminderHits, fullConflicts, squadOf, nearbyOpen, alternativeNote, drawPoster } = require("./races");
+const { presentRace, summarizeRace, planProjects, inChannel, summarizeMarks, cardTitle, shareText, reminderHits, fullConflicts, squadOf, nearbyOpen, alternativeNote, drawPoster } = require("./races");
 const { slicePage } = require("./page");
 const { parseClock, decorateResults, careerOf, yearOf, bestRanks } = require("./career");
 const { syncOfficial, listOfficial, publishOfficial, openUpcoming, ignoreOfficial, applyOfficial } = require("./official");
@@ -112,12 +112,20 @@ function gapDays() {
 function plansFor(userId, now = new Date()) {
   return getDb()
     .prepare(
-      `SELECT p.status, p.sheet, p.updated_at, p.companion_note, r.* FROM plans p
+      `SELECT p.status, p.project, p.sheet, p.updated_at, p.companion_note, r.* FROM plans p
        JOIN races r ON r.id = p.race_id
        WHERE p.user_id = ? ORDER BY r.race_date`
     )
     .all(userId)
-    .map((row) => ({ status: row.status, hasSheet: Boolean(row.sheet), updatedAt: row.updated_at, companionNote: row.companion_note, sharedClubIds: sharedClubIds(getDb(), userId, row.id), race: summarizeRace(presentRace(row, now)) }));
+    .map((row) => {
+      const race = presentRace(row, now);
+      const group = race.details?.groups?.find(item => (item.name || item.label) === row.project);
+      return {
+        status: row.status, project: row.project, projectDistanceKm: group?.distanceKm ?? null,
+        hasSheet: Boolean(row.sheet), updatedAt: row.updated_at, companionNote: row.companion_note,
+        sharedClubIds: sharedClubIds(getDb(), userId, row.id), race: summarizeRace(race)
+      };
+    });
 }
 
 function resultsFor(userId, now = new Date()) {
@@ -286,8 +294,11 @@ app.get(BASE + "/api/races", (req, res) => {
   const paged = slicePage(rows, req.query);
   const user = userFrom(req);
   const follows = new Set(user ? getDb().prepare('SELECT race_id FROM race_follows WHERE user_id=?').all(user.id).map(row => row.race_id) : []);
-  const plans = new Map(user ? getDb().prepare('SELECT race_id,status FROM plans WHERE user_id=?').all(user.id).map(row => [row.race_id, row.status]) : []);
-  paged.rows = paged.rows.map(race => ({ ...summarizeRace(race), following: follows.has(race.id), myStatus: plans.get(race.id) || '' }));
+  const plans = new Map(user ? getDb().prepare('SELECT race_id,status,project FROM plans WHERE user_id=?').all(user.id).map(row => [row.race_id, row]) : []);
+  paged.rows = paged.rows.map(race => ({
+    ...summarizeRace(race), planProjects: planProjects(race), following: follows.has(race.id),
+    myStatus: plans.get(race.id)?.status || '', myProject: plans.get(race.id)?.project || ''
+  }));
   res.set('Cache-Control', 'private, no-store');
   res.json({ races: paged.rows, total: paged.total, page: paged.page, pageSize: paged.pageSize, pages: paged.pages, cities, months, statuses: STATUSES });
 });
@@ -315,7 +326,7 @@ app.get(BASE + "/api/races/:id", (req, res) => {
   race.archiveId = raceArchiveId(race);
   const user = userFrom(req);
   const mine = user
-    ? getDb().prepare("SELECT status, sheet, companion_note FROM plans WHERE user_id = ? AND race_id = ?").get(user.id, race.id)
+    ? getDb().prepare("SELECT status, project, sheet, companion_note FROM plans WHERE user_id = ? AND race_id = ?").get(user.id, race.id)
     : null;
   const sharedIds = user ? sharedClubIds(getDb(), user.id, race.id) : [];
   const following = Boolean(user && getDb().prepare('SELECT 1 FROM race_follows WHERE user_id=? AND race_id=?').get(user.id, race.id));
@@ -359,6 +370,7 @@ app.get(BASE + "/api/races/:id", (req, res) => {
   res.json({
     race,
     myStatus,
+    myProject: mine?.project || '',
     following,
     sharedClubIds: sharedIds,
     companionNote: mine ? mine.companion_note : '',
@@ -701,23 +713,28 @@ app.put(BASE + "/api/me/races/:id/companionship", (req, res) => {
 app.put(BASE + "/api/me/races/:id", (req, res) => {
   const user = requireUser(req, res);
   if (!user) return;
-  const race = getDb().prepare("SELECT id FROM races WHERE id = ?").get(req.params.id);
+  const db = getDb();
+  const race = db.prepare("SELECT * FROM races WHERE id = ?").get(req.params.id);
   if (!race) return res.status(404).json({ error: "没有这场比赛" });
   const status = String((req.body && req.body.status) || "");
   if (!STATUSES.includes(status)) return res.status(400).json({ error: "状态不对" });
-  const db = getDb();
+  const project = req.body.project;
+  if (project !== undefined && project !== '' && !planProjects(presentRace(race)).includes(project)) {
+    const previous = db.prepare('SELECT project FROM plans WHERE user_id=? AND race_id=?').get(user.id, race.id);
+    if (!previous || previous.project !== project) return res.status(400).json({ error: '请选择这场赛事的参赛项目' });
+  }
   const selected = req.body && Object.hasOwn(req.body, 'sharedClubIds') ? validateClubIds(db, user.id, req.body.sharedClubIds) : null;
   if (selected && selected.error) return res.status(selected.status).json({ error: selected.error });
-  db.transaction(() => {
-    db
-    .prepare(
-      `INSERT INTO plans (user_id, race_id, status, updated_at) VALUES (?, ?, ?, ?)
-       ON CONFLICT(user_id, race_id) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at`
-    )
-    .run(user.id, race.id, status, new Date().toISOString());
+  const saved = db.transaction(() => {
+    const plan = db.prepare(`INSERT INTO plans (user_id, race_id, status, project, updated_at)
+      VALUES (@userId, @raceId, @status, COALESCE(@project, ''), @updated)
+      ON CONFLICT(user_id, race_id) DO UPDATE SET status=excluded.status,
+        project=COALESCE(@project, plans.project), updated_at=excluded.updated_at
+      RETURNING status, project`).get({ userId: user.id, raceId: race.id, status, project: project ?? null, updated: new Date().toISOString() });
     if (selected) replaceShares(db, user.id, race.id, selected.ids);
+    return plan;
   })();
-  res.json({ ok: true, status, sharedClubIds: sharedClubIds(db, user.id, race.id) });
+  res.json({ ok: true, ...saved, sharedClubIds: sharedClubIds(db, user.id, race.id) });
 });
 
 app.delete(BASE + "/api/me/races/:id", (req, res) => {

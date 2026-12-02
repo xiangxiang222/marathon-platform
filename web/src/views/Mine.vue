@@ -49,7 +49,7 @@
       <section v-if="reminders.length" class="sheet race-reminders"><h3>赛事提醒</h3><p class="hint">关注与参赛计划的近期节点，都会在这里提醒。</p><router-link v-for="item in reminders" :key="item.race.id + item.hit.key" class="remind-line" :to="'/races/' + item.race.id"><b>{{ item.hit.reason }}</b><span>{{ item.race.name }}</span><i>›</i></router-link></section>
       <template v-if="planView === 'plans'">
       <section v-if="conflicts.length" class="sheet"><h3>比赛安排提醒</h3><p v-for="item in conflicts" :key="item.text" class="notice">{{ item.text }}</p></section>
-      <section v-if="plans.length" class="sheet plan-list"><router-link v-for="item in plans" :key="item.race.id" class="plan-row" :to="'/races/' + item.race.id"><div><span class="plan-state">{{ item.status }}</span><h3>{{ item.race.name }}</h3><p>{{ item.race.raceDate }}<template v-if="item.race.city"> · {{ item.race.city }}</template></p></div><i>›</i></router-link></section>
+      <section v-if="plans.length" class="sheet plan-list"><router-link v-for="item in plans" :key="item.race.id" class="plan-row" :to="'/races/' + item.race.id"><div><span class="plan-state">{{ item.status }}</span><h3>{{ item.race.name }}</h3><p>{{ item.race.raceDate }}<template v-if="item.project"> · {{ item.project }}</template><template v-if="item.race.city"> · {{ item.race.city }}</template></p></div><i>›</i></router-link></section>
       <section v-else class="sheet empty-state"><h3>{{ nickname ? '下一场，想去哪里跑？' : '把想跑的比赛放进这里' }}</h3><p>{{ nickname ? '在赛事详情页标记报名或中签状态，随时查看参赛安排。' : '登录后，你标记的比赛会自动汇总在这里。' }}</p><router-link to="/">去看赛事 ›</router-link></section>
       </template>
       <section v-else class="sheet followed-races"><p v-if="followedRaces.length" class="hint">报名开始、截止等近期节点，可在本站的赛事提醒中查看。</p><RaceCard v-for="race in followedRaces" :key="race.id" :race="{ ...race, following: true }" @follow="value => { if (!value) { followedRaces = followedRaces.filter(item => item.id !== race.id); load(); } }" /><div v-if="!followedRaces.length" class="empty-state"><h3>先关注，慢慢选下一场</h3><p>关注后可查看站内节点提醒，参赛计划按自己的进度单独记录。</p><router-link to="/">去看赛事 ›</router-link></div></section>
@@ -369,6 +369,13 @@ async function submitAuth() {
     saveSession(data);
     await load();
     const returnPath = localStorage.getItem("marathon_return_after_login") || "";
+    const homePlan = window.history.state?.homePlan;
+    if (homePlan?.returnPath === returnPath && router.resolve(returnPath).path === '/') {
+      localStorage.removeItem("marathon_return_after_login");
+      const { query, hash } = router.resolve(returnPath);
+      await router.replace({ path: '/', query, hash, state: { homePlan } });
+      return;
+    }
     if (returnPath === "/legal/rights" || returnPath === "/history" || returnPath.startsWith("/clubs/") || /^\/runner(?:\?view=(?:stats|career|footprints|honors|media|devices|help))?$/.test(returnPath) || /^\/feedback(?:\/\d+)?(?:\?(?:compose|mine)=1)?$/.test(returnPath) || (["/radar", "/radar?mode=personal", "/sport", "/sport?record=1"].includes(returnPath) || /^\/races\/[^/?#]+(?:\?(?:plan|follow)=1)?$/.test(returnPath))) {
       localStorage.removeItem("marathon_return_after_login");
       await router.replace(returnPath);

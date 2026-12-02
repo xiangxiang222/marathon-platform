@@ -299,9 +299,16 @@ function raceDay(race) {
   return Date.parse(String(race.raceDate) + "T12:00:00+08:00");
 }
 
+function isFullMarathonPlan({ race, project, projectDistanceKm }) {
+  if (!project) return (race.distances || []).includes("full");
+  if (/接力|relay/i.test(project)) return false;
+  if (Number(projectDistanceKm) > 0) return Number(projectDistanceKm) === 42.195;
+  return /^(?:(?:全程)?马拉松|全马|全程|full|42\.195(?:km|公里)?)(?:男子组|女子组|组)?$/i.test(project.trim());
+}
+
 function fullConflicts(plans, gapDays) {
   const skip = new Set(["未中签", "未完赛", "弃赛"]);
-  const fulls = (plans || []).filter((plan) => (plan.race.distances || []).includes("full") && !skip.has(plan.status));
+  const fulls = (plans || []).filter((plan) => !skip.has(plan.status) && isFullMarathonPlan(plan));
   const found = [];
   for (let i = 0; i < fulls.length; i++) {
     for (let j = i + 1; j < fulls.length; j++) {
@@ -445,6 +452,11 @@ function presentRace(row, now) {
   };
 }
 
+function planProjects(race) {
+  const namedGroups = race.details?.groups?.map(group => group.name || group.label).filter(Boolean);
+  return [...new Set(namedGroups?.length ? namedGroups : [...race.distanceLabels, ...race.groups])];
+}
+
 function summarizeRace(race) {
   // Full chapters and source images are fetched only when opening the detail.
   // Carrying them through calendar/setData grows with every collected document.
@@ -485,6 +497,7 @@ module.exports = {
   DISTANCE_LABEL,
   deadlineMeta,
   presentRace,
+  planProjects,
   summarizeRace,
   inChannel,
   summarizeMarks,

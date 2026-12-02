@@ -146,13 +146,39 @@
     <view wx:if="{{!loaded && !message}}" class="empty">正在加载赛事…</view>
     <view wx:for="{{races}}" wx:key="id" class="race">
       <navigator class="race-main" url="/pages/race/race?id={{item.id}}"><view class="date"><text class="mo">{{item.monthText}}</text><text class="da">{{item.day || '—'}}</text><text class="ye">{{item.yearText}}</text></view><view class="race-body"><view class="race-name">{{item.name}}</view><view class="race-meta">{{item.city}}{{item.distanceText}}</view><view class="race-footer"><text class="status-pill {{item.statusMuted ? 'muted-status' : ''}}">{{item.displayStatus}}</text><text wx:if="{{item.showWhen}}" class="deadline {{item.soon ? 'hot' : ''}}">{{item.deadlineLabel}}</text></view></view></navigator>
-      <view class="race-personal"><navigator class="race-plan-link" url="/pages/race/race?id={{item.id}}&amp;plan=1" aria-label="{{item.myStatus ? '我的计划：' + item.myStatus : '添加参赛计划'}}"><image class="action-art" src="{{item.myStatus ? '/images/race-actions/plan-active.png' : '/images/race-actions/plan.png'}}" mode="aspectFit" aria-hidden="true"/><view><text>{{item.myStatus ? '我的计划' : '添加参赛计划'}}</text><text wx:if="{{item.myStatus}}" class="my-state">{{item.myStatus}}</text></view><text class="plan-link-arrow" aria-hidden="true">›</text></navigator><button class="race-follow {{item.following ? 'on' : ''}}" aria-label="{{item.following ? '取消关注' : '关注'}}{{item.name}}" aria-pressed="{{item.following}}" data-id="{{item.id}}" bindtap="toggleFollow" disabled="{{!!followBusyId}}"><image class="action-art" src="{{item.following ? '/images/race-actions/follow-active.png' : '/images/race-actions/follow.png'}}" mode="aspectFit" aria-hidden="true"/>{{followBusyId === item.id + '' ? '保存中' : item.following ? '已关注' : '关注'}}</button></view>
+      <view class="race-personal"><button class="race-plan-link" data-id="{{item.id}}" bindtap="openPlan" aria-haspopup="dialog" aria-label="{{item.myStatus ? '我的计划：' + (item.myProject ? item.myProject + ' · ' : '') + item.myStatus : '添加参赛计划'}}"><image class="action-art" src="{{item.myStatus ? '/images/race-actions/plan-active.png' : '/images/race-actions/plan.png'}}" mode="aspectFit" aria-hidden="true"/><view><text>{{item.myStatus ? '我的计划' : '添加参赛计划'}}</text><text wx:if="{{item.myStatus}}" class="my-state">{{item.myProject ? item.myProject + ' · ' : ''}}{{item.myStatus}}</text></view><text class="plan-link-arrow" aria-hidden="true">›</text></button><button class="race-follow {{item.following ? 'on' : ''}}" aria-label="{{item.following ? '取消关注' : '关注'}}{{item.name}}" aria-pressed="{{item.following}}" data-id="{{item.id}}" bindtap="toggleFollow" disabled="{{!!followBusyId}}"><image class="action-art" src="{{item.following ? '/images/race-actions/follow-active.png' : '/images/race-actions/follow.png'}}" mode="aspectFit" aria-hidden="true"/>{{followBusyId === item.id + '' ? '保存中' : item.following ? '已关注' : '关注'}}</button></view>
     </view>
     <view wx:if="{{loaded && !races.length && !message}}" class="empty">{{searching ? '没有找到这场赛事' : '这个分类还没有赛事'}}</view>
-    <view wx:if="{{pages > 1}}" class="pager"><view class="pager-step {{page <= 1 ? 'off' : ''}}" bindtap="prevPage">上一页</view><view wx:for="{{pageNumbers}}" wx:key="*this" class="pager-num {{page === item ? 'on' : ''}}" data-page="{{item}}" bindtap="goPage">{{item}}</view><view class="pager-step {{page >= pages ? 'off' : ''}}" bindtap="nextPage">下一页</view></view>
   </view>
 </view>
 
+<view wx:if="{{planRace}}" class="dim" bindtap="closePlan" catchtouchmove="noop"></view>
+<view wx:if="{{planRace}}" class="drop plan-sheet" role="dialog" aria-modal="true" aria-label="参赛计划">
+  <view class="sheet-head">
+    <view><view class="sheet-title">{{planRace.editing ? '编辑参赛计划' : '添加参赛计划'}}</view><text class="sheet-help">{{planRace.name}}</text></view>
+    <button bindtap="closePlan" disabled="{{planBusy}}" aria-label="关闭参赛计划"><view class="sheet-close" aria-hidden="true"></view></button>
+  </view>
+  <scroll-view wx:if="{{planReady}}" class="plan-fields" scroll-y>
+    <view wx:if="{{planRace.projects.length}}" class="option-group">
+      <view class="option-label">参赛项目</view>
+      <view class="choice-grid" role="group" aria-label="参赛项目">
+        <button class="pick {{!planProject ? 'on' : ''}}" disabled="{{planBusy}}" data-project="" bindtap="pickPlanProject" aria-pressed="{{!planProject}}">暂不选择</button>
+        <button wx:for="{{planRace.projects}}" wx:key="*this" class="pick {{item === planProject ? 'on' : ''}}" disabled="{{planBusy}}" data-project="{{item}}" bindtap="pickPlanProject" aria-pressed="{{item === planProject}}">{{item}}</button>
+      </view>
+    </view>
+    <view class="option-group">
+      <view class="option-label">参赛状态</view>
+      <picker mode="selector" range="{{planStatuses}}" value="{{planStatusIndex}}" disabled="{{planBusy}}" bindchange="changePlanStatus" aria-label="选择参赛状态，{{planStatus}}">
+        <view class="plan-status-field">{{planStatus}}<view class="chip-arrow" aria-hidden="true"></view></view>
+      </picker>
+    </view>
+  </scroll-view>
+  <view class="plan-sheet-footer">
+    <view wx:if="{{planError}}" class="plan-error" role="alert">{{planError}}</view>
+    <button wx:if="{{planReady}}" class="btn" bindtap="savePlan" disabled="{{planBusy}}" loading="{{planBusy}}">{{planBusy ? '正在保存' : '保存计划'}}</button>
+    <button wx:else class="btn" bindtap="loginForHomePlan">登录后添加计划</button>
+  </view>
+</view>
 <view wx:if="{{sheet}}" class="dim" bindtap="closeSheet" catchtouchmove="noop"></view>
 <view wx:if="{{sheet}}" class="drop">
   <view class="sheet-head"><view><view class="sheet-title">{{sheet === 'city' ? '想去哪里跑' : sheet === 'time' || sheet === 'finderMonth' ? '比赛月份' : sheet === 'finderProject' ? '参赛项目' : '找到心仪赛事'}}</view><text wx:if="{{sheet !== 'finderMonth' && sheet !== 'finderProject'}}" class="sheet-help">点选即生效，自动收起</text></view><button bindtap="closeSheet" aria-label="关闭筛选"><view class="sheet-close" aria-hidden="true"></view></button></view>

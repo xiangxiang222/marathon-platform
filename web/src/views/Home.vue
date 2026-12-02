@@ -156,11 +156,11 @@
       </dialog>
 
       <div v-if="!loadError && shownQuery === q.trim() && races.length" class="stack home-race-list" :aria-busy="loading">
-        <RaceCard v-for="race in races" :key="race.id" :race="race" />
+        <RaceCard v-for="race in races" :key="race.id" :race="race" inline-plan @plan="planRace = $event" />
       </div>
       <p v-else-if="!loading && !loadError && shownQuery === q.trim()" class="empty">{{ searching ? '没有找到这场赛事' : '这个分类还没有赛历' }}</p>
-      <Pager v-if="!loading && !loadError && shownQuery === q.trim()" :page="page" :pages="pages" @update:page="turnPage" />
     </section>
+    <HomePlanDialog v-if="planRace" :key="planRace.id" :race="planRace" @saved="planSaved" @close="planRace = null" @login="loginForPlan" />
   </main>
 </template>
 
@@ -170,7 +170,7 @@ import { useRoute, useRouter } from "vue-router";
 import { api } from "../api";
 import BrandWordmark from "../components/BrandWordmark.vue";
 import RaceCard from "../components/RaceCard.vue";
-import Pager from "../components/Pager.vue";
+import HomePlanDialog from "../components/HomePlanDialog.vue";
 import filterIcon from "../assets/race-actions/filter.svg";
 import { regions as places } from "../regions";
 import { landmarkUrl } from "../race-landmarks";
@@ -185,8 +185,6 @@ const draftMonth = ref(finderMonth.value);
 const draftDistance = ref(finderDistance.value);
 const resultsPanel = ref(null);
 const failedHeroPhotos = ref({});
-const page = ref(1);
-const pages = ref(1);
 const total = ref(0);
 const city = ref("");
 const month = ref("");
@@ -201,6 +199,24 @@ const sheetDialog = ref(null);
 const pageMinHeight = ref(0);
 let filterScrollTop = 0;
 const races = ref([]);
+const planRace = ref(null);
+let resumePlanId;
+function planSaved(plan) {
+  const row = races.value.find(item => item.id === plan.id);
+  if (row) Object.assign(row, plan);
+  planRace.value = null;
+  if (loading.value) load();
+  loadReminders();
+}
+function loginForPlan() {
+  const homePlan = {
+    id: planRace.value.id, returnPath: route.fullPath,
+    city: city.value, month: month.value, distance: distanceParam(),
+    kind: trackKind.value, meet: meetKind.value, status: status.value
+  };
+  localStorage.setItem('marathon_return_after_login', homePlan.returnPath);
+  router.push({ path: '/mine', state: { homePlan } });
+}
 const shownQuery = ref("");
 const loadError = ref("");
 const loading = ref(false);
@@ -391,13 +407,9 @@ watch(() => route.fullPath, () => {
   draftMonth.value = finderMonth.value;
   draftDistance.value = finderDistance.value;
   sheet.value = '';
-  page.value = 1;
+  planRace.value = null;
   load();
 });
-function turnPage(next) {
-  page.value = next;
-  return load();
-}
 
 async function load(options = {}) {
   const seq = ++loadSeq;
@@ -420,7 +432,6 @@ async function load(options = {}) {
     if (meetKind.value) params.set("meet", meetKind.value);
     params.set("status", status.value || "all");
   }
-  params.set("page", String(page.value));
   try {
     const data = await api("/races?" + params.toString());
     if (seq !== loadSeq) return;
@@ -428,9 +439,17 @@ async function load(options = {}) {
     availableCities.value = (Array.isArray(data.cities) ? data.cities : []).filter(Boolean);
     availableMonths.value = Array.isArray(data.months) ? data.months : [];
     total.value = data.total || 0;
-    pages.value = data.pages || 1;
-    page.value = data.page || 1;
     shownQuery.value = query;
+    if (resumePlanId) {
+      const row = races.value.find(item => item.id === resumePlanId);
+      resumePlanId = null;
+      if (row) {
+        await nextTick();
+        if (seq !== loadSeq) return;
+        document.getElementById('home-plan-' + row.id)?.focus();
+        planRace.value = row;
+      }
+    }
   } catch (err) {
     if (seq !== loadSeq) return;
     races.value = [];
@@ -462,7 +481,6 @@ function rememberPosition() {
 function applyFilters() {
   const keepScroll = sheet.value ? filterScrollTop : rememberPosition();
   sheet.value = '';
-  page.value = 1;
   return load({ keepScroll });
 }
 function pickDistance(value) {
@@ -524,7 +542,7 @@ function clearMonth() {
 
 function resetFilters() {
   city.value = ''; month.value = ''; full.value = false; half.value = false; ten.value = false;
-  trackKind.value = ''; meetKind.value = ''; status.value = 'upcoming'; page.value = 1;
+  trackKind.value = ''; meetKind.value = ''; status.value = 'upcoming';
   applyFilters();
 }
 function removeFilter(key) {
@@ -539,6 +557,19 @@ function removeFilter(key) {
 
 onMounted(() => {
   if (trackKinds.some((item) => item.kind === route.query.kind)) trackKind.value = route.query.kind;
+  const homePlan = window.history.state?.homePlan;
+  if (homePlan?.returnPath === route.fullPath) {
+    resumePlanId = homePlan.id;
+    city.value = homePlan.city;
+    month.value = homePlan.month;
+    full.value = homePlan.distance === 'full';
+    half.value = homePlan.distance === 'half';
+    ten.value = homePlan.distance === '10k';
+    trackKind.value = homePlan.kind;
+    meetKind.value = homePlan.meet;
+    status.value = homePlan.status;
+    window.history.replaceState({ ...window.history.state, homePlan: null }, '');
+  }
   loadCatalog();
   loadHomeEdition();
   load();
