@@ -76,7 +76,7 @@
 .race-page .warn{margin:10px 0;padding:9px 12px;border-radius:8px;background:#fff3f6;color:#c15f7b;font-size:12px;line-height:1.85}
 .race-page .race-archive-entry{display:flex;align-items:center;gap:11px;min-height:72px;margin:12px 16px;padding:14px 16px;border:1px solid #f0e6de;border-radius:14px;background:linear-gradient(120deg,#fffaf4,#fff7f9)}
 .race-archive-entry .archive-entry-icon{display:grid;place-items:center;flex:none;width:34px;height:40px;border-radius:9px;background:#fff;color:#c48b7f}.archive-entry-icon svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}.race-archive-entry .archive-entry-copy{flex:1;min-width:0}.archive-entry-copy>span{display:none}.race-archive-entry .archive-entry-copy strong{font-size:13px;line-height:1.65;color:#9a716c;font-weight:500}.race-archive-entry .archive-entry-copy small{margin-top:4px;color:#b39892;font-size:12px;line-height:1.7}.race-archive-entry .archive-entry-arrow{flex:none;color:#c4a198;font-size:24px}
-.race-tab-content>.race-plan{padding:16px;border-color:var(--accent-soft);background:#fffafb}
+.race-tab-content>.race-plan{padding:16px;border-color:var(--line);background:var(--card)}
 .race-page .race-plan.is-open{background:#fff}
 .race-plan .plan-heading h2{color:var(--ink-secondary);font-size:15px;gap:7px}
 .plan-heading-art{flex:none;width:27px;height:27px}
@@ -84,7 +84,7 @@
 .race-plan:not(.is-open) .plan-summary{padding-top:9px;gap:8px}
 .race-plan:not(.is-open) :is(.plan-summary-label,.plan-summary-note,.plan-footnote){display:none}
 .race-plan:not(.is-open) .plan-status{color:var(--ink-secondary);font-size:15px;line-height:1.6;letter-spacing:normal}
-.race-plan .plan-action{min-width:64px;border-color:var(--line);background:#fff;color:var(--accent);box-shadow:none;font-size:12px}.race-plan .plan-action svg{stroke:currentColor}
+.race-plan .plan-action{min-width:64px;border:0;background:var(--accent);color:#fff;box-shadow:none;font-size:14px}.race-plan .plan-action svg{stroke:currentColor}
 .race-plan .plan-feedback{background:var(--field-bg);color:var(--muted);font-size:12px}
 .race-page .race-companionship{padding:4px 14px;margin:12px 16px;background:#fff;border-color:#f0e9ed}
 .race-companionship .club-sync-toggle{min-height:70px}
@@ -94,7 +94,12 @@
 .race-companionship .companion-editor{padding:12px 0}
 .outings-fold{margin:12px 16px;border:1px solid #f0e9ed;border-radius:15px;background:#fff;overflow:hidden}
 .outings-fold-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:74px;padding:14px 16px;background:transparent;text-align:left}
-.outings-fold-toggle strong{display:block;color:var(--muted);font-size:13px;font-weight:500;line-height:1.6}.outings-fold-toggle small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.7}.outings-fold-toggle>span:last-child{color:var(--muted);font-size:24px}
+.race-fold-copy { flex:1; min-width:0; }
+.race-fold-copy strong { display:block; font-size:16px; font-weight:600; line-height:1.5; color:var(--ink); }
+.race-fold-copy small { display:block; margin-top:4px; font-size:12px; font-weight:400; line-height:1.6; color:var(--muted); }
+.race-fold-state { flex:none; display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:400; color:var(--muted); }
+.race-fold-state::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+[aria-expanded=true] > .race-fold-state::after { transform:translateY(2px) rotate(225deg); }
 .outings-fold :deep(.race-outings){margin:0;border:0;border-radius:0;border-top:1px solid #f3edf0}
 .race-page .race-share .share-toggle{color:var(--muted);font-size:13px;font-weight:500}.race-share>.src{color:var(--muted);font-size:12px}
 .race-page :is(.race-source,.race-mates){padding:0 16px;color:var(--muted);font-size:12px;line-height:1.7}
@@ -151,3 +156,5 @@
 
 /* Read the verified guide at the same scale as the mini program. */
 .race-page .guide-md .md,.race-page .guide-note{font-size:14px;line-height:1.9;color:var(--ink-secondary);overflow-wrap:anywhere;white-space:pre-line}.race-page .guide-md :is(.md-h1,.md-h2,.md-h3,.md-h4){color:var(--ink-secondary);font-weight:600;line-height:1.6;scroll-margin-top:calc(130px + env(safe-area-inset-top,0px))}.race-page .guide-md .md-h1{font-size:19px}.race-page .guide-md .md-h2{font-size:17px}.race-page .guide-md .md-h3{font-size:16px}.race-page .guide-md .md-h4{font-size:15px}.race-page .guide-md>.md:first-child{margin-top:0;padding-top:0;border-top:0}.race-page .guide-md .md-li,.race-page .guide-md .md-oli{padding-left:1.2em;text-indent:-1.2em;margin-top:7px}.guide-index>button{font-size:13px;color:var(--ink-secondary);line-height:1.7}.guide-table{font-size:14px;color:var(--ink-secondary)}.guide-table th,.guide-table td{white-space:pre-line;min-width:120px}.guide-table th{color:var(--ink-secondary);background:#f8f5f6}.guide-table-hint{font-size:12px;color:var(--muted)}.guide-table-scroll{overscroll-behavior-inline:contain}.guide-originals-toggle span:first-child{color:var(--ink-secondary)}.guide-originals-toggle small{color:var(--muted)}.guide-originals #guide-original-images>.src{color:var(--muted)}.guide-section{min-width:0}.guide-body .guide-md{min-width:0}.guide-md .md-strong{font-weight:600}
+
+.race-page .tabs .tab { text-wrap:balance; }

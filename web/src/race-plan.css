@@ -6,16 +6,16 @@
 .follow-copy strong{display:block;font-size:14px;font-weight:600;line-height:1.6}
 .follow-copy small{display:block;font-size:12px;color:#96969c;font-weight:400;line-height:1.65;margin-top:3px}
 .race-page .race-plan{padding:22px 20px 18px;overflow:hidden}
-.race-plan .plan-heading{gap:10px;align-items:center}
+.race-plan .plan-heading{gap:4px 12px;align-items:center;flex-wrap:wrap}
 .race-plan .plan-heading h2{font-size:18px;font-weight:600;line-height:1.5;margin:0;letter-spacing:-.3px}
-.plan-privacy{display:inline-flex;gap:4px;align-items:center;flex:none;font-size:12px;font-weight:400;line-height:1.6;color:#99999f}
+.plan-privacy{margin-inline-start:auto;display:inline-flex;gap:4px;align-items:center;flex:none;font-size:12px;font-weight:400;line-height:1.6;color:#99999f}
 .plan-privacy svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-.plan-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:24px}
+.plan-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:24px}
 .plan-summary-copy{min-width:0}
 .plan-summary-label{display:block;font-size:12px;color:#96969d;line-height:1.7}
 .race-plan .plan-status{display:block;color:#202027;background:none;border:0;padding:0;margin-top:3px;font-size:25px;line-height:1.5;font-weight:600;letter-spacing:-.6px;overflow-wrap:anywhere}
 .race-plan .plan-status.is-empty{font-size:20px;letter-spacing:-.3px}
-.race-plan .plan-action{display:inline-flex;justify-content:center;align-items:center;gap:5px;flex:none;width:auto;min-height:44px;padding:10px 14px;border:1px solid var(--accent-soft);border-radius:24px;background:var(--field-bg);color:var(--accent);font-size:13px;line-height:1.5;font-weight:500;text-align:center}
+.race-plan .plan-action{margin-inline-start:auto;max-width:100%;display:inline-flex;justify-content:center;align-items:center;gap:5px;flex:none;width:auto;min-height:44px;padding:10px 14px;border:1px solid var(--accent-soft);border-radius:24px;background:var(--field-bg);color:var(--accent);font-size:13px;line-height:1.5;font-weight:500;text-align:center}
 .plan-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .plan-action svg.expanded{transform:rotate(-90deg)}
 .plan-summary-note{margin:10px 0 0;font-size:12px;line-height:1.8;color:#96969d}
@@ -62,7 +62,7 @@
 .race-page .race-companionship{padding:18px 20px;border:1px solid #eeeef0;border-radius:16px}
 .race-companionship .club-sync-toggle{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;margin:0;padding:0;border:0;border-radius:9px;background:transparent;text-align:left;color:#29292f;cursor:pointer}
 .club-sync-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--field-bg);color:var(--accent)}.club-sync-icon svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.club-sync-heading{flex:1;min-width:0}.club-sync-heading strong{display:block;font-size:16px;font-weight:600;line-height:1.6}.club-sync-heading small{display:block;margin-top:3px;color:#92929c;font-size:12px;line-height:1.7;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.club-sync-heading{flex:1;min-width:0}.club-sync-heading strong{display:block;font-size:16px;font-weight:600;line-height:1.6}.club-sync-heading small{display:block;margin-top:3px;color:#92929c;font-size:12px;line-height:1.7;white-space:normal}
 .club-sync-state{display:flex;align-items:center;gap:9px;flex:none}.club-sync-state>span{padding:5px 8px;border-radius:7px;background:#f5f5f7;color:#92929b;font-size:12px;line-height:1.5}.club-sync-state>span.is-shared{background:var(--field-bg);color:var(--accent)}.club-sync-state svg{width:14px;height:14px;fill:none;stroke:#a1a1ab;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.club-sync-state svg.expanded{transform:rotate(90deg)}
 .race-companionship .companion-editor{margin-top:17px;padding-top:17px;border-top:1px solid #f0f0f3}.club-sync-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;font-size:12px;line-height:1.7;color:#96969f}.club-sync-label strong{font-size:13px;font-weight:500;color:#64646e}
 .race-companionship .club-sharing{display:grid;gap:9px;min-width:0;padding:0;margin:0;border:0}.race-companionship .club-choice-card{position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:72px;padding:12px;border:1px solid #e9e9ee;border-radius:11px;background:#fff;cursor:pointer;box-sizing:border-box;transition:background .15s,border-color .15s}.race-companionship .club-choice-card.is-selected{background:var(--field-bg);border-color:var(--line)}.race-companionship .club-choice-card.is-disabled{opacity:.5;cursor:default}.race-companionship .club-choice-input{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;margin:0;opacity:0;cursor:inherit}

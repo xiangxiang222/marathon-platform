@@ -2,46 +2,46 @@
 .biography-copy{margin-top:22rpx}.biography-section .source-button{margin-top:8rpx}
 .pacer-assignment{margin:24rpx 0;padding:28rpx;border:1rpx solid var(--border);border-radius:18rpx;background:var(--page-bg)}
 .assignment-heading{display:flex;align-items:center;justify-content:space-between;gap:20rpx}
-.assignment-target{color:var(--text);font-size:24px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}.assignment-target>text{font-size:12px;font-weight:400;margin-left:12rpx;color:var(--text-secondary)}
-.assignment-status{font-size:12px;color:var(--text-secondary);border:1rpx solid var(--border);padding:5rpx 12rpx;border-radius:8rpx;flex:none}
-.assignment-title{font-size:16px;font-weight:600;line-height:1.6;margin-top:20rpx;word-break:break-all}
-.assignment-meta,.assignment-note{font-size:12px;color:var(--text-secondary);line-height:1.8;margin-top:10rpx}.assignment-note{margin-top:18rpx}
+.assignment-target{color:var(--text);font-size:1.5rem;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}.assignment-target>text{font-size:0.75rem;font-weight:400;margin-left:12rpx;color:var(--text-secondary)}
+.assignment-status{font-size:0.75rem;color:var(--text-secondary);border:1rpx solid var(--border);padding:5rpx 12rpx;border-radius:8rpx;flex:none}
+.assignment-title{font-size:1rem;font-weight:600;line-height:1.6;margin-top:20rpx;word-break:break-all}
+.assignment-meta,.assignment-note{font-size:0.75rem;color:var(--text-secondary);line-height:1.8;margin-top:10rpx}.assignment-note{margin-top:18rpx}
 .pacer-assignment .source-button{margin-top:14rpx;min-height:38px}
-.profile-article{margin:42rpx 0 50rpx}.profile-article-title{font-size:18px;font-weight:600;line-height:1.55;margin-bottom:28rpx}.profile-article-lead{font-size:16px;line-height:1.95;color:var(--text-secondary);margin-bottom:38rpx}.race-badges{display:flex;gap:10rpx;flex-wrap:wrap;margin:26rpx 0}.race-badges>text{font-size:12px;line-height:1.65;padding:6rpx 12rpx;background:var(--page-bg);color:var(--text-secondary);border-radius:8rpx;word-break:break-all}.race-badges>text.provisional{background:var(--brand-soft);color:var(--brand)}.verified-races{display:flex;flex-wrap:wrap;gap:12rpx;align-items:center;margin:26rpx 0;color:var(--text-secondary);font-size:12px}.verified-races>text:not(:first-child){background:var(--page-bg);padding:8rpx 14rpx;border-radius:8rpx;font-weight:500}
+.profile-article{margin:42rpx 0 50rpx}.profile-article-title{font-size:1.125rem;font-weight:600;line-height:1.55;margin-bottom:28rpx}.profile-article-lead{font-size:1rem;line-height:1.95;color:var(--text-secondary);margin-bottom:38rpx}.race-badges{display:flex;gap:10rpx;flex-wrap:wrap;margin:26rpx 0}.race-badges>text{font-size:0.75rem;line-height:1.65;padding:6rpx 12rpx;background:var(--page-bg);color:var(--text-secondary);border-radius:8rpx;word-break:break-all}.race-badges>text.provisional{background:var(--brand-soft);color:var(--brand)}.verified-races{display:flex;flex-wrap:wrap;gap:12rpx;align-items:center;margin:26rpx 0;color:var(--text-secondary);font-size:0.75rem}.verified-races>text:not(:first-child){background:var(--page-bg);padding:8rpx 14rpx;border-radius:8rpx;font-weight:500}
 
 .race-story-page,.race-story-page .journal-detail{background:var(--page-bg);color:var(--text)}
 .race-story-page .journal-detail{margin:0;padding:42rpx 36rpx;border-radius:0}
 .race-story-opening{border-top:7rpx solid var(--brand);border-bottom:1rpx solid var(--border);padding:30rpx 0}
-.race-story-kicker{color:var(--brand);font-size:24rpx}
-.race-story-title{margin:24rpx 0 32rpx;font-family:var(--sans);font-size:52rpx;line-height:1.33;font-weight:700}
-.race-story-time{display:flex;flex-wrap:wrap;gap:10rpx 26rpx;color:var(--text-secondary);font-size:22rpx}
-.race-story-copy{margin:38rpx 0 50rpx}.race-story-copy .md{font-size:32rpx;line-height:1.9}
+.race-story-kicker{color:var(--brand);font-size:calc(24rpx + var(--font-delta, 0px))}
+.race-story-title{margin:24rpx 0 32rpx;font-family:var(--sans);font-size:calc(52rpx + var(--font-delta, 0px));line-height:1.33;font-weight:700}
+.race-story-time{display:flex;flex-wrap:wrap;gap:10rpx 26rpx;color:var(--text-secondary);font-size:calc(22rpx + var(--font-delta, 0px))}
+.race-story-copy{margin:38rpx 0 50rpx}.race-story-copy .md{font-size:calc(32rpx + var(--font-delta, 0px));line-height:1.9}
 .race-story-related{border-top:1rpx solid var(--border);border-bottom:1rpx solid var(--border);padding:26rpx 0;display:flex;align-items:center;justify-content:space-between;color:var(--brand)}
-.race-story-related view>text{font-size:22rpx;color:var(--text-secondary)}
+.race-story-related view>text{font-size:calc(22rpx + var(--font-delta, 0px));color:var(--text-secondary)}
 
 .runner-reader,.runner-reader .journal-detail{background:var(--page-bg);color:var(--text)}
 .runner-reader.pacer-reader,.pacer-reader .journal-detail{background:var(--page-bg)}
 .runner-reader .journal-detail{margin:0;padding:32rpx;border-radius:0}
 .runner-reader .profile-hero{padding:0 0 28rpx;margin:0 0 20rpx;background:transparent;border-bottom:4rpx solid var(--brand);border-radius:0}
 .pacer-reader .profile-hero{border-color:var(--brand)}
-.runner-reader .profile-name,.runner-reader .detail-title{font-family:var(--sans);font-size:70rpx;line-height:1.22}
+.runner-reader .profile-name,.runner-reader .detail-title{font-family:var(--sans);font-size:calc(70rpx + var(--font-delta, 0px));line-height:1.22}
 .runner-reader .pb-panel{margin-top:20rpx;padding:0;border:0}
-.runner-reader .pb-panel>text:last-child{font:italic 58rpx var(--sans);color:var(--brand)}
+.runner-reader .pb-panel>text:last-child{font:italic calc(58rpx + var(--font-delta, 0px)) var(--sans);color:var(--brand)}
 .pacer-reader .pb-panel>text:last-child{color:var(--brand)}
 .runner-reader .profile-portrait{border-radius:3rpx}
-.runner-intro{margin:24rpx 0 30rpx;font:600 37rpx/1.72 var(--sans)}
+.runner-intro{margin:24rpx 0 30rpx;font:600 calc(37rpx + var(--font-delta, 0px))/1.72 var(--sans)}
 .runner-marks{display:flex;padding:18rpx 0;border-top:1rpx solid var(--border);border-bottom:1rpx solid var(--border);margin-bottom:28rpx}
 .runner-marks>view{flex:1;min-width:0;display:flex;flex-direction:column;gap:7rpx;padding:0 13rpx;border-left:1rpx solid var(--border)}
 .runner-marks>view:first-child{padding-left:0;border:0}
-.runner-marks text{font-size:23rpx;color:var(--text-secondary)}
-.runner-marks text:nth-child(2){font:italic 39rpx var(--sans);color:var(--text)}
+.runner-marks text{font-size:calc(23rpx + var(--font-delta, 0px));color:var(--text-secondary)}
+.runner-marks text:nth-child(2){font:italic calc(39rpx + var(--font-delta, 0px)) var(--sans);color:var(--text)}
 .task-strip text:nth-child(2){color:var(--brand)}
-.runner-reader .chapter-toggle{display:block;width:100%;margin:0;padding:18rpx 0;border-bottom:1rpx solid var(--border);text-align:left;background:transparent;color:var(--brand);font-size:26rpx}
+.runner-reader .chapter-toggle{display:block;width:100%;margin:0;padding:18rpx 0;border-bottom:1rpx solid var(--border);text-align:left;background:transparent;color:var(--brand);font-size:calc(26rpx + var(--font-delta, 0px))}
 
 .race-story-page,.runner-reader { padding: 12px; background: var(--page-bg); }
-.race-story-page .journal-detail,.runner-reader .journal-detail { padding: 20px 17px; border-radius: 18px; background: white; }
+.race-story-page .journal-detail,.runner-reader .journal-detail { padding: 20px 17px; border-radius: 18px; background: var(--surface); }
 .race-story-opening { border-top: 0; padding-top: 2px; }
-.race-story-title { font-size: 25px; line-height: 1.48; }
+.race-story-title { font-size: 1.5625rem; line-height: 1.48; }
 .race-story-copy .md { line-height: 1.9; }
 .race-story-related { margin-top: 16px; padding: 16px; border: 0; border-radius: 12px; background: var(--brand-soft); }
 .runner-reader .profile-hero { padding: 0 0 18px; border-bottom: 1px solid var(--border); }

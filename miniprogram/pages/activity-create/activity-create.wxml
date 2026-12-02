@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="page mini-activity-create-activity-create service-page service-form">
   <view wx:if="{{loading}}" class="loading">正在准备这一次相聚…</view>
   <view wx:elif="{{!club}}" class="error-panel">{{message || '暂时无法打开发布页'}}<button class="retry" bindtap="load">重新加载</button></view>
@@ -86,3 +88,4 @@
   </block>
 </view>
 <view wx:if="{{templateSheetOpen && club.staff}}" class="template-overlay" bindtap="closeTemplateSheet" catchtouchmove="noop"><view class="template-sheet" catchtap="noop"><view class="sheet-handle"></view><view class="section-kicker">留给下一次的好安排</view><view class="sheet-title">{{editingTemplateId && templateMode ? '更新跑团模板' : '保存为跑团模板'}}</view><view class="sheet-description">保留训练内容、地点、分组和常用时刻。<view>本次日期与期次不写入模板。</view></view><view class="label">模板名称</view><input class="field" maxlength="30" value="{{templateName}}" bindinput="inputTemplateName" placeholder="例如：周三间歇、周末长距离" aria-label="保存的模板名称" /><view wx:if="{{templateMessage}}" class="message">{{templateMessage}}</view><view class="sheet-actions"><button class="sheet-cancel" disabled="{{templateBusy}}" bindtap="closeTemplateSheet">再想想</button><button class="sheet-save" loading="{{templateBusy}}" disabled="{{templateBusy}}" bindtap="confirmSaveTemplate">{{templateBusy ? '正在保存' : '保存模板'}}</button></view></view></view>
+</view>

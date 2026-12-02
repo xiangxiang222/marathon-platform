@@ -5,6 +5,7 @@ function queryText(value) {
 }
 function certification(v) { return v && v.label ? v.label + (v.year ? ' · ' + v.year : '') : '待核实'; }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { q: '', wa: '', caa: '', waOptions: ['全部标牌'], caaOptions: ['全部认证'], waIndex: 0, caaIndex: 0, races: [], loading: true, message: '', selectionNote: '' },
   onLoad(query) { this._seq = 0; this._disposed = false; this.setData({ q: queryText(query.q), wa: queryText(query.wa), caa: queryText(query.caa) }); this.load(); },
   onUnload() { this._disposed = true; this._seq++; },

@@ -1,7 +1,7 @@
 <template>
   <div class="stage" data-ui="destination" :data-scene="scene" :class="{ wide: route.meta.wide }">
     <router-view :key="route.meta.viewKey || route.path" />
-    <TabBar v-if="!route.meta.hideTab" />
+    <TabBar v-if="!route.meta.hideTab && !(route.path === '/mine' && settingsPageFromQuery(route.query.settings))" />
   </div>
 </template>
 
@@ -9,6 +9,7 @@
 import { useRoute } from "vue-router";
 import { computed } from "vue";
 import TabBar from "./components/TabBar.vue";
+import { settingsPageFromQuery } from "./appearance";
 
 const route = useRoute();
 const scene = computed(() => {

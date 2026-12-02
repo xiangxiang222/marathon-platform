@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="create-page edit-page mini-club-edit-club-edit service-page service-form">
   <view class="create-heading"><view class="page-title">编辑跑团资料</view><view class="page-description">让跑友更容易认识你的跑团。</view></view>
   <view wx:if="{{!ready}}" class="create-panel"><view class="section-title">请先登录团长账号</view><view class="helper">只有本团团长可以修改名称、城市、简介和标志。</view><navigator class="primary" open-type="switchTab" url="/pages/mine/mine">前往登录</navigator></view>
@@ -17,4 +19,5 @@
     <button class="secondary-action" disabled="{{saving}}" bindtap="cancel">取消</button>
   </block>
   <view wx:else class="create-panel"><view class="section-title">暂时无法编辑</view><view class="helper">{{message || '只有本团团长可以编辑跑团资料。'}}</view><button class="secondary-action" bindtap="load">重新读取</button><button class="secondary-action" bindtap="cancel">返回跑团</button></view>
+</view>
 </view>

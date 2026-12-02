@@ -17,6 +17,7 @@ function decorate(item) {
 function confirm(title, content) { return new Promise((resolve) => wx.showModal({ title, content, confirmColor: "#e1251b", success: (result) => resolve(result.confirm), fail: () => resolve(false) })); }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     ready: false, id: 0, loading: false, busy: false, error: "", actionError: "", notice: "", items: [], detail: null,
     category: "all", categories: CATEGORIES, formCategories: CATEGORIES.slice(1), sort: "hot", sorts: SORTS, mine: false,

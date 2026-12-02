@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="club-page mini-club-club" wx:if="{{club}}">
   <view class="club-hero identity-summary">
     <view class="hero-topline"><text class="club-eyebrow">我的跑团</text><navigator class="switch-club" open-type="switchTab" url="/pages/clubs/clubs">切换跑团 <text>⇄</text></navigator></view>
@@ -202,4 +204,5 @@
 <canvas type="2d" id="club-poster" class="club-poster-canvas"></canvas>
 <view wx:if="{{posterPath}}" class="poster-layer" bindtap="closePoster" catchtouchmove="noop">
   <view class="poster-frame" catchtap="noop"><image class="poster-image" src="{{posterPath}}" mode="widthFix" show-menu-by-longpress="{{true}}" /><view class="poster-hint">长按图片保存到相册 · 点击空白处关闭</view></view>
+</view>
 </view>

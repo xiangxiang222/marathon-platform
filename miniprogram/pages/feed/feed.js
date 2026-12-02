@@ -1,6 +1,7 @@
 const { request } = require("../../utils/request");
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     note: "只有本团能看。点赞和评论不加积分。",
     body: "",

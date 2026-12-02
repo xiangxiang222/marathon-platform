@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="identity-page mini-club-report-club-report service-page service-form">
   <view class="hero"><view class="eyebrow">私人申诉</view><view class="title">名称与身份申诉</view><view class="copy">同名本身不等于冒用。请说明具体的误导呈现或管理授权问题，平台核对后处理；不会把成员、账目或历史记录移交给申诉方。</view></view>
   <view wx:if="{{!ready}}" class="panel"><view class="copy">登录后私密提交，查看本人的工单进度。</view><navigator class="primary action-link" open-type="switchTab" url="/pages/mine/mine">去登录</navigator></view>
@@ -15,4 +17,5 @@
     <view wx:if="{{message}}" class="message" role="alert">{{message}}</view>
     <view class="panel"><view class="list-heading"><view class="name">我的工单进度</view><button class="refresh" bindtap="load" disabled="{{loading || saving}}">刷新</button></view><view wx:if="{{loading}}" class="copy">正在读取进度…</view><view wx:elif="{{!reports.length}}" class="copy">暂无工单，提交后会显示在这里。</view><view wx:for="{{reports}}" wx:key="id" class="report-item"><view class="report-heading"><view class="name">工单 #{{item.id}}</view><text class="state">{{item.statusLabel}}</text></view><view class="copy">{{item.clubName || '跑团'}} · #{{item.clubId}} · {{item.typeLabel}}</view><view class="report-detail">{{item.detail}}</view><view wx:if="{{item.note}}" class="decision">处理说明：{{item.note}}</view><view class="copy">提交于 {{item.createdAt}}</view><button wx:if="{{item.canRespond}}" class="secondary" data-id="{{item.id}}" bindtap="prepareReport" disabled="{{saving}}">{{item.status === 'pending' ? '更新材料' : item.status === 'supplement' ? '补充说明' : '申请复核'}}</button></view></view>
   </block>
+</view>
 </view>

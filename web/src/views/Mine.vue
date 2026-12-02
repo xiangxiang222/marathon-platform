@@ -1,23 +1,17 @@
 <template>
   <main class="mine">
-    <PageHeader :title="section === 'settings' ? '设置' : '我的'" :compact="section !== 'settings'" :subtitle="section === 'settings' ? '管理账号与使用偏好' : ''">
-      <button v-if="section === 'settings'" class="header-settings" type="button" aria-label="返回我的" @click="closeSettings">‹ 返回</button>
-      <div v-else class="mine-nav">
+    <PageHeader v-if="!settingsPage" title="我的" compact>
+      <div class="mine-nav">
         <BrandWordmark />
-        <button class="header-settings" type="button" @click="openSettings">
+        <button class="header-settings" type="button" @click="openSettings('main')">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3-.7 2.1-1.9 1.1L4.2 6l-2 3.5 1.3 1.8v2.2L2.2 15l2 3.5 2.2-.2 1.9 1.1L9 21h4l.7-1.6 1.9-1.1 2.2.2 2-3.5-1.3-1.8v-2.2l1.3-1.5-2-3.5-2.2.2-1.9-1.1L13 3Z"/><circle cx="11" cy="12" r="3"/></svg>
           设置
         </button>
       </div>
     </PageHeader>
-    <section v-if="section === 'settings'" class="sheet account-settings" aria-label="账号设置">
-      <h2>账号与隐私</h2>
-      <button v-if="nickname" class="setting-row" type="button" @click="section = 'profile'"><span>个人资料与账号<small>头像、昵称与登录密码</small></span><i aria-hidden="true">›</i></button>
-      <router-link class="setting-row" to="/legal/privacy"><span>隐私政策</span><i aria-hidden="true">›</i></router-link>
-      <router-link class="setting-row" to="/legal/rights"><span>个人信息权利</span><i aria-hidden="true">›</i></router-link>
-      <button v-if="nickname" class="logout" type="button" @click="logout">退出登录</button>
-      <button v-else class="primary settings-login" type="button" @click="settingsLogin">登录 / 注册</button>
-    </section>
+    <AppearanceSettings v-if="settingsPage" :page="settingsPage" :signed-in="Boolean(nickname)"
+      @open="openSettings" @back="closeSettings" @logout="logout"
+      @login="settingsLogin" @profile="settingsProfile" />
     <template v-else>
     <section class="logbook" aria-label="跑步手记">
       <div class="log-cover">
@@ -92,13 +86,15 @@
     <section v-else-if="section === 'profile'" class="sheet empty-state"><h3>你的资料，由你管理</h3><p>登录后设置头像、昵称和账号密码。</p><button class="text-action" type="button" @click="openAuth">去登录 ›</button></section>
     <router-link v-if="section === 'overview'" class="feedback-entry" :to="feedbackUnread ? '/feedback?mine=1' : '/feedback'"><span class="feedback-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3v-9a10 10 0 0 1 10-10h1M17 3v8m-4-4h8"/></svg></span><span><b>共创建议<span v-if="feedbackUnread" class="feedback-entry-unread">{{ feedbackUnread > 99 ? '99+' : feedbackUnread }} 条新进度</span></b><small>提建议 · 为好想法投票 · 查看采纳进度</small></span><i aria-hidden="true">↗</i></router-link>
     </template>
-    <footer class="legal"><nav aria-label="协议与隐私"><router-link to="/legal/terms">用户协议</router-link><router-link to="/legal/privacy">隐私政策</router-link><router-link to="/legal/collection">个人信息收集清单</router-link><router-link to="/legal/sharing">第三方信息共享清单</router-link><router-link to="/legal/rights">个人信息权利</router-link></nav><p>{{ company }} · {{ icp }}</p></footer>
+    <footer v-if="!settingsPage" class="legal"><nav aria-label="协议与隐私"><router-link to="/legal/terms">用户协议</router-link><router-link to="/legal/privacy">隐私政策</router-link><router-link to="/legal/collection">个人信息收集清单</router-link><router-link to="/legal/sharing">第三方信息共享清单</router-link><router-link to="/legal/rights">个人信息权利</router-link></nav><p>{{ company }} · {{ icp }}</p></footer>
   </main>
 </template>
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter, useRoute } from "vue-router";
+import AppearanceSettings from "../components/AppearanceSettings.vue";
+import { settingsPageFromQuery } from "../appearance";
 import { api, resultProofSrc } from "../api";
 import PageHeader from "../components/PageHeader.vue";
 import BrandWordmark from "../components/BrandWordmark.vue";
@@ -109,10 +105,23 @@ import { normalizeResults } from "../achievement-model";
 
 const router = useRouter();
 const section = ref("overview");
-let settingsReturn = "overview";
-function openSettings() { settingsReturn = section.value; section.value = "settings"; }
-function closeSettings() { section.value = settingsReturn === "settings" ? "overview" : settingsReturn; }
-function settingsLogin() { closeSettings(); if (!authOpen.value) openAuth(); }
+const route = useRoute();
+const settingsPage = computed(() => settingsPageFromQuery(route.query.settings));
+watch(settingsPage, () => window.scrollTo(0, 0), { flush: "post" });
+function settingsLocation(page) {
+  const query = { ...route.query };
+  if (page) query.settings = page;
+  else delete query.settings;
+  return { path: "/mine", query };
+}
+function openSettings(page) { router.push(settingsLocation(page)); }
+function closeSettings() {
+  const target = settingsLocation(settingsPage.value === "main" ? "" : "main");
+  if (router.options.history.state.back === router.resolve(target).fullPath) router.back();
+  else router.replace(target);
+}
+function settingsLogin() { router.replace(settingsLocation("")); if (!authOpen.value) openAuth(); }
+function settingsProfile() { section.value = "profile"; router.replace(settingsLocation("")); }
 const posterRoute = { path: "/achievement-poster", query: { returnTo: "/mine", mode: "results" } };
 const posterAvailable = computed(() => Boolean(nickname.value) && normalizeResults(runnerData.value).length > 0);
 const feedbackUnread = ref(0);
@@ -294,6 +303,7 @@ function saveSession(data) {
 }
 
 function logout() {
+  if (settingsPage.value) router.replace(settingsLocation(""));
   legalAccepted.value = false;
   accountRequest++;
   runnerRequest++;
@@ -643,4 +653,6 @@ h3 { margin: 0; font-size:16px; line-height: 24px; font-weight: 600; }.hint, .em
 .mine .agenda-list a { padding:15px 0; border-bottom:1px solid var(--line); }
 .mine .main-tabs button.on {color:var(--accent);}
 
+.mine>.prefs{margin-inline:-16px}
+@media(min-width:760px){.mine>.prefs{margin-inline:-32px}}
 </style>

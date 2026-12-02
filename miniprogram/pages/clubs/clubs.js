@@ -9,8 +9,11 @@ const PRIVATE_EMPTY = {
   directoryBusy: false, more: 0, query: "", searchCity: "", code: ""
 };
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { ...PRIVATE_EMPTY, ready: false, mode: "search", loaded: false, message: "" },
   onShow() {
+    const appearance = getApp().appearance;
+    if (appearance) appearance.syncTabBar();
     this._disposed = false;
     this._hidden = false;
     const token = accountKey();

@@ -1,0 +1,28 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
+<view class="preferences">
+  <block wx:if="{{panel === 'theme'}}">
+    <view class="pref-group-title">外观设置</view>
+    <view class="pref-group">
+      <button wx:for="{{themes}}" wx:key="id" class="theme-option" aria-role="radio" aria-checked="{{item.id === reading.theme}}" data-id="{{item.id}}" bindtap="chooseTheme">
+        <view class="option-copy"><text>{{item.label}}</text><text wx:if="{{item.id === 'system'}}" class="pref-note">随设备切换日间或夜间外观</text></view>
+        <text wx:if="{{item.id === reading.theme}}" class="selected-check" aria-hidden="true">✓</text>
+      </button>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="pref-group-title">效果预览</view>
+    <view class="pref-preview">
+      <text class="preview-kicker">赛前准备</text>
+      <view class="preview-title">把比赛日的行程安排好</view>
+      <view class="preview-body">出发前，确认领物地点和检录时间。也可以在赛事详情里约跑友一起去起点。</view>
+    </view>
+    <view class="pref-group-title">字号调整</view>
+    <view class="font-group">
+      <view class="font-ends" aria-hidden="true"><text>A</text><text>A</text></view>
+      <slider min="0" max="3" step="1" value="{{sliderIndex}}" bindchange="slideSize" bindchanging="slideSize" activeColor="{{reading.dark ? '#ceaff9' : '#634297'}}" backgroundColor="{{reading.dark ? '#4c4358' : '#ded6e9'}}" block-size="24" aria-label="调整字号"/>
+      <view class="size-options"><button wx:for="{{sizes}}" wx:key="id" data-index="{{index}}" class="size-option {{item.id === reading.fontSize ? 'chosen' : ''}}" bindtap="selectSize" aria-role="radio" aria-checked="{{item.id === reading.fontSize}}">{{item.label}}</button></view>
+    </view>
+  </block>
+</view>
+</view>

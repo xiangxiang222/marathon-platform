@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="activity-page mini-activity-activity service-page service-session" wx:if="{{activity}}">
   <view class="hero">
     <view class="hero-top"><text class="type-label">{{activity.trainingTypeLabel}}</text><text class="status-label">{{activity.statusLabel}}</text><button class="activity-share" open-type="share" aria-label="分享活动">分享 <text>↗</text></button></view>
@@ -146,3 +148,4 @@
 
 <view wx:elif="{{loading}}" class="load-state service-page"><view class="load-mark">…</view><text>正在加载活动</text></view>
 <view wx:else class="load-state service-page"><view class="load-mark">!</view><text>{{message || '活动暂时无法打开'}}</text><button class="retry-button" bindtap="retry">重新加载</button></view>
+</view>

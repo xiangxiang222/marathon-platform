@@ -18,6 +18,7 @@ const METRICS = [
 ];
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     views: VIEWS,
     view: "stats",

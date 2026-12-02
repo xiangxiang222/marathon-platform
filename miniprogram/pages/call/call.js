@@ -5,6 +5,7 @@ const { renderCallPoster } = require("../../utils/call-poster");
 const LABELS = { full: "全马", half: "半马", "10k": "10公里", "5k": "5公里" };
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     shareExpanded: false, managerExpanded: false,
     call: null,

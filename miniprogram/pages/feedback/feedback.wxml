@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="feedback-page mini-feedback-feedback">
   <block wx:if="{{composeOpen}}">
     <view class="compose-heading"><view><view class="page-title">提交建议</view></view><button class="quiet-button" disabled="{{busy}}" bindtap="closeCompose">收起</button></view>
@@ -45,4 +47,5 @@
     <view wx:if="{{pages > 1}}" class="pagination"><button class="quiet-button" disabled="{{page <= 1 || loading}}" data-direction="-1" bindtap="movePage">上一页</button><text>{{page}} / {{pages}}</text><button class="quiet-button" disabled="{{page >= pages || loading}}" data-direction="1" bindtap="movePage">下一页</button></view>
     <view class="board-bottom"><view><text>在「我的建议」跟进回复</text><text>被采纳后，可获得实物回礼</text></view><button class="primary-button" loading="{{busy}}" disabled="{{busy}}" bindtap="openCompose">＋ 提个建议</button></view>
   </block>
+</view>
 </view>

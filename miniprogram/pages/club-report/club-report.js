@@ -7,6 +7,7 @@ const EMPTY = { club: null, targetId: "", targetMessage: "", type: "confusion", 
 const TYPES = { confusion: "同名容易混淆", impersonation: "组织身份被冒用", management: "管理权存在争议" };
 const STATUS = { pending: "待处理", reviewing: "核查中", review: "核查中", supplement: "待补充", needs_info: "待补充", restricted: "已限制争议呈现", restored: "已恢复展示", renamed: "已更正呈现", resolved: "已处理", dismissed: "已结案", closed: "已结案", rejected: "已结案" };
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { ...EMPTY, ready: false, loading: true },
   onLoad(query = {}) { this.initialId = String(query.id || ""); this.disposed = false; this.hidden = false; },
   onShow() {

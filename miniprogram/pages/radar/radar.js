@@ -13,6 +13,7 @@ function decorate(row) {
     historyLabel: row.history && row.history.sampleCount ? "近 " + row.history.sampleCount + " 届奖励线参考" : "历史奖励线待补充" };
 }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { pane:"guide", guideCategory:0, guideCategories:["全部奖项","大众年龄组","本地选手","大众名次奖","公开组","中国籍"], guideAge:"", guideGender:"男", guideDistance:"full", guideDraft:"", guideTarget:"", guideOpen:"", guideEditions:[], guideLoading:false, guideError:"", preview: false, hours:"", minutes:"", seconds:"", opportunityCount:0, loggedIn: false, loading: false, busy: false, ready: false, gender: "", birth: "", province: "", targets: {}, distance: "full", distances, target: "", rows: [], filtered: [], filter: "all", message: "", note: "", selected: null, selectedYear: 0, yearRows: [], yearSource: "", yearTiming: "", entryOpen: false, entryClock: "", entryDate: "", entryStatuses: ["中签", "已缴费", "已领物"], entryStatusIndex: 0, consent: false, entryMessage: "" },
   onLoad(options = {}) {
     this._raceId = options.raceId;

@@ -142,6 +142,7 @@ function yearBlocks(selected, dates = []) {
 }
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     q: "",
     finderQ: "",
@@ -234,6 +235,8 @@ Page({
     });
   },
   onShow() {
+    const appearance = getApp().appearance;
+    if (appearance) appearance.syncTabBar();
     this._visible = true;
     this._viewVersion = (this._viewVersion || 0) + 1;
     const token = accountToken();

@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <page-header title="{{mainTab === 'settings' ? '设置' : '我的'}}" compact="{{mainTab !== 'settings'}}" subtitle="{{mainTab === 'settings' ? '管理账号与使用偏好' : ''}}">
   <view wx:if="{{mainTab !== 'settings'}}" class="mine-nav">
     <view class="tongpao"><view class="tongpao-mark" aria-hidden="true"></view><text>同跑</text></view>
@@ -6,7 +8,13 @@
   <button wx:if="{{mainTab === 'settings'}}" class="header-settings" bindtap="closeSettings" aria-label="返回我的">‹ 返回</button>
 </page-header>
 <view class="mine-page mini-mine-mine">
-  <view wx:if="{{mainTab === 'settings'}}" class="surface account-settings">
+  <block wx:if="{{mainTab === 'settings'}}">
+  <view class="surface account-settings">
+    <view class="settings-title">外观设置</view>
+    <view class="setting-row" data-panel="font" bindtap="openAppearance" role="button"><text>字号设置</text><view class="setting-current">{{reading.sizeLabel}} <text class="arrow">›</text></view></view>
+    <view class="setting-row" data-panel="theme" bindtap="openAppearance" role="button"><text>夜间模式</text><view class="setting-current">{{reading.themeLabel}} <text class="arrow">›</text></view></view>
+  </view>
+  <view class="surface account-settings">
     <view class="settings-title">账号与隐私</view>
     <view wx:if="{{nickname}}" class="setting-row" data-tab="profile" bindtap="pickMainTab" role="button"><view><view>个人资料与账号</view><view class="subtitle">头像、昵称与登录方式</view></view><text class="arrow">›</text></view>
     <view class="setting-row" data-doc="privacy" bindtap="openLegal" role="button"><text>隐私政策</text><text class="arrow">›</text></view>
@@ -14,6 +22,8 @@
     <button wx:if="{{nickname}}" class="logout" bindtap="logout">退出登录</button>
     <button wx:else class="primary settings-login" bindtap="settingsLogin">登录 / 注册</button>
   </view>
+  <view class="surface account-settings"><navigator class="setting-row" url="/pages/feedback/feedback"><text>帮助与反馈</text><text class="arrow">›</text></navigator></view>
+  </block>
   <block wx:else>
   <view class="logbook"><view class="log-cover"><image class="log-art" mode="aspectFit" src="./logbook.webp" aria-hidden="true"/><view class="log-copy"><view class="log-date">{{todayLabel}} · 个人档案</view><view class="log-title">跑步手记</view><view wx:if="{{nickname}}" class="log-person"><image wx:if="{{avatar}}" src="{{avatar}}" mode="aspectFill"/><text>{{nickname}}</text><text wx:if="{{leader}}" class="log-role">建团资格</text></view><button wx:else class="log-sign" bindtap="toggleAccount">{{showAccount || authOpen || wechatRegistrationRequired ? '收起登录' : '登录 / 注册'}}　›</button></view></view>
     <view wx:if="{{nickname}}" class="log-stats"><view data-tab="plans" bindtap="pickMainTab"><text>{{plans.length}}</text> 标记赛事</view><view data-tab="results" bindtap="pickMainTab"><text>{{career.finished}}</text> 已完赛</view><navigator open-type="switchTab" url="/pages/clubs/clubs"><text>{{clubs.length}}</text> 我的跑团</navigator></view></view>
@@ -91,4 +101,5 @@
   <view wx:else class="surface empty-state"><view class="section-title">你的资料，由你管理</view><view class="hint">登录后设置头像、昵称和账号密码。</view></view>
   </block>
   <view class="legal"><view class="legal-links"><text data-doc="terms" bindtap="openLegal">用户协议</text><text data-doc="privacy" bindtap="openLegal">隐私政策</text><text data-doc="collection" bindtap="openLegal">个人信息收集清单</text><text data-doc="sharing" bindtap="openLegal">第三方信息共享清单</text><text data-doc="rights" bindtap="openLegal">个人信息权利</text><text class="legal-link" bindtap="openPrivacy">微信隐私保护指引</text></view><text>{{company}} · {{icp}}</text></view>
+</view>
 </view>

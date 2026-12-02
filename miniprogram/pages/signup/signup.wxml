@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view wx:if="{{activity}}" class="signup-page mini-signup-signup service-page service-session">
   <view class="signup-hero">
     <view class="hero-label">报名活动</view>
@@ -45,3 +47,4 @@
 </view>
 <view wx:elif="{{loading}}" class="load-state service-page"><view class="load-mark">跑</view><text>正在读取报名信息</text></view>
 <view wx:else class="load-state service-page"><view class="load-mark">!</view><text>{{message || '报名信息暂时无法打开'}}</text><button class="retry-button" bindtap="retry">重新加载</button></view>
+</view>

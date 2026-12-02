@@ -4,6 +4,7 @@ const { logoData, logoMethods } = require("../../utils/club-logo");
 const EMPTY = { ...logoData, club: null, owner: false, name: "", city: "", intro: "", logoInitial: "团", loading: false, saving: false, message: "" };
 function accountKey() { const app = getApp(); return String(app && app.globalData && app.globalData.token || ""); }
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   ...logoMethods,
   data: { ...EMPTY, ready: false },
   onLoad(query = {}) { this.clubId = /^\d+$/.test(query.id || "") ? String(query.id) : ""; },

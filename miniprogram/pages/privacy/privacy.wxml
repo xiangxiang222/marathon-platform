@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="privacy-page mini-privacy-privacy">
   <view class="privacy-card">
     <view class="privacy-title">{{contractName}}</view>
@@ -14,4 +16,5 @@
     <button wx:if="{{pending}}" class="decline" bindtap="decline">暂不同意</button>
     <view wx:if="{{message}}" class="message">{{message}}</view>
   </view>
+</view>
 </view>

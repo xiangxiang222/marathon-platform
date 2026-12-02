@@ -1,6 +1,7 @@
 const { request } = require("../../utils/request");
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     activity: null,
     items: [],

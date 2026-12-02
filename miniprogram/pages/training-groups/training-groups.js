@@ -3,6 +3,7 @@ const { COLORS } = require("../../utils/mileage-board");
 const token = () => String((getApp().globalData || {}).token || "");
 const blank = () => ({ name: "", pace: "", description: "", capacity: "0", sort: "0" });
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { groups: [], members: [], shownMembers: [], options: [], optionNames: [], staff: false, loading: true, busy: false, query: "", message: "", sheetOpen: false, editingId: 0, draft: blank(), sheetMessage: "" },
   onLoad(query) { this.clubId = String(query.club || ""); this._alive = true; wx.hideShareMenu(); },
   onShow() { this._alive = true; this.load(); },

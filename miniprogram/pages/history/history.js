@@ -7,6 +7,7 @@ const entryPath = id => endpoint + "/" + encodeURIComponent(id);
 const messageOf = error => error && error.message || "没有完成，请稍后重试";
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     ready: false, loading: false, busy: "", error: "", message: "", mode: "growth", section: "history",
     entries: [], visibleEntries: [], summary: null, hero: null, asOf: "", years: ["全部年份"], yearIndex: 0, keyword: "",

@@ -1,6 +1,7 @@
 const { request } = require("../../utils/request");
 
 Page({
+  behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: { shareExpanded: false, managerExpanded: false, race: null, signedRows: [], forUser: "", forName: "", staffTime: "", groupId: 0, time: "", message: "", loading: true },
   toggleDetailSection(e) {
     const key = e.currentTarget.dataset.key;

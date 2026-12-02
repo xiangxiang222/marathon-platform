@@ -1,3 +1,5 @@
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<view class="appearance-shell {{reading.appearanceClass}}">
 <view class="pad mini-feed-feed">
   <view class="card feed-compose">
     <view class="feed-heading">跑团动态</view>
@@ -13,4 +15,5 @@
     <view wx:if="{{item.comments.length}}" class="feed-comments"><view wx:for="{{item.comments}}" wx:for-item="comment" wx:key="id" class="feed-comment"><text class="feed-comment-author">{{comment.nickname}}：</text><text>{{comment.body}}</text><text wx:if="{{comment.canDelete}}" class="feed-comment-delete" data-pid="{{item.id}}" data-cid="{{comment.id}}" bindtap="removeComment">删除</text></view></view>
     <view class="feed-input-row"><input placeholder="写下评论" maxlength="80" data-id="{{item.id}}" value="{{drafts[item.id]}}" bindinput="onDraft" aria-label="评论" /><button class="ghost feed-send" data-id="{{item.id}}" bindtap="comment">发送</button></view>
   </view>
+</view>
 </view>

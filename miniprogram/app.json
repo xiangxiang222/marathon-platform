@@ -25,7 +25,6 @@
     "pages/meetup/meetup",
     "pages/internal/internal",
     "pages/privacy/privacy",
-    "pages/legal/legal",
     "pages/feedback/feedback",
     "pages/club-identity/club-identity",
     "pages/club-report/club-report",
@@ -33,6 +32,8 @@
     "pages/member-profile/member-profile"
   ],
   "subPackages": [
+    { "root": "pages/settings", "pages": ["appearance"] },
+    { "root": "pages/legal", "pages": ["legal"] },
     { "root": "pages/radar", "pages": ["radar"] },
     { "root": "pages/race-archive", "pages": ["race-archive"] },
     { "root": "pages/news", "pages": ["news", "detail", "editor"] }
@@ -75,6 +76,7 @@
       }
     ]
   },
+  "darkmode": true,
   "style": "v2",
   "__usePrivacyCheck__": true,
   "sitemapLocation": "sitemap.json"
