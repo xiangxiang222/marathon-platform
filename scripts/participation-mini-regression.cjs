@@ -14,7 +14,7 @@ const race = { id: 'sample-race', name: '合成参赛流程验收', city: '验�
 
 function fixture(name = 'race', handler) {
   const app = { globalData: { token: 'runner-a', nickname: '合成跑者', baseUrl: 'https://runner.example' } };
-  const state = { following: false, status: '', sharedClubIds: [], note: '', results: [], outings: [], confirmDeletion: true }, requests = [], patches = [], storage = {}, navigation = [], scrolls = [];
+  const state = { following: false, status: '', project: '', sharedClubIds: [], note: '', results: [], outings: [], confirmDeletion: true }, requests = [], patches = [], storage = {}, navigation = [], scrolls = [];
   const presentOuting = item => { const joined = item.members.some(member => member.userId === 1), canCancel = item.host.userId === 1;
     return { ...copy(item), memberCount: item.members.length, remaining: Math.max(0, item.capacity - item.members.length), joined, isHost: canCancel, canCancel, canJoin: !joined && item.members.length < item.capacity }; };
   const reply = async (url, method = 'GET', body) => {
@@ -34,13 +34,13 @@ function fixture(name = 'race', handler) {
     }
     if (url.endsWith('/news')) return { news: [] };
     if (url === '/reminders?scope=public') return {};
-    if (url.startsWith('/races?')) return { races: [{ ...race, following: state.following, myStatus: state.status }] };
+    if (url.startsWith('/races?')) return { races: [{ ...race, planProjects: ['马拉松', '半程马拉松'], following: state.following, myStatus: state.status, myProject: state.project }], statuses };
     if (url === '/races/' + race.id) return { race: copy(race), statuses, following: state.following, myStatus: state.status, sharedClubIds: state.sharedClubIds, companionNote: state.note,
       clubs: [{ id: 7, name: '合成跑团', mates: [{ userId: 2, nickname: '团友', status: '确认参赛', note: '一起合影' }] }, { id: 8, name: '周末跑团', mates: [] }], myResults: state.results };
     if (url.endsWith('/follow')) { state.following = body.following; return { ok: true }; }
     if (url.endsWith('/sharing')) { state.sharedClubIds = body.clubIds; return { ok: true }; }
     if (url.endsWith('/companionship')) { state.note = body.note; return { ok: true }; }
-    if (method === 'PUT' && url === '/me/races/' + race.id) { state.status = body.status; state.sharedClubIds = body.sharedClubIds || state.sharedClubIds; return { ok: true }; }
+    if (method === 'PUT' && url === '/me/races/' + race.id) { state.status = body.status; state.project = body.project ?? state.project; state.sharedClubIds = body.sharedClubIds || state.sharedClubIds; return { ok: true }; }
     if (method === 'DELETE' && url === '/me/races/' + race.id) { state.status = ''; state.sharedClubIds = []; state.note = ''; return { ok: true }; }
     if (url === '/me') return { user: { nickname: '合成跑者' }, plans: state.status ? [{ race, status: state.status }] : [], followedRaces: state.following ? [race] : [], results: [], clubs: [] };
     if (url.includes('/runner')) throw Error('isolated runner fixture unavailable');
@@ -57,7 +57,16 @@ function fixture(name = 'race', handler) {
       return localRequire(id);
     }
   }, { filename: file });
-  const page = { ...definition, data: copy(definition.data), setData(patch) { patches.push(copy(patch)); Object.assign(this.data, patch); } };
+  const page = { ...definition, data: copy(definition.data), setData(patch, callback) {
+    patches.push(copy(patch));
+    for (const [key, value] of Object.entries(patch)) {
+      const parts = key.replace(/\[(\d+)\]/g, '.$1').split('.');
+      const leaf = parts.pop();
+      const target = parts.reduce((parent, part) => parent[part], this.data);
+      target[leaf] = value;
+    }
+    callback?.call(this);
+  } };
   return { page, state, app, requests, storage, navigation, scrolls, patches, reply };
 }
 
@@ -156,6 +165,28 @@ async function main() {
 
   const list = fixture('races'); await list.page.load(); await settle();
   await list.page.toggleFollow(event({ id: race.id })); assert.equal(list.state.following, true); assert.equal(list.page.data.races[0].following, true); assert.equal(list.state.status, '');
+  list.page.openPlan(event({ id: race.id }));
+  assert.equal(list.page.data.planRace.id, race.id);
+  list.page.pickPlanProject(event({ project: '半程马拉松' }));
+  list.page.closePlan();
+  assert.equal(list.state.status, '');
+  list.page.openPlan(event({ id: race.id }));
+  list.page.pickPlanProject(event({ project: '半程马拉松' }));
+  list.page.changePlanStatus(event({}, list.page.data.planStatuses.indexOf('已报名')));
+  await list.page.savePlan();
+  const planWrites = list.requests.filter(r => r.url === '/me/races/' + race.id && r.method === 'PUT');
+  assert.equal(planWrites.length, 1);
+  assert.deepEqual(planWrites[0].body, { status: '已报名', project: '半程马拉松' });
+  assert.equal(list.page.data.planRace, null);
+  assert.equal(list.page.data.races[0].myProject, '半程马拉松');
+  assert.equal(list.page.data.races[0].myStatus, '已报名');
+  assert.equal(list.page.data.races[0].following, true);
+  assert.deepEqual(list.navigation, []);
+  await list.page.load();
+  list.page.openPlan(event({ id: race.id }));
+  assert.equal(list.page.data.planProject, '半程马拉松');
+  assert.equal(list.page.data.planStatus, '已报名');
+  checks.push('The home plan sheet cancels or saves a project and status, and reopens with the saved values on the same page');
   const mine = fixture('mine'); mine.state.following = true; mine.state.status = '中签'; await mine.page.load(); await settle();
   assert.equal(mine.page.data.followedRaces.length, 1); assert.equal(mine.page.data.plans.length, 1);
   await mine.page.unfollow(event({ id: race.id })); assert.equal(mine.page.data.followedRaces.length, 0); assert.equal(mine.page.data.plans.length, 1);

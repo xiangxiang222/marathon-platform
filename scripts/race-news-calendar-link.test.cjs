@@ -56,13 +56,13 @@ test('race-news empty action opens the searchable race tab and consumes the keyw
   news.setData({ tab: 'race', query: '  江岸 & 海湾  ' });
   news[action]();
   assert.deepEqual(routes, ['/pages/races/races']);
-  races.setData({ page: 5, q: 'previous', city: '旧城市' });
+  races.setData({ q: 'previous', city: '旧城市' });
   races.onShow();
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(races.data.q, '江岸 & 海湾');
   assert.equal(queries[0].get('q'), '江岸 & 海湾');
   assert.equal(queries[0].get('status'), 'all');
-  assert.equal(queries[0].get('page'), '1');
+  assert.equal(queries[0].has('page'), false);
   assert.equal(queries[0].has('city'), false);
   assert.equal(races.data.races[0].yearText, '2019');
   races.setData({ q: '下一个关键词' });

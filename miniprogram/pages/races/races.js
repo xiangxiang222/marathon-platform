@@ -1,4 +1,4 @@
-const { request, ready } = require("../../utils/request");
+const { request, ready, clearAuth } = require("../../utils/request");
 function accountToken() { return typeof getApp === "function" ? (getApp().globalData || {}).token || "" : ""; }
 const { landmarkSrc } = require('../../utils/race-landmarks');
 
@@ -48,22 +48,6 @@ function editionView(data, origin, selectedUrl) {
       athlete: athlete?.id && athlete.name && athlete.pb ? { name: athlete.name, pb: athlete.pb, image: artRoot + 'racing-shoe.webp', url: '/pages/news/detail?type=profile&id=' + encodeURIComponent(athlete.id) } : null
     }
   };
-}
-
-function pageNumbers(page, pages) {
-  const total = Math.max(1, Number(pages) || 1);
-  const current = Math.min(Math.max(1, Number(page) || 1), total);
-  const width = 10;
-  let start = 1;
-  let end = total;
-  if (total > width) {
-    start = Math.max(1, current - 4);
-    end = Math.min(total, start + width - 1);
-    start = Math.max(1, end - width + 1);
-  }
-  const list = [];
-  for (let n = start; n <= end; n += 1) list.push(n);
-  return list;
 }
 
 const PLACES = require("../../utils/regions");
@@ -158,14 +142,7 @@ Page({
     heroLoaded: false,
     heroFailed: false,
     searching: false,
-    city: "",
-    month: "",
-    full: false,
-    half: false,
-    ten: false,
-    kind: "",
-    meet: "",
-    status: "upcoming",
+    ...HOME_FILTERS,
     filterTags: [],
     statusLabel: "即将开赛",
     sheet: "",
@@ -190,14 +167,19 @@ Page({
     catalogLoading: false,
     catalogLoaded: false,
     catalogError: "",
-    page: 1,
-    pages: 1,
-    pageNumbers: [],
     total: 0,
     reminders: [],
     loaded: false,
     message: "",
     followBusyId: "",
+    planRace: null,
+    planStatuses: ["想跑"],
+    planStatus: "想跑",
+    planStatusIndex: 0,
+    planProject: "",
+    planError: "",
+    planBusy: false,
+    planReady: false,
     statusBarHeight: 20,
     navHeight: 44,
     headerRight: 108,
@@ -242,16 +224,20 @@ Page({
     const token = accountToken();
     if (this._seenToken !== token) {
       this._seenToken = token;
-      this.setData({ races: this.data.races.map(race => ({ ...race, following: false, myStatus: "" })) });
+      this.setData({ planRace: null, planBusy: false, races: this.data.races.map(race => ({ ...race, following: false, myStatus: "", myProject: "" })) });
     }
     const state = typeof getApp === "function" && getApp().globalData;
+    if (state?.homePlanRaceId) {
+      this._resumePlanId = state.homePlanRaceId;
+      delete state.homePlanRaceId;
+    }
     if (state && state.newsRaceKeyword) {
       const q = state.newsRaceKeyword;
       delete state.newsRaceKeyword;
       clearTimeout(this.searchTimer);
       this._keepScroll = 0;
       this.rememberDirectoryFilters();
-      this.setData({ ...HOME_FILTERS, q, finderQ: q, finderMonth: "", finderMonthLabel: "不限月份", finderProject: "", finderProjectLabel: "不限项目", page: 1, sheet: "", races: [], loaded: false, searching: true });
+      this.setData({ ...HOME_FILTERS, q, finderQ: q, finderMonth: "", finderMonthLabel: "不限月份", finderProject: "", finderProjectLabel: "不限项目", sheet: "", races: [], loaded: false, searching: true });
     }
     this.setData({ followBusyId: "" });
     const today = todayInfo();
@@ -262,7 +248,7 @@ Page({
     this.loadEdition();
   },
   onHide() { this._visible = false; this.loadSeq = (this.loadSeq || 0) + 1; this._viewVersion = (this._viewVersion || 0) + 1; },
-  onUnload() { this.onHide(); this._editionSeq = (this._editionSeq || 0) + 1; },
+  onUnload() { this.onHide(); this._disposed = true; this._editionSeq = (this._editionSeq || 0) + 1; },
   loadEdition() {
     const seq = this._editionSeq = (this._editionSeq || 0) + 1;
     return request('/home/edition').then(data => {
@@ -306,6 +292,76 @@ Page({
       if (token === accountToken() && version === this._viewVersion && this._visible !== false) this.setData({ races: this.data.races.map(item => String(item.id) === id ? { ...item, following: !race.following } : item) });
     }).catch(err => { if (token === accountToken() && version === this._viewVersion) this.setData({ message: err.message }); })
       .finally(() => { if (token === accountToken() && version === this._viewVersion) this.setData({ followBusyId: "" }); });
+  },
+  openPlan(e) {
+    if (this.data.planBusy) return;
+    const id = String(e.currentTarget.dataset.id);
+    const race = this.data.races.find(item => String(item.id) === id);
+    if (race) this.showPlan(race);
+  },
+  showPlan(race) {
+    const planProject = race.myProject || "";
+    const projects = [...new Set([...(race.planProjects || []), planProject].filter(Boolean))];
+    const planStatus = race.myStatus || "想跑";
+    const planStatuses = [...new Set([...this.data.planStatuses, planStatus])];
+    this.setData({
+      planRace: { id: race.id, name: race.name, projects, editing: !!race.myStatus },
+      planStatus, planStatuses, planStatusIndex: planStatuses.indexOf(planStatus),
+      planProject, planError: "", planReady: ready()
+    });
+  },
+  closePlan() {
+    if (this.data.planBusy) return;
+    if (!ready() && String(wx.getStorageSync("marathon_return_after_login")).startsWith("/pages/races/races?plan=")) {
+      wx.removeStorageSync("marathon_return_after_login");
+    }
+    this.setData({ planRace: null, planError: "" });
+  },
+  pickPlanProject(e) {
+    const project = e.currentTarget.dataset.project;
+    if (!this.data.planBusy && this.data.planRace && (!project || this.data.planRace.projects.includes(project))) {
+      this.setData({ planProject: project || "", planError: "" });
+    }
+  },
+  changePlanStatus(e) {
+    const index = Number(e.detail.value), status = this.data.planStatuses[index];
+    if (!this.data.planBusy && status) this.setData({ planStatusIndex: index, planStatus: status, planError: "" });
+  },
+  loginForHomePlan() {
+    if (!this.data.planRace) return;
+    const id = encodeURIComponent(this.data.planRace.id);
+    wx.setStorageSync("marathon_return_after_login", "/pages/races/races?plan=" + id);
+    wx.switchTab({ url: "/pages/mine/mine" });
+  },
+  savePlan() {
+    const { planRace, planBusy, planStatus: status, planProject: project } = this.data;
+    if (!planRace || planBusy) return;
+    if (!ready()) return this.loginForHomePlan();
+    const token = accountToken();
+    const current = () => !this._disposed && token === accountToken();
+    this.setData({ planBusy: true, planError: "" });
+    return request("/me/races/" + encodeURIComponent(planRace.id), "PUT", { status, project })
+      .then(saved => {
+        if (!current()) return;
+        this._planRevision = (this._planRevision || 0) + 1;
+        const index = this.data.races.findIndex(item => item.id === planRace.id);
+        const patch = { planRace: null };
+        if (index >= 0) {
+          patch["races[" + index + "].myStatus"] = saved.status || status;
+          patch["races[" + index + "].myProject"] = saved.project ?? project;
+        }
+        this.setData(patch);
+        if (this._visible !== false) wx.showToast({ title: "参赛计划已保存", icon: "success" });
+      })
+      .catch(err => {
+        if (!current()) return;
+        if (err.status === 401) {
+          clearAuth();
+          this.setData({ planReady: false, planBusy: false });
+        }
+        this.setData({ planError: err.message || "保存失败，请重试" });
+      })
+      .finally(() => { if (current()) this.setData({ planBusy: false }); });
   },
   loadCatalog() {
     if (this.data.catalogLoading) return;
@@ -359,14 +415,14 @@ Page({
     const { finderQ, finderMonth, finderProject } = this.data;
     this._keepScroll = 0;
     this.paint({ ...HOME_FILTERS, q: finderQ.trim(), month: finderMonth, full: finderProject === "full",
-      half: finderProject === "half", ten: finderProject === "10k", searching: true, page: 1,
+      half: finderProject === "half", ten: finderProject === "10k", searching: true,
       pageFloor: 0, loaded: false, message: "", races: [], sheet: "" });
     return this.load();
   },
   resetFinder() {
     this._keepScroll = 0;
     this.paint({ ...(this._directoryFilters || HOME_FILTERS), q: "", finderQ: "", finderMonth: "", finderMonthLabel: "不限月份",
-      finderProject: "", finderProjectLabel: "不限项目", searching: false, sheet: "", page: 1,
+      finderProject: "", finderProjectLabel: "不限项目", searching: false, sheet: "",
       pageFloor: 0, loaded: false, message: "", races: [] });
     this._directoryFilters = null;
     return this.load();
@@ -402,7 +458,7 @@ Page({
     const top = this._filterScrollTop == null ? this._scrollTop || 0 : this._filterScrollTop;
     this._filterScrollTop = null;
     this._keepScroll = top;
-    this.paint({ ...patch, sheet: "", page: 1, pageFloor: top + this.data.windowHeight });
+    this.paint({ ...patch, sheet: "", pageFloor: top + this.data.windowHeight });
     return this.load();
   },
   setKind(e) { return this.applyFilter({ kind: e.currentTarget.dataset.kind }); },
@@ -438,27 +494,9 @@ Page({
     if (["kind", "city", "month", "meet", "status"].includes(key)) return this.applyFilter({ [key]: key === "status" ? "upcoming" : "" });
   },
   clearFilters() { return this.applyFilter({ kind: "", city: "", month: "", full: false, half: false, ten: false, meet: "", status: "upcoming" }); },
-  prevPage() {
-    if (this.data.page <= 1) return;
-    this.data.page -= 1;
-    this.setData({ page: this.data.page });
-    this.load();
-  },
-  nextPage() {
-    if (this.data.page >= this.data.pages) return;
-    this.data.page += 1;
-    this.setData({ page: this.data.page });
-    this.load();
-  },
-  goPage(e) {
-    const next = Number(e.currentTarget.dataset.page);
-    if (!next || next === this.data.page) return;
-    this.data.page = next;
-    this.setData({ page: next });
-    this.load();
-  },
   load() {
     const token = accountToken();
+    const planRevision = this._planRevision;
     const keepScroll = this._keepScroll; this._keepScroll = null;
     const q = (this.data.q || "").trim();
     const seq = (this.loadSeq = (this.loadSeq || 0) + 1);
@@ -471,7 +509,6 @@ Page({
     if (this.data.city) params.push("city=" + encodeURIComponent(this.data.city));
     if (this.data.month) params.push("month=" + encodeURIComponent(this.data.month));
     if (this.data.distance) params.push("distance=" + this.data.distance);
-    params.push("page=" + (this.data.page || 1));
     request("/reminders?scope=public")
       .then((data) => {
         const reminders = (data.reminders || []).slice(0, 3).map((item) => ({
@@ -484,6 +521,7 @@ Page({
     return request("/races?" + params.join("&"))
       .then((data) => {
         if (seq !== this.loadSeq || token !== accountToken()) return;
+        if (planRevision !== this._planRevision) return this.load();
         const races = (data.races || []).map((race) => {
           const parts = String(race.raceDate || "").split("-");
           const labels = race.distanceLabels || [];
@@ -491,7 +529,14 @@ Page({
           if (race.kind === "trail" && !kinds.includes("越野")) kinds.unshift("越野");
           const project = labels.length && kinds.length ? labels.join(" / ") + " · " + kinds.join(" / ") : labels.length ? labels.join(" / ") : kinds.join(" / ");
           return {
-            ...race,
+            id: race.id,
+            name: race.name,
+            city: race.city,
+            deadlineLabel: race.deadlineLabel || "",
+            following: !!race.following,
+            myStatus: race.myStatus || "",
+            myProject: race.myProject || "",
+            planProjects: race.planProjects || [],
             displayStatus: race.regStatus || "报名未公布",
             statusMuted: !["报名中", "未开始", "比赛中"].includes(race.regStatus),
             monthText: parts[1] ? Number(parts[1]) + "月" : "待定",
@@ -505,15 +550,19 @@ Page({
         this.paint({ availableCities: Array.isArray(data.cities) ? data.cities : [], availableMonths: Array.isArray(data.months) ? data.months : [] });
         this.setData({
           races,
+          planStatuses: data.statuses?.length ? data.statuses : this.data.planStatuses,
           loaded: true,
           message: "",
-          page: data.page || 1,
-          pages: data.pages || 1,
-          pageNumbers: pageNumbers(data.page || 1, data.pages || 1),
           total: data.total || 0
         }, () => {
           if (keepScroll != null && seq === this.loadSeq && token === accountToken() && this._visible !== false) wx.pageScrollTo({ scrollTop: keepScroll, duration: 0 });
         });
+        if (this._resumePlanId) {
+          const race = races.find(item => String(item.id) === this._resumePlanId);
+          this._resumePlanId = "";
+          if (race) this.showPlan(race);
+          else wx.showToast({ title: "当前列表中没有这场赛事", icon: "none" });
+        }
       })
       .catch((err) => {
         if (seq !== this.loadSeq || token !== accountToken()) return;

@@ -165,6 +165,10 @@ Page({
     if (returnPath === "/pages/club-create/club-create" || returnPath === "/pages/club-create/club-create?continue=1" || returnPath === "/pages/legal/legal?doc=rights" || returnPath === "/pages/radar/radar" || returnPath === "/pages/history/history" || /^\/pages\/race\/race\?id=[^&#]+(?:&(?:plan|follow)=1)?$/.test(returnPath) || /^\/pages\/feedback\/feedback(?:\?(?:id=\d+|compose=1|mine=1))?$/.test(returnPath)) {
       wx.removeStorageSync("marathon_return_after_login");
       wx.navigateTo({ url: returnPath });
+    } else if (/^\/pages\/races\/races\?plan=[^&#]+$/.test(returnPath)) {
+      wx.removeStorageSync("marathon_return_after_login");
+      getApp().globalData.homePlanRaceId = decodeURIComponent(returnPath.split("plan=")[1]);
+      wx.switchTab({ url: "/pages/races/races" });
     } else if (returnPath === "/pages/sport/sport") {
       wx.removeStorageSync("marathon_return_after_login");
       wx.switchTab({ url: returnPath });

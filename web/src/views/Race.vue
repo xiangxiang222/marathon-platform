@@ -81,7 +81,7 @@
     <section v-if="race" class="block race-plan" :class="{ 'is-open': ready && planOpen }" aria-labelledby="race-plan-title">
       <div class="plan-heading"><h2 id="race-plan-title"><img class="plan-heading-art" :src="myStatus ? planActiveIcon : planIcon" alt="" />我的参赛计划</h2><span class="plan-privacy"><svg v-if="!sharedClubIds.length" viewBox="0 0 16 16" aria-hidden="true" fill="none"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg>{{ sharedClubIds.length ? sharedClubIds.length + ' 个跑团可见' : '仅自己可见' }}</span></div>
       <div class="plan-summary">
-        <div class="plan-summary-copy"><span class="plan-summary-label">{{ myStatus ? '当前状态' : '为下一场，留个位置' }}</span><strong class="plan-status" :class="{ 'is-empty': !myStatus }">{{ myStatus || '还没有参赛计划' }}</strong></div>
+        <div class="plan-summary-copy"><span class="plan-summary-label">{{ myStatus ? '当前状态' : '为下一场，留个位置' }}</span><strong class="plan-status" :class="{ 'is-empty': !myStatus }">{{ [myProject, myStatus].filter(Boolean).join(' · ') || '还没有参赛计划' }}</strong></div>
         <button v-if="!ready" class="plan-action" type="button" @click="loginForPlan">登录后标记<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button>
         <button v-else class="plan-action" type="button" :aria-label="planOpen ? '收起参赛状态' : myStatus ? '修改参赛状态' : '标记参赛状态'" :aria-expanded="planOpen" aria-controls="race-plan-editor" @click="togglePlan">{{ planOpen ? '收起' : myStatus ? '修改' : '添加计划' }}<svg viewBox="0 0 16 16" aria-hidden="true" :class="{ expanded: planOpen }"><path d="m6 4 4 4-4 4"/></svg></button>
       </div>
@@ -432,6 +432,7 @@ onBeforeUnmount(() => { if (imageBodyOverflow !== undefined) document.body.style
 function sheetSrc(id) { return raceSheetSrc(id); }
 function openSheet(id) { viewer.value = sheetSrc(id); }
 const myStatus = ref("");
+const myProject = ref("");
 const hasSheet = ref(false);
 const askSignup = ref(false);
 const clubs = ref([]);
@@ -476,6 +477,7 @@ async function load(options = {}) {
     articles.value = news.news || [];
     race.value = { ...data.race, nodes: data.race.nodes || [], distanceLabels: data.race.distanceLabels || [], distances: data.race.distances || [], kindLabels: data.race.kindLabels || [], groups: data.race.groups || [], guide: data.race.guide || [], pacerSheets: data.race.pacerSheets || [] };
     myStatus.value = data.myStatus || '';
+    myProject.value = data.myProject || '';
     planStage.value = stageFor(myStatus.value);
     following.value = !!data.following;
     const keepSharingDraft = sharingDirty.value && !options.replaceSharing;
@@ -761,7 +763,7 @@ watch(
     companionOpen.value = false;
     following.value = false; sharedClubIds.value = []; sharingDraft.value = [];
     companionNote.value = ''; companionDraft.value = ''; sharingError.value = ''; sharingMessage.value = '';
-    myStatus.value = ''; clubs.value = []; cards.value = [];
+    myStatus.value = ''; myProject.value = ''; clubs.value = []; cards.value = [];
     race.value = null;
     message.value = "";
     distance.value = "";

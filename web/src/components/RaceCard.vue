@@ -16,12 +16,14 @@
       <span v-if="race.deadlineLabel && race.deadlineLabel !== race.regStatus" class="deadline" :class="{ urgent: race.open && race.daysLeft <= 7 }">{{ race.deadlineLabel }}</span>
     </div>
     <div class="race-card-actions">
-      <router-link class="card-plan" :class="{ 'has-plan': race.myStatus }" :to="{ path: '/races/' + race.id, query: { plan: '1' } }">
+      <component :is="inlinePlan ? 'button' : 'router-link'" class="card-plan" :class="{ 'has-plan': race.myStatus }"
+        v-bind="inlinePlan ? { type: 'button', id: 'home-plan-' + race.id, 'aria-haspopup': 'dialog' } : { to: { path: '/races/' + race.id, query: { plan: '1' } } }"
+        @click="inlinePlan && $emit('plan', race)">
         <img class="card-plan-symbol" :src="race.myStatus ? planActiveIcon : planIcon" alt="" aria-hidden="true" />
-        <span v-if="race.myStatus" class="card-plan-copy"><span>我的计划</span><strong class="my-race-status">{{ race.myStatus }}</strong></span>
+        <span v-if="race.myStatus" class="card-plan-copy"><span>我的计划</span><strong class="my-race-status">{{ [race.myProject, race.myStatus].filter(Boolean).join(' · ') }}</strong></span>
         <span v-else class="card-plan-empty">添加参赛计划</span>
         <svg class="card-plan-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
-      </router-link>
+      </component>
       <FollowRaceButton class="card-follow" appearance="list" :race-id="race.id" :race-name="race.name" :following="!!race.following" @change="value => $emit('follow', value)" />
     </div>
   </article>
@@ -33,10 +35,11 @@ import { dateParts, toneOf } from "../tone";
 import FollowRaceButton from './FollowRaceButton.vue';
 import planIcon from '../assets/race-actions/plan.svg';
 import planActiveIcon from '../assets/race-actions/plan-active.svg';
-defineEmits(['follow']);
+defineEmits(['follow', 'plan']);
 
 const props = defineProps({
   race: { type: Object, required: true },
+  inlinePlan: Boolean,
   pendingDateLabel: { type: String, default: '待公布' }
 });
 
@@ -75,7 +78,7 @@ const projectText = computed(() => {
 .deadline{min-width:0;color:#85747d;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
 .deadline.urgent{color:#cf3c57}
 .race-card-actions{display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 12px 6px 15px;border-top:1px solid #f1eceb;background:linear-gradient(105deg,#fffcfa,#fffdfd)}
-.card-plan{display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:48px;border-radius:8px;color:#796a72;font-size:12px;line-height:1.7}
+.card-plan{padding:0;border:0;background:transparent;text-align:left;display:flex;align-items:center;gap:8px;flex:1;min-width:0;min-height:48px;border-radius:8px;color:#796a72;font-size:12px;line-height:1.7}
 .card-plan-symbol{display:block;flex:none;width:30px;height:30px;object-fit:contain}
 .card-plan-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;font-size:12px;line-height:1.6}
 .card-plan-copy>span{color:#85747d}

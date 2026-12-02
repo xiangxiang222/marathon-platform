@@ -36,11 +36,13 @@ test('home shows today as text and one shortcut per destination, with clubs in t
 });
 
 test('home keeps its archive and filtered race list, and queries only public races and reminders', async () => {
+  const races = Array.from({length: 55}, (_, i) => ({...race, id: 'race-' + i}));
   const {page, requests} = fixture('races', url => {
-    if (url.startsWith('/races?')) return {races:[race], total:1};
+    if (url.startsWith('/races?')) return {races, total:races.length};
     return {};
   });
   await page.load();
+  assert.deepEqual(Array.from(page.data.races, item => item.id), races.map(item => item.id));
   const input = '  北京  ';
   page.onQ(event({}, input));
   assert.equal(page.data.searching, false);
@@ -51,7 +53,7 @@ test('home keeps its archive and filtered race list, and queries only public rac
   assert.equal(requests.filter(call => call.url.startsWith('/races?')).length,1);
   await page.submitFinder();
   assert.equal(page.data.searching,true);
-  assert.equal(page.data.races[0].id,race.id);
+  assert.equal(page.data.races.length, races.length);
   const combined = new URL(requests.filter(call => call.url.startsWith('/races?')).at(-1).url, 'https://example.test').searchParams;
   assert.deepEqual([combined.get('finder'),combined.get('q'),combined.get('month'),combined.get('distance')],['1','北京','2026-12','full']);
   page.onQ(event({}, '深圳'));
@@ -67,7 +69,9 @@ test('home keeps its archive and filtered race list, and queries only public rac
   assert.ok(urls.some(url => url.pathname === '/reminders'));
   for (const url of urls.filter(item => ['/races','/reminders'].includes(item.pathname))) {
     assert.equal(url.searchParams.get('scope'), 'public', url.pathname);
+    assert.ok(!url.searchParams.has('page'), url.href);
   }
+  assert.doesNotMatch(home, /上一页|下一页/);
   assert.match(home, /<block wx:if="{{!searching}}">\s*<view class="quick-entries">/);
   assert.match(home, /wx:if="{{!searching}}" class="home-race-catalog"/);
   assert.match(home, /url="\/pages\/race-catalog\/race-catalog"/);

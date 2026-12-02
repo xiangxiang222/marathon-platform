@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">历史报道中的王子尘：待核时间轴</title>
+<desc id="desc">2009年北马首马、2011年厦门百公里退赛、2016年奥森约107公里赛事夺冠、2019年北马领跑员赛前问答。历史资料尚未与2026名册同名者并档。</desc>
+<rect width="1200" height="650" fill="#fffaf4"/>
+<rect x="40" y="40" width="1120" height="570" rx="24" fill="#ffffff" stroke="#e5d9cc"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#242424">
+<text x="82" y="105" font-size="32" font-weight="bold">历史报道中的王子尘</text>
+<text x="82" y="145" font-size="22" fill="#a23527">与2026名册同名者尚未并档 · 不作本届已核实履历发布</text>
+<path d="M145 245H1030" stroke="#b6312a" stroke-width="5"/>
+<g fill="#b6312a"><circle cx="145" cy="245" r="13"/><circle cx="430" cy="245" r="13"/><circle cx="715" cy="245" r="13"/><circle cx="1000" cy="245" r="13"/></g>
+<g font-size="25" font-weight="bold"><text x="95" y="210">2009</text><text x="380" y="210">2011</text><text x="665" y="210">2016</text><text x="950" y="210">2019</text></g>
+<g font-size="23">
+<text x="82" y="310">北京马拉松首马</text><text x="82" y="350">约3小时07分</text><text x="82" y="390" font-size="19" fill="#666">2015访谈回述</text><text x="82" y="420" font-size="19" fill="#666">计时类型待核</text>
+<text x="370" y="310">厦门百公里退赛</text><text x="370" y="350">比赛具体日期待核</text><text x="370" y="390" font-size="19" fill="#666">2015访谈回述</text>
+<text x="655" y="310">奥森约107公里</text><text x="655" y="350">8:26:27 夺冠</text><text x="655" y="390" font-size="19" fill="#666">11月5日同期赛报</text><text x="655" y="420" font-size="19" fill="#666">非标准全马项目</text>
+<text x="925" y="310">北马300组问答</text><text x="925" y="350">赛前合练计划</text><text x="925" y="390" font-size="19" fill="#666">10月28日公开材料</text><text x="925" y="420" font-size="19" fill="#666">不据此认定完赛</text>
+</g>
+<text x="82" y="510" font-size="18" fill="#555">来源：FIRST-S01、FIRST-S03、FIRST-S04，见研究稿来源表。访问及制作：2026-11-17</text>
+<text x="82" y="550" font-size="18" fill="#555">资料图：跑团动态依据已读取公开报道制作；人物身份桥梁及原始成绩仍待补证。</text>
+</g>
+</svg>

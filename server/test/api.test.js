@@ -394,6 +394,34 @@ test("two full marathons a week apart are flagged, and finish status is allowed"
   assert.equal(open.body.conflicts.length, 0);
 });
 
+test("full marathon conflicts follow the runner's selected project at mixed-distance races", async (t) => {
+  const db = getDb(), id = "mixed-distance-groups";
+  const groups = [
+    { name: "个人 A 组", distanceKm: 42.195 },
+    { name: "个人 B 组", distanceKm: 21.0975 },
+    { name: "马拉松接力组", distanceKm: 42.195 }
+  ];
+  db.prepare("INSERT INTO races(id,name,city,province,distances,race_date,deadline,place,guide_text) VALUES(?,?,?,?,?,?,?,?,?)")
+    .run(id, "多组别赛事", "北京", "北京", "full,half", "2026-11-16", "", "北京", require("../src/race-details").writeDetails("", {groups}));
+  t.after(() => {
+    db.prepare("DELETE FROM plans WHERE race_id = ?").run(id);
+    db.prepare("DELETE FROM races WHERE id = ?").run(id);
+  });
+  const auth = { Authorization: "Bearer " + await session("自选参赛项目") };
+  const mark = (raceId, project) => request(app).put("/marathon/api/me/races/" + raceId).set(auth).send({status:"已报名", project}).expect(200);
+  const conflicts = async () => (await request(app).get("/marathon/api/me").set(auth).expect(200)).body.conflicts.length;
+  await mark("bishan", "马拉松");
+  await mark(id, "个人 A 组");
+  assert.equal(await conflicts(), 1);
+  await mark("bishan", "半程马拉松");
+  assert.equal(await conflicts(), 0);
+  await mark("bishan", "马拉松");
+  await mark(id, "个人 B 组");
+  assert.equal(await conflicts(), 0);
+  await mark(id, "马拉松接力组");
+  assert.equal(await conflicts(), 0);
+});
+
 test("a finish time becomes the career PB, footprint, and this year's race distance", async () => {
   const anon = await request(app).put("/marathon/api/me/races/bishan/result").send({ distance: "full", time: "3:30:00" });
   assert.equal(anon.status, 401);

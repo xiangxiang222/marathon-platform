@@ -87,17 +87,21 @@ async function main() {
     await page.goto(home,{waitUntil:'networkidle'});
   }
   async function shot(name,width){
-    if(process.env.HOME_LIST_NO_SHOTS)return;
     const metrics=await page.evaluate(()=>{
       const area=document.querySelector('.home-results'), tinyText=[],smallControls=[];
       const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.display!=='none'&&s.visibility!=='hidden'&&s.opacity!=='0'&&!e.closest('svg,.visually-hidden');};
+      // The appearance stylesheet scales authored text sizes from a 16px design root.
+      const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const minimumFontSize = rootFontSize * (12 / 16);
       const walker=document.createTreeWalker(area,NodeFilter.SHOW_TEXT);
-      for(let n;(n=walker.nextNode());){const e=n.parentElement;if(!n.textContent.trim()||!visible(e))continue;const range=document.createRange();range.selectNodeContents(n);if(![...range.getClientRects()].some(r=>r.width>1&&r.height>1))continue;const size=parseFloat(getComputedStyle(e).fontSize);if(size<11.9)tinyText.push({text:n.textContent.trim(),size});}
-      for(const e of area.querySelectorAll('button,a[href]')){if(!visible(e)||e.closest('.pager'))continue;const r=e.getBoundingClientRect();if(r.width<43.5||r.height<43.5)smallControls.push({text:e.getAttribute('aria-label')||e.textContent.trim(),width:r.width,height:r.height});}
+      for(let n;(n=walker.nextNode());){const e=n.parentElement;if(!n.textContent.trim()||!visible(e))continue;const range=document.createRange();range.selectNodeContents(n);if(![...range.getClientRects()].some(r=>r.width>1&&r.height>1))continue;const size=parseFloat(getComputedStyle(e).fontSize);if(size + 0.01 < minimumFontSize)tinyText.push({text:n.textContent.trim(),size});}
+      for(const e of area.querySelectorAll('button,a[href]')){if(!visible(e))continue;const r=e.getBoundingClientRect();if(r.width<43.5||r.height<43.5)smallControls.push({text:e.getAttribute('aria-label')||e.textContent.trim(),width:r.width,height:r.height});}
       for(const e of document.querySelectorAll('.drop button')){if(!visible(e))continue;const r=e.getBoundingClientRect();if(r.width<43.5||r.height<43.5)smallControls.push({text:e.getAttribute('aria-label')||e.textContent.trim(),width:r.width,height:r.height});}
-      return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,tinyText,smallControls};
+      return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,rootFontSize,minimumFontSize,tinyText,smallControls};
     });
+    assert.equal(metrics.rootFontSize, 15, 'The default appearance uses the 15px root');
     assert.ok(metrics.scrollWidth<=width,name+' overflow');assert.deepEqual(metrics.tinyText,[],name+' tiny text');assert.deepEqual(metrics.smallControls,[],name+' small targets');
+    if(process.env.HOME_LIST_NO_SHOTS)return;
     const filename=name+'-'+width+'.png';
     if(await drawer.count()){
       // Capturing the background locator while a modal is open can scroll its
@@ -132,6 +136,46 @@ async function main() {
     const filename='home-list-drawer-'+width+'.png';await dialog.screenshot({path:path.join(out,filename)});
     report.views.push({name:'home-list-drawer-geometry',screenshot:filename,...metrics});
   }
+  await check('Every upcoming card can open and save its project directly on the home list', async () => {
+    const ids = Array.from({length: 42}, (_, i) => 'home-extra-' + String(i).padStart(2, '0'));
+    for (const id of ids) insert.run(id, id + ' 城市马拉松', '北京', '北京', 'full,half', yr + '-06-01', future, '起点', 'road', 'offline');
+    const target = ids.at(-1);
+    await page.goto(home, {waitUntil: 'networkidle'});
+    const row = listing.locator('.race-card-shell').filter({hasText: target});
+    await row.waitFor();
+    assert.equal(await listing.locator('.race-card-shell').count(), ids.length + 5);
+    assert.equal(await listing.locator('.pager').count(), 0);
+    const trigger = row.getByRole('button', {name: '添加参赛计划'});
+    await trigger.click();
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor();
+    assert.equal(page.url(), home);
+    await dialog.getByText('半程马拉松', {exact:true}).click();
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({state:'hidden'});
+    assert.equal((await read('/me')).plans.length, 3);
+    await trigger.click();
+    await dialog.getByText('半程马拉松', {exact:true}).click();
+    const save = dialog.getByRole('button', {name: '保存计划', exact:true});
+    await page.route('**/api/me/races/' + target, route => route.fulfill({
+      status: 503, contentType: 'application/json', body: JSON.stringify({error: '计划暂未保存'})
+    }), {times: 1});
+    await save.click();
+    await dialog.getByRole('alert').filter({hasText: '计划暂未保存'}).waitFor();
+    assert.equal(await dialog.getByRole('radio', {name:'半程马拉松'}).isChecked(), true);
+    assert.equal((await read('/me')).plans.length, 3);
+    await save.click();
+    await dialog.waitFor({state:'hidden'});
+    await row.getByRole('button', {name:/我的计划/}).waitFor();
+    assert.ok((await row.innerText()).includes('想跑'));
+    assert.equal(page.url(), home);
+    await page.reload({waitUntil: 'networkidle'});
+    const saved = row.getByRole('button', {name:/我的计划/});
+    assert.ok((await saved.innerText()).includes('半程马拉松'));
+    assert.ok((await saved.innerText()).includes('想跑'));
+    db.prepare('DELETE FROM plans WHERE user_id=? AND race_id=?').run(userId, target);
+    for (const id of ids) db.prepare('DELETE FROM races WHERE id=?').run(id);
+  });
   await page.goto(home,{waitUntil:'networkidle'});
   await page.locator('.race-card-shell').first().waitFor();
   await check('Default upcoming list separates public event state and private plan state',async()=>{
@@ -230,12 +274,6 @@ async function main() {
     await page.reload({waitUntil:'networkidle'});await row.getByRole('button',{name:'取消关注'+entries[3][1],exact:true}).waitFor();
     await row.getByRole('button',{name:'取消关注'+entries[3][1],exact:true}).click();await row.getByRole('button',{name:'关注'+entries[3][1],exact:true}).waitFor();
   });
-  await check('Personal-plan action opens the selected race editor without changing state',async()=>{
-    const row=listing.locator('.race-card-shell').filter({hasText:entries[0][1]});
-    const link=row.locator('a[href*="plan=1"]');assert.equal(await link.count(),1);await link.click();
-    await page.locator('.race-plan .plan-editor').waitFor();assert.equal(new URL(page.url()).searchParams.get('plan'),'1');assert.equal((await read('/me')).plans.length,3);
-    await page.goto(home,{waitUntil:'networkidle'});
-  });
   await check('Small screens and desktop retain readable labels and accessible actions',async()=>{
     for(const width of [320,390,1440]){
       await page.setViewportSize({width,height:1000});await page.goto(home,{waitUntil:'networkidle'});await page.locator('.race-card-shell').first().waitFor();
@@ -271,6 +309,32 @@ async function main() {
   await check('Guest following returns through login without creating personal data',async()=>{
     const p=await guest.newPage();await p.goto(home,{waitUntil:'networkidle'});const row=p.locator('.race-card-shell').filter({hasText:entries[3][1]});await row.getByRole('button',{name:'关注'+entries[3][1],exact:true}).click();await p.waitForURL('**/marathon/mine');
     assert.equal(await p.evaluate(()=>localStorage.getItem('marathon_return_after_login')),'/races/home-wait?follow=1');assert.equal((await read('/me')).plans.length,3);
+  });
+  await check('Guest account creation returns to the same search and reopens the selected plan', async () => {
+    const p = await guest.newPage();
+    await p.goto(home, {waitUntil:'networkidle'});
+    await p.getByRole('searchbox', {name:'搜索赛事名称或城市'}).fill('北京城郊');
+    await p.getByRole('button', {name:'查找赛事'}).click();
+    const row = p.locator('.race-card-shell').filter({hasText:entries[3][1]});
+    await row.getByRole('button', {name:'添加参赛计划'}).click();
+    const path = p.url();
+    const dialog = p.getByRole('dialog');
+    await dialog.getByRole('button', {name:'登录后添加计划'}).click();
+    await p.waitForURL('**/marathon/mine');
+    await p.getByRole('button', {name:'注册账号'}).click();
+    await p.getByRole('textbox', {name:'昵称'}).fill('首页计划验收');
+    await p.getByPlaceholder('密码，至少 8 位').fill('local-fixture-password');
+    await p.getByPlaceholder('再输入一次密码').fill('local-fixture-password');
+    await p.getByRole('checkbox', {name:/我已阅读/}).check();
+    await p.getByRole('button', {name:'注册', exact:true}).click();
+    await p.waitForURL(path);
+    await dialog.getByText(entries[3][1], {exact:true}).waitFor();
+    assert.equal(await p.locator('.race-card-shell').count(), 1);
+    await dialog.getByRole('radio', {name:'马拉松', exact:true}).check();
+    await dialog.getByRole('button', {name:'保存计划'}).click();
+    await dialog.waitFor({state:'hidden'});
+    assert.ok((await row.getByRole('button', {name:/我的计划/}).innerText()).includes('马拉松'));
+    await p.close();
   });
   await guest.close();assert.deepEqual(report.errors,[]);report.passed=true;await context.close();
 }

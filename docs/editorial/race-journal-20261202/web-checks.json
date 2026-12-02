@@ -1,0 +1,85 @@
+{
+  "cities": [
+    "beijing",
+    "shanghai",
+    "xiamen",
+    "wuxi",
+    "wuhan",
+    "guangzhou",
+    "chongqing",
+    "dongying",
+    "hengshuihu",
+    "xian",
+    "taiyuan",
+    "changsha",
+    "chengdu",
+    "dalian",
+    "lanzhou",
+    "shenzhen",
+    "hangzhou"
+  ],
+  "widths": [
+    390,
+    1440
+  ],
+  "tabs": [
+    "overview",
+    "entry",
+    "route",
+    "results",
+    "gallery",
+    "updates"
+  ],
+  "screenshots": 204,
+  "cityChecks": [
+    "six tabs",
+    "latest entry edition",
+    "cover URL and image decoded",
+    "no document overflow",
+    "newly edited news lead"
+  ],
+  "sampleChecks": [
+    "directory entry",
+    "registration year persists on reload",
+    "news and stories year filters persist on reload"
+  ],
+  "samplePaths": [
+    {
+      "race": "beijing",
+      "width": 390,
+      "paths": [
+        "qualification and fee → source",
+        "course → roadbook",
+        "results → women → Chinese ranking → sourced point"
+      ]
+    },
+    {
+      "race": "wuxi",
+      "width": 390,
+      "paths": [
+        "qualification and fee → source",
+        "course → roadbook",
+        "results → women → Chinese ranking → sourced point"
+      ]
+    },
+    {
+      "race": "beijing",
+      "width": 1440,
+      "paths": [
+        "qualification and fee → source",
+        "course → roadbook",
+        "results → women → Chinese ranking → sourced point"
+      ]
+    },
+    {
+      "race": "wuxi",
+      "width": 1440,
+      "paths": [
+        "qualification and fee → source",
+        "course → roadbook",
+        "results → women → Chinese ranking → sourced point"
+      ]
+    }
+  ],
+  "pageErrors": []
+}
