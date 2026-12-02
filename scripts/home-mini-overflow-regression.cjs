@@ -37,10 +37,15 @@ async function prepare(_route, _initial, scenario) {
   if (scenario === 'edition') {
     edition.covers = [{...edition.cover, news:edition.news}, {...edition.cover, city:'上海',cityKey:'shanghai',raceId:'other-city',title:'2026上海马拉松'}];
     await f.page.loadEdition();
-    const localArt = name => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'web/public/images/home-edition', name)).toString('base64');
-    f.page.data.edition.cover.image = localArt('shenzhen.webp');
-    f.page.data.edition.athlete.image = localArt('racing-shoe.webp');
+    const localWebp = url => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'web/public', new URL(url).pathname.replace(/^\/marathon\//, ''))).toString('base64');
+    for (const cover of f.page.data.edition.covers) cover.image = localWebp(cover.image);
+    f.page.data.heroImages = f.page.data.heroImages.map(({src}) => ({src: localWebp(src)}));
   }
+  f.page.data.imageRoot = '';
+  f.page.data.profileDirectories = f.page.data.profileDirectories.map(entry => ({
+    ...entry, image: 'data:image/jpeg;base64,' + fs.readFileSync(path.join(root, 'web/public/images', entry.image)).toString('base64')
+  }));
+  f.page.data.reading = { pageStyle: "", rootFont: "15px", appearanceClass: "" };
   f.page.paint();
   await f.page.load();
   await f.page.loadCatalog();
@@ -71,17 +76,18 @@ async function audit({ page, scenario, width }) {
     const title = await page.locator('.cover-title').first().boundingBox();
     const date = await page.locator('.cover-date').first().boundingBox();
     const headline = await page.locator('.edition-headline').boundingBox();
-    const pb = await page.locator('.edition-pb').boundingBox();
+    const athlete = await page.locator('.profile-directory').first().boundingBox();
+    const pacer = await page.locator('.profile-directory').last().boundingBox();
     expect(await page.locator('.edition-headline').evaluate(e => getComputedStyle(e).webkitLineClamp === 'none' && e.scrollHeight <= e.clientHeight + 1), 'The date, earlier trains and closed exits must all remain readable in the news headline');
     const finder = await page.locator('.finder').boundingBox(), search = await page.locator('.find').boundingBox();
     expect(finder && search && search.y > finder.y && search.y + search.height < 520, 'All finder controls and the submit action fit on the opening screen');
     expect(lead && title && date && title.y >= lead.y && date.y >= lead.y && title.y + title.height <= lead.y + lead.height, 'The city title and race date fit on their own cover');
-    expect(headline && pb && headline.x + headline.width <= pb.x && pb.x + pb.width <= width, 'The reported story and athlete time have separate readable columns');
+    expect(headline && athlete && pacer && athlete.y >= headline.y + headline.height && athlete.x + athlete.width <= pacer.x + 1, 'Both profile directories are reachable below the report');
     for (const plate of await page.locator('.quick-entry .quick-icon').all()) {
       const box = await plate.boundingBox();
       expect(box && box.width >= 32 && box.height >= 32, 'Each service icon remains legible at phone width');
     }
-    for (const item of await page.locator('.finder-field,.find,.quick-entry,.cover-city-option,.edition-news,.edition-athlete').all()) {
+    for (const item of await page.locator('.finder-field,.find,.quick-entry,.cover-city-option,.edition-news,.profile-directory').all()) {
       const box = await item.boundingBox();
       expect(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= width, 'Each edition destination must be a reachable mobile touch target');
     }

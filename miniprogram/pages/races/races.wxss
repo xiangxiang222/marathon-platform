@@ -71,18 +71,17 @@ page{overflow-x:hidden}.page{width:100%;min-width:0;max-width:100%;min-height:10
 .art-credit { position: absolute; right: 11px; bottom: 8px; padding: 1px 5px; border-radius: 5px; color: #3e4c4a; background: rgba(255,255,255,.82); font-size: max(10px,0.625rem); }
 .text-cover .cover-copy { width: 100%; }
 .text-cover .cover-haze { display: none; }
-.edition-stories { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 9px; margin-top: 10px; }
-.edition-stories.solo { grid-template-columns: 1fr; }
-.edition-news, .edition-athlete { position: relative; min-width: 0; overflow: hidden; border-radius: 14px; padding: 14px 13px; background: var(--surface); }
-.edition-news { display: flex; flex-direction: column; align-items: flex-start; }
+.edition-news { position: relative; min-width: 0; overflow: hidden; border-radius: 14px; padding: 14px 13px; background: var(--surface); }
+.edition-news { margin-top: 9px; display: flex; flex-direction: column; align-items: flex-start; }
 .edition-label { color: #684a91; font-size: 0.6875rem; font-weight: 600; }
-.edition-headline, .edition-name { margin: 6px 0; color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.5; }
+.edition-headline { margin: 6px 0; color: var(--ink); font-size: 0.9375rem; font-weight: 600; line-height: 1.5; }
 .edition-dateline { color: #77707c; font-size: 0.6875rem; line-height: 1.45; }
 .edition-news .edition-dateline { margin-top: auto; }
-.edition-athlete { background: linear-gradient(135deg,#f1ecfa,#e8e0f2); }
-.edition-athlete > view { position: relative; }
-.edition-shoe { position: absolute; right: -1px; bottom: 0; width: 54px; height: 30px; opacity: .5; }
-.edition-pb { color: #503778; font-size: clamp(1.4375rem,6vw,1.875rem); font-weight: 660; letter-spacing: -.05em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.profile-directories { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 9px; }
+.profile-directory { overflow: hidden; padding-bottom: 10px; border-radius: 14px; background: var(--surface); }
+.directory-art { display: block; width: 100%; height: 75px; }
+.directory-title { margin: 9px 10px 2px; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.directory-meta { display: flex; justify-content: space-between; margin: 0 10px; color: var(--muted-ink); font-size: .75rem; }
 .home-race-catalog { margin: 20px 15px 0; }
 .catalog-intro { color: var(--muted-ink); }
 .catalog-all, .catalog-all>text, .catalog-editions>text { color: var(--brand); }
@@ -116,10 +115,9 @@ page{overflow-x:hidden}.page{width:100%;min-width:0;max-width:100%;min-height:10
 .appearance-dark .edition-dateline, .appearance-dark .nav-solid .home-date { color: var(--text-secondary); }
 .appearance-dark .quick-entry, .appearance-dark .cover-title,
 .appearance-dark .cover-date, .appearance-dark .cover-open { color: var(--text); }
-.appearance-dark .edition-label, .appearance-dark .edition-pb { color: var(--brand); }
-.appearance-dark .edition-athlete, .appearance-dark .cover-city-options { background: var(--brand-soft); }
+.appearance-dark .edition-label { color: var(--brand); }
+.appearance-dark .cover-city-options { background: var(--brand-soft); }
 .appearance-dark .edition-cover { background: var(--surface); }
 .appearance-dark .cover-haze { background: linear-gradient(90deg,#211e29f5,#211e29cf 32%,#211e2933 69%,transparent); }
 .appearance-enlarged .edition-pager { height: clamp(180px,11rem,270px); }
 .appearance-enlarged .finder-value, .appearance-enlarged .finder-label { line-height: 1.45; }
-.appearance-enlarged .edition-stories { grid-template-columns: 1fr; }
