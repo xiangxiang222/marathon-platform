@@ -6,10 +6,10 @@
     <article v-else class="journal-detail">
       <template v-if="isProfile">
         <div class="profile-hero">
-          <div class="profile-identity"><div class="profile-hero-copy"><p class="detail-kicker">{{ isOfficialPacer || isPacerPerson ? '赛事官方配速员' : item.type === 'pacer' ? '私人带跑' : '中国马拉松运动员' }}</p><h1>{{ item.name }}</h1><p v-if="item.nameEn" class="profile-en">{{ item.nameEn }}</p></div><div class="profile-portrait"><span aria-hidden="true">{{ isOfficialPacer ? '官兔' : item.name.slice(0,1) }}</span><img v-if="item.avatar || item.photo || (isOfficialPacer && item.coverUrl)" :src="item.avatar || item.photo || item.coverUrl" :alt="item.name + '照片'" @error="$event.target.hidden = true" /></div></div>
+          <div class="profile-identity"><div class="profile-hero-copy"><p class="detail-kicker">{{ isOfficialPacer || isPacerPerson ? '赛事官方配速员' : item.type === 'pacer' ? '私人带跑' : '中国马拉松运动员' }}</p><h1>{{ item.name }}</h1><p v-if="item.nameEn" class="profile-en">{{ item.nameEn }}</p><a v-if="!item.avatar && profileArticle.photoReports?.length" class="portrait-report" :href="profileArticle.photoReports[0].url" target="_blank" rel="noopener noreferrer">查看{{ item.name }}的现场影像 ↗</a></div><div class="profile-portrait"><span aria-hidden="true">{{ isOfficialPacer ? '官兔' : item.name.slice(0,1) }}</span><img v-if="item.avatar || item.photo || (isOfficialPacer && item.coverUrl)" :src="item.avatar || item.photo || item.coverUrl" :alt="item.name + '照片'" @error="$event.target.hidden = true" /></div></div>
           <div class="pb-panel"><span>{{ isPacerPerson ? '官方配速 · 完赛目标' : isOfficialPacer ? (item.edition || '') + ' · 配速组别' : item.feature ? '全程马拉松 · PB' : item.seasonBest ? (item.seasonYear || meta.seasonYear || currentYear)+'赛季 · 最佳成绩' : '全程马拉松 · PB' }}</span><b>{{ isPacerPerson ? item.primaryTargetTime || item.targetTimes?.[0] || '官兔' : isOfficialPacer ? item.groupCount ? item.groupCount + ' 个配速组' : '官兔' : item.feature ? item.personalBest : item.seasonBest || item.personalBestDisplay || item.personalBest || '—' }}</b></div>
         </div>
-        <p v-if="item.reader?.intro" class="runner-intro">{{ item.reader.intro }}</p>
+        <p v-if="item.reader?.intro && !item.article?.figures" class="runner-intro">{{ item.reader.intro }}</p>
         <div v-if="item.reader?.marks?.length" class="runner-marks" aria-label="全马成绩拾页">
           <div v-for="mark in item.reader.marks" :key="mark.date+mark.mark"><small>{{ mark.label }}</small><b>{{ mark.mark }}</b><span>{{ mark.venue }} · {{ mark.date }}</span></div>
         </div>
@@ -21,13 +21,26 @@
         <div v-if="isPacerPerson && item.verifiedPacerRaceNames?.length" class="verified-races"><span>曾任官兔</span><b v-for="name in item.verifiedPacerRaceNames" :key="name">{{ name }}</b></div>
         <div v-if="isPacerPerson && raceBadges.length" class="race-badges profile-race-badges"><span v-for="(badge,index) in raceBadges" :key="badge.raceId + '-' + index" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '名单记录' }}</span></div>
         <template v-if="item.feature">
-          <div class="feature-byline">赛道人物 · {{ item.feature.asOf }} 资料截止 · 约 {{ readingMinutes }} 分钟</div>
+          <div class="feature-byline">赛道人物 · {{ profileArticle.updatedAt || item.feature.asOf }} 更新 · 约 {{ readingMinutes }} 分钟</div>
           <p v-if="!item.reader" class="feature-question">{{ item.feature.centralQuestion }}</p>
           <div class="reader-actions"><button type="button" @click="toggleSaved" :aria-pressed="saved">{{ saved ? '已收藏' : '收藏档案' }}</button><button type="button" @click="shareProfile">分享人物</button><span role="status">{{ actionMessage }}</span></div>
           <details v-if="contents.length" class="chapter-index"><summary>本文目录 · {{ contents.length }} 节</summary><nav class="article-contents" aria-label="文章目录"><a v-for="entry in contents" :key="entry.i" :href="'#chapter-'+entry.i">{{ entry.text }}</a></nav></details>
 
         </template>
-        <section class="profile-article" aria-label="人物文章"><h2>{{ profileArticle.title }}</h2><p v-if="profileArticle.lead" class="profile-article-lead">{{ profileArticle.lead }}</p><div class="guide-md"><p v-for="b in profileBlocks" :key="b.i" :id="'chapter-'+b.i" :class="'md md-'+b.kind"><span v-if="b.mark" class="md-mark">{{ b.mark }}</span><template v-for="r in b.runs" :key="r.j"><strong v-if="r.strong">{{ r.text }}</strong><template v-else>{{ r.text }}</template></template></p></div></section>
+        <section class="profile-article" aria-label="人物文章">
+          <h2>{{ profileArticle.title }}</h2>
+          <p v-if="profileArticle.lead" class="profile-article-lead">{{ profileArticle.lead }}</p>
+          <div class="guide-md">
+            <template v-for="b in profileBlocks" :key="b.i">
+              <p :id="'chapter-'+b.i" :class="'md md-'+b.kind"><span v-if="b.mark" class="md-mark">{{ b.mark }}</span><template v-for="r in b.runs" :key="r.j"><strong v-if="r.strong">{{ r.text }}</strong><template v-else>{{ r.text }}</template></template></p>
+              <figure v-for="photo in b.figures" :key="photo.src" class="story-figure">
+                <img :src="photo.src" :alt="photo.alt" loading="lazy" />
+                <figcaption>{{ photo.caption }} <a :href="photo.sourceUrl" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a><a v-if="photo.licenseUrl" :href="photo.licenseUrl" target="_blank" rel="noopener noreferrer"> · {{ photo.license }}</a><span v-if="photo.derivativeNote"> · {{ photo.derivativeNote }}</span></figcaption>
+              </figure>
+            </template>
+          </div>
+          <p v-for="report in profileArticle.photoReports" :key="report.url" class="story-photo-report"><a :href="report.url" target="_blank" rel="noopener noreferrer">{{ report.label }} ↗</a></p>
+        </section>
         <section v-if="item.birthDate || item.placeOfBirth || item.team" class="profile-section"><h2>个人资料</h2><div v-if="item.birthDate" class="profile-fact"><span>出生日期</span><b>{{ item.birthDate }}</b></div><div v-if="item.placeOfBirth" class="profile-fact"><span>籍贯</span><b>{{ item.placeOfBirth }}</b></div><div v-if="item.team" class="profile-fact"><span>所属队伍</span><b>{{ item.team }}</b></div></section>
         <template v-if="isPacerPerson">
           <div v-if="item.personalBest" class="profile-fact"><span>全马个人最佳</span><b>{{ item.personalBestDisplay || item.personalBest }}</b></div>
@@ -72,7 +85,11 @@ const isPacerPerson=computed(()=>item.value?.profileKind==='official_pacer_perso
 const assignments=computed(()=>item.value?.assignments||[]);
 const raceBadges=computed(()=>item.value?.raceBadges||[]);
 const profileArticle=computed(()=>item.value?.article?.body?item.value.article:{title:'认识 '+(item.value?.name||''),lead:'',body:item.value?.bio||''});
-const profileBlocks=computed(()=>parseGuide(profileArticle.value.body.replace(/\[S?\d+\]|〔\d+〕/g,'')));
+const profileBlocks = computed(() => {
+  const article = profileArticle.value;
+  const blocks = parseGuide(article.body.replace(/\[S?\d+\]|〔\d+〕/g, ''));
+  return blocks.map(block => ({...block, figures: article.figures?.filter(figure => figure.afterBlock === block.i)}));
+});
 const blocks=computed(()=>parseGuide(item.value?.body));
 const highlights=computed(()=>item.value?.careerHighlights||item.value?.highlights||[]);
 const authorLabel=computed(()=>item.value?.rights==='digest'?'跑圈编辑部':item.value?.category==='club'&&item.value?.rights==='original'?(item.value.authorName||item.value.author||item.value.clubName||item.value.source||''):'');

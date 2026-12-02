@@ -47,3 +47,10 @@
 .runner-reader .profile-hero { padding: 0 0 18px; border-bottom: 1px solid var(--border); }
 .runner-reader .profile-portrait { border-radius: 15px; }
 .runner-reader .pb-panel>text:last-child { font-style: normal; color: var(--brand); }
+
+.story-figure{margin:40rpx 0}
+.story-figure image{display:block;width:100%;border-radius:12rpx}
+.story-caption,.story-report{margin-top:12rpx;color:var(--text-secondary);font-size:.85rem;line-height:1.65}
+.story-source,.story-report{text-decoration:underline}
+.story-report{padding:12rpx 0;background:transparent;text-align:left}
+.portrait-report{margin:6rpx 0 0;padding:0;background:transparent;color:var(--accent);font-size:.85rem;text-align:left;text-decoration:underline}
