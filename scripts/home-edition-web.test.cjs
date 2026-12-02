@@ -95,3 +95,76 @@ test('the race-home edition opens a particular race, report and athlete at three
     } finally { await page.close(); }
   }
 });
+
+test('same-day editions let runners choose a city, swipe and return to its own report', async t => {
+  let origin = process.env.HOME_EDITION_ORIGIN;
+  if (!origin) {
+    assert.equal(process.env.NODE_ENV, 'test');
+    const {app} = require('../server/src/index');
+    const server = await new Promise(resolve => {
+      const handle = app.listen(0, '127.0.0.1', () => resolve(handle));
+    });
+    t.after(() => new Promise(resolve => server.close(resolve)));
+    origin = 'http://127.0.0.1:' + server.address().port;
+  }
+  const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
+  t.after(() => browser.close());
+  const cities = [
+    ['shenzhen', '深圳', 'caa-1000454026', 1],
+    ['shanghai', '上海', 'caa-1000479094', 2]
+  ].map(([cityKey, city, raceId, id]) => ({
+    kind:'race', cityKey, city, archiveId:cityKey, title:'2026' + city + '马拉松',
+    edition:'2026', date:'2026-12-06', distances:['full'], raceId,
+    news:{id,city,title:city + '比赛日出行提示',date:'2026-12-02'}
+  }));
+  for (const width of [320,1440]) {
+    const page = await browser.newPage({viewport:{width,height:900}, isMobile:width===320, hasTouch:width===320});
+    try {
+      let covers = cities;
+      await page.route('**/api/home/edition', route => route.fulfill({json:{covers, cover:covers[0],news:covers[0].news}}));
+      await page.goto(origin + '/marathon/');
+      const cover = page.locator('.edition-cover'), report = page.locator('.edition-news');
+      await cover.waitFor();
+      const choose = page.getByRole('group',{name:'同日赛事封面'});
+      const sh = choose.getByRole('button',{name:'上海马拉松',exact:true});
+      assert.equal(await choose.getByRole('button').count(),2);
+      await sh.click();
+      assert.equal(await sh.getAttribute('aria-pressed'),'true');
+      assert.equal(await cover.locator('h2').innerText(),'上海马拉松');
+      assert.match(await cover.locator('img').getAttribute('src'),/shanghai\.webp$/);
+      assert.match(await cover.getAttribute('href'),/races\/caa-1000479094$/);
+      assert.equal(await report.locator('h3').innerText(),'上海比赛日出行提示');
+      assert.match(await report.getAttribute('href'),/news\/2$/);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      for (const [card, destination] of [[report,'**/news/2'],[cover,'**/races/caa-1000479094']]) {
+        await card.click();
+        await page.waitForURL(destination);
+        await page.goBack();
+        await cover.waitFor();
+        assert.equal(await cover.locator('h2').innerText(),'上海马拉松');
+      }
+      if (width === 320) {
+        const box = await cover.boundingBox();
+        const cdp = await page.context().newCDPSession(page);
+        const point = {x:box.x+40,y:box.y+100};
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+        for (const step of [20,45,75,110]) {
+          await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...point,x:point.x+step}]});
+        }
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        await page.getByRole('heading',{name:'深圳马拉松',exact:true}).first().waitFor();
+        assert.equal(await cover.locator('h2').innerText(),'深圳马拉松');
+        assert.equal(await report.locator('h3').innerText(),'深圳比赛日出行提示');
+      }
+      covers = [cities[0],{...cities[1],news:null}];
+      await page.reload();
+      await sh.click();
+      assert.equal(await report.count(),0,'a cover without a report never borrows the other city’s report');
+      covers = [cities[0]];
+      await page.reload();
+      await cover.waitFor();
+      assert.equal(await choose.count(),0);
+      assert.equal(await cover.locator('h2').innerText(),'深圳马拉松');
+    } finally { await page.close(); }
+  }
+});

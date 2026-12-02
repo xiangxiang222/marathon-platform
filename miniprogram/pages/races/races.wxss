@@ -30,6 +30,16 @@ page, .mini-races-races {
 .quick-icon { flex: none; width: 23px; height: 23px; }
 
 .home-edition { margin: 0 16px; border-top: 2px solid var(--ink); }
+.cover-cities { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--rule); }
+.cover-cities-label { flex: none; color: var(--muted-ink); font-size: 12px; }
+.cover-city-scroll { flex: 1; min-width: 0; white-space: nowrap; }
+.cover-city-options { display: inline-flex; gap: 5px; }
+.mini-races-races .cover-city-option { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: auto; min-width: 46px; min-height: 44px; margin: 0; padding: 4px 10px; border: 0; border-radius: 0; background: transparent; color: var(--muted-ink); font-size: 14px; font-weight: 500; }
+.cover-city-option::after { border: 0; }
+.mini-races-races .cover-city-option.selected { color: var(--ink); font-weight: 700; }
+.cover-city-option.selected::before { position: absolute; bottom: 0; left: 10px; right: 10px; height: 3px; background: var(--vermilion); content: ""; }
+.edition-pager { display: block; width: 100%; height: clamp(220px, 62vw, 330px); }
+.edition-slide { display: block; height: 100%; }
 .edition-cover { position: relative; display: flex; isolation: isolate; min-height: clamp(220px, 62vw, 330px); overflow: hidden; background: #e6e1cb; }
 .cover-art, .cover-haze { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cover-haze { background: linear-gradient(90deg, rgba(245,240,225,.86) 0%, rgba(245,240,225,.64) 27%, rgba(245,240,225,.04) 58%, transparent 70%); pointer-events: none; }

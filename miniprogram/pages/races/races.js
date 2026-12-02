@@ -2,10 +2,11 @@ const { request, ready } = require("../../utils/request");
 function accountToken() { return typeof getApp === "function" ? (getApp().globalData || {}).token || "" : ""; }
 const { landmarkSrc } = require('../../utils/race-landmarks');
 
-function editionView(data, origin) {
-  const { cover, news, athlete } = data || {};
-  const artRoot = origin.replace(/\/$/, '') + '/marathon/images/home-edition/';
-  let lead = null;
+function homeNews(news) {
+  return news?.id && news.title ? { title: news.title, date: String(news.date || '').slice(0, 10), url: '/pages/news/detail?type=race&id=' + encodeURIComponent(news.id) } : null;
+}
+
+function homeCover(cover, artRoot) {
   if (cover && cover.title) {
     const year = String(cover.edition || '').match(/^\d{4}$/)?.[0] || '';
     let url = '';
@@ -20,14 +21,32 @@ function editionView(data, origin) {
       const city = String(cover.city || '').replace(/市$/, '');
       const discipline = city && displayTitle.startsWith(city) ? displayTitle.slice(city.length) : '';
       const splitTitle = /^(?:半程)?马拉松(?:赛)?$/.test(discipline);
-      lead = { title: cover.title, displayTitle, compact: displayTitle.length > 9, splitTitle, discipline,
+      return { title: cover.title, displayTitle, compact: displayTitle.length > 9, splitTitle, discipline,
         city, showCity: city && !displayTitle.includes(city), dateLabel, image, url };
     }
   }
+  return null;
+}
+
+function editionView(data, origin, selectedUrl) {
+  const { cover, news, athlete } = data || {};
+  const artRoot = origin.replace(/\/$/, '') + '/marathon/images/home-edition/';
+  const choices = Array.isArray(data?.covers) ? data.covers : [];
+  const covers = choices.flatMap(item => {
+    const lead = homeCover(item, artRoot);
+    return lead ? [{ ...lead, news: homeNews(item.news) }] : [];
+  });
+  if (!covers.length) {
+    const lead = homeCover(cover, artRoot);
+    if (lead) covers.push({ ...lead, news: homeNews(news) });
+  }
+  const index = Math.max(0, covers.findIndex(item => item.url === selectedUrl));
   return {
-    cover: lead,
-    news: news?.id && news.title ? { title: news.title, date: String(news.date || '').slice(0, 10), url: '/pages/news/detail?type=race&id=' + encodeURIComponent(news.id) } : null,
-    athlete: athlete?.id && athlete.name && athlete.pb ? { name: athlete.name, pb: athlete.pb, image: artRoot + 'racing-shoe.webp', url: '/pages/news/detail?type=profile&id=' + encodeURIComponent(athlete.id) } : null
+    coverIndex: index,
+    edition: {
+      covers, cover: covers[index] || null, news: covers[index]?.news || (covers.length < 2 ? homeNews(news) : null),
+      athlete: athlete?.id && athlete.name && athlete.pb ? { name: athlete.name, pb: athlete.pb, image: artRoot + 'racing-shoe.webp', url: '/pages/news/detail?type=profile&id=' + encodeURIComponent(athlete.id) } : null
+    }
   };
 }
 
@@ -141,8 +160,8 @@ Page({
     kinds: KINDS,
     meets: MEETS,
     races: [],
-    edition: { cover: null, news: null, athlete: null },
-    coverImageFailed: false,
+    edition: { covers: [], cover: null, news: null, athlete: null },
+    coverIndex: 0,
     catalogRaces: [],
     catalogLoading: false,
     catalogLoaded: false,
@@ -200,12 +219,27 @@ Page({
     const seq = this._editionSeq = (this._editionSeq || 0) + 1;
     return request('/home/edition').then(data => {
       if (seq !== this._editionSeq) return;
-      const edition = editionView(data, getApp().globalData.baseUrl || '');
-      this.setData({ edition, coverImageFailed: false });
+      this.setData(editionView(data, getApp().globalData.baseUrl || '', this.data.edition.cover?.url));
     }).catch(() => { /* The catalogue and race list load independently. */ });
   },
+  selectCover(index) {
+    const { edition, coverIndex } = this.data;
+    const cover = edition.covers[index];
+    if (!cover || index === coverIndex) return;
+    this.setData({ coverIndex: index, edition: { ...edition, cover, news: cover.news } });
+  },
+  pickCoverCity(e) { this.selectCover(Number(e.currentTarget.dataset.index)); },
+  onCoverSwipe(e) {
+    const { current, currentItemId, source } = e.detail;
+    const cover = this.data.edition.covers[current];
+    if (cover && source !== 'autoplay' && (!currentItemId || currentItemId === cover.url)) this.selectCover(current);
+  },
   coverImageError(e) {
-    if (this.data.edition.cover?.image === e.currentTarget.dataset.src) this.setData({ coverImageFailed: true });
+    const { edition, coverIndex } = this.data;
+    const { src } = e.currentTarget.dataset;
+    if (!src || !edition.covers.some(item => item.image === src && !item.imageFailed)) return;
+    const covers = edition.covers.map(item => item.image === src ? { ...item, imageFailed: true } : item);
+    this.setData({ edition: { ...edition, covers, cover: covers[coverIndex] } });
   },
   toggleFollow(e) {
     const id = String(e.currentTarget.dataset.id), race = this.data.races.find(item => String(item.id) === id);

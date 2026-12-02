@@ -28,7 +28,7 @@ function isolated(fn) {
 
 test('the public edition endpoint supplies a closed shape and a real athlete detail', async () => {
   const response = await request(app).get('/marathon/api/home/edition').expect(200);
-  assert.deepEqual(Object.keys(response.body).sort(), ['athlete','cover','news']);
+  assert.deepEqual(Object.keys(response.body).sort(), ['athlete','cover','covers','news']);
   const athlete = response.body.athlete;
   assert.ok(athlete.id && athlete.name);
   assert.match(athlete.pb,/^\d:\d{2}:\d{2}$/);
@@ -36,14 +36,16 @@ test('the public edition endpoint supplies a closed shape and a real athlete det
   assert.equal(details.body.profile.personalBest,athlete.pb);
 });
 
-test('Shenzhen wins an equal-date tie; the published story links to its real database ID', () => isolated(() => {
+test('the nearest race day features each city once with its own report and detail link', () => isolated(() => {
   addRace('other-name','2026深圳南山半程马拉松','深圳','2026-12-03',{distances:'half'});
   addRace('other-trail','2026深圳马拉松','深圳','2026-12-06',{kinds:'trail'});
   addRace('fake','2026深圳马拉松','深圳','2026-12-06',{source:'【模拟】内部资料'});
   addRace('sh','2026上海马拉松','上海','2026-12-06');
   addRace('sz','2026深圳马拉松','深圳','2026-12-06');
+  addRace('sz-duplicate','2026深圳马拉松','深圳','2026-12-06');
   addRace('gz','2026广州马拉松','广州','2026-12-20');
   const published = addNews('sz','深圳起点交通安排','2026-12-02');
+  const shanghaiNews = addNews('sh','上海终点会合安排','2026-12-01');
   addNews('sz','【模拟】空白通告','2026-12-02');
   addNews('sz','未来稿','2026-12-03');
   addNews('fake','内部模拟','2026-12-02');
@@ -52,8 +54,11 @@ test('Shenzhen wins an equal-date tie; the published story links to its real dat
   assert.equal(issue.news.id,published);
   assert.equal(issue.news.raceId,'sz');
   assert.equal(issue.news.date,'2026-12-02');
-  assert.equal(homeEdition(db,at('2026-12-07')).cover.raceId,'gz');
-  db.prepare("UPDATE races SET guide_text='赛事已取消。' WHERE id='sz'").run();
+  assert.deepEqual(issue.covers.map(c => [c.raceId,c.news.id]),[['sz',published],['sh',shanghaiNews]]);
+  assert.deepEqual(homeEdition(db,at('2026-12-07')).covers.map(c => c.raceId),['gz']);
+  db.prepare("DELETE FROM news WHERE race_id='sh'").run();
+  assert.equal(homeEdition(db,at('2026-12-02')).covers[1].news,null);
+  db.prepare("UPDATE races SET guide_text='赛事已取消。' WHERE city='深圳'").run();
   assert.equal(homeEdition(db,at('2026-12-02')).cover.raceId,'sh');
 }));
 
@@ -67,6 +72,8 @@ test('missing or conflicting edition dates produce an explicitly undated archive
   assert.equal(issue.cover.raceId,'');
   assert.equal(issue.cover.date,'');
   assert.deepEqual(issue.cover.distances,[]);
+  assert.equal(issue.covers.length,1);
+  assert.equal(issue.covers[0].kind,'archive');
   assert.equal(issue.news,null);
 }));
 
@@ -78,6 +85,16 @@ test('unlinked candidates, unpublished dates and explicitly labelled staff demos
   assert.equal(homeEdition(db,at('2026-12-02')).news,null);
   const approved = addNews('sz','交通信息编辑部独立采写','2026-12-02','');
   assert.equal(homeEdition(db,at('2026-12-02')).news.id,approved);
+}));
+
+test('a single cover keeps the general news slot available to existing clients', () => isolated(() => {
+  addRace('sh','2026上海马拉松','上海','2026-12-06');
+  addRace('gz','2026广州马拉松','广州','2026-12-20');
+  const guangzhou = addNews('gz','广州赛前安排','2026-12-02');
+  const edition = homeEdition(db,at('2026-12-02'));
+  assert.equal(edition.cover.raceId,'sh');
+  assert.equal(edition.covers[0].news,null);
+  assert.equal(edition.news.id,guangzhou);
 }));
 
 test('past edition names and other towns with the same event name never fill the cover', () => isolated(() => {

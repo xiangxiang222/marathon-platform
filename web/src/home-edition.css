@@ -40,7 +40,16 @@
 .home-edition { display: grid; grid-template-columns: minmax(0,1.95fr) minmax(0,1fr); gap: clamp(12px, 1.8vw, 23px); margin: 20px 0 29px; }
 .home-edition.without-cover, .home-edition.cover-only { grid-template-columns: 1fr; }
 .without-cover .edition-side { grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); }
-.edition-cover { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(326px,30vw,358px); overflow: hidden; background: #e9e4cb; color: var(--ink); }
+.edition-lead { display: flex; flex-direction: column; min-width: 0; }
+.edition-lead:has(.cover-picker) .edition-cover { touch-action: pan-y pinch-zoom; }
+.cover-picker { display: flex; align-items: stretch; gap: 10px; border-bottom: 1px solid var(--line); background: #fbf7ed; }
+.picker-caption { display: grid; place-items: center; flex: none; padding-left: 14px; color: var(--muted); font-size: 12px; }
+.picker-cities { display: flex; flex-wrap: wrap; gap: 0 4px; }
+.picker-cities button { position: relative; min-height: 44px; padding: 0 8px; color: var(--muted); background: transparent; font: 550 14px/1.3 var(--serif); }
+.picker-cities button[aria-pressed="true"] { color: var(--ink); font-weight: 750; }
+.picker-cities button[aria-pressed="true"]::after { content: ''; position: absolute; right: 8px; bottom: 0; left: 8px; height: 3px; background: var(--accent); }
+.picker-cities button:hover { color: var(--accent); }
+.edition-cover { flex: 1; position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(326px,30vw,358px); overflow: hidden; background: #e9e4cb; color: var(--ink); }
 .cover-art, .athlete-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cover-art { object-position: 72% 53%; }
 .edition-cover::after { position: absolute; z-index:-1; inset:0; content:''; background: linear-gradient(90deg, #f4edda 0%, #f4eddaee 17%, #f4eddaa8 38%, #f4edda00 64%); }
