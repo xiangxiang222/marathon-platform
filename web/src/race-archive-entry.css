@@ -75,7 +75,7 @@
 
 .entry-switch button[aria-pressed="true"] {
   background: #fff;
-  color: #a81733;
+  color: var(--guide-ink);
   box-shadow: 0 1px 3px #1a1a1a1a;
 }
 
@@ -84,7 +84,7 @@
 .entry-history-year:focus-visible,
 .archive-entry .official-resource:focus-visible,
 .entry-heading select:focus-visible {
-  outline: 2px solid #a81733;
+  outline: 2px solid var(--guide-ink);
   outline-offset: 2px;
 }
 
@@ -246,7 +246,7 @@
   margin: -4px 0 6px;
   padding: 0;
   background: transparent;
-  color: #a81733;
+  color: var(--guide-ink);
   font-size: 15px;
   font-weight: 600;
 }
@@ -257,7 +257,7 @@
   min-height: 44px;
   margin: 0;
   padding: 8px 0;
-  color: #a81733;
+  color: var(--guide-ink);
 }
 
 @media (min-width: 700px) {

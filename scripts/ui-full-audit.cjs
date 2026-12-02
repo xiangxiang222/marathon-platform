@@ -198,7 +198,7 @@ async function main() {
         assert.deepEqual(item.spacedText, [], 'Chinese body copy must retain natural letter spacing');
         if (view.id === 'activity-create') {
           assert.ok(item.primaryControls.length, 'activity form primary action must remain visible');
-          assert.ok(item.primaryControls.every(control => /^rgb\(2[4-5]\d, 2[4-5]\d, 2[2-5]\d\)$/.test(control.color)), 'activity primary action requires a legible light foreground');
+          assert.ok(item.primaryControls.every(control => control.color === 'rgb(255, 255, 255)'), 'activity primary action requires a legible light foreground');
         }
         if (['activity', 'manager-activity'].includes(view.id)) {
           assert.ok(item.activityHero, 'activity hero must be visible');

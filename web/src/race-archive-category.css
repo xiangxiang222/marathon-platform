@@ -20,3 +20,8 @@ main.event-shell .select-year { background:var(--guide-sheet);color:var(--guide-
 main.event-shell .subnav button[aria-pressed=true] {background:var(--guide-ink);color:var(--guide-sheet)}
 main.event-shell :is(.return-link,.archive-history time,.archive-state button,.alternate-years button) {color:var(--guide-ink)}
 main.event-shell .entry-notes {border-color:var(--guide-copper)}
+main.event-shell :is(.overview-edition,.source-panel) { background:var(--guide-sheet);border-color:var(--guide-line);border-radius:3px }
+main.event-shell .overview-edition-header { background:var(--guide-tint);border-radius:2px 2px 0 0 }
+main.event-shell :is(.overview-edition-header time,.overview-route strong,.overview-arrow,.official-resource.source-card) {color:var(--guide-ink)}
+main.event-shell :is(.latest-actions button,.alternate-years button,.official-resource.source-card) {background:var(--guide-sheet);border-color:var(--guide-line);border-radius:2px}
+main.event-shell .latest-actions .overview-route {background:var(--guide-paper);border-color:var(--guide-line)}
