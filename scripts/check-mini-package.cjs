@@ -41,9 +41,10 @@ for (const file of runtime.filter(file => /\.(?:js|wxml|wxss|json)$/.test(file.n
     assert.ok(included(asset), file.name + ' references excluded asset ' + asset);
   }
 }
-// VIEWS/quickLinks contain full literal paths; their WXML binds item.icon.
-for (const name of ['quick-calendar', 'quick-clubs', 'quick-news', 'quick-radar', 'art-shoe', 'club-create']) {
-  assert.ok(assets.has('images/' + name + '.png'), 'Active illustration must remain packaged: ' + name);
+// Both clients ship the same three index illustrations. Any other local image
+// referenced by a page is already checked against the packaging rules above.
+for (const key of ['calendar', 'radar', 'news']) {
+  assert.ok(assets.has('images/field-guide/' + key + '.png'), 'Required home illustration: ' + key);
 }
 for (const option of ['minified', 'minifyWXSS', 'minifyWXML']) {
   assert.equal(config.setting[option], true, 'Enable ' + option + ' to preserve package headroom');

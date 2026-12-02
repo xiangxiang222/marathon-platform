@@ -8,7 +8,7 @@ const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 const out = path.resolve(ROOT, process.env.UI_AUDIT_OUT || 'design/previews/bright-ui-20261111');
-const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#ff1838').toLowerCase();
+const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#173e3a').toLowerCase();
 if (!/^#[0-9a-f]{6}$/.test(expectedAccent)) throw new Error('UI_EXPECTED_ACCENT must be a six-digit hex color');
 const selected = process.argv.slice(2);
 const modes = selected.length ? selected : ['web', 'admin', 'mini'];
@@ -16,13 +16,13 @@ for (const mode of modes) if (!['web', 'admin', 'mini'].includes(mode)) throw ne
 fs.mkdirSync(out, { recursive: true });
 const summaryFile = path.join(out, 'summary.json');
 const previous = fs.existsSync(summaryFile) ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : null;
-const report = { startedAt: new Date().toISOString(), kind: 'Isolated UI system review; no production requests or writes', output: out, requestedModes: modes, expectedAccent, scope: 'Palette adjustment and small visual refinements of existing pages; no layout rewrite', runs: previous?.runs || [] };
+const report = { startedAt: new Date().toISOString(), kind: 'Isolated UI system review; no production requests or writes', output: out, requestedModes: modes, expectedAccent, scope: 'Consumer navigation, page hierarchy and interaction states', runs: previous?.runs || [] };
 
 async function run(script, folder, reportName, extra = {}) {
   const reportFile = path.join(out, reportName);
   const code = await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.join(ROOT, script)], {
-      cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...extra, UI_EXPECTED_ACCENT: expectedAccent, UI_AUDIT_OUT: path.join(out, folder), UI_AUDIT_REPORT: reportFile }
+      cwd: ROOT, stdio: 'inherit', env: { ...process.env, UI_EXPECTED_ACCENT: expectedAccent, ...extra, UI_AUDIT_OUT: path.join(out, folder), UI_AUDIT_REPORT: reportFile }
     });
     child.on('error', reject);
     child.on('exit', status => resolve(status));
@@ -37,7 +37,7 @@ async function admin() {
   const vite = await createServer({ root: path.join(ROOT, 'web'), configFile: path.join(ROOT, 'web/vite.config.js'), cacheDir: path.join(temporary, 'vite-cache'), server: { host: '127.0.0.1', port: 0, strictPort: false, proxy: {} } });
   try {
     await vite.listen();
-    const env = { MARATHON_PREVIEW_URL: 'http://127.0.0.1:' + vite.httpServer.address().port + '/marathon' };
+    const env = { UI_EXPECTED_ACCENT: process.env.ADMIN_UI_EXPECTED_ACCENT || '#ff1838', MARATHON_PREVIEW_URL: 'http://127.0.0.1:' + vite.httpServer.address().port + '/marathon' };
     await run('design/previews/admin-browser-regression.cjs', 'admin', 'admin-browser-report.json', env);
     await run('design/previews/admin-ui-full-audit.cjs', 'admin', 'admin-ui-full-audit-report.json', env);
   } finally {

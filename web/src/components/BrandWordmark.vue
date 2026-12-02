@@ -16,12 +16,12 @@ defineProps({ inverse: Boolean });
   align-items: center;
   gap: 6px;
   color: var(--ink);
-  font-size: 18px;
+  font: 700 23px/1.2 var(--guide-serif);
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
 }
-.tongpao-mark { position: relative; flex: none; width: 14px; height: 14px; color: var(--accent); }
+.tongpao-mark { position: relative; flex: none; width: 14px; height: 14px; color: var(--guide-copper); }
 .tongpao-mark::before, .tongpao-mark::after {
   position: absolute;
   top: 1px;

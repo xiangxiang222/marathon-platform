@@ -23,7 +23,7 @@
   </view>
 
   <view id="create-club" class="create-card">
-    <button class="create-entry" bindtap="openCreate" aria-label="{{application ? '继续创建跑团，打开填写页' : '创建跑团，打开填写页'}}"><image class="create-icon" src="/images/club-create.png" mode="aspectFit" aria-hidden="true" /><view class="create-copy"><view class="create-title">{{application ? '继续创建跑团' : '创建跑团'}}</view><view class="create-description">{{application ? '继续之前未完成的申请' : '邀请跑友，一起训练参赛'}}</view></view><view class="create-arrow" aria-hidden="true"><view></view></view></button>
+    <button class="create-entry" bindtap="openCreate" aria-label="{{application ? '继续创建跑团，打开填写页' : '创建跑团，打开填写页'}}"><image class="create-icon" src="/images/field-guide/club-pennant.png" mode="aspectFit" aria-hidden="true" /><view class="create-copy"><view class="create-title">{{application ? '继续创建跑团' : '创建跑团'}}</view><view class="create-description">{{application ? '继续之前未完成的申请' : '邀请跑友，一起训练参赛'}}</view></view><view class="create-arrow" aria-hidden="true"><view></view></view></button>
   </view>
 
   <view id="discover-clubs" class="discover">

@@ -47,10 +47,10 @@
 }
 .athlete-journal .journal-search:focus-within {outline:2px solid var(--journal-red);outline-offset:2px}
 .athlete-journal .journal-search input {background:transparent;border:0;outline:0}
-.athlete-journal .journal-search button>span {background:var(--journal-red);border-radius:2px}
+.athlete-journal .journal-search button>span {background:var(--guide-ink);border-radius:2px}
 .athlete-journal .journal-tabs {margin:0 0 20px;border-color:var(--journal-rule)}
-.athlete-journal .journal-tabs .selected {color:var(--journal-red)}
-.athlete-journal .journal-tabs .selected::after {background:var(--journal-red)}
+.athlete-journal .journal-tabs .selected {color:var(--guide-ink)}
+.athlete-journal .journal-tabs .selected::after {background:var(--guide-ink)}
 .athlete-journal .section-caption {margin-bottom:0}
 .athlete-journal .section-caption h2 {
   color:var(--journal-ink);

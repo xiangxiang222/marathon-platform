@@ -1,6 +1,4 @@
 {
   "navigationBarTitleText": "拿奖雷达",
-  "navigationBarBackgroundColor": "#f8f4eb",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#f8f4eb"
+  "navigationBarTextStyle": "black"
 }

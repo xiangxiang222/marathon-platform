@@ -20,7 +20,7 @@
   <view wx:if="{{!nickname && (showAccount || authOpen || wechatRegistrationRequired)}}" class="surface guest-hero identity-summary">
     <view class="guest-actions">
     <view class="guest-login-row"><button wx:if="{{!wechatRegistrationRequired}}" class="primary" loading="{{wxLoading}}" disabled="{{wxLoading}}" bindtap="wechatLogin">{{wxLoading ? '正在登录' : '微信登录'}}</button></view>
-    <view class="auth-legal"><checkbox-group bindchange="onLegalConsent"><label><checkbox value="accepted" checked="{{legalAccepted}}" color="#ff1838"/><text>我已阅读并同意用户协议，并已阅读隐私政策</text></label></checkbox-group><view class="auth-legal-links"><text data-doc="terms" bindtap="openLegal">《用户协议》</text><text data-doc="privacy" bindtap="openLegal">《隐私政策》</text></view><view class="auth-legal-note">账号服务暂面向已满14周岁的用户。运动资料、文件与领奖地址等可选信息，将在使用对应功能时另行说明。</view></view>
+    <view class="auth-legal"><checkbox-group bindchange="onLegalConsent"><label><checkbox value="accepted" checked="{{legalAccepted}}" color="#173e3a"/><text>我已阅读并同意用户协议，并已阅读隐私政策</text></label></checkbox-group><view class="auth-legal-links"><text data-doc="terms" bindtap="openLegal">《用户协议》</text><text data-doc="privacy" bindtap="openLegal">《隐私政策》</text></view><view class="auth-legal-note">账号服务暂面向已满14周岁的用户。运动资料、文件与领奖地址等可选信息，将在使用对应功能时另行说明。</view></view>
     <view class="hint account-guidance">已有账号请先用昵称和密码登录，再绑定微信，以保留原有赛事与跑团记录。</view>
     <view wx:if="{{wechatRegistrationRequired}}" class="wechat-choice">
       <view class="section-title">这个微信尚未绑定账号</view><view class="hint">请选择已有账号，或创建一个数据独立的新账号。</view>

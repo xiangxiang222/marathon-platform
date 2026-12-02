@@ -9,7 +9,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 const { inspectUiPalette } = require('./ui-palette-metrics.cjs');
 const ROOT = path.resolve(__dirname, '..');
-const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#ff1838').toLowerCase();
+const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#173e3a').toLowerCase();
 if (!/^#[0-9a-f]{6}$/.test(expectedAccent)) throw new Error('UI_EXPECTED_ACCENT must be a six-digit hex color');
 const out = path.resolve(ROOT, process.env.UI_AUDIT_OUT || 'design/previews/ui-refresh');
 const reportFile = path.resolve(ROOT, process.env.UI_AUDIT_REPORT || 'design/previews/ui-full-audit-report.json');
@@ -91,7 +91,7 @@ function inventory(f) {
   const c = '/clubs/' + f.club.id, a = c + '/activities/' + f.activity.id;
   const pages = [
     ['home', '/', '.home-page'], ['calendar', '/calendar', '.calendar'], ['radar', '/radar', 'h1'],
-    ['news', '/news', 'h1'], ['news-detail', '/news/' + f.news.id, 'h2'], ['race', '/races/' + f.races[0], '.detail'],
+    ['news', '/news', 'h1'], ['news-detail', '/news/' + f.news.id, '.news-body h1'], ['race', '/races/' + f.races[0], '.detail'],
     ['clubs', '/clubs', '.clubs-page'], ['club-create', '/clubs/new', 'h1'], ['club-edit', c + '/edit', '.club-edit-page form'],
     ['reports', '/clubs/reports', 'h1'], ['club-report', c + '/report', 'h1'], ['club-identity', c + '/identity', 'h1'],
     ['club-public', c + '/public', 'h1'], ['club-invite', '/clubs/invite/' + f.club.code, 'h1'],
@@ -136,10 +136,11 @@ async function inspect(page) {
     const caption = text.filter(el => parseFloat(getComputedStyle(el).fontSize) < 11.9).map(describe).slice(0, 12);
     const tinyControls = text.filter(el => ['BUTTON', 'LABEL'].includes(el.tagName) && parseFloat(getComputedStyle(el).fontSize) < 11.9).map(describe).slice(0, 12);
     const over = [...document.querySelectorAll('main,section,article,form,input,textarea,select,button')].filter(el => displayed(el) && el.getBoundingClientRect().right > innerWidth + 1 && !el.closest('.rail,.filter-bar,.club-tabs,.runner-tabs,.history-nav,.table-wrap,.table-scroll,.scroll-table')).map(el => ({ tag: el.tagName, class: el.className, right: Math.round(el.getBoundingClientRect().right) })).slice(0, 8);
-    const spacedText = text.filter(el => /[\u4e00-\u9fff]/.test(el.innerText) && !['normal','0px'].includes(getComputedStyle(el).letterSpacing)).map(describe);
-    const heavyText = text.filter(el => Number(getComputedStyle(el).fontWeight) > 600).map(describe);
+    const bodyText = text.filter(el => el.matches('p, label'));
+    const spacedText = bodyText.filter(el => /[\u4e00-\u9fff]/.test(el.innerText) && !['normal','0px'].includes(getComputedStyle(el).letterSpacing)).map(describe);
+    const heavyText = bodyText.filter(el => Number(getComputedStyle(el).fontWeight) > 600).map(describe);
     const primaryControls = [...document.querySelectorAll('.activity-create .actions .primary')].filter(displayed).map(element => ({ text: element.innerText, color: getComputedStyle(element).color, background: getComputedStyle(element).backgroundColor }));
-    return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, title: document.querySelector('h1')?.innerText || '', tinyText: tiny, captionText: caption, tinyControls, spacedText, heavyText, overflowingElements: over, primaryControls, primaryColor: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), brokenImages: [...document.images].filter(img => displayed(img) && img.complete && img.naturalWidth === 0).length };
+    return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth, title: document.querySelector('h1')?.innerText || '', tinyText: tiny, captionText: caption, tinyControls, spacedText, heavyText, overflowingElements: over, primaryControls, primaryColor: getComputedStyle(document.querySelector('.stage')).getPropertyValue('--accent').trim(), brokenImages: [...document.images].filter(img => displayed(img) && img.complete && img.naturalWidth === 0).length };
   });
 }
 
@@ -190,17 +191,18 @@ async function main() {
         assert.deepEqual(item.apiErrors, [], 'real API server errors');
         assert.equal(item.brokenImages, 0, 'broken visible images');
         assert.equal(item.primaryColor.toLowerCase(), expectedAccent);
-        const nonBrand = (item.colorRichness?.coloredSurfaces || []).filter(surface => surface.families.some(family => family !== 'coral'));
-        assert.deepEqual(nonBrand, [], 'consumer UI backgrounds must use brand red or neutral surfaces');
-        assert.deepEqual(item.heavyText, [], 'consumer text must use at most weight 600');
-        assert.deepEqual(item.spacedText, [], 'Chinese text must retain natural letter spacing');
+        const oldBrand = /rgb(?:a)?\(255, ?24, ?56(?:,|\))|rgb(?:a)?\(232, ?49, ?80(?:,|\))/;
+        const nonBrand = (item.colorRichness?.coloredSurfaces || []).filter(surface => oldBrand.test(surface.background) || oldBrand.test(surface.gradient));
+        assert.deepEqual(nonBrand, [], 'consumer navigation and surfaces use the field guide palette');
+        assert.deepEqual(item.heavyText, [], 'body copy must use at most weight 600');
+        assert.deepEqual(item.spacedText, [], 'Chinese body copy must retain natural letter spacing');
         if (view.id === 'activity-create') {
           assert.ok(item.primaryControls.length, 'activity form primary action must remain visible');
-          assert.ok(item.primaryControls.every(control => control.color === 'rgb(255, 255, 255)'), 'activity primary action requires white text on brand red');
+          assert.ok(item.primaryControls.every(control => control.color === 'rgb(255, 255, 255)'), 'activity primary action requires a legible light foreground');
         }
         if (['activity', 'manager-activity'].includes(view.id)) {
           assert.ok(item.activityHero, 'activity hero must be visible');
-          assert.ok(process.env.UI_PALETTE_PROFILE === 'colorful' ? item.activityHero.brightReadableSurface : item.activityHero.minimumBackgroundLuminance >= 0.85, 'activity hero must retain a bright readable background');
+          assert.ok(item.activityHero.brightReadableSurface, 'activity hero must retain a bright readable background');
           assert.ok(item.activityHero.textLuminance <= 0.3, 'activity hero must use readable dark text on its bright background');
         }
         if (item.tinyText.length) throw new Error('visible text below 12px: ' + JSON.stringify(item.tinyText));

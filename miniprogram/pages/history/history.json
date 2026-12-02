@@ -2,7 +2,5 @@
   "navigationBarTitleText": "我的跑史",
   "enablePullDownRefresh": true,
   "usingComponents": {},
-  "navigationBarBackgroundColor": "#ffffff",
-  "backgroundColor": "#f5f5f5",
   "navigationBarTextStyle": "black"
 }

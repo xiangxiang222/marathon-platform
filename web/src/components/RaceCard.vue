@@ -83,6 +83,6 @@ const projectText = computed(() => {
 .card-plan-arrow{flex:none;width:12px;height:12px;fill:none;stroke:#c0abb4;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .card-plan-empty{min-width:0;overflow-wrap:anywhere}
 .card-follow{flex:none;max-width:44%;padding-left:10px;border-left:1px solid #eee5e8}
-.race-card:focus-visible,.card-plan:focus-visible{outline:2px solid #ff1838;outline-offset:-3px}
+.race-card:focus-visible,.card-plan:focus-visible{outline:2px solid var(--guide-ink);outline-offset:-3px}
 @media(max-width:350px){.race-card-shell .race-card{gap:11px;padding:15px 13px 9px}.race-card-foot{margin-right:13px;margin-left:74px}.race-card-actions{gap:7px;padding:6px 9px 6px 11px}.card-plan{gap:6px}.card-plan-symbol{width:28px;height:28px}.card-follow{padding-left:7px}}
 </style>

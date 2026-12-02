@@ -53,10 +53,10 @@ async function load(){
 watch([distance,gender,category,age],load,{immediate:true});
 </script>
 <style scoped>
-.prize-guide{--ink:#372d28;--gold:#815a2d;--rule:#d7ccba;color:var(--ink);padding:0 16px 30px;background:#f8f4eb}
-.prize-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:175px;margin:0 -16px;padding:0 20px;background:linear-gradient(112deg,#31292f,#514044 75%,#705343);color:#fff4da}
+.prize-guide{--ink:var(--guide-ink);--gold:#815a2d;--rule:#d7ccba;color:var(--ink);padding:0 16px 30px;background:#f8f4eb}
+.prize-cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:175px;margin:0 -16px;padding:0 20px;background:linear-gradient(108deg,#153833,#28473d 68%,#77704d);color:#fff4da}
 .prize-cover img{position:absolute;z-index:-1;right:-4%;bottom:-5%;height:105%;width:47%;object-fit:contain;object-position:right bottom}
-.prize-cover>div{width:60%;padding:23px 0}.prize-cover p{margin:0;color:#ddc99f;font-size:12px;letter-spacing:.08em}.prize-cover h2{margin:12px 0;font:600 clamp(30px,5.5vw,47px)/1.13 "Songti SC","STSong",serif;color:#fff2d8}.prize-cover span{display:block;max-width:20em;font-size:13px;line-height:1.65;color:#e8daca}
+.prize-cover>div{width:60%;padding:23px 0}.prize-cover p{margin:0;color:#ddc99f;font-size:12px}.prize-cover h2{margin:12px 0;font:600 clamp(30px,5.5vw,47px)/1.13 "Songti SC","STSong",serif;color:#fff2d8}.prize-cover span{display:block;max-width:20em;font-size:13px;line-height:1.65;color:#e8daca}
 .guide-controls{padding:17px 0 15px;border-bottom:1px solid var(--rule)}.guide-switches,.guide-switches>div,.guide-input,.guide-title,.group-line,.prize-figures,.edition-body footer{display:flex;align-items:center}
 .guide-switches{justify-content:space-between;gap:8px;margin-bottom:14px}.guide-switches>div{gap:4px}.guide-switches button{min-height:38px;min-width:46px;padding:0 10px;border:1px solid #bbaf9b;border-radius:3px;background:transparent;color:var(--ink);font-size:14px}.guide-switches button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fffaed}
 .guide-controls label{display:block;margin-bottom:7px;font-size:14px;font-weight:600}.guide-controls label small{margin-left:6px;font-size:12px;font-weight:400;color:#75695d}.guide-input{gap:8px}.guide-input input{height:42px;flex:1;min-width:0;padding:0 12px;border:1px solid #c8bda9;background:#fffcf5;border-radius:3px;font-size:17px;font-variant-numeric:tabular-nums}.guide-input button,.guide-error button{min-height:42px;padding:0 17px;border:0;border-radius:3px;background:#80562e;color:white;font-size:14px;font-weight:600}

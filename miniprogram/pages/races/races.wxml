@@ -17,15 +17,15 @@
     <block wx:if="{{!searching}}">
       <view class="quick-entries">
         <navigator class="quick-entry" url="/pages/calendar/calendar">
-          <image class="quick-icon" src="/images/quick-calendar.png" mode="aspectFit" />
+          <image class="quick-icon" src="/images/field-guide/calendar.png" mode="aspectFit" aria-hidden="true" />
           <text>赛事日历</text>
         </navigator>
         <navigator class="quick-entry" url="/pages/radar/radar">
-          <image class="quick-icon" src="/images/quick-radar.png" mode="aspectFit" />
+          <image class="quick-icon" src="/images/field-guide/radar.png" mode="aspectFit" aria-hidden="true" />
           <text>拿奖雷达</text>
         </navigator>
         <navigator class="quick-entry" url="/pages/news/news">
-          <image class="quick-icon" src="/images/quick-news.png" mode="aspectFit" />
+          <image class="quick-icon" src="/images/field-guide/news.png" mode="aspectFit" aria-hidden="true" />
           <text>跑圈资讯</text>
         </navigator>
       </view>

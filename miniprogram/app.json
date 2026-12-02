@@ -38,15 +38,15 @@
     { "root": "pages/news", "pages": ["news", "detail", "editor"] }
   ],
   "window": {
-    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarBackgroundColor": "#f5f0e6",
     "navigationBarTitleText": "同跑",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#f5f5f5"
+    "backgroundColor": "#f5f0e6"
   },
   "tabBar": {
-    "color": "#737373",
-    "selectedColor": "#ff1838",
-    "backgroundColor": "#ffffff",
+    "color": "#66695e",
+    "selectedColor": "#173e3a",
+    "backgroundColor": "#f5f0e6",
     "list": [
       {
         "pagePath": "pages/races/races",

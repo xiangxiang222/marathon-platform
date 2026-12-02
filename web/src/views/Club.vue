@@ -1395,7 +1395,7 @@ onBeforeUnmount(() => { window.removeEventListener("storage", onClubAccount); wi
 </script>
 
 <style scoped>
-.participation-note{margin:0 16px 12px;font-size:12px;line-height:1.8;color:#777}.companion-member{display:grid;gap:4px;min-width:0;flex:1}.companion-member small{font-size:12px;line-height:1.7;color:#777;overflow-wrap:anywhere}.race-activity-link{display:flex;align-items:center;min-height:44px;color:#ff1838;font-size:12px}
+.participation-note{margin:0 16px 12px;font-size:12px;line-height:1.8;color:#777}.companion-member{display:grid;gap:4px;min-width:0;flex:1}.companion-member small{font-size:12px;line-height:1.7;color:#777;overflow-wrap:anywhere}.race-activity-link{display:flex;align-items:center;min-height:44px;color:var(--guide-ink);font-size:12px}
 .club-page { min-height: 100vh; padding-bottom: 28px; background: var(--bg); --club-text: var(--ink); --club-muted: var(--muted); }
 .club-page button, .club-page .primary, .club-page .undo, .club-page .small-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; line-height: 1.2; font-size: 14px; }
 .club-page button:disabled { opacity: .48; }

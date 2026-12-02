@@ -1,6 +1,4 @@
 {
   "navigationBarTitleText": "赛事日历",
-  "navigationBarBackgroundColor": "#f5f5f5",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#f5f5f5"
+  "navigationBarTextStyle": "black"
 }

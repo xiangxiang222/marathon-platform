@@ -1,6 +1,6 @@
 <template>
   <nav class="dock" aria-label="主导航">
-    <router-link v-for="item in items" :key="item.to" :to="item.to" class="item" :class="{ on: active(item) }">
+    <router-link v-for="item in items" :key="item.to" :to="item.to" class="item" :aria-current="active(item) ? 'page' : undefined" :class="{ on: active(item) }">
       <img class="glyph" :src="active(item) ? item.selected : item.icon" alt="" />
       <span>{{ item.label }}</span>
     </router-link>
@@ -37,7 +37,7 @@ const active = (item) => item.to === "/" ? route.path === "/" : route.path.start
   width: min(430px, 100%);
   height: calc(64px + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: #fff;
+  background: var(--guide-sheet);
   border-top: 1px solid var(--line);
   display: flex;
   z-index: 20;
@@ -50,10 +50,11 @@ const active = (item) => item.to === "/" ? route.path === "/" : route.path.start
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: var(--muted);
+  color: var(--guide-muted);
   font-size: 12px;
   line-height: 1.25;
 }
-.item.on { color: var(--accent); font-weight: 600; }
-.glyph { display: block; width: 24px; height: 24px; }
+.item.on { color: var(--guide-ink); font-weight: 700; }
+.item.on::before { content: ""; position: absolute; top: 0; left: 50%; width: 30px; height: 2px; transform: translateX(-50%); background: currentColor; }
+.glyph { display: block; width: 26px; height: 26px; }
 </style>

@@ -13,13 +13,13 @@
         <div class="dispatch-when"><span>编发 <time>{{ contentDate(item.publishedAt) }}</time></span><span v-if="item.raceDate">{{ item.eventStatus === 'cancelled' ? '已取消 · 原定赛日' : item.dateBasis === 'regulation' ? '规程赛日' : item.originalRaceDate ? '调整后赛日' : '赛事日期' }} <time>{{ item.raceDate }}</time></span><span v-if="item.originalRaceDate">{{ item.dateBasis === 'regulation' ? '赛历所列' : '原定' }} <time>{{ item.originalRaceDate }}</time></span></div>
       </header>
       <div v-if="blocks.length" class="guide-md">
-        <p v-for="block in blocks" :key="block.i" :class="'md md-' + block.kind">
+        <component :is="bodyElements[block.kind] || 'p'" v-for="block in blocks" :key="block.i" :class="'md md-' + block.kind">
           <span v-if="block.mark" class="md-mark">{{ block.mark }}</span>
           <template v-for="run in block.runs" :key="run.j">
             <strong v-if="run.strong">{{ run.text }}</strong>
             <template v-else>{{ run.text }}</template>
           </template>
-        </p>
+        </component>
       </div>
       <router-link class="go" :to="'/races/' + item.raceId"><span><small>相关赛事</small>{{ item.raceName }}</span><span aria-hidden="true">↗</span></router-link>
     </article>
@@ -43,6 +43,7 @@ import Pager from "../components/Pager.vue";
 import { parseGuide } from "../guide-md";
 import { contentDate } from "../content-date";
 
+const bodyElements = { h1: 'h2', h2: 'h2', h3: 'h3' };
 const route = useRoute();
 const rows = ref([]);
 const page = ref(1);
@@ -91,11 +92,12 @@ watch(id, () => {
 </script>
 
 <style scoped>
+:global(.stage:has(> .news-page)) {width:min(100%,940px);padding-bottom:0}
 .news-page {min-height:100vh;padding:0 0 48px;background:#f9f4eb;color:#261e1b}
-.topbar {display:flex;align-items:center;justify-content:space-between;max-width:820px;margin:auto;padding:14px 22px;border-bottom:1px solid #d7c9bb;font-size:14px}
-.topbar a {width:42px;min-height:40px;display:grid;place-items:center;color:#943830;font:32px/1 Georgia,serif;text-decoration:none}
+.topbar {background:var(--guide-paper);display:flex;align-items:center;justify-content:space-between;max-width:820px;margin:auto;padding:14px 22px;border-bottom:1px solid #d7c9bb;font-size:14px}
+.topbar a {width:42px;min-height:40px;display:grid;place-items:center;color:var(--guide-ink);font:32px/1 Georgia,serif;text-decoration:none}
 .news-body {max-width:780px;margin:0 auto;padding:34px clamp(20px,5vw,52px) 42px}
-.dispatch-opening {border-top:4px solid #9b4238;border-bottom:1px solid #cbbcac;padding:18px 0 20px}
+.dispatch-opening {border-top:3px solid var(--guide-ink);border-bottom:1px solid #cbbcac;padding:18px 0 20px}
 .news-kicker {margin:0 0 16px;color:#963d32;font-size:14px}
 .news-body h1 {margin:0;font:700 clamp(29px,4vw,52px)/1.25 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.025em;overflow-wrap:anywhere}
 .dispatch-when {display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13px;color:#67564c;font-variant-numeric:tabular-nums}

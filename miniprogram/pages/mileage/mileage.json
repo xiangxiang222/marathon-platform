@@ -1,7 +1,5 @@
 {
   "navigationBarTitleText": "跑团跑量",
-  "navigationBarBackgroundColor": "#ffffff",
-  "backgroundColor": "#f5f5f5",
   "usingComponents": {
     "mileage-board": "/components/mileage-board/mileage-board"
   },
