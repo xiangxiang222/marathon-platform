@@ -135,13 +135,14 @@ async function run() {
   await settle();
   assert.equal(lastParams().get("q"), "北马");
   assert.equal(lastParams().get("status"), "all");
-  assert.deepEqual([...lastParams().keys()].sort(), ["page", "q", "status"], "search ignores active filters");
+  assert.equal(lastParams().get("scope"), "public", "homepage search uses the public calendar");
+  assert.deepEqual([...lastParams().keys()].sort(), ["page", "q", "scope", "status"], "search ignores active filters");
   page.data.q = "";
   await page.load();
   assert.equal(lastParams().get("city"), "北京", "clearing search restores applied filters");
   await page.clearFilters();
   await settle();
-  assert.deepEqual([...lastParams().entries()], [["status", "upcoming"], ["page", "1"]]);
+  assert.deepEqual(Object.fromEntries(lastParams()), { scope: "public", status: "upcoming", page: "1" });
   assert.equal(page.data.filterTags.length, 0);
   for (const key of ["city", "month", "kind", "meet", "distance", "sheet"]) assert.equal(page.data[key], "", key + " resets");
   assert.equal(page.data.full || page.data.half || page.data.ten, false);
