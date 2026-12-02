@@ -1,0 +1,22 @@
+✔ public radar separates editions, currencies and clocks, and uses an observed last paid place (27.449291ms)
+✔ non-comparable and invalid radar queries never fabricate an award line (7.740084ms)
+✔ personal agenda gives actionable reminders and confirmed races on China calendar dates (0.6135ms)
+✖ an amateur matches the actual age band, with breaks when next year's bands change (1.38025ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.475125
+
+✖ failing tests:
+
+test at server/test/runner-workflow-personal.test.js:48:1
+✖ an amateur matches the actual age band, with breaks when next year's bands change (1.38025ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'groups')
+      at TestContext.<anonymous> (/Users/mengxiangxiang/Documents/work/dev/marathon-platform/server/test/runner-workflow-personal.test.js:51:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async Test.run (node:internal/test_runner/test:1069:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:752:7)

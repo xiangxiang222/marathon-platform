@@ -196,3 +196,104 @@ test("news stays on its race and off the public list until it is passed", async 
     db.prepare("DELETE FROM official_races WHERE official_id = ?").run("news-oid");
   }
 });
+
+test("only the editorial desk exposes the stored verification links", async () => {
+  process.env.ADMIN_TOKEN = "test-admin";
+  const db = getDb();
+  const raceId = await makeRace();
+  try {
+    const created = await request(app).post('/marathon/api/admin/news').set(admin).send(item({raceId}));
+    const id = created.body.news.id;
+    db.prepare('UPDATE news SET url=? WHERE id=?').run('https://organizer.example/notice',id);
+    const staff = await request(app).get('/marathon/api/admin/news?status=published').set(admin);
+    const row = staff.body.rows.find(r => r.id === id);
+    assert.deepEqual(row.sourceRefs,[{title:'核验原文',url:'https://organizer.example/notice'}]);
+    const live = await request(app).get('/marathon/api/news/'+id);
+    assert.equal(live.body.news.sourceRefs, undefined);
+    assert.equal(live.body.news.url, undefined);
+  } finally {
+    db.prepare('DELETE FROM news WHERE race_id=?').run(raceId);
+    db.prepare('DELETE FROM races WHERE id=?').run(raceId);
+  }
+});
+
+test('verified date corrections apply to the linked news while the race calendar stays intact', async () => {
+  const desk = require('../../shared/race-news-edition-desk.json');
+  const article = desk.articles.find(entry => entry.race.raceId==='zuiku-67689');
+  const db = getDb();
+  const race = article.race;
+  const inserted = db.prepare('INSERT OR IGNORE INTO races(id,name,city,province,distances,race_date,deadline,place) VALUES(?,?,?,?,?,?,?,?)')
+    .run(race.raceId,race.name,race.city,'广东','other',race.raceDate,'','');
+  const id = db.prepare('INSERT INTO news(race_id,title,body,url,published_at,source,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)')
+    .run(race.raceId,article.title,article.body,article.sourceUrl,article.publishedAt,'赛事编辑部',article.publishedAt,article.publishedAt).lastInsertRowid;
+  try {
+    const response = await request(app).get('/marathon/api/news/'+id);
+    assert.equal(response.body.news.raceDate,race.revisedRaceDate);
+    assert.equal(response.body.news.originalRaceDate,race.raceDate);
+    assert.equal(db.prepare('SELECT race_date FROM races WHERE id=?').get(race.raceId).race_date,race.raceDate);
+  } finally {
+    db.prepare('DELETE FROM news WHERE id=?').run(id);
+    if (inserted.changes) db.prepare('DELETE FROM races WHERE id=?').run(race.raceId);
+  }
+});
+
+test('a published cancellation marks the planned race date on the public notice', async () => {
+  const desk=require('../../shared/race-news-edition-desk.json');
+  const article=desk.articles.find(row=>row.race.status==='cancelled');
+  const db=getDb(),race=article.race;
+  const inserted=db.prepare('INSERT OR IGNORE INTO races(id,name,city,province,distances,race_date,deadline,place) VALUES(?,?,?,?,?,?,?,?)')
+    .run(race.raceId,race.name,race.city,'浙江','other',race.raceDate,'','');
+  const id=db.prepare('INSERT INTO news(race_id,title,body,url,published_at,source,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)')
+    .run(race.raceId,article.title,article.body,article.sourceUrl,article.publishedAt,'赛事编辑部',article.publishedAt,article.publishedAt).lastInsertRowid;
+  try {
+    const response=await request(app).get('/marathon/api/news/'+id);
+    assert.equal(response.body.news.eventStatus,'cancelled');
+    assert.equal(response.body.news.raceDate,race.raceDate);
+  } finally {
+    db.prepare('DELETE FROM news WHERE id=?').run(id);
+    if(inserted.changes)db.prepare('DELETE FROM races WHERE id=?').run(race.raceId);
+  }
+});
+
+test('within one publication date, a cancellation before race day leads a newly edited historical recap', async () => {
+  const desk=require('../../shared/race-news-edition-desk.json');
+  const notices=[desk.articles.find(row=>row.race.status==='cancelled'),desk.articles.find(row=>row.race.raceDate.startsWith('2018-'))];
+  const db=getDb(),created=[],races=[];
+  try {
+    for (const article of notices) {
+      const race=article.race;
+      const result=db.prepare('INSERT OR IGNORE INTO races(id,name,city,province,distances,race_date,deadline,place) VALUES(?,?,?,?,?,?,?,?)')
+        .run(race.raceId,race.name,race.city,'','other',race.raceDate,'','');
+      if(result.changes)races.push(race.raceId);
+      created.push(Number(db.prepare('INSERT INTO news(race_id,title,body,url,published_at,source,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)')
+        .run(race.raceId,'交叉排序 '+article.title,article.body,article.sourceUrl,article.publishedAt,'赛事编辑部',article.publishedAt,article.publishedAt).lastInsertRowid));
+    }
+    const response=await request(app).get('/marathon/api/news').query({q:'交叉排序'});
+    assert.deepEqual(response.body.news.map(row=>row.id),created);
+  } finally {
+    created.forEach(id=>db.prepare('DELETE FROM news WHERE id=?').run(id));
+    races.forEach(id=>db.prepare('DELETE FROM races WHERE id=?').run(id));
+  }
+});
+
+test('two verified calendar ids for the same edition share a single public report', async () => {
+  const db=getDb(),aliases=['chaoyang','caa-1000480151'],added=[];
+  for(const raceId of aliases) {
+    const res=db.prepare('INSERT OR IGNORE INTO races(id,name,city,province,distances,race_date,deadline,place) VALUES(?,?,?,?,?,?,?,?)')
+      .run(raceId,'2026朝阳区滨河半程马拉松','北京','北京','half','2026-11-01','','');
+    if(res.changes)added.push(raceId);
+  }
+  const id=Number(db.prepare('INSERT INTO news(race_id,title,body,url,published_at,source,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)')
+    .run(aliases[1],'别名同一届核查','同一届的赛道及赛后情况。','','2026-12-02','赛事编辑部','','').lastInsertRowid);
+  try {
+    for(const raceId of aliases) {
+      const res=await request(app).get('/marathon/api/races/'+raceId+'/news');
+      assert.ok(res.body.news.some(row=>row.id===id));
+    }
+    const global=await request(app).get('/marathon/api/news').query({q:'别名同一届核查'});
+    assert.equal(global.body.total,1);
+  } finally {
+    db.prepare('DELETE FROM news WHERE id=?').run(id);
+    added.forEach(raceId=>db.prepare('DELETE FROM races WHERE id=?').run(raceId));
+  }
+});

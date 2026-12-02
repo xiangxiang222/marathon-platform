@@ -147,6 +147,14 @@ Page({
       this._seenToken = token;
       this.setData({ races: this.data.races.map(race => ({ ...race, following: false, myStatus: "" })) });
     }
+    const state = typeof getApp === "function" && getApp().globalData;
+    if (state && state.newsRaceKeyword) {
+      const q = state.newsRaceKeyword;
+      delete state.newsRaceKeyword;
+      clearTimeout(this.searchTimer);
+      this._keepScroll = 0;
+      this.setData({ q, page: 1, sheet: "", races: [], loaded: false, searching: true });
+    }
     this.setData({ followBusyId: "" });
     const today = todayInfo();
     this.setData(today);

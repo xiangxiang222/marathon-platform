@@ -472,6 +472,9 @@
               <p v-if="newsItem.raceId" class="hint">已选 {{ newsItem.raceName }}</p>
               <label class="field"><span>标题</span><input v-model="newsItem.title" maxlength="80" /></label>
               <label class="field"><span>发布时间</span><input v-model="newsItem.publishedAt" type="date" /></label>
+              <div v-if="newsItem.sourceRefs?.length" class="field"><span>编辑核验资料</span>
+                <a v-for="ref in newsItem.sourceRefs" :key="ref.url" :href="ref.url" target="_blank" rel="noopener noreferrer">{{ref.title}}</a>
+              </div>
               <label class="field"><span>来源</span><input v-model="newsItem.source" maxlength="40" placeholder="例如 组委会" /></label>
               <label class="field"><span>正文</span><textarea v-model="newsItem.body" maxlength="20000" rows="12" placeholder="可用 Markdown。# 一级标题，## 二级，### 三级，#### 四级"></textarea></label>
               <button v-if="newsItem.id && !newsDelete" class="undo" type="button" @click="newsDelete = true">删除</button>

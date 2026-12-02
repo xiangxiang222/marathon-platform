@@ -41,6 +41,7 @@ function createPage(pageName, scenario) {
   vm.runInNewContext(fs.readFileSync(path.join(root, 'miniprogram/pages/news', pageName + '.js'), 'utf8'), {
     Page(value) { definition = value; }, getApp: () => ({ globalData: { token: 'synthetic-token' } }), wx,
     require(name) {
+      if (name === '../../utils/news-sections') return require('../miniprogram/utils/news-sections');
       if (name === '../../utils/request') return { request };
       if (name === '../../utils/content') return helper;
       if (name === '../../utils/guide-md') return guide;

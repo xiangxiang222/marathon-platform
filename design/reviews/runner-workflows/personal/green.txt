@@ -1,0 +1,12 @@
+✔ public radar separates editions, currencies and clocks, and uses an observed last paid place (27.737875ms)
+✔ non-comparable and invalid radar queries never fabricate an award line (7.6525ms)
+✔ personal agenda gives actionable reminders and confirmed races on China calendar dates (0.603042ms)
+✔ an amateur matches the actual age band, with breaks when next year's bands change (2.479875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.282584

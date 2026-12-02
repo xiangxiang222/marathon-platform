@@ -13,6 +13,7 @@ function activityMillis(value) {
   return Number.isFinite(ms) && new Date(ms + 8 * 3600000).toISOString().slice(0, text.length) === text ? ms : NaN;
 }
 const PRIVATE_EMPTY = {
+  memberRaceQuery: "", memberRaceHits: [], memberRaceNotice: "",
   memberQuery: "", memberFilter: "all", raceExpanded: {}, checkinOpen: false, relationshipOpen: false, createdNow: false,
   expanded: { call: false, training: false, meetup: false, internal: false, gift: false, group: false, fee: false },
   club: null, clubInitial: "团", leaderName: "", membersMore: "", members: [], shownMembers: [], groups: [], gifts: [], requests: [],
@@ -35,6 +36,7 @@ Page({
     loading: true,
     serviceArea: "",
     memberArea: "all",
+    memberRaceQuery: "", memberRaceHits: [], memberRaceNotice: "",
     memberQuery: "",
     memberFilter: "all",
     shownMembers: [],
@@ -500,6 +502,22 @@ Page({
   distanceText(selected) {
     const labels = { full: "全马", half: "半马", "10k": "10公里", "5k": "5公里" };
     return Object.keys(selected).filter((id) => selected[id]).map((id) => labels[id]).join("、");
+  },
+  onMemberRaceQuery(e) {
+    this._memberRaceSearch = (this._memberRaceSearch || 0) + 1;
+    this.setData({ memberRaceQuery: e.detail.value, memberRaceHits: [], memberRaceNotice: "" });
+  },
+  async findMemberRace() {
+    const sequence = this._memberRaceSearch = (this._memberRaceSearch || 0) + 1;
+    const query = this.data.memberRaceQuery.trim();
+    this.setData({ memberRaceHits: [], memberRaceNotice: query ? "正在查找…" : "请输入赛事名称或城市" });
+    if (!query) return;
+    try {
+      const data = await this.scopedRequest("/races?q=" + encodeURIComponent(query) + "&page=1&pageSize=8");
+      if (sequence !== this._memberRaceSearch) return;
+      const hits = (data.races || []).map(({ id, name, raceDate }) => ({ id, name, raceDate }));
+      this.setData({ memberRaceHits: hits, memberRaceNotice: hits.length ? "" : "没有找到，试试赛事名称或其他城市" });
+    } catch (error) { if (!error.stale && sequence === this._memberRaceSearch) this.setData({ memberRaceNotice: "赛事暂时无法加载，请重试" }); }
   },
   searchRaces() {
     const q = (this.data.raceQuery || "").trim();

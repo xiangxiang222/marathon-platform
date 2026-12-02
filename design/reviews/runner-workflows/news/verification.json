@@ -1,0 +1,153 @@
+{
+  "asOf": "2026-12-02",
+  "releases": [
+    {
+      "batch": 1,
+      "inserted": 235,
+      "corrected": 0,
+      "protectedOriginalRows": 8,
+      "identicalOnRepeat": 235,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    },
+    {
+      "batch": 2,
+      "inserted": 43,
+      "corrected": 0,
+      "protectedOriginalRows": 243,
+      "identicalOnRepeat": 278,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    },
+    {
+      "batch": 3,
+      "inserted": 11,
+      "corrected": 3,
+      "protectedOriginalRows": 281,
+      "identicalOnRepeat": 289,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    },
+    {
+      "batch": 4,
+      "inserted": 24,
+      "corrected": 19,
+      "protectedOriginalRows": 273,
+      "identicalOnRepeat": 313,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    },
+    {
+      "batch": 5,
+      "inserted": 1,
+      "corrected": 0,
+      "protectedOriginalRows": 297,
+      "identicalOnRepeat": 314,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    },
+    {
+      "batch": 6,
+      "inserted": 17,
+      "corrected": 0,
+      "protectedOriginalRows": 298,
+      "identicalOnRepeat": 331,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    },
+    {
+      "batch": 7,
+      "inserted": 1,
+      "corrected": 0,
+      "protectedOriginalRows": 315,
+      "identicalOnRepeat": 332,
+      "repeatInserts": 0,
+      "repeatUpdates": 0,
+      "racesUsersClubsAndSubmissionsCountsUnchanged": true
+    }
+  ],
+  "officialProductResearch": [
+    "https://www.baa.org/races/boston-marathon/",
+    "https://www.londonmarathonevents.co.uk/london-marathon",
+    "https://www.worldmarathonmajors.com/content-hub"
+  ],
+  "screens": [
+    {
+      "viewport": 1440,
+      "lead": "原定12月5日至6日举行的桐庐100溯溪越野赛取消",
+      "search": "深马",
+      "back": "race",
+      "horizontalOverflow": false
+    },
+    {
+      "viewport": 390,
+      "lead": "原定12月5日至6日举行的桐庐100溯溪越野赛取消",
+      "search": "深马",
+      "back": "race",
+      "horizontalOverflow": false
+    },
+    {
+      "production": "https://togetherbetter.cn/marathon/news/348",
+      "title": "东莞松山湖马拉松规程列12月6日7时，全马和半马共设1.5万个名额",
+      "anonymous": true,
+      "sourceRowVisible": false,
+      "externalLinks": 0
+    }
+  ],
+  "wechat": {
+    "rows": 347,
+    "lead": "原定12月5日至6日举行的桐庐100溯溪越野赛取消",
+    "raceDate": "2026-12-05",
+    "publishedAt": "2026-12-02",
+    "detail": "pages/news/detail",
+    "back": "/pages/news/news?tab=race"
+  },
+  "checks": [
+    "市场与赛历盘点",
+    "单一来源的报名条款逐组比对",
+    "13个资料和幂等导入测试",
+    "6个公共与管理资讯API测试",
+    "已刊332篇逐条无登录比对标题、摘要、正文、发布日期和赛事ID"
+  ],
+  "legacyBrowserRegression": {
+    "checks": 5,
+    "widths": [
+      320,
+      390
+    ],
+    "pageErrors": 0
+  },
+  "verifiedDateViews": [
+    {
+      "raceId": "songshanhu",
+      "calendar": "2026-11-22",
+      "regulation": "2026-12-06"
+    },
+    {
+      "raceId": "zuiku-67689",
+      "original": "2026-11-29",
+      "revised": "2026-12-13"
+    },
+    {
+      "raceId": "zuiku-34065",
+      "original": "2026-12-05",
+      "status": "cancelled"
+    }
+  ],
+  "sharedEditionLookups": [
+    [
+      "chaoyang",
+      "caa-1000480151"
+    ],
+    [
+      "yuxi",
+      "caa-1000485004"
+    ]
+  ]
+}

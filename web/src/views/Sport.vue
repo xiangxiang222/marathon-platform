@@ -1,8 +1,8 @@
 <template>
-  <main class="clubs-page">
-    <PageHeader title="跑团" compact><div class="clubs-directory-heading"><h1>我的跑团</h1><span v-if="ready && mineLoaded">已加入 {{ clubs.length }} 个</span></div></PageHeader>
-
-    <section class="my-clubs service-group">
+  <main class="clubs-page" :class="{ 'guest-directory': !ready }">
+    <PageHeader title="跑团" compact />
+    <section class="club-directory-cover"><div class="directory-cover-copy"><h1>跑团</h1><nav class="directory-jumps" aria-label="跑团目录"><a href="#discover-clubs">发现跑团 ↓</a><a href="#my-clubs">我的跑团 ↓</a></nav></div><img class="directory-cover-art" :src="clubCover" alt="" /></section>
+    <section id="my-clubs" class="my-clubs service-group"><div class="section-heading"><h2>我的跑团</h2><span v-if="ready && mineLoaded">已加入 {{ clubs.length }} 个</span></div>
       <p v-if="loading && !clubs.length" class="loading-state" role="status">正在载入跑团…</p>
       <div v-if="!ready" class="login-guide">
         <span class="club-letter" aria-hidden="true">团</span>
@@ -87,6 +87,7 @@ import { useClubSession } from "../useClubSession";
 import PageHeader from "../components/PageHeader.vue";
 import RunnerIcon from "../components/RunnerIcon.vue";
 import ClubVerificationBadge from "../components/ClubVerificationBadge.vue";
+const clubCover = import.meta.env.BASE_URL + "images/news-journal/club.jpg";
 const createClubIcon = import.meta.env.BASE_URL + "images/club-create.svg";
 const router = useRouter();
 const loading = ref(false), loadFailed = ref(false), application = ref(null), code = ref(""), query = ref(""), city = ref(""), showAll = ref(false), mode = ref("search"), clubs = ref([]), openClubs = ref([]), listedQuery = ref(""), listedCity = ref(""), message = ref(""), page = ref(1), pages = ref(1);
@@ -149,4 +150,29 @@ onBeforeUnmount(() => { clearTimeout(queryTimer); loadSeq++; });
 .directory-heading p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.directory-count{flex:none;white-space:nowrap}
 @media(min-width:760px){.my-clubs,.pending-clubs{margin:0 24px 12px}.create-club{margin:0 24px 12px}.discover{margin:0 24px 12px}.my-club{min-height:72px}.club-quick-actions{gap:8px}}
 @media(max-width:350px){.club-main{gap:8px}.club-quick-actions{gap:2px}.club-quick-actions a>span{width:40px}}
+.club-directory-cover{position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;min-height:105px;margin:0 16px 14px;padding:15px 18px;border-bottom:2px solid #96512e;background:#f6efe5;color:#292820}.directory-cover-copy{z-index:1}.directory-cover-copy h1{margin:0;font:650 clamp(25px,4vw,40px)/1.25 Georgia,"Songti SC",serif}.directory-cover-art{position:absolute;right:3%;top:0;width:43%;height:100%;object-fit:contain;object-position:right}.directory-jumps{display:flex;gap:7px;margin:6px 0 0}.directory-jumps a{display:inline-flex;align-items:center;min-height:38px;padding:0 9px;border:1px solid #bda990;border-radius:2px;background:#fcf8f0;color:#573b29;font-size:12px}.guest-directory{display:flex;flex-direction:column}.guest-directory .club-directory-cover{order:-2}.guest-directory .discover{order:-1}.guest-directory>header{order:-3}.guest-directory .create-club{order:2}#my-clubs,#discover-clubs{scroll-margin-top:10px}@media(min-width:760px){.club-directory-cover{min-height:144px;margin-inline:24px;padding:20px 28px}}
+
+@media (min-width: 760px) {
+  :global(.stage:has(> .clubs-page)), :global(.stage:has(> .clubs-page) > .dock) { width: min(100%, 1000px); }
+  .clubs-page, .clubs-page.guest-directory {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+    grid-template-areas: "cover cover" "discover mine" "discover create" "discover pending" "discover reports";
+    gap: 14px 22px;
+    align-content: start;
+    align-items: start;
+    padding: 22px 26px 70px;
+  }
+  .clubs-page > header { display: none; }
+  .clubs-page .club-directory-cover { grid-area: cover; margin: 0 0 8px; min-height: 185px; padding-inline: 40px; }
+  .directory-cover-copy h1 { font-size: 48px; }
+  .directory-cover-art { right: 4%; width: 46%; }
+  .directory-jumps { margin-top: 14px; }
+  .directory-jumps a { padding-inline: 14px; font-size: 14px; }
+  .clubs-page .discover { grid-area: discover; margin: 0; }
+  .clubs-page .my-clubs { grid-area: mine; margin: 0; }
+  .clubs-page .create-club { grid-area: create; margin: 0; }
+  .clubs-page .pending-clubs { grid-area: pending; margin: 0; }
+  .my-reports-link { grid-area: reports; }
+}
 </style>

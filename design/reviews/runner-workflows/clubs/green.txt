@@ -1,0 +1,12 @@
+✔ A guest can discover a public club and search a city without requesting personal memberships (2.7425ms)
+✔ Both club race boards offer a member-facing race finder that opens the private plan for the current club (2.441416ms)
+✔ The directory offers direct navigation to discovery and memberships on both platforms (2.151334ms)
+✔ Native club-to-race navigation carries plan, clubId and outings as actual query keys (0.366833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47.872625

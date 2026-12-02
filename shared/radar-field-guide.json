@@ -1,0 +1,724 @@
+[
+  {
+    "id": "shenzhen-2026",
+    "series": "shenzhen",
+    "year": 2026,
+    "date": "2026-12-06",
+    "name": "深圳马拉松",
+    "source": "https://shenzhenmarathon.org.cn/subject.html?detailId=7447924346894135&topicId=6990420672320300",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "冠军奖金为 50,000 美元。"
+      },
+      {
+        "scope": "中国籍",
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 6000,
+        "distance": "full",
+        "note": "与公开组、深圳选手特别奖重合时取最高一项。"
+      },
+      {
+        "scope": "深圳选手",
+        "depth": 10,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 500,
+        "distance": "full",
+        "note": "持深圳居民身份证，或持有效期至 2026 年 12 月 6 日及以后的深圳经济特区居住证。"
+      }
+    ]
+  },
+  {
+    "id": "guangzhou-2026",
+    "series": "guangzhou",
+    "year": 2026,
+    "date": "2026-12-20",
+    "name": "广州马拉松",
+    "source": "https://www.guangzhou-marathon.com/subject.html?detailId=9006283588065150&topicId=7810377408647936",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "冠军奖金分两档，按当届规程规定的成绩条件发放。"
+      },
+      {
+        "scope": "中国籍",
+        "depth": 1,
+        "timing": "枪声",
+        "currency": "CNY",
+        "lastPrize": 30000,
+        "distance": "full",
+        "note": "奖励男女各一位中国籍运动员，与公开名次奖择高领取。"
+      }
+    ],
+    "previous": "guangzhou-2025"
+  },
+  {
+    "id": "chongqing-2027",
+    "series": "chongqing",
+    "year": 2027,
+    "date": "2027-01-10",
+    "name": "重庆马拉松",
+    "source": "https://www.cqmarathon.com/News/Detail/21070C87897D1015",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "冠军快于男子 2:08:00 或女子 2:26:00 可获 65,000 美元，其他冠军为 60,000 美元。"
+      },
+      {
+        "scope": "中国籍",
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 6000,
+        "distance": "full",
+        "note": "冠军 80,000 元。与公开组名次奖重合时取高。"
+      }
+    ],
+    "previous": "chongqing-2026"
+  },
+  {
+    "id": "dongying-2026",
+    "series": "dongying",
+    "year": 2026,
+    "date": "2026-10-18",
+    "name": "黄河口（东营）马拉松",
+    "source": "https://www.hhkmls.com/document/7465",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "前三枪声，四至八净时",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "第八名取净成绩，不能用枪时总榜第八名代替。"
+      },
+      {
+        "scope": "中国籍",
+        "depth": 8,
+        "timing": "按规程分名次",
+        "currency": "CNY",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "中国籍组按净计时。进入全场前八时按前三枪声、四至八净时录取。"
+      },
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "前三枪声，四至八净时",
+        "currency": "CNY",
+        "lastPrize": 1000,
+        "distance": "half",
+        "note": "第八名取净成绩。"
+      }
+    ]
+  },
+  {
+    "id": "beijing-2026",
+    "series": "beijing",
+    "year": 2026,
+    "date": "2026-10-18",
+    "name": "北京马拉松",
+    "source": "https://www.beijing-marathon.com/subject.html?detailId=9024241433441439&topicId=7793646850104219",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "北马公开组与同场全国马拉松锦标赛分别录取。",
+        "finish": {
+          "source": "https://worldathletics.org/competition/calendar-results/results/7235591",
+          "results": {
+            "男": {
+              "name": "Jinhu MAO",
+              "clock": "2:10:39"
+            },
+            "女": {
+              "name": "Yiting YANG",
+              "clock": "2:28:47"
+            }
+          }
+        }
+      },
+      {
+        "scope": "中国籍",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "CNY",
+        "lastPrize": 3000,
+        "distance": "full",
+        "note": "中国籍组冠军 55,000 元，与北马公开名次奖择高领取。"
+      }
+    ]
+  },
+  {
+    "id": "wuxi-2026",
+    "series": "wuxi",
+    "year": 2026,
+    "date": "2026-03-22",
+    "name": "无锡马拉松",
+    "source": "https://www.wuximarathon.com/page/wZ2dP3y0a5OB0oGp46LA.html",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "冠军 50,000 美元，全马公开组男女各录取前八。",
+        "finish": {
+          "source": "https://worldathletics.org/competition/calendar-results/results/7235574",
+          "results": {
+            "男": {
+              "name": "Yue HONG",
+              "clock": "2:08:50"
+            },
+            "女": {
+              "name": "Min LIU",
+              "clock": "2:29:17"
+            }
+          }
+        }
+      },
+      {
+        "scope": "中国籍",
+        "depth": 3,
+        "timing": "枪声",
+        "currency": "CNY",
+        "lastPrize": 40000,
+        "distance": "full",
+        "note": "单设中国籍组三甲，与公开组、大众组名次奖重合时择高。"
+      },
+      {
+        "scope": "大众选手",
+        "depth": 3,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 20000,
+        "distance": "full",
+        "note": "大众组前三分别为 50,000、30,000、20,000 元。"
+      },
+      {
+        "scope": "大众年龄组",
+        "depth": 3,
+        "timing": "净时",
+        "currency": "trophy",
+        "lastPrize": null,
+        "distance": "full",
+        "note": "比赛当年满 20 岁方可参加全马。大众跑者按出生年份分组，组内男女前三获纪念奖杯。",
+        "ageRange": [
+          20,
+          120
+        ],
+        "ageMethod": "calendar-year"
+      },
+      {
+        "scope": "公开组",
+        "depth": 3,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 2000,
+        "distance": "half",
+        "note": "半马单独排名。"
+      }
+    ]
+  },
+  {
+    "id": "chongqing-2026",
+    "series": "chongqing",
+    "year": 2026,
+    "date": "2026-01-18",
+    "name": "重庆马拉松",
+    "source": "https://www.cqmarathon.com/News/Detail/DE6BD823E7851A88",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "冠军按成绩分档，名次奖与破纪录奖分别计算。",
+        "finish": {
+          "source": "https://worldathletics.org/competition/calendar-results/results/7235935",
+          "results": {
+            "男": {
+              "name": "Yujin CHEN",
+              "clock": "2:14:33"
+            },
+            "女": {
+              "name": "Fei HUANG",
+              "clock": "2:36:18"
+            }
+          }
+        }
+      },
+      {
+        "scope": "中国籍",
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "本届第八名 1,000 元，2027 届已调整。"
+      }
+    ]
+  },
+  {
+    "id": "guangzhou-2025",
+    "series": "guangzhou",
+    "year": 2025,
+    "date": "2025-12-21",
+    "name": "广州马拉松",
+    "source": "https://www.guangzhou-marathon.com/subject.html?detailId=8509034990838824&topicId=7810378264285980",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "本届公开名次奖覆盖男女前八。",
+        "finish": {
+          "source": "https://worldathletics.org/competition/calendar-results/results/7220889",
+          "results": {
+            "男": {
+              "name": "Guomin DENG",
+              "clock": "2:20:22"
+            },
+            "女": {
+              "name": "Yingcui LI",
+              "clock": "2:45:36"
+            }
+          }
+        }
+      },
+      {
+        "scope": "中国籍",
+        "depth": 1,
+        "timing": "枪声",
+        "currency": "CNY",
+        "lastPrize": 30000,
+        "distance": "full",
+        "note": "男女各奖励一位中国籍选手。"
+      }
+    ]
+  },
+  {
+    "id": "wuxi-2025",
+    "series": "wuxi",
+    "year": 2025,
+    "date": "2025-03-23",
+    "name": "无锡马拉松",
+    "source": "https://www.wuximarathon.com/page/QYo4WJl04P2d0kxOr8Lg.html",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 2000,
+        "distance": "full",
+        "note": "本届公开组第八名 2,000 美元。",
+        "finish": {
+          "source": "https://worldathletics.org/competition/calendar-results/results/7220359",
+          "results": {
+            "男": {
+              "name": "Shaohui YANG",
+              "clock": "2:09:49"
+            },
+            "女": {
+              "name": "Min LIU",
+              "clock": "2:28:16"
+            }
+          }
+        }
+      },
+      {
+        "scope": "中国籍",
+        "depth": 3,
+        "timing": "枪声",
+        "currency": "CNY",
+        "lastPrize": 40000,
+        "distance": "full",
+        "note": "冠军奖金按成绩分档，第 2、3 名分别为 60,000 和 40,000 元。"
+      },
+      {
+        "scope": "大众年龄组",
+        "depth": 3,
+        "timing": "净时",
+        "currency": "trophy",
+        "lastPrize": null,
+        "distance": "full",
+        "note": "比赛当年满 20 岁方可参加全马。大众跑者按出生年份分组，组内男女前三获纪念奖杯。",
+        "ageRange": [
+          20,
+          120
+        ],
+        "ageMethod": "calendar-year"
+      },
+      {
+        "scope": "公开组",
+        "depth": 3,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 2000,
+        "distance": "half",
+        "note": "半马单独排名。"
+      }
+    ]
+  },
+  {
+    "id": "xiamen-2026",
+    "series": "xiamen",
+    "year": 2026,
+    "date": "2026-01-11",
+    "name": "厦门马拉松",
+    "source": "https://www.xmim.org/information/detail/1967596390115209217",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 3000,
+        "distance": "full",
+        "note": "公开组覆盖全部正常参赛选手。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "仁青东知布",
+              "clock": "2:12:19"
+            },
+            "女": {
+              "name": "徐冰洁",
+              "clock": "2:32:30"
+            }
+          }
+        }
+      },
+      {
+        "scope": "中国籍",
+        "depth": 12,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "中国籍特别奖录取至第十二名。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "石吉林",
+              "clock": "2:21:47"
+            },
+            "女": {
+              "name": "房广霞",
+              "clock": "2:48:50"
+            }
+          }
+        }
+      },
+      {
+        "scope": "大众 20–29 岁",
+        "ageRange": [
+          20,
+          29
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按比赛当年年满的周岁计算年龄。赛会特邀及规程指定的注册运动员除外，各项名次奖取最高一项。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "潘伟湛",
+              "clock": "2:28:50"
+            },
+            "女": {
+              "name": "黄波波",
+              "clock": "3:04:28"
+            }
+          }
+        },
+        "ageMethod": "calendar-year"
+      },
+      {
+        "scope": "大众 30–39 岁",
+        "ageRange": [
+          30,
+          39
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按比赛当年年满的周岁计算年龄。赛会特邀及规程指定的注册运动员除外，各项名次奖取最高一项。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "吴浩然",
+              "clock": "2:27:11"
+            },
+            "女": {
+              "name": "池益妹",
+              "clock": "2:55:07"
+            }
+          }
+        },
+        "ageMethod": "calendar-year"
+      },
+      {
+        "scope": "大众 40–49 岁",
+        "ageRange": [
+          40,
+          49
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按比赛当年年满的周岁计算年龄。赛会特邀及规程指定的注册运动员除外，各项名次奖取最高一项。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "刘庚",
+              "clock": "2:29:52"
+            },
+            "女": {
+              "name": "马丽红",
+              "clock": "2:57:42"
+            }
+          }
+        },
+        "ageMethod": "calendar-year"
+      },
+      {
+        "scope": "大众 50–59 岁",
+        "ageRange": [
+          50,
+          59
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按比赛当年年满的周岁计算年龄。赛会特邀及规程指定的注册运动员除外，各项名次奖取最高一项。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "丁文超",
+              "clock": "2:43:59"
+            },
+            "女": {
+              "name": "姜雪萍",
+              "clock": "3:02:26"
+            }
+          }
+        },
+        "ageMethod": "calendar-year"
+      },
+      {
+        "scope": "大众 60 岁及以上",
+        "ageRange": [
+          60,
+          120
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按比赛当年年满的周岁计算年龄。赛会特邀及规程指定的注册运动员除外，各项名次奖取最高一项。",
+        "finish": {
+          "source": "https://www.xmim.org/information/detail/2014181844889116673",
+          "results": {
+            "男": {
+              "name": "朱小弟",
+              "clock": "2:57:38"
+            },
+            "女": {
+              "name": "党金芬",
+              "clock": "3:36:50"
+            }
+          }
+        },
+        "ageMethod": "calendar-year"
+      }
+    ]
+  },
+  {
+    "id": "xiamen-2027",
+    "series": "xiamen",
+    "year": 2027,
+    "date": "2027-01-10",
+    "name": "厦门马拉松",
+    "source": "https://www.xmim.org/information/detail/2100793180791853058",
+    "groups": [
+      {
+        "scope": "公开组",
+        "depth": 8,
+        "timing": "枪声",
+        "currency": "USD",
+        "lastPrize": 3000,
+        "distance": "full",
+        "note": "公开组覆盖全部正常参赛选手。"
+      },
+      {
+        "scope": "中国籍",
+        "depth": 12,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 1000,
+        "distance": "full",
+        "note": "中国籍特别奖录取至第十二名。"
+      },
+      {
+        "scope": "大众 20–24 岁",
+        "ageRange": [
+          20,
+          24
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 25–29 岁",
+        "ageRange": [
+          25,
+          29
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 30–34 岁",
+        "ageRange": [
+          30,
+          34
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 35–39 岁",
+        "ageRange": [
+          35,
+          39
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 40–44 岁",
+        "ageRange": [
+          40,
+          44
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 45–49 岁",
+        "ageRange": [
+          45,
+          49
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 50–59 岁",
+        "ageRange": [
+          50,
+          59
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      },
+      {
+        "scope": "大众 60 岁及以上",
+        "ageRange": [
+          60,
+          120
+        ],
+        "depth": 8,
+        "timing": "净时",
+        "currency": "CNY",
+        "lastPrize": 600,
+        "distance": "full",
+        "note": "按 2027 年 1 月 1 日实足年龄分组。2026 届按全年年满周岁划分，两届年龄组分别查阅。赛会特邀及规程指定的注册运动员除外。",
+        "ageMethod": "january-first"
+      }
+    ],
+    "previous": "xiamen-2026"
+  }
+]

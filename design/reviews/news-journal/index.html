@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跑圈资讯 · 双端实景</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f1;color:#292e29;font:16px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:1440px;margin:auto;padding:32px clamp(16px,4vw,60px)}header{border-bottom:1px solid #cfc7b8;padding-bottom:16px}h1{margin:0;font:700 clamp(30px,4vw,52px)/1.3 Georgia,"Songti SC",serif}header p{margin:6px 0;color:#605c51}nav{display:flex;flex-wrap:wrap;gap:4px 8px;margin:18px 0 24px}nav a{padding:8px 15px;text-decoration:none;color:#393d36;border-bottom:2px solid transparent}nav a[aria-current]{border-color:#a43b2b;color:#923623;font-weight:650}a:focus-visible{outline:2px solid #a43b2b;outline-offset:3px}section{display:grid;align-items:start;grid-template-columns:1fr 1fr 2.7fr;gap:14px}figure{margin:0;min-width:0}figcaption{margin-bottom:7px;color:#5c5c53}img{display:block;width:100%;height:auto;border:1px solid #ded6c8}footer{margin:20px 0;color:#6a665e;font-size:13px}@media(max-width:730px){section{grid-template-columns:1fr 1fr}figure:last-child{grid-column:1/-1}nav{gap:2px}nav a{padding:7px 10px}}
+</style>
+<main>
+<header><h1>跑圈资讯</h1><p>选择栏目，对照小程序、手机网页与桌面网页。点图可看原尺寸。</p></header>
+<nav aria-label="选择栏目"></nav>
+<section aria-live="polite"></section>
+<footer>小程序实景来自微信开发者工具手机模拟器。网页视口宽度为 390 和 1440 像素。</footer>
+</main>
+<script>
+const tabs = {all:'精选',industry:'业界',athlete:'运动员',pacer:'官兔',club:'跑团',race:'赛事'};
+const nav = document.querySelector('nav'), views = document.querySelector('section');
+for (const [id, label] of Object.entries(tabs)) { const link=document.createElement('a');link.textContent=label;link.href='#'+id;nav.append(link); }
+function show() {
+ const key=location.hash.slice(1);const id=Object.hasOwn(tabs,key)?key:'all';const name=tabs[id];
+ for(const link of nav.children){if(link.hash==='#'+id)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
+ views.replaceChildren();
+ const files = id==='athlete'?['../athlete-journal/athletes-mini.png','../athlete-journal/athletes-390.png','../athlete-journal/athletes-1440.png']:['mini/'+id+'.png','web/'+id+'-390.png','web/'+id+'-1440.png'];
+ ['微信小程序','手机网页','桌面网页'].forEach((label,i)=>{
+  const figure=document.createElement('figure'), caption=document.createElement('figcaption'), link=document.createElement('a'), img=document.createElement('img');
+  caption.textContent=label;link.href=files[i];img.src=link.href;img.alt=name+' · '+label;link.append(img);figure.append(caption,link);views.append(figure);
+ });
+ document.title=name+' · 跑圈资讯';
+}
+window.addEventListener('hashchange',show);show();
+</script>
+</html>

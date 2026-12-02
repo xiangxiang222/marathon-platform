@@ -1,20 +1,21 @@
 {
   "version": 2,
-  "asOf": "2026-11-12",
-  "updatedAt": "2026-11-12T01:40:37.100Z",
+  "asOf": "2026-12-02",
+  "updatedAt": "2026-12-02",
   "seasonYear": 2026,
-  "rankingNotice": "跟踪中国田协2026赛历中的221场A类马拉松赛事，已核实2场官兔公示。组别、名单与照片按当届官方公开程度展示，资料持续更新。",
+  "rankingNotice": "在既有2026赛季A类赛事清单中，已核实北京、武汉、广州三场配速员公告；北京与广州已有实名分组，武汉保留公告。",
   "coverage": {
     "classARaces": 221,
     "monitoredSites": 7,
     "sourceLookups": 221,
-    "withAnnouncements": 2,
+    "withAnnouncements": 3,
     "withTextGroups": 1,
     "withPhotos": 1,
-    "awaitingPublicRoster": 219,
-    "people": 80,
+    "awaitingPublicRoster": 218,
+    "people": 162,
     "withPersonalBest": 80,
-    "withPersonPhotos": 0
+    "withPersonPhotos": 0,
+    "withImageRosterTranscription": 1
   },
   "profiles": [
     {
@@ -711,6 +712,578 @@
         }
       ],
       "pacingEvidence": []
+    },
+    {
+      "id": "official-pacer-1000483000",
+      "type": "pacer",
+      "profileKind": "official_pacer_race",
+      "name": "2026广州马拉松",
+      "edition": 2026,
+      "seasonYear": 2026,
+      "city": "广州",
+      "raceDate": "2026-12-20",
+      "officialRaceId": "1000483000",
+      "raceGrade": "A",
+      "role": "中国田协 A 类赛事 · 官方配速员",
+      "bio": "2026广汽丰田广州马拉松赛公示14个目标组、82位配速员，三天公示期内接受异议。6:00组按枪时，其他组按净计时。",
+      "announcementTitle": "2026广汽丰田广州马拉松赛配速员名单公示",
+      "announcementDate": "2026-11-30",
+      "groupCount": 14,
+      "pacerGroups": [
+        {
+          "label": "2:45 完赛组",
+          "targetTime": "2:45",
+          "timingBasis": "净计时",
+          "names": [
+            "万光宝",
+            "向云路",
+            "曾钦元"
+          ],
+          "members": [
+            {
+              "name": "万光宝",
+              "gender": "men"
+            },
+            {
+              "name": "向云路",
+              "gender": "men"
+            },
+            {
+              "name": "曾钦元",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "2:50 完赛组",
+          "targetTime": "2:50",
+          "timingBasis": "净计时",
+          "names": [
+            "赵磊",
+            "周跃",
+            "陈代华"
+          ],
+          "members": [
+            {
+              "name": "赵磊",
+              "gender": "men"
+            },
+            {
+              "name": "周跃",
+              "gender": "men"
+            },
+            {
+              "name": "陈代华",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "3:00 完赛组",
+          "targetTime": "3:00",
+          "timingBasis": "净计时",
+          "names": [
+            "梁雨",
+            "奚丹",
+            "王超",
+            "王哲慧",
+            "孔详深",
+            "韩自胜"
+          ],
+          "members": [
+            {
+              "name": "梁雨",
+              "gender": "men"
+            },
+            {
+              "name": "奚丹",
+              "gender": "men"
+            },
+            {
+              "name": "王超",
+              "gender": "men"
+            },
+            {
+              "name": "王哲慧",
+              "gender": "men"
+            },
+            {
+              "name": "孔详深",
+              "gender": "men"
+            },
+            {
+              "name": "韩自胜",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "3:15 完赛组",
+          "targetTime": "3:15",
+          "timingBasis": "净计时",
+          "names": [
+            "王波",
+            "谭斌",
+            "苏波",
+            "刘晓庆",
+            "赵浩宇",
+            "侯林华"
+          ],
+          "members": [
+            {
+              "name": "王波",
+              "gender": "men"
+            },
+            {
+              "name": "谭斌",
+              "gender": "men"
+            },
+            {
+              "name": "苏波",
+              "gender": "men"
+            },
+            {
+              "name": "刘晓庆",
+              "gender": "men"
+            },
+            {
+              "name": "赵浩宇",
+              "gender": "men"
+            },
+            {
+              "name": "侯林华",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "3:30 完赛组",
+          "targetTime": "3:30",
+          "timingBasis": "净计时",
+          "names": [
+            "邹开志",
+            "陈伟",
+            "肖雨",
+            "刘胜利",
+            "张凯",
+            "梁嘉豪"
+          ],
+          "members": [
+            {
+              "name": "邹开志",
+              "gender": "men"
+            },
+            {
+              "name": "陈伟",
+              "gender": "men"
+            },
+            {
+              "name": "肖雨",
+              "gender": "men"
+            },
+            {
+              "name": "刘胜利",
+              "gender": "women"
+            },
+            {
+              "name": "张凯",
+              "gender": "men"
+            },
+            {
+              "name": "梁嘉豪",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "3:45 完赛组",
+          "targetTime": "3:45",
+          "timingBasis": "净计时",
+          "names": [
+            "史鹏",
+            "张宗一",
+            "戴磊",
+            "聂祈凯",
+            "车川",
+            "肖志强"
+          ],
+          "members": [
+            {
+              "name": "史鹏",
+              "gender": "men"
+            },
+            {
+              "name": "张宗一",
+              "gender": "men"
+            },
+            {
+              "name": "戴磊",
+              "gender": "men"
+            },
+            {
+              "name": "聂祈凯",
+              "gender": "men"
+            },
+            {
+              "name": "车川",
+              "gender": "men"
+            },
+            {
+              "name": "肖志强",
+              "gender": "women"
+            }
+          ]
+        },
+        {
+          "label": "4:00 完赛组",
+          "targetTime": "4:00",
+          "timingBasis": "净计时",
+          "names": [
+            "任毅",
+            "崔业稳",
+            "岳志勇",
+            "王楠",
+            "张海涛",
+            "林平"
+          ],
+          "members": [
+            {
+              "name": "任毅",
+              "gender": "men"
+            },
+            {
+              "name": "崔业稳",
+              "gender": "men"
+            },
+            {
+              "name": "岳志勇",
+              "gender": "men"
+            },
+            {
+              "name": "王楠",
+              "gender": "men"
+            },
+            {
+              "name": "张海涛",
+              "gender": "men"
+            },
+            {
+              "name": "林平",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "4:15 完赛组",
+          "targetTime": "4:15",
+          "timingBasis": "净计时",
+          "names": [
+            "王洪彬",
+            "刘芬",
+            "陈丹",
+            "田野",
+            "梁贵博",
+            "孔飞"
+          ],
+          "members": [
+            {
+              "name": "王洪彬",
+              "gender": "men"
+            },
+            {
+              "name": "刘芬",
+              "gender": "women"
+            },
+            {
+              "name": "陈丹",
+              "gender": "women"
+            },
+            {
+              "name": "田野",
+              "gender": "men"
+            },
+            {
+              "name": "梁贵博",
+              "gender": "men"
+            },
+            {
+              "name": "孔飞",
+              "gender": "women"
+            }
+          ]
+        },
+        {
+          "label": "4:30 完赛组",
+          "targetTime": "4:30",
+          "timingBasis": "净计时",
+          "names": [
+            "马德贵",
+            "薛振源",
+            "魏巍",
+            "方芳",
+            "吴秀萍",
+            "杨立凯"
+          ],
+          "members": [
+            {
+              "name": "马德贵",
+              "gender": "men"
+            },
+            {
+              "name": "薛振源",
+              "gender": "men"
+            },
+            {
+              "name": "魏巍",
+              "gender": "men"
+            },
+            {
+              "name": "方芳",
+              "gender": "women"
+            },
+            {
+              "name": "吴秀萍",
+              "gender": "women"
+            },
+            {
+              "name": "杨立凯",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "4:45 完赛组",
+          "targetTime": "4:45",
+          "timingBasis": "净计时",
+          "names": [
+            "昌其东",
+            "施少斌",
+            "严芝清",
+            "刘小波",
+            "韩杰",
+            "丁汐"
+          ],
+          "members": [
+            {
+              "name": "昌其东",
+              "gender": "men"
+            },
+            {
+              "name": "施少斌",
+              "gender": "men"
+            },
+            {
+              "name": "严芝清",
+              "gender": "women"
+            },
+            {
+              "name": "刘小波",
+              "gender": "men"
+            },
+            {
+              "name": "韩杰",
+              "gender": "men"
+            },
+            {
+              "name": "丁汐",
+              "gender": "women"
+            }
+          ]
+        },
+        {
+          "label": "5:00 完赛组",
+          "targetTime": "5:00",
+          "timingBasis": "净计时",
+          "names": [
+            "苏东晓",
+            "李素娴",
+            "李静",
+            "陈琳",
+            "吴建伟",
+            "王晨"
+          ],
+          "members": [
+            {
+              "name": "苏东晓",
+              "gender": "women"
+            },
+            {
+              "name": "李素娴",
+              "gender": "women"
+            },
+            {
+              "name": "李静",
+              "gender": "women"
+            },
+            {
+              "name": "陈琳",
+              "gender": "men"
+            },
+            {
+              "name": "吴建伟",
+              "gender": "men"
+            },
+            {
+              "name": "王晨",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "5:15 完赛组",
+          "targetTime": "5:15",
+          "timingBasis": "净计时",
+          "names": [
+            "倪海霞",
+            "刘冬梅",
+            "刘波",
+            "祝丹",
+            "杨帅",
+            "何章达"
+          ],
+          "members": [
+            {
+              "name": "倪海霞",
+              "gender": "women"
+            },
+            {
+              "name": "刘冬梅",
+              "gender": "women"
+            },
+            {
+              "name": "刘波",
+              "gender": "men"
+            },
+            {
+              "name": "祝丹",
+              "gender": "women"
+            },
+            {
+              "name": "杨帅",
+              "gender": "men"
+            },
+            {
+              "name": "何章达",
+              "gender": "men"
+            }
+          ]
+        },
+        {
+          "label": "5:30 完赛组",
+          "targetTime": "5:30",
+          "timingBasis": "净计时",
+          "names": [
+            "谢文静",
+            "宋立辉",
+            "张丛",
+            "吕艳蓉",
+            "陈书秀",
+            "王岩"
+          ],
+          "members": [
+            {
+              "name": "谢文静",
+              "gender": "women"
+            },
+            {
+              "name": "宋立辉",
+              "gender": "women"
+            },
+            {
+              "name": "张丛",
+              "gender": "women"
+            },
+            {
+              "name": "吕艳蓉",
+              "gender": "women"
+            },
+            {
+              "name": "陈书秀",
+              "gender": "women"
+            },
+            {
+              "name": "王岩",
+              "gender": "women"
+            }
+          ]
+        },
+        {
+          "label": "6:00 完赛组",
+          "targetTime": "6:00",
+          "timingBasis": "枪时",
+          "names": [
+            "陈学荣",
+            "张臻",
+            "李晓微",
+            "程晓龙",
+            "马东芝",
+            "高洁",
+            "杨敏",
+            "蔡洁东",
+            "谭卫东",
+            "卢水花"
+          ],
+          "members": [
+            {
+              "name": "陈学荣",
+              "gender": "women"
+            },
+            {
+              "name": "张臻",
+              "gender": "men"
+            },
+            {
+              "name": "李晓微",
+              "gender": "women"
+            },
+            {
+              "name": "程晓龙",
+              "gender": "men"
+            },
+            {
+              "name": "马东芝",
+              "gender": "women"
+            },
+            {
+              "name": "高洁",
+              "gender": "women"
+            },
+            {
+              "name": "杨敏",
+              "gender": "women"
+            },
+            {
+              "name": "蔡洁东",
+              "gender": "men"
+            },
+            {
+              "name": "谭卫东",
+              "gender": "men"
+            },
+            {
+              "name": "卢水花",
+              "gender": "women"
+            }
+          ]
+        }
+      ],
+      "rosterStatus": "provisional",
+      "verificationStatus": "verified_official_roster",
+      "verifiedAt": "2026-12-02",
+      "sources": [
+        {
+          "title": "中国田协 · 当届赛事认证信息",
+          "url": "https://www.runchina.org.cn/#/race/v/detail/1000483000"
+        },
+        {
+          "title": "广州马拉松官网配速员名单公示",
+          "url": "https://user-gw.mararun.com/v2/cms/detailArticle?articleID=9136945049377383"
+        },
+        {
+          "title": "广州马拉松名单公示图片",
+          "url": "https://pub.mararun.com/cms/pic/GZCN/39a27cc146af0fc66e15b94b6679ab6e.png"
+        }
+      ]
     }
   ]
 }

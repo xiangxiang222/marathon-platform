@@ -56,6 +56,7 @@ function fixture(pageName = 'news') {
   vm.runInNewContext(fs.readFileSync(path.join(mini, 'pages/news', pageName + '.js'), 'utf8'), {
     Page(value) { definition = value; }, getApp: () => app, wx,
     require(name) {
+      if (name === '../../utils/news-sections') return require('../miniprogram/utils/news-sections');
       if (name === '../../utils/request') return request;
       if (name === '../../utils/content') return helperModule.exports;
       if (name === '../../utils/guide-md') return require(path.join(mini, 'utils/guide-md.js'));
@@ -173,18 +174,16 @@ async function main() {
     assert.equal(helper.decorate({}, 2, 2).number, '23');
     assert.equal(helper.decorate({ type:'athlete', editorialOrigin:'manual' }, 0, 1).number, '—', 'An editorial profile must not receive a fabricated season rank');
   });
-  await check('Researched profiles expose safe citations, local bookmarks and chapter navigation', async () => {
+  await check('Researched profiles keep citation markers out of reader text, local bookmarks and chapter navigation', async () => {
     const f=fixture('detail');
     f.setReply(()=>Promise.resolve({profile:{...athlete,feature:{asOf:'2026-11-17'},article:{title:'人物专题',body:'## 代表比赛\n有据可查的段落。[S1]'},sources:[{id:'S1',title:'官方成绩',url:'https://worldathletics.org/records/test'},{id:'S2',title:'无效来源',url:'javascript:alert(1)'}]}}));
     f.page.onLoad({type:'profile',id:athlete.id});await settle();
-    assert.equal(f.page.data.profileSources.length,1);
-    const citation=f.page.data.profileBlocks[1].runs.find(r=>r.sourceId==='S1');assert.equal(citation.sourceUrl,'https://worldathletics.org/records/test');
-    f.page.copySource(event({url:citation.sourceUrl}));assert.equal(f.clipboard[0],citation.sourceUrl);
-    f.page.copySource(event({url:'javascript:alert(1)'}));assert.equal(f.clipboard.length,1);
+    assert.doesNotMatch(f.page.data.profileBlocks.map(b=>b.runs.map(r=>r.text).join('')).join(' '),/\[S1\]/);
+    assert.equal(f.page.data.profileBlocks.some(b=>b.runs.some(r=>r.sourceUrl)),false);
     f.page.goChapter(event({index:0}));assert.equal(f.calls.at(-1).selector,'#chapter-0');
     f.page.toggleSaved();assert.equal(f.page.data.saved,true);await f.page.load();assert.equal(f.page.data.saved,true);f.page.toggleSaved();assert.equal(f.page.data.saved,false);
     assert.equal(f.page.onShareAppMessage().path,'/pages/news/detail?type=profile&id='+athlete.id);
-    for(const file of ['web/src/views/ContentDetail.vue','miniprogram/pages/news/detail.wxml'])assert.match(fs.readFileSync(path.join(root,file),'utf8'),/isProfile && item.feature && profileSources.length/);
+    for(const file of ['web/src/views/ContentDetail.vue','miniprogram/pages/news/detail.wxml'])assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/inline-citation|资料与出处/);
     assert.doesNotMatch(fs.readFileSync(path.join(root,'web/src/views/News.vue'),'utf8').split('<script')[0],/source-box/);
   });
   await check('Pacer race filters retain a person list and reset paging without opening a race page', async () => {
@@ -222,6 +221,12 @@ async function main() {
     assert.equal(f.page.data.isPacerPerson, true); assert.equal(f.page.data.isOfficialPacer, false); assert.equal(f.page.data.item.pacerTarget, '3:00'); assert.equal(f.page.data.profileBlocks.length, 3);
     assert.equal(f.page.data.assignments[0].statusLabel, '入选公示'); assert.equal(f.page.data.assignments[1].statusLabel, '已确认'); assert.equal(f.page.data.raceBadges[0].statusLabel, '入选公示'); assert.deepEqual(f.page.data.item.verifiedPacerRaceNames, ['2025上海马拉松']);
     const row = f.helper.decorate(person, 0, 1); assert.equal(row.avatarLabel, '测'); assert.equal(row.raceBadges[0].statusLabel, '入选公示'); assert.equal(row.verifiedPacerRacesLabel, '2025上海马拉松');
+    assert.equal(f.helper.decorate(person, 0, 1, 'sh').pacerTarget, '3:15');
+    assert.equal(f.helper.decorate(person, 0, 1, 'sh').pacerTargetLabel, '时:分 · 完赛目标');
+    const unknown = f.helper.decorate(person, 0, 1, 'undocumented');
+    assert.equal(unknown.pacerTarget, '查看履历');
+    assert.equal(unknown.pacerTargetLabel, '配速任务');
+    assert.equal(f.helper.decorate({ primaryTargetTime: '2:45:00' }, 0, 1).pacerTargetLabel, '时:分:秒 · 完赛目标');
     const markup = fs.readFileSync(path.join(mini, 'pages/news/news.wxml'), 'utf8'); assert.match(markup, /位官兔/); assert.match(markup, /item\.raceBadges/); assert.doesNotMatch(markup, /item\.avatar \|\| item\.photo \|\| item\.coverUrl/);
     f.setReply(() => Promise.resolve({ profile: { type: 'pacer', profileKind: 'official_pacer_race', name: '旧赛事官兔', pacerGroups: [{ label: '300', names: ['张三'] }] } })); await f.page.load(); assert.equal(f.page.data.isOfficialPacer, true); assert.equal(f.page.data.isPacerPerson, false); assert.equal(f.page.data.pacerGroups[0].namesText, '张三');
   });
@@ -229,6 +234,9 @@ async function main() {
     const f = fixture('detail'); f.setReply(() => Promise.resolve({ article: { ...article, rights: 'digest', source: '原媒体名称', sourceUrl: 'https://example.com/main', sourceRefs: [{ title: '赛事公告', url: 'https://example.com/official' }], body: '## 赛况\n第一段详细赛事事实。\n\n## 成绩\n第二段公开成绩。' } })); f.page.onLoad({ type: 'article', id: '71' }); await settle();
     assert.equal(f.page.data.authorLabel, '跑圈编辑部'); assert.ok(f.page.data.blocks.length >= 4); assert.equal(f.page.data.sources, undefined); assert.equal(f.clipboard.length, 0); assert.equal(f.official.length, 0);
     const row = f.helper.decorate({ ...article, rights: 'digest', source: '原媒体名称' }, 0, 1); assert.equal(row.authorLabel, '跑圈编辑部'); assert.equal(f.helper.authorLabel(article), '测试跑团');
+    assert.equal(f.helper.decorate({ coverUrl: 'https://source.example/article.html' }, 0, 1).articleImage, '');
+    assert.equal(f.helper.decorate({ coverUrl: 'https://source.example/report', sourceUrl: 'https://source.example/report' }, 0, 1).articleImage, '');
+    assert.equal(f.helper.decorate({ coverUrl: 'https://source.example/photo.jpg' }, 0, 1).articleImage, 'https://source.example/photo.jpg');
   });
   await check('Detail retries and unload cannot apply an older response or an older failure', async () => {
     const f = fixture('detail'), first = deferred(), second = deferred(); let index = 0; f.setReply(() => (++index === 1 ? first : second).promise);
@@ -271,8 +279,9 @@ async function main() {
   });
   await check('Registered pages and WXML handlers cover the list, detail and editor journeys', async () => {
     const app = JSON.parse(fs.readFileSync(path.join(mini, 'app.json'), 'utf8'));
+    const pages = [...app.pages, ...app.subPackages.flatMap(pkg => pkg.pages.map(page => pkg.root + '/' + page))];
     for (const name of ['news', 'detail', 'editor']) {
-      assert.ok(app.pages.includes('pages/news/' + name), 'Registered page ' + name);
+      assert.ok(pages.includes('pages/news/' + name), 'Registered page ' + name);
       const f = fixture(name), markup = fs.readFileSync(path.join(mini, 'pages/news', name + '.wxml'), 'utf8');
       for (const match of markup.matchAll(/(?:bindtap|bindinput|bindchange|bindconfirm)="([A-Za-z0-9_]+)"/g)) assert.equal(typeof f.page[match[1]], 'function', name + ' handler: ' + match[1]);
     }

@@ -32,7 +32,7 @@
         <div class="next-topline"><span class="activity-kind" :class="{ live: nextActivityIsLive }"><i v-if="nextActivityIsLive" aria-hidden="true"></i>{{ nextActivityIsLive ? '正在进行' : '下一场团练' }}</span><span class="activity-status">{{ nextActivity.mine?.signed ? '我已报名' : nextActivity.statusLabel }}</span></div>
         <div class="next-schedule"><p>{{ nextActivity.dateLabel }}</p><b>{{ nextActivity.clockLabel }}</b></div><div class="next-topic"><h3>{{ nextActivity.title }}</h3>
         <p class="next-place"><RunnerIcon name="footprints" />{{ nextActivity.place || '集合地点待定' }}<span v-if="nextActivity.plannedKm"> · {{ nextActivity.plannedKm }} 公里</span></p></div>
-        <div class="next-footer"><span>{{ nextActivity.signupCount }} 位跑友已报名<template v-if="nextActivity.capacity"> · 上限 {{ nextActivity.capacity }} 人</template></span><b>{{ nextActivity.mine && nextActivity.mine.signed ? '查看报名' : '查看活动' }} <i>→</i></b></div>
+        <div class="next-footer"><span>{{ nextActivity.signupCount }} 位跑友已报名<template v-if="nextActivity.capacity"> · 上限 {{ nextActivity.capacity }} 人</template></span><b>{{ nextActivity.mine?.signed ? (nextActivity.action?.kind === 'cancel' && nextActivity.action.enabled ? '查看或取消报名' : '查看报名') : (nextActivity.action?.kind === 'signup' && nextActivity.action.enabled ? '查看并报名' : '查看活动') }} <i>→</i></b></div>
       </router-link>
       <div v-else class="next-empty"><span class="empty-icon"><RunnerIcon name="calendar" /></span><div class="next-empty-copy"><h3>暂无团练安排</h3><p>{{ club.staff ? '发布下一场团练，召集团友一起跑。' : '新的团练会显示在这里，也可以看看团内约跑。' }}</p><router-link v-if="club.staff" :to="'/clubs/' + club.id + '/activities/new'">发布活动 <span>+</span></router-link><button v-else type="button" @click="go('act', 'meetup')">看看约跑 <span>›</span></button></div></div>
       </section>
@@ -61,18 +61,23 @@
       <p v-if="checkMessage" class="err">{{ checkMessage }}</p>
       </details></div></section>
       <section class="recent-races content-card"><div class="section-head"><div><p class="section-eyebrow">一起参赛</p><h2>同场的跑友</h2></div><button type="button" @click="go('race')">赛事名单 ›</button></div>
-      <router-link v-if="nextRace" class="overview-row" :to="'/races/' + nextRace.race.id"><span class="race-date"><b>{{ dateParts(nextRace.race.raceDate).day }}</b><small>{{ dateParts(nextRace.race.raceDate).month }}月</small></span><span><strong>{{ nextRace.race.name }}</strong><small>{{ nextRace.marks.length }} 位团友已标记参赛 · {{ nextRace.race.raceDate }}</small></span><i>›</i></router-link>
-      <div v-else class="overview-empty"><p>还没有即将开赛的团内赛事</p><router-link to="/">去赛历标记参赛 →</router-link></div>
+      <router-link v-if="nextRace" class="overview-row" :to="{path: '/races/' + nextRace.race.id, query: {plan:'1', clubId: String(club.id)}}"><span class="race-date"><b>{{ dateParts(nextRace.race.raceDate).day }}</b><small>{{ dateParts(nextRace.race.raceDate).month }}月</small></span><span><strong>{{ nextRace.race.name }}</strong><small>{{ nextRace.marks.length }} 位团友已标记参赛 · {{ nextRace.race.raceDate }}</small></span><i>›</i></router-link>
+      <div v-else class="overview-empty"><p>还没有即将开赛的团内赛事</p><button type="button" @click="go('race')">查找参赛赛事 →</button></div>
       </section>
       <router-link class="club-journal-entry" :to="'/clubs/' + club.id + '/news'"><span><b>跑团资讯</b><em>训练心得、赛事回顾与值得分享的好文</em></span><i>↗</i></router-link>
       <section class="more-service-group service-group"><div class="section-head"><h2>更多跑团服务</h2></div>
       <div class="service-grid"><button type="button" @click="go('album')"><RunnerIcon name="media" /><span>活动相册</span><i>›</i></button><button type="button" @click="go('feed')"><RunnerIcon name="help" /><span>团内动态</span><i>›</i></button><button type="button" @click="go('people', 'fees')"><RunnerIcon name="calendar" /><span>会费名单</span><i>›</i></button><button type="button" @click="go('people', 'manage', 'gifts')"><RunnerIcon name="honors" /><span>积分礼品</span><i>›</i></button><button type="button" @click="go('partner')"><RunnerIcon name="career" /><span>合作权益</span><i>›</i></button><button type="button" @click="go('people', 'manage')"><RunnerIcon name="lock" /><span>{{ club.staff ? '跑团管理' : '跑团设置' }}</span><i>›</i></button></div></section>
     </section>
     <div v-if="club && tab === 'race'" class="section-head club-section-head"><h2>跑团比赛名单</h2><div><span>{{ board.length }} 场比赛</span><button class="undo" type="button" @click="exportBoardCsv">导出完整 CSV</button></div></div>
+    <section v-if="club && tab === 'race'" class="member-race-find"><h3>查找要参加的赛事</h3>
+      <form @submit.prevent="findMemberRace"><input v-model="memberRaceQuery" aria-label="按赛事名称或城市查找" placeholder="赛事名称或城市" @input="clearMemberMatches"/><button type="submit">查找赛事</button></form>
+      <p v-if="memberRaceNotice" role="status">{{ memberRaceNotice }}</p>
+      <router-link v-for="race in memberRaceHits" :key="race.id" class="member-race-match" :to="{path: '/races/' + race.id, query: {plan: '1', clubId: String(club.id)}}"><b>{{ race.name }}</b><span>{{ race.raceDate }} ›</span></router-link>
+    </section>
     <p v-if="club && tab === 'race'" class="participation-note">只汇总主动同步到本团的参赛记录。同行需求可在赛事详情填写，参加团内活动需单独报名。</p>
     <p v-if="club && tab === 'race' && !board.length" class="empty">还没有人分享参赛计划。打开一场比赛，记录状态并选择同步到本团。</p>
     <div v-for="item in board" v-show="tab === 'race'" :key="item.race.id" class="block club-race-card">
-      <router-link :to="'/races/' + item.race.id" class="race-card-head">
+      <router-link :to="{path: '/races/' + item.race.id, query: {plan:'1', clubId: String(club.id)}}" class="race-card-head">
         <span class="race-calendar"><small>{{ dateParts(item.race.raceDate).month }}月</small><b>{{ dateParts(item.race.raceDate).day }}</b></span>
         <span class="race-card-copy"><strong>{{ item.race.name }}</strong><small>{{ item.race.city }}<template v-if="item.race.city && item.race.deadlineLabel"> · </template>{{ item.race.deadlineLabel || item.race.raceDate }}</small></span><RunnerIcon name="arrow" />
       </router-link>
@@ -550,6 +555,21 @@ const checkMessage = ref("");
 const message = ref("");
 const note = ref("");
 const resultCalls = ref([]);
+const memberRaceQuery = ref(''), memberRaceHits = ref([]), memberRaceNotice = ref('');
+let memberSearchVersion = 0;
+function clearMemberMatches() { memberSearchVersion++; memberRaceHits.value = []; memberRaceNotice.value = ''; }
+async function findMemberRace() {
+  clearMemberMatches();
+  const version = memberSearchVersion, query = memberRaceQuery.value.trim();
+  if (!query) { memberRaceNotice.value = '请输入赛事名称或城市'; return; }
+  memberRaceNotice.value = '正在查找…';
+  try {
+    const data = await api('/races?q=' + encodeURIComponent(query) + '&page=1&pageSize=8');
+    if (version !== memberSearchVersion) return;
+    memberRaceHits.value = data.races || [];
+    memberRaceNotice.value = memberRaceHits.value.length ? '' : '没有找到，试试赛事名称或其他城市';
+  } catch (error) { if (!error.clubChanged && version === memberSearchVersion) memberRaceNotice.value = '赛事暂时无法加载，请重试'; }
+}
 const raceQuery = ref("");
 const raceHits = ref([]);
 const pickedRace = ref(null);
@@ -1307,6 +1327,7 @@ async function leaveClub() {
 }
 
 function resetClubPage() {
+  memberRaceQuery.value = ''; clearMemberMatches();
   clubScope++;
   mineOnly.value = false;
   inviting.value = false;

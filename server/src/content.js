@@ -3,6 +3,7 @@ const path = require('path');
 const { memberRole } = require('./roles');
 const { slicePage } = require('./page');
 const { likeParams } = require('./search-like');
+const { peopleEdition, reviewedPacerRosters } = require('./runner-workflow-people');
 const { toPacerPeople } = require('./pacer-people');
 const { installProfiles, mountProfiles, publicDataset, publicOne } = require('./content-profiles');
 
@@ -74,11 +75,12 @@ function readProfileData(type) {
   try {
     const runtimeFile = path.join(process.env.CONTENT_DATA_DIR || path.join(__dirname, '../data/content'), filename);
     let raw = JSON.parse(fs.readFileSync(fs.existsSync(runtimeFile) ? runtimeFile : path.join(__dirname, '../../shared', filename), 'utf8'));
+    if(['pacer','pacerRace'].includes(type))raw=reviewedPacerRosters(raw);
     if(type==='pacer')raw=toPacerPeople(raw);
     const list = Array.isArray(raw) ? raw : raw.profiles || raw.athletes || raw.pacers || [];
     const meta = Array.isArray(raw) ? {} : Object.fromEntries(Object.entries(raw).filter(([key]) => !['profiles', 'athletes', 'pacers'].includes(key)));
     return { meta, profiles: list.map((p) => ({ ...p, type: ['privatePacer','pacerRace'].includes(type) ? 'pacer' : type === 'historicalAthlete' ? 'athlete' : type,
-      ...(type === 'athleteFeature' ? {type:'athlete'} : {}),
+      ...(type === 'athleteFeature' ? {type:'athlete',reader:peopleEdition.athletes[p.worldAthleticsId]} : {}),
       gender: ['female', 'women', '女', 'F'].includes(p.gender) ? 'women' : ['male', 'men', '男', 'M'].includes(p.gender) ? 'men' : p.gender || '',
       personalBest: p.personalBestDisplay || p.personalBest || p.pb || '', bio: p.bio || p.summary || '',
       pacingEvidence: p.pacingEvidence || p.pacingExperience || p.pacingExperiences || [],
@@ -186,6 +188,8 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
     }), meta = types.length === 1 ? datasets[0].meta : { athletes: datasets[0].meta, pacers: datasets[1].meta };
     const q = String(req.query.q || '').trim().toLowerCase();
     const raceId=String(req.query.raceId||'').trim();
+    const target=types.length===1 && types[0]==='pacer' ? String(req.query.targetTime||'').trim() : '';
+    const inRace=a=>!raceId || String(a.raceId)===raceId || a.raceProfileId===raceId;
     const allProfiles=datasets.flatMap(d=>d.profiles);
     if(types.length===1&&types[0]==='pacer'){
       const races=new Map();
@@ -195,9 +199,10 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
         races.get(id).people.add(p.id);
       }
       meta.raceFilters=[...races.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.name.localeCompare(b.name,'zh')).map(({people,date,...race})=>({...race,count:people.size}));
+      meta.targetTimes=[...new Set(allProfiles.flatMap(p=>(p.assignments||[]).filter(inRace).map(a=>a.targetTime)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
       meta.selectedRaceId=raceId;
     }
-    const rows = allProfiles.filter(p => (!req.query.gender || p.gender === req.query.gender) && (!raceId || p.type==='pacer'&&(p.assignments||[]).some(a=>String(a.raceId)===raceId||a.raceProfileId===raceId)) && (!q || [p.name,p.nameEn,p.bio,p.article?.body,...(p.targetTimes||[]),...(p.assignments||[]).flatMap(a=>[a.raceName,a.targetTime,a.city]), ...(p.pacerGroups || []).flatMap(g => [g.label,g.targetTime,...(g.names || [])])].join(' ').toLowerCase().includes(q)));
+    const rows = allProfiles.filter(p => (!req.query.gender || p.gender === req.query.gender) && (!(raceId||target) || p.type==='pacer'&&(p.assignments||[]).some(a=>inRace(a)&&(!target||a.targetTime===target))) && (!q || [p.name,p.nameEn,p.bio,p.article?.body,...(p.targetTimes||[]),...(p.assignments||[]).flatMap(a=>[a.raceName,a.targetTime,a.city]), ...(p.pacerGroups || []).flatMap(g => [g.label,g.targetTime,...(g.names || [])])].join(' ').toLowerCase().includes(q)));
     const page = slicePage(rows, { page:1,pageSize:20,...req.query });
     res.json({ profiles:page.rows,total:page.total,page:page.page,pages:page.pages,pageSize:page.pageSize,meta });
   });

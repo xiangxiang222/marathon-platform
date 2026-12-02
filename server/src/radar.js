@@ -1,3 +1,4 @@
+const { fieldGuide } = require("./radar-field-guide");
 const { parseClock, formatClock } = require("./career");
 const crypto = require("crypto");
 const { ensureRadarSchema, validateRadarConfig, loadRadarConfig, saveRadarConfig, buildRadar, validateEntry } = require("./radar-engine");
@@ -213,6 +214,11 @@ function mountRadar(app, { BASE, getDb, userFrom, requireAdmin }) {
     }
     return user;
   }
+
+  app.get(BASE + "/api/radar/field-guide", (req, res) => {
+    try { res.json(fieldGuide(req.query, beijingToday())); }
+    catch (error) { res.status(400).json({ error: error.message }); }
+  });
 
   app.get(BASE + "/api/radar", (req, res) => {
     const user = login(req, res);
