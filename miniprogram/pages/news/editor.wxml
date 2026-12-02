@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="journal-page club-journal-editor service-page service-form">
   <view class="editor-intro"><view class="editor-title">发布跑团资讯</view><text class="editor-description">团练心得、赛事回顾，或一篇值得分享的公众号文章。</text></view>

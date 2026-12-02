@@ -4,9 +4,9 @@ Page({
   behaviors: typeof Behavior === "function" ? [require("../../utils/page-appearance")] : [],
   data: {
     panel: "font",
-    sizes: Object.entries(SIZES).map(([id, label]) => ({ id, label })),
+    sizes: Object.entries(SIZES).map(([id, size]) => ({ id, label: size.label })),
     themes: Object.entries(MODES).map(([id, label]) => ({ id, label })),
-    sliderIndex: 0
+    sliderIndex: Object.keys(SIZES).indexOf("standard")
   },
   onLoad(query) {
     const panel = query.panel === "theme" ? "theme" : "font";

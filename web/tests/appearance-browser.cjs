@@ -36,6 +36,7 @@ async function verify(browser, width, height) {
   await page.goto(base + '/mine');
   await page.getByRole('button',{name:'设置',exact:true}).click();
   await page.getByRole('heading',{name:'设置',exact:true}).waitFor();
+  assert.equal(await page.locator('html').evaluate(el => parseFloat(getComputedStyle(el).fontSize)),15);
   if (width === 390) await screenshot(page, 'web-settings.png');
   await page.getByRole('button',{name:/夜间模式/}).click();
   await hasPreference(page,'light','standard');
@@ -51,10 +52,16 @@ async function verify(browser, width, height) {
   if (width === 390) await screenshot(page,'web-night.png');
   await page.getByRole('button',{name:'返回设置',exact:true}).click();
   await page.getByRole('button',{name:/字号设置/}).click();
-  for (const [label, size, value] of [['标准','standard',16],['大号','large',18],['特大','xlarge',21],['超大','xxlarge',24]]) {
+  assert.equal(await page.getByRole('radio',{name:'默认',exact:true}).isChecked(),true);
+  for (const [label, size, value] of [
+    ['小号','small',14], ['默认','standard',15], ['中号','medium',16],
+    ['大号','large',18], ['特大','xlarge',21], ['超大','xxlarge',24]
+  ]) {
     await page.getByRole('radiogroup').getByText(label,{exact:true}).click();
     await hasPreference(page,'dark',size);
     assert.equal(await page.locator('.sample p').evaluate(p => parseFloat(getComputedStyle(p).fontSize)),value);
+    const rows = await page.locator('.size-choices label').evaluateAll(labels => labels.map(el => el.getBoundingClientRect().top));
+    assert.ok(rows.every(top => top === rows[0]),'All font choices stay on one row at ' + width);
     await noOverflow(page);
   }
   await page.getByRole('button',{name:'返回设置'}).click();
@@ -63,7 +70,7 @@ async function verify(browser, width, height) {
   await page.getByRole('button',{name:'返回设置'}).click();
   await page.getByRole('button',{name:/字号设置/}).click();
   if (width === 390) {
-    await page.getByRole('radiogroup').getByText('大号',{exact:true}).click();
+    await page.getByRole('radiogroup').getByText('小号',{exact:true}).click();
     await screenshot(page,'web-font.png');
     await page.getByRole('radiogroup').getByText('超大',{exact:true}).click();
   }
@@ -81,10 +88,13 @@ async function verify(browser, width, height) {
   await useFixture(nextTab);
   await nextTab.goto(base + '/mine?settings=font');
   assert.equal(await nextTab.getByRole('radio',{name:'超大'}).isChecked(),true);
-  await nextTab.getByRole('radiogroup').getByText('标准',{exact:true}).click();
-  await hasPreference(page,'light','standard');
-  const standard = await privacyHeading.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
-  assert.ok(headingSize > standard * 1.4, 'Shared page text follows preference ' + headingSize + ' vs ' + standard);
+  await nextTab.getByRole('radiogroup').getByText('小号',{exact:true}).click();
+  await hasPreference(page,'light','small');
+  const small = await privacyHeading.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+  assert.ok(headingSize > small * 1.65, 'Shared page text follows preference ' + headingSize + ' vs ' + small);
+  await nextTab.reload();
+  await hasPreference(nextTab,'light','small');
+  assert.equal(await nextTab.getByRole('radio',{name:'小号',exact:true}).isChecked(),true);
   assert.deepEqual(errors,[]);
   await context.close();
   console.log('Appearance settings OK at ' + width + ' × ' + height);

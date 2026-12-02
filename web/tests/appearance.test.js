@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import postcss from 'postcss';
-import { readAppearance, resolveTheme, settingsPageFromQuery } from '../src/appearance.js';
+import { fontOptions, readAppearance, resolveTheme, settingsPageFromQuery } from '../src/appearance.js';
 import { appearanceStyles } from '../appearance-styles.js';
 
 test('device preferences default independently even after malformed storage', () => {
@@ -13,6 +13,13 @@ test('device preferences default independently even after malformed storage', ()
   assert.equal(resolveTheme('dark', false), 'dark');
   assert.equal(settingsPageFromQuery('font'), 'font');
   assert.equal(settingsPageFromQuery(['theme','main']), '');
+});
+
+test('new and existing users can select the smaller default, small and previous body size', () => {
+  assert.deepEqual(fontOptions.map(option => option.value), ['small','standard','medium','large','xlarge','xxlarge']);
+  assert.equal(readAppearance(null).fontSize,'standard');
+  assert.deepEqual(readAppearance('{"theme":"dark","fontSize":"standard"}'), {theme:'dark',fontSize:'standard'});
+  for (const {value} of fontOptions) assert.equal(readAppearance(JSON.stringify({fontSize:value})).fontSize, value);
 });
 
 test('legacy components scale type and line-height while preserving page dimensions and image URLs', async () => {

@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="legal-page mini-legal-legal">
   <view class="legal-hero"><view class="reader-kicker">协议文件与个人信息权利</view><view class="hero-title">协议与隐私中心</view><view class="hero-copy">了解我们提供的服务、如何处理个人信息，以及你可以行使的权利。</view><view wx:if="{{catalog}}" class="version"><text>版本 {{catalog.version}}</text><text>更新 {{catalog.updatedAt}}</text><text>生效 {{catalog.effectiveDate || '待公布'}}</text></view></view>

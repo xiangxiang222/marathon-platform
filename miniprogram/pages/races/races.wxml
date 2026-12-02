@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <view class="page mini-races-races" style="{{pageFloor ? 'min-height:' + pageFloor + 'px' : ''}}">
   <view class="home-navigation {{navSolid ? 'nav-solid' : ''}}">

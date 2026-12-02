@@ -1,7 +1,13 @@
 const STORAGE_KEY = "tongpao_appearance_v1";
 const MODES = { system: "跟随系统", light: "日间模式", dark: "夜间模式" };
-const SIZES = { standard: "标准", large: "大号", xlarge: "特大", xxlarge: "超大" };
-const FONT_DELTA = { standard: 0, large: 2, xlarge: 5, xxlarge: 8 };
+const SIZES = {
+  small: { label: "小号", px: 14 },
+  standard: { label: "默认", px: 15 },
+  medium: { label: "中号", px: 16 },
+  large: { label: "大号", px: 18 },
+  xlarge: { label: "特大", px: 21 },
+  xxlarge: { label: "超大", px: 24 }
+};
 const TAB_ICONS = ["races", "clubs", "sport", "mine"];
 
 function normalize(raw) {
@@ -20,13 +26,14 @@ function createAppearance(wx) {
 
   function current() {
     const dark = (prefs.theme === "system" ? system : prefs.theme) === "dark";
-    const delta = FONT_DELTA[prefs.fontSize];
-    const body = (16 + delta) + "px";
+    const size = SIZES[prefs.fontSize];
+    const delta = size.px - 16;
+    const body = size.px + "px";
     return {
       ...prefs, dark,
       themeLabel: MODES[prefs.theme],
-      sizeLabel: SIZES[prefs.fontSize],
-      appearanceClass: (dark ? "appearance-dark" : "appearance-light") + (delta ? " appearance-enlarged" : ""),
+      sizeLabel: size.label,
+      appearanceClass: (dark ? "appearance-dark" : "appearance-light") + (delta > 0 ? " appearance-enlarged" : ""),
       pageStyle: "background-color:" + (dark ? "#16141b" : "#f6f5f8") + ";--font-delta:" + delta
         + "px;--font-row:" + (15 + delta) + "px;--font-body:" + body + ";",
       rootFont: body,

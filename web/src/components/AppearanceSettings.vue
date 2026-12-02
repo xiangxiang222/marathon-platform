@@ -31,7 +31,7 @@
           <p>出门前核对号码布上的分区，留出步行到检录口的时间。和跑友同行，可以先约好集合地点。</p>
         </article>
         <h2 id="font-options-heading">字号调整</h2>
-        <div class="prefs-group size-panel">
+        <div class="prefs-group size-panel" :style="{'--size-count': fontOptions.length}">
           <div class="size-scale" aria-hidden="true">
             <b>A</b><b>A</b>
           </div>
@@ -90,11 +90,11 @@ const previewImage = import.meta.env.BASE_URL + 'images/destination/shanghai-har
 .sample img {width:85px;height:75px;border-radius:9px;object-fit:cover;object-position:75% 50%}
 .sample p {margin:15px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:16px;line-height:1.8;color:var(--ink-secondary)}
 .size-panel {padding:18px 9px 12px}
-.size-scale {display:flex;justify-content:space-between;align-items:baseline;margin:0 10% 5px;color:var(--muted)}
+.size-scale {display:flex;justify-content:space-between;align-items:baseline;margin:0 calc(50% / var(--size-count)) 5px;color:var(--muted)}
 .size-scale b:first-child {font-size:14px}
 .size-scale b:last-child {font-size:25px;font-weight:500}
-.size-choices {position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
-.size-choices::before {content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
+.size-choices {position:relative;display:grid;grid-template-columns:repeat(var(--size-count),minmax(0,1fr));text-align:center}
+.size-choices::before {content:"";position:absolute;inset-inline:calc(50% / var(--size-count));top:13px;height:2px;background:var(--line)}
 .size-choices label {position:relative;display:grid;place-items:center;gap:7px;padding:7px 0;min-height:52px;color:var(--muted);font-size:14px;cursor:pointer}
 .size-dot {width:13px;height:13px;border:2px solid var(--line);border-radius:50%;background:var(--card)}
 .size-choices input:checked~span {color:var(--accent);font-weight:650}

@@ -2,7 +2,8 @@ import { reactive, readonly } from 'vue';
 
 const key = 'tongpao.appearance.v1';
 export const fontOptions = [
-  {value:'standard', label:'标准'}, {value:'large', label:'大号'},
+  {value:'small', label:'小号'}, {value:'standard', label:'默认'},
+  {value:'medium', label:'中号'}, {value:'large', label:'大号'},
   {value:'xlarge', label:'特大'}, {value:'xxlarge', label:'超大'}
 ];
 export const themeOptions = [

@@ -1,4 +1,4 @@
-<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '16px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
+<page-meta page-style="{{reading.pageStyle}}" root-font-size="{{reading.rootFont || '15px'}}"><navigation-bar front-color="{{reading.navInk || '#000000'}}" background-color="{{reading.navBg || '#ffffff'}}"/></page-meta>
 <view class="appearance-shell {{reading.appearanceClass}}">
 <page-header title="{{mainTab === 'settings' ? '设置' : '我的'}}" compact="{{mainTab !== 'settings'}}" subtitle="{{mainTab === 'settings' ? '管理账号与使用偏好' : ''}}">
   <view wx:if="{{mainTab !== 'settings'}}" class="mine-nav">
