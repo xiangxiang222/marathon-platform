@@ -2,7 +2,7 @@ const MAX_AVATAR_BYTES = 256 * 1024;
 
 function avatarUrl(value, baseUrl) {
   const source = typeof value === "string" ? value : "";
-  if (/^\/marathon\/api\/(?:avatars|club-logos)\/[^/?#]+\/[^/?#]+$/.test(source)) {
+  if (/^\/marathon\/images\/athlete-portraits\/[\w.-]+$/.test(source) || /^\/marathon\/api\/(?:avatars|club-logos)\/[^/?#]+\/[^/?#]+$/.test(source)) {
     return String(baseUrl || "").replace(/\/$/, "") + source;
   }
   return source;

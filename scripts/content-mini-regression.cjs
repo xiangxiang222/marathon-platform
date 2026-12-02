@@ -42,6 +42,7 @@ function fixture(pageName = 'news') {
     setStorageSync(key,value){storage.set(key,value);},
     setNavigationBarTitle(options) { calls.push({ type: 'title', ...options }); },
     hideShareMenu() { calls.push({ type: 'hide-share' }); },
+    previewImage(options) { calls.push({ type: 'photo', ...options }); },
     pageScrollTo(options) { calls.push({ type: 'scroll', ...options }); },
     stopPullDownRefresh() { calls.push({ type: 'refresh-stop' }); },
     canIUse() { return true; },
@@ -206,9 +207,14 @@ async function main() {
     const a = fixture('detail'); a.page.onLoad({ type: 'article', id: '71' }); await settle(); assert.equal(a.requests()[0].url, '/content/articles/71'); assert.equal(a.page.data.item.title, article.title);
   });
   await check('Person articles render complete Markdown paragraphs before compact athlete results', async () => {
-    const personArticle = { title: '从起跑线到马拉松赛道', lead: '一位跑者的成长与突破。', body: '## 初上赛道\n第一段完整人物经历。\n\n第二段成长经历。\n\n## 比赛突破\n第三段**重要比赛**与成绩。', version: 1, updatedAt: '2026-11-12' };
+    const personArticle = { title: '从起跑线到马拉松赛道', lead: '一位跑者的成长与突破。', body: '## 初上赛道\n第一段完整人物经历。\n\n第二段成长经历。\n\n## 比赛突破\n第三段**重要比赛**与成绩。', version: 4, figures: [{afterBlock:1,src:'/marathon/images/athlete-portraits/123-race.webp',credit:'摄影者',sourceUrl:'https://example.com/race'}], updatedAt: '2026-12-02' };
     const f = fixture('detail'); f.setReply(() => Promise.resolve({ profile: { ...athlete, article: personArticle } })); f.page.onLoad({ type: 'profile', id: athlete.id }); await settle();
     assert.equal(f.page.data.profileArticle.title, personArticle.title); assert.equal(f.page.data.profileArticle.lead, personArticle.lead); assert.equal(f.page.data.profileBlocks.length, 5); assert.ok(f.page.data.profileBlocks.some(b => b.runs.some(r => r.strong && r.text === '重要比赛')));
+    const photo = f.page.data.profileBlocks[1].figures[0];
+    assert.equal(photo.src, 'https://runner.example/marathon/images/athlete-portraits/123-race.webp');
+    assert.equal(f.page.data.profileBlocks.filter(b => b.figures?.length).length, 1);
+    f.page.previewStoryPhoto(event({src:photo.src})); assert.equal(f.calls.at(-1).current, photo.src);
+    f.page.copyPhotoLink(event({url:photo.sourceUrl})); assert.equal(f.clipboard.at(-1), photo.sourceUrl);
     assert.equal(f.page.data.highlights[0].position, '1'); assert.equal(f.page.data.backUrl, '/pages/news/news?tab=athlete');
     const markup = fs.readFileSync(path.join(mini, 'pages/news/detail.wxml'), 'utf8'); assert.ok(markup.indexOf('class="profile-article"') < markup.indexOf('个人最好成绩'));
   });

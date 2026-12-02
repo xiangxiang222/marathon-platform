@@ -54,6 +54,78 @@ for(const p of athletes){
 }
 fs.writeFileSync(path.join(DIR,'profiles-index.md'),index.join('\n')+'\n');
 fs.writeFileSync(path.join(DIR,'research-cards.json'),JSON.stringify({asOf:AS_OF,athletes:athletes.map(p=>({name:p.name,worldAthleticsId:p.worldAthleticsId,personalBest:p.personalBest,pbDate:p.eventDate,...p.feature,sources:p.sources}))},null,2)+'\n');
+// The PB ranking is the November selection. Update the reading edition separately.
+const editionDate = '2026-12-02';
+const editionDir = path.join(ROOT, 'docs/editorial/china-marathon-20261202');
+const reporting = {...read(path.join(editionDir, 'men.json')), ...read(path.join(editionDir, 'women.json'))};
+const photography = read(path.join(editionDir, 'photos.json'));
+const rosterIds = athletes.map(p => p.worldAthleticsId).sort();
+assert.deepEqual(Object.keys(reporting).sort(), rosterIds);
+assert.deepEqual(Object.keys(photography).sort(), rosterIds);
+for (const p of athletes) {
+  const story = reporting[p.worldAthleticsId];
+  const photos = photography[p.worldAthleticsId] || {};
+  if (p.worldAthleticsId === '15073011') {
+    const verified = oldById.get(p.worldAthleticsId);
+    p.name = verified.name;
+    p.sources = p.sources.map(source => ({...source, title: source.title.replaceAll('谢运策', p.name)}));
+    p.feature.graphicAlt = p.name + '历年全马成绩';
+    p.feature.editorialAnswers.whyRead = story.lead;
+  }
+  assert.ok(story.title && story.lead && story.body && story.sources.length, p.name);
+  const byUrl = new Map(p.sources.map(source => [source.url, source]));
+  let nextId = Math.max(...p.sources.map(source => Number(source.id.slice(1)) || 0)) + 1;
+  const sourceIds = story.sources.map(({label, url}) => {
+    assert.ok(label && /^https?:\/\//.test(url), p.name + ' article source');
+    let source = byUrl.get(url);
+    if (!source) {
+      source = {id: 'S' + nextId++, title: label, url, retrievedAt: editionDate};
+      p.sources.push(source);
+      byUrl.set(url, source);
+    }
+    return source.id;
+  });
+  const body = story.body.replace(/\[S(\d+)\]/g, (_, n) => {
+    assert.ok(sourceIds[n - 1], p.name + ' source ' + n);
+    return '[' + sourceIds[n - 1] + ']';
+  });
+  const paragraphs = body.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+    .flatMap((line, index) => line.startsWith('#') ? [] : [index]);
+  assert.ok(paragraphs.length >= 2, p.name);
+  const figures = (photos.figures || []).map(photo => ({...photo,
+    ...(photos.derivativeNote && photo.sourceUrl === photos.avatarSourceUrl ? {derivativeNote: photos.derivativeNote} : {})}));
+  const chart = {src: p.feature.graphicUrl, alt: p.feature.graphicAlt,
+    caption: p.name + '历年全马成绩。条形越短，用时越少。', credit: '数据取自世界田联，成绩图截至2026年11月17日',
+    sourceUrl: roster.athletes.find(r => String(r.worldAthleticsId) === p.worldAthleticsId).pbSourceUrl};
+  for (const [index, figure] of figures.entries()) {
+    const position = Math.floor((index + 1) * paragraphs.length / (figures.length + 2));
+    figure.afterBlock ??= paragraphs[position];
+    assert.ok(paragraphs.includes(figure.afterBlock), p.name + ' photo placement');
+  }
+  const free = paragraphs.filter(block => !figures.some(figure => figure.afterBlock === block));
+  const chartSlots = free.length ? free : paragraphs;
+  chart.afterBlock = chartSlots[Math.floor(chartSlots.length * (figures.length ? 2 / 3 : 1 / 2))];
+  figures.push(chart);
+  p.article = {title: story.title, lead: story.lead, body, figures, sourceIds,
+    photoReports: photos.photoReports || [], version: 4, updatedAt: editionDate,
+    characterCount: (body.match(/[\p{Script=Han}]/gu) || []).length};
+  p.bio = story.lead;
+  p.feature.theme = story.title;
+  p.feature.evidenceNote = '文章按所引资料核读，榜单依据2026年11月17日的世界田联全马成绩快照。';
+  p.avatar = photos.avatar || '';
+  p.photoStatus = p.avatar ? 'identified_portrait' : 'awaiting_identifiable_portrait';
+  if (p.avatar) {
+    const original = photos.figures?.[0];
+    p.avatarSourceUrl = photos.avatarSourceUrl || original?.sourceUrl;
+    p.photoSourceTitle = photos.avatarCredit || original?.credit;
+    assert.ok(p.avatarSourceUrl && p.photoSourceTitle, p.name + ' portrait attribution');
+  } else {
+    delete p.avatarSourceUrl;
+    delete p.photoSourceTitle;
+  }
+}
+output.coverage.withPhotos = athletes.filter(p => p.avatar).length;
+output.articleUpdatedAt = editionDate;
 const target=path.join(ROOT,'shared/china-marathon-feature.json');fs.writeFileSync(target,JSON.stringify(output,null,2)+'\n');
 console.log(JSON.stringify({file:path.relative(ROOT,target),profiles:40,characters:athletes.reduce((n,p)=>n+p.article.characterCount,0),rankingStatus:output.rankingStatus}));
 module.exports={athletes,output};
