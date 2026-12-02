@@ -74,6 +74,10 @@ async function audit({ page, scenario, width }) {
     expect(await page.locator('.edition-headline').evaluate(e => getComputedStyle(e).webkitLineClamp === 'none' && e.scrollHeight <= e.clientHeight + 1), 'The date, earlier trains and closed exits must all remain readable in the news headline');
     expect(lead && title && date && title.y >= lead.y && date.y + date.height <= 560, 'City title and dated cover must both fit the first mobile screen');
     expect(headline && pb && headline.x + headline.width <= pb.x && pb.x + pb.width <= width, 'The reported story and athlete time have separate readable columns');
+    for (const plate of await page.locator('.quick-entry .quick-icon').all()) {
+      const box = await plate.boundingBox();
+      expect(box && box.width >= 48 && box.height >= 40, 'Each guide illustration remains legible at phone width');
+    }
     for (const item of await page.locator('.quick-entry,.edition-news,.edition-athlete').all()) {
       const box = await item.boundingBox();
       expect(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= width, 'Each edition destination must be a reachable mobile touch target');
@@ -155,7 +159,7 @@ async function audit({ page, scenario, width }) {
 
 module.exports = { cases: scenarios.map(scenario => ({ route, scenario })), prepare, audit };
 if (require.main === module) {
-  Object.assign(process.env, { MINI_AUDIT_FIXTURE: __filename, MINI_AUDIT_ROUTES: route, UI_EXPECTED_ACCENT: '#c84832', UI_AUDIT_OUT: out, UI_AUDIT_REPORT: path.join(out, 'report.json') });
+  Object.assign(process.env, { MINI_AUDIT_FIXTURE: __filename, MINI_AUDIT_ROUTES: route, UI_AUDIT_OUT: out, UI_AUDIT_REPORT: path.join(out, 'report.json') });
   // Reuse the repository's WXML renderer and asset resolver, adding the affected
   // 402px iPhone width to its normal 320/390 sweep without modifying that harness.
   const renderer = path.join(root, 'design/previews/mini-ui-source-audit.cjs');
