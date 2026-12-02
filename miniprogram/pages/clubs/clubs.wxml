@@ -1,6 +1,7 @@
-<page-header title="跑团" compact><view class="clubs-directory-heading"><text class="clubs-directory-title">我的跑团</text><text wx:if="{{ready && mineLoaded}}" class="clubs-directory-count">已加入 {{clubs.length}} 个</text></view></page-header>
-<view class="clubs-page mini-clubs-clubs">
-  <view class="my-clubs">
+<page-header title="跑团" compact></page-header>
+<view class="clubs-page mini-clubs-clubs {{ready ? '' : 'guest-directory'}}">
+  <view class="club-directory-cover"><view class="directory-cover-copy"><view class="directory-cover-title">跑团</view><view class="directory-jumps"><button data-section="discover-clubs" bindtap="jumpToSection">发现跑团 ↓</button><button data-section="my-clubs" bindtap="jumpToSection">我的跑团 ↓</button></view></view><image class="directory-cover-art" src="./art/run-club.jpg" mode="aspectFit" aria-hidden="true" /></view>
+  <view id="my-clubs" class="my-clubs"><view class="directory-group-title">我的跑团<text wx:if="{{ready && mineLoaded}}">已加入 {{clubs.length}} 个</text></view>
     <view wx:if="{{!ready}}" class="login-card">
       <view class="club-letter">团</view>
       <view class="login-copy"><view class="club-name">登录后查看我的跑团</view><view class="meta">团练、赛事与跑步记录都在这里</view></view>
@@ -39,12 +40,12 @@
       <view wx:else class="search-field code-field"><view class="search-icon"></view><input placeholder="输入朋友分享的跑团口令" value="{{code}}" bindinput="onCode" confirm-type="done" bindconfirm="join" aria-label="输入朋友分享的跑团口令" /><button class="search-action" bindtap="join"><text>查看</text></button></view>
       <view wx:if="{{mode === 'code'}}" class="helper">输入口令查看跑团介绍，再申请加入。</view>
       <view wx:if="{{message}}" class="message">{{message}}</view>
-      <block wx:if="{{ready && mode === 'search'}}">
+      <block wx:if="{{mode === 'search'}}">
         <view wx:for="{{openClubs}}" wx:key="id" class="result-row">
           <image wx:if="{{item.logo && !item.logoFailed}}" class="result-avatar" src="{{item.logo}}" data-id="{{item.id}}" data-src="{{item.logo}}" binderror="clubLogoError" mode="aspectFill" /><view wx:else class="result-avatar">{{item.initial}}</view>
           <view class="club-copy"><view class="club-name">{{item.name}}</view><view class="meta">{{item.cityLabel}} · {{item.memberCount != null ? item.memberCount + ' 位成员' : '查看跑友'}}</view><button wx:if="{{item.verified}}" class="verified-mark" data-id="{{item.id}}" bindtap="verifiedInfo" aria-label="查看跑团身份核验信息">✓ 身份已核验</button></view>
           <navigator wx:if="{{item.joined}}" class="result-action joined" url="/pages/club/club?id={{item.id}}"><text>进入</text><text class="action-arrow">›</text></navigator>
-          <text wx:elif="{{item.pending}}" class="pending-badge">审核中</text>
+          <navigator wx:elif="{{item.pending}}" class="pending-badge" url="/pages/club-intro/club-intro?id={{item.id}}">审核中 ›</navigator>
           <button wx:else class="result-action" data-id="{{item.id}}" bindtap="openClub"><text>查看</text><text class="action-arrow">›</text></button>
         </view>
         <button wx:if="{{more}}" class="show-more" loading="{{directoryBusy}}" disabled="{{directoryBusy}}" bindtap="showRest">继续查看跑团 · 第 {{directoryPage}} / {{directoryPages}} 页</button><view wx:elif="{{directoryBusy}}" class="helper">正在寻找跑友…</view>

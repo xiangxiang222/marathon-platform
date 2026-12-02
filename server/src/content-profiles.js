@@ -60,7 +60,7 @@ function parseEditable(input,type,publishing) {
         const distanceKm=r.distanceKm==null||r.distanceKm===''?42.195:Number(r.distanceKm);if(!OWN(DISTANCES,distanceKm))failure(400,'请选择有效的配速距离');
         const item={raceId:raceKey(text(String(r.raceId??''),'赛事标识',160)),raceName:text(r.raceName??'','赛事名称',200),raceDate:date(r.raceDate??'','赛事日期'),city:text(r.city??'','赛事城市',80),raceGrade:r.raceGrade||'A',targetTime:clock(r.targetTime??'','目标完赛时间',false,true),distanceKm,status:r.status||'provisional'};
         if(r.pace)clock(r.pace,'配速',true);item.pace=pacing(item.targetTime,distanceKm);
-        if(!item.raceId||/[\s\\/?#]/.test(item.raceId)||!item.raceName||item.raceGrade!=='A'||!['provisional','published','confirmed','completed','cancelled'].includes(item.status))failure(400,'请补全有效的 A 类赛事和配速状态');
+        if(!item.raceId||/[\s\\/?#]/.test(item.raceId)||!item.raceName||item.raceGrade!=='A'||!['provisional','assembled','published','confirmed','completed','cancelled'].includes(item.status))failure(400,'请补全有效的 A 类赛事和配速状态');
         if(item.status==='completed'&&(!item.raceDate||item.raceDate>new Date(Date.now()+8*3600000).toISOString().slice(0,10)))failure(400,'已担任的配速赛事请填写今天或更早的日期');
         if(r.edition!==''&&r.edition!=null){if(!Number.isInteger(Number(r.edition))||Number(r.edition)<1900||Number(r.edition)>2200)failure(400,'赛事年份不正确');item.edition=Number(r.edition);}return item;
       });
@@ -90,7 +90,7 @@ function complete(profile,origin,edited=false){
   const p={...profile};if(origin==='manual')p.editorialOrigin='manual';else if(edited)p.editorialOrigin='edited';
   if(p.article?.body)p.article={...p.article,version:p.article.version||1};
   if(p.type==='pacer'&&p.profileKind==='official_pacer_person'){
-    const labels={provisional:'入选公示',published:'已入选',confirmed:'已入选',completed:'已担任',cancelled:'已取消'};
+    const labels={assembled:'集结名单',provisional:'入选公示',published:'已入选',confirmed:'已入选',completed:'已担任',cancelled:'已取消'};
     p.assignments=(p.assignments||[]).map(a=>{const distanceKm=Number(a.distanceKm||42.195);return {...a,raceId:raceKey(a.raceId),distanceKm,distanceLabel:DISTANCES[distanceKm]||'全程马拉松',pace:pacing(a.targetTime,distanceKm),statusLabel:labels[a.status]||'已入选'};}).sort((a,b)=>String(b.raceDate||'').localeCompare(String(a.raceDate||'')));
     p.targetTimes=[...new Set(p.assignments.map(a=>a.targetTime).filter(Boolean))];p.primaryTargetTime=p.targetTimes[0]||'';p.raceCount=new Set(p.assignments.map(a=>a.raceId)).size;
     p.raceBadges=p.assignments.map(a=>({raceId:a.raceId,raceName:a.raceName,label:a.raceName,status:a.status,statusLabel:a.statusLabel})).filter((a,i,all)=>all.findIndex(b=>b.raceId===a.raceId)===i);

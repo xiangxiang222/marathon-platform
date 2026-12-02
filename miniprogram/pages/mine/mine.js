@@ -17,6 +17,7 @@ function wechatCode() {
 Page({
   data: {
     mainTab: "overview",
+    showAccount: false, todayLabel: "", agenda: [], hasAgenda: false,
     posterAvailable: false,
     runnerViews: VIEWS.map(item => ({ ...item, shortCaption: ({ stats: '跑量与趋势', career: '成绩与 PB', footprints: '我的城市护照', honors: '证书与奖牌', media: '留住高光时刻', devices: '导入与设备' })[item.key] })),
     runner: null,
@@ -70,7 +71,17 @@ Page({
     company: "北京华创科技有限公司",
     icp: "京ICP备2026060284号-2"
   },
+  recordRun() {
+    getApp().globalData.openRunEditor = true;
+    wx.switchTab({ url: "/pages/sport/sport" });
+  },
+  toggleAccount() {
+    const open = this.data.showAccount || this.data.authOpen || this.data.wechatRegistrationRequired;
+    this.setData({ showAccount: !open, authOpen: false, wechatRegistrationRequired: false });
+  },
   onShow() {
+    const date = new Date(Date.now()+8*3600000);
+    this.setData({ todayLabel: (date.getUTCMonth()+1) + "月" + date.getUTCDate() + "日 周" + "日一二三四五六"[date.getUTCDay()] });
     request("/legal").then(data => { if (data.version && data.version !== legalVersion) { legalVersion = data.version; this.setData({ legalAccepted: false }); } }).catch(() => {});
     request("/meta")
       .then((meta) => this.setData({ company: meta.company, icp: meta.icp }))
@@ -81,7 +92,7 @@ Page({
     if (token !== this._lastToken) {
       this._sessionEpoch = (this._sessionEpoch || 0) + 1;
       this._lastToken = token;
-      this.setData({ runner: null, posterAvailable: false, plans: [], followedRaces: [], unfollowBusyId: "", results: [], clubs: [], nextRace: null, conflicts: [], reminders: [], feedbackUnread: 0, career: { finished: 0, provinces: [], cities: [], pb: { full: "", half: "" }, yearKm: 0 } });
+      this.setData({ runner: null, posterAvailable: false, plans: [], agenda: [], hasAgenda: false, followedRaces: [], unfollowBusyId: "", results: [], clubs: [], nextRace: null, conflicts: [], reminders: [], feedbackUnread: 0, career: { finished: 0, provinces: [], cities: [], pb: { full: "", half: "" }, yearKm: 0 } });
     }
     this.setData({ nickname, nicknameDraft: nickname, avatar, ready: ready() });
     if (ready()) this.load();
@@ -461,7 +472,7 @@ Page({
       feedbackUnread: 0,
       helpOpen: false,
       runnerLoading: false,
-      nextRace: null,
+      nextRace: null, agenda: [], hasAgenda: false,
       career: { finished: 0, provinces: [], cities: [], pb: { full: "", half: "" }, yearKm: 0 },
       tab: "login",
       message: "",
@@ -493,6 +504,8 @@ Page({
           plans,
           followedRaces: data.followedRaces || [],
           nextRace,
+          hasAgenda: Array.isArray(data.agenda),
+          agenda: (data.agenda || []).map(item => ({ ...item, key: item.raceId + item.action })),
           results,
           career: data.career || this.data.career,
           reminders,

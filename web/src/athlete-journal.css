@@ -1,0 +1,93 @@
+:global(.stage:has(> .athlete-journal)) {
+  width:min(100%,1120px);
+  padding-bottom:0;
+}
+.athlete-journal {
+  --journal-paper:#f8f2e8;
+  --journal-ink:#22251f;
+  --journal-muted:#625e54;
+  --journal-red:#c83b30;
+  --journal-rule:#d7cfba;
+  --accent:var(--journal-red);
+  --muted:var(--journal-muted);
+  color:var(--journal-ink);
+  background:var(--journal-paper);
+}
+.athlete-journal .journal-top {
+  background:var(--journal-paper);
+  border-color:var(--journal-rule);
+  min-height:48px;
+}
+.athlete-journal .journal-content,.athlete-journal .journal-intro {
+  background:var(--journal-paper);
+  padding-inline:clamp(16px,3.6vw,50px);
+}
+.athlete-journal .journal-intro {padding-top:8px;padding-bottom:14px}
+.athlete-cover {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);
+  align-items:center;isolation:isolate;
+}
+.athlete-cover-copy {z-index:1;min-width:0}
+.athlete-cover h1 {
+  margin:0;font:900 clamp(36px,9.6vw,90px)/1.13 "Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;
+  letter-spacing:-.055em;color:var(--journal-ink);
+}
+.athlete-cover-copy p {
+  margin:9px 0 0;max-width:17em;color:var(--journal-muted);
+  font-size:clamp(13px,2vw,20px);line-height:1.55;text-wrap:pretty;
+}
+.athlete-plate {
+  display:block;position:relative;z-index:0;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;
+  object-position:63% center;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000);
+}
+.athlete-journal .journal-search {
+  position:relative;margin-top:12px;padding:0 5px 0 14px;background:#fffdf7;
+  border:1px solid #bdb5a1;border-radius:3px;box-shadow:none;
+}
+.athlete-journal .journal-search:focus-within {outline:2px solid var(--journal-red);outline-offset:2px}
+.athlete-journal .journal-search input {background:transparent;border:0;outline:0}
+.athlete-journal .journal-search button>span {background:var(--journal-red);border-radius:2px}
+.athlete-journal .journal-tabs {margin:0 0 20px;border-color:var(--journal-rule)}
+.athlete-journal .journal-tabs .selected {color:var(--journal-red)}
+.athlete-journal .journal-tabs .selected::after {background:var(--journal-red)}
+.athlete-journal .section-caption {margin-bottom:0}
+.athlete-journal .section-caption h2 {
+  color:var(--journal-ink);
+  font:700 clamp(19px,2.5vw,31px)/1.45 "Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;
+}
+.athlete-journal .section-caption>span {font-variant-numeric:tabular-nums}
+.athlete-index-note {margin:4px 0 10px}
+.athlete-index-note .athlete-season {margin:0;color:var(--journal-muted)}
+.athlete-index-note .ranking-note {margin:0;padding:0;border:0;background:none;color:var(--journal-muted)}
+.athlete-index-note .ranking-note summary {display:list-item;width:fit-content;min-height:34px;padding:7px 0;color:#5d564b;cursor:pointer}
+.athlete-index-note .ranking-note p {margin:0;max-width:72ch;padding:5px 12px;background:#f3eddd;line-height:1.85;border-left:2px solid var(--journal-red)}
+.athlete-journal .gender-tabs {margin:8px 0 12px;gap:0;width:min(100%,290px);border:1px solid var(--journal-rule)}
+.athlete-journal .gender-tabs button {margin:0;border:0;border-radius:0;color:var(--journal-muted);background:transparent}
+.athlete-journal .gender-tabs .on {color:white;background:var(--journal-ink);font-weight:600}
+.athlete-journal .journal-row.person-row {border:0;border-bottom:1px solid var(--journal-rule);border-radius:0;background:#fffdf7;box-shadow:none}
+.athlete-journal .person-time b {color:var(--journal-ink);font:italic clamp(18px,4.6vw,23px)/1.2 Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.athlete-journal .person-number {color:var(--journal-red);font:italic 16px Georgia,serif}
+.athlete-journal .row-kicker {color:var(--journal-muted)}
+@media(min-width:701px) {
+  .athlete-journal .journal-top {padding-inline:clamp(24px,3.6vw,50px)}
+  .athlete-journal .journal-intro {padding-top:16px;padding-bottom:22px}
+  .athlete-cover {grid-template-columns:1fr 48%;min-height:220px}
+  .athlete-plate {max-height:275px}
+  .athlete-cover-copy p {max-width:none}
+  .athlete-journal .journal-tabs {justify-content:flex-start;gap:clamp(24px,4vw,60px);margin-bottom:26px}
+  .athlete-index-note {display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline}
+  .athlete-index-note:has(details[open]) {grid-template-columns:1fr;gap:0}
+  .athlete-journal .journal-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:stretch}
+  .athlete-journal .journal-row.person-row {margin:0;min-height:105px}
+}
+@media(max-width:360px) {
+  .athlete-cover {grid-template-columns:1.1fr 1fr}
+  .athlete-cover h1 {font-size:34px}
+}
+
+.athlete-journal .journal-list {border-radius:0;background:transparent;padding:0;border-top:1px solid var(--journal-rule)}
+.athlete-journal .journal-row.person-row {background:transparent}
+
+.athlete-journal .person-time{min-width:max-content;max-width:none}
+@media(max-width:600px){.athlete-cover-copy wbr:after{content:""} .athlete-cover-copy p{word-break:keep-all}.athlete-cover-copy wbr{display:block}}

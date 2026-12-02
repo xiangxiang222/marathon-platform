@@ -84,3 +84,17 @@
 .club-feed .feed-input-row .primary,.club-feed .feed-input-row .feed-send{flex:none;width:56px;min-height:44px;margin:0;padding:0;border-radius:8px;font-size:14px;font-weight:500}
 .club-feed .feed-input-row .feed-send{border:1px solid var(--line);background:#fff;color:var(--accent)}
 .club-feed .feed-empty{padding:24px 16px;color:var(--muted);font-size:14px;text-align:center}
+
+.member-race-find{margin:12px 0 14px;padding:16px;border-left:3px solid #876147;background:#f5f1e8}.member-race-find h3{margin:0 0 8px;color:#312b26;font:650 18px/1.5 Georgia,"Songti SC",serif}.member-race-find form{display:flex;gap:6px}.member-race-find input{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid #cdc2af;border-radius:3px;background:white}.member-race-find button{min-height:44px;padding:0 14px;border:0;border-radius:3px;background:#5a4435;color:white}.member-race-find p{margin:8px 0 0;color:#61584c;font-size:12px}.member-race-match{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;border-bottom:1px solid #d3cabb;color:#312b26}.member-race-match span{flex:none;color:#62594e;font-size:12px}
+
+.club-page .overview-training .next-activity{background:#f0f3e9;border:0;border-left:4px solid #536d55;border-radius:3px;padding:15px;color:#24372b}.club-page .next-activity .next-schedule b{color:#314d3a}.club-page .next-topic h3{color:#273a2c;font-family:Georgia,"Songti SC",serif}.club-page .next-footer b{color:#3d634b}.club-page .next-activity .activity-kind{background:#dce8d9;color:#314d3a}
+
+@media (min-width: 760px) {
+  :global(.stage:has(> .club-page)), :global(.stage:has(> .club-page) > .dock) { width: min(100%, 960px); }
+  .club-page .club-hero, .club-page .club-topbar { padding-inline: 28px; }
+  .club-page .club-hero { padding-block: 20px 8px; }
+  .club-page .club-hero h1 { font-size: 32px; }
+  .club-page .overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 18px 22px; align-items: start; }
+  .club-page .overview .review-reminder { grid-column: 1 / -1; }
+  .club-page .overview .club-journal-entry { margin: 0; }
+}

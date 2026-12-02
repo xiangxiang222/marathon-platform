@@ -19,20 +19,15 @@
       <button v-else class="primary settings-login" type="button" @click="settingsLogin">登录 / 注册</button>
     </section>
     <template v-else>
-    <section v-if="nickname" class="account-hero identity-summary">
-      <div class="identity-panel">
-        <div class="identity-copy">
-          <div class="who-top">
-            <img v-if="avatar" class="face" :src="avatar" :alt="nickname + ' 的头像'" />
-            <span v-else class="face" aria-hidden="true">{{ nickname.slice(0, 1) }}</span>
-            <div class="who-main"><h2 class="nick">{{ nickname }}</h2><p class="club-line">{{ clubs.length ? clubs[0].name + (clubs.length > 1 ? ` 等 ${clubs.length} 个跑团` : '') : '尚未加入跑团' }}</p><span v-if="leader" class="role">建团资格</span></div>
-          </div>
+    <section class="logbook" aria-label="跑步手记">
+      <div class="log-cover">
+        <img :src="logArt" alt="" class="log-art" />
+        <div class="log-copy"><span class="log-date">{{ todayLabel }} · 个人档案</span><h2>跑步手记</h2>
+          <div v-if="nickname" class="log-person"><img v-if="avatar" :src="avatar" alt=""/><h3>{{ nickname }}</h3><span v-if="leader">建团资格</span></div>
+          <button v-else class="log-sign" type="button" :aria-expanded="authOpen" @click="openAuth">{{ authOpen ? '收起登录' : '登录 / 注册' }} <span aria-hidden="true">›</span></button>
         </div>
       </div>
-      <div class="account-stats"><button type="button" @click="section = 'plans'"><b>{{ plans.length }}</b><span>已标记赛事</span></button><button type="button" @click="section = 'results'"><b>{{ finished }}</b><span>已完赛</span></button><router-link to="/clubs"><b>{{ clubs.length }}</b><span>已加入跑团</span></router-link></div>
-    </section>
-    <section v-else class="account-hero guest-hero identity-summary">
-      <div class="guest-actions guest-login-row"><button class="primary hero-login" type="button" :aria-expanded="authOpen" @click="openAuth">{{ authOpen ? '收起登录' : '登录 / 注册' }}</button></div>
+      <div v-if="nickname" class="log-stats"><button type="button" @click="section='plans'"><b>{{ plans.length }}</b> 标记赛事</button><button type="button" @click="section='results'"><b>{{ finished }}</b> 已完赛</button><router-link to="/clubs"><b>{{ clubs.length }}</b> 我的跑团</router-link></div>
     </section>
     <section v-if="!nickname && authOpen" class="sheet auth">
       <nav class="subtabs"><button type="button" :class="{ on: authTab === 'login' }" @click="setTab('login')">账号登录</button><button type="button" :class="{ on: authTab === 'register' }" @click="setTab('register')">注册账号</button></nav>
@@ -47,9 +42,14 @@
       </form><p v-if="authTab === 'login'" class="hint">只用微信登录过？可在小程序「我的 → 个人资料」设置登录密码。仍无法登录时，请联系平台管理员。</p><p v-if="message" :class="ok ? 'success' : 'err'">{{ message }}</p>
     </section>
     <nav class="main-tabs" aria-label="个人中心"><button type="button" :class="{ on: section === 'overview' }" @click="section = 'overview'">总览</button><button type="button" :class="{ on: section === 'plans' }" @click="section = 'plans'">我的赛事</button><button type="button" :class="{ on: section === 'results' }" @click="section = 'results'">完赛记录</button><button type="button" :class="{ on: section === 'profile' }" @click="section = 'profile'">个人资料</button></nav>
-    <RunnerDashboard v-if="section === 'overview' && nickname" :data="runnerData" :plans="plans" :loading="runnerLoading" :error="runnerError" @retry="loadRunner"><template #career-actions><div class="compact-poster"><span>{{ posterAvailable ? '已收录自己的完赛成绩' : '记录完赛后可制作成绩海报' }}</span><router-link v-if="posterAvailable" :to="posterRoute">制作成绩海报 <i aria-hidden="true">↗</i></router-link><button v-else type="button" @click="section = 'results'">去记录成绩 ›</button></div></template></RunnerDashboard>
-    <section v-else-if="section === 'overview'" class="sheet empty-state"><h3>登录，查看自己的运动档案</h3><p>跑量、参赛计划与完赛成绩集中管理。</p><router-link to="/">去发现下一场比赛 ›</router-link></section>
-    <template v-else-if="section === 'plans'">
+    <section v-if="section === 'overview'" class="daybook">
+      <h2>跑者日程</h2>
+      <div v-if="agenda.length" class="agenda-list"><router-link v-for="item in agenda" :key="item.raceId + item.action" :to="'/races/'+encodeURIComponent(item.raceId)"><em>{{ item.when }}</em><div><b>{{ item.action }}</b><small>{{ item.name }}</small></div><span>›</span></router-link></div>
+      <p v-else>{{ nickname ? '近期暂无待办，标记比赛后可在这里查看参赛安排。' : '先逛赛历、找跑团，登录后可同步自己的参赛安排。' }}</p>
+      <nav class="day-links" aria-label="跑者快捷操作"><router-link to="/calendar"><i>↗</i>选比赛</router-link><router-link to="/sport?record=1"><i>＋</i>记跑步</router-link><router-link to="/clubs"><i>◎</i>找跑团</router-link></nav>
+    </section>
+    <RunnerDashboard v-if="section === 'overview' && nickname" :data="runnerData" :plans="hasAgenda ? [] : plans" :loading="runnerLoading" :error="runnerError" @retry="loadRunner"><template #career-actions><div class="compact-poster"><span>{{ posterAvailable ? '已收录自己的完赛成绩' : '记录完赛后可制作成绩海报' }}</span><router-link v-if="posterAvailable" :to="posterRoute">制作成绩海报 <i aria-hidden="true">↗</i></router-link><button v-else type="button" @click="section = 'results'">去记录成绩 ›</button></div></template></RunnerDashboard>
+    <template v-if="section === 'plans'">
       <nav class="subtabs plan-view-tabs" aria-label="我的赛事分类"><button type="button" :class="{ on: planView === 'plans' }" @click="planView = 'plans'">参赛计划 {{ plans.length }}</button><button type="button" :class="{ on: planView === 'followed' }" @click="planView = 'followed'">关注的比赛 {{ followedRaces.length }}</button></nav>
       <p class="plan-privacy-hint">关注仅自己可见；参赛状态可在赛事详情中选择同步跑团。</p>
       <section v-if="reminders.length" class="sheet race-reminders"><h3>赛事提醒</h3><p class="hint">关注与参赛计划的近期节点，都会在这里提醒。</p><router-link v-for="item in reminders" :key="item.race.id + item.hit.key" class="remind-line" :to="'/races/' + item.race.id"><b>{{ item.hit.reason }}</b><span>{{ item.race.name }}</span><i>›</i></router-link></section>
@@ -71,7 +71,7 @@
       <section v-else-if="tab === 'photo'" class="sheet"><router-link v-for="item in proofResults" :key="item.race.id + item.distance" class="proof-card" :to="'/races/' + item.race.id"><img :src="proofSrc(item.race.id, item.distance)" :alt="item.race.name + ' 成绩影像'"/><b>{{ item.proofLabel }} · 未核验</b><span>{{ item.race.name }}</span></router-link><p v-if="!proofResults.length" class="empty-copy">在赛事详情页上传证书或奖牌照片，建立自己的完赛相册。</p></section>
       <section v-else class="sheet"><p v-if="career.finished" class="hint">跑过 {{ career.provinces.length }} 个省、{{ career.cities.length }} 个城市 · 本年比赛 {{ career.yearKm }} 公里</p><div class="chips"><button v-for="item in [{id:'all',label:'全部'},{id:'road',label:'路跑'},{id:'trail',label:'越野'},{id:'other',label:'其他'}]" :key="item.id" type="button" :class="{ on: kindFilter === item.id }" @click="kindFilter = item.id">{{ item.label }}</button></div><router-link v-for="item in timeline" :key="item.race.id + item.distance" class="result-row" :to="'/races/' + item.race.id"><p>{{ item.race.raceDate }}</p><span>{{ item.race.name }}</span><b>{{ item.clock }}</b></router-link><p v-if="!timeline.length" class="empty-copy">你的赛事足迹，从第一条完赛记录开始。</p></section>
     </template>
-    <section v-else-if="nickname" class="settings profile-settings">
+    <section v-else-if="section === 'profile' && nickname" class="settings profile-settings">
       <div class="profile-settings-intro"><span class="profile-settings-kicker">账号与身份</span><h2 class="profile-settings-title">个人资料</h2><p class="profile-settings-note">管理你的头像、昵称和登录方式</p></div>
       <div class="profile-section">
         <div class="profile-section-title"><span class="profile-section-icon profile-section-icon-user" aria-hidden="true"></span><div><h3>公开资料</h3><small>跑团成员可以看到这些信息</small></div></div>
@@ -89,7 +89,7 @@
         <router-link v-for="club in clubs" :key="club.id" class="setting-row club-setting profile-row" :to="'/clubs/' + club.id"><span>{{ club.name }}<small>{{ club.roleLabel }}</small></span><i>›</i></router-link>
       </div>
     </section>
-    <section v-else class="sheet empty-state"><h3>你的资料，由你管理</h3><p>登录后设置头像、昵称和账号密码。</p><button class="text-action" type="button" @click="openAuth">去登录 ›</button></section>
+    <section v-else-if="section === 'profile'" class="sheet empty-state"><h3>你的资料，由你管理</h3><p>登录后设置头像、昵称和账号密码。</p><button class="text-action" type="button" @click="openAuth">去登录 ›</button></section>
     <router-link v-if="section === 'overview'" class="feedback-entry" :to="feedbackUnread ? '/feedback?mine=1' : '/feedback'"><span class="feedback-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3v-9a10 10 0 0 1 10-10h1M17 3v8m-4-4h8"/></svg></span><span><b>共创建议<span v-if="feedbackUnread" class="feedback-entry-unread">{{ feedbackUnread > 99 ? '99+' : feedbackUnread }} 条新进度</span></b><small>提建议 · 为好想法投票 · 查看采纳进度</small></span><i aria-hidden="true">↗</i></router-link>
     </template>
     <footer class="legal"><nav aria-label="协议与隐私"><router-link to="/legal/terms">用户协议</router-link><router-link to="/legal/privacy">隐私政策</router-link><router-link to="/legal/collection">个人信息收集清单</router-link><router-link to="/legal/sharing">第三方信息共享清单</router-link><router-link to="/legal/rights">个人信息权利</router-link></nav><p>{{ company }} · {{ icp }}</p></footer>
@@ -102,6 +102,7 @@ import { useRouter } from "vue-router";
 import { api, resultProofSrc } from "../api";
 import PageHeader from "../components/PageHeader.vue";
 import BrandWordmark from "../components/BrandWordmark.vue";
+import logArt from "../assets/runner-workflows/logbook.svg";
 import RunnerDashboard from "../components/RunnerDashboard.vue";
 import RaceCard from '../components/RaceCard.vue';
 import { normalizeResults } from "../achievement-model";
@@ -171,7 +172,8 @@ const followedRaces = ref([]), planView = ref('plans');
 const results = ref([]);
 const career = ref({ finished: 0, provinces: [], cities: [], pb: { full: "", half: "" }, yearKm: 0 });
 const conflicts = ref([]);
-const reminders = ref([]);
+const reminders = ref([]), agenda = ref([]), hasAgenda = ref(false);
+const todayLabel = new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"long",day:"numeric",weekday:"short"}).format(new Date());
 const finished = computed(() => career.value.finished);
 const message = ref("");
 const ok = ref(false);
@@ -250,6 +252,8 @@ async function load() {
     applyRunnerCareer();
     conflicts.value = data.conflicts || [];
     reminders.value = data.reminders || [];
+    agenda.value = data.agenda || [];
+    hasAgenda.value = Array.isArray(data.agenda);
     localStorage.setItem("marathon_name", data.user.nickname);
     loadRunner();
     api("/me/feedback/summary").then(summary => { if (accountId === accountRequest && sessionToken === localStorage.getItem("marathon_token")) feedbackUnread.value = Number(summary.unread) || 0; }).catch(() => {});
@@ -327,6 +331,8 @@ function logout() {
   results.value = [];
   conflicts.value = [];
   reminders.value = [];
+  agenda.value = [];
+  hasAgenda.value = false;
   passwordOpen.value = false;
   currentPassword.value = "";
   nextPassword.value = "";
@@ -358,7 +364,7 @@ async function submitAuth() {
     saveSession(data);
     await load();
     const returnPath = localStorage.getItem("marathon_return_after_login") || "";
-    if (returnPath === "/legal/rights" || returnPath === "/history" || returnPath.startsWith("/clubs/") || /^\/runner(?:\?view=(?:stats|career|footprints|honors|media|devices|help))?$/.test(returnPath) || /^\/feedback(?:\/\d+)?(?:\?(?:compose|mine)=1)?$/.test(returnPath) || (returnPath === "/radar" || returnPath === "/sport" || /^\/races\/[^/?#]+(?:\?(?:plan|follow)=1)?$/.test(returnPath))) {
+    if (returnPath === "/legal/rights" || returnPath === "/history" || returnPath.startsWith("/clubs/") || /^\/runner(?:\?view=(?:stats|career|footprints|honors|media|devices|help))?$/.test(returnPath) || /^\/feedback(?:\/\d+)?(?:\?(?:compose|mine)=1)?$/.test(returnPath) || (["/radar", "/radar?mode=personal", "/sport", "/sport?record=1"].includes(returnPath) || /^\/races\/[^/?#]+(?:\?(?:plan|follow)=1)?$/.test(returnPath))) {
       localStorage.removeItem("marathon_return_after_login");
       await router.replace(returnPath);
     }
@@ -597,6 +603,7 @@ h3 { margin: 0; font-size:16px; line-height: 24px; font-weight: 600; }.hint, .em
 .profile-clubs-section .profile-row small { margin-top: 3px; font-size:12px; }
 .profile-clubs-section .profile-row i { font-size:18px; }
 @media(max-width:350px) { .profile-art { width: 59px; height: 70px; } .profile-clubs-section { gap: 6px; } .profile-clubs-section .profile-row { padding: 8px 7px; font-size:12px; } }
+
 </style>
 
 <style scoped src="../personal-ui.css"></style>
@@ -615,4 +622,24 @@ h3 { margin: 0; font-size:16px; line-height: 24px; font-weight: 600; }.hint, .em
 .mine .guest-login-row{display:flex;align-items:center;gap:12px;padding:18px 0}
 .mine .guest-login-row .hero-login{flex:1;width:auto;margin:0}
 @media(max-width:350px){.mine .identity-summary .who-top{gap:10px}.mine .identity-summary .nick{font-size:18px}}
+
+.mine{--journal:#204e40;--paper:#faf8ef;--rule:#d8d9c9;background:var(--paper)}
+.logbook{overflow:hidden;margin:0 0 14px;border-radius:3px;background:var(--journal)}
+.log-cover{position:relative;overflow:hidden;isolation:isolate;min-height:164px;background:linear-gradient(112deg,#113e32,#285342 75%,#567055)}
+.log-art{position:absolute;z-index:-1;right:-4%;bottom:-10%;width:52%;height:116%;object-fit:contain;object-position:100% 85%}
+.log-copy{padding:22px 20px 24px;max-width:60%;color:#fbf4df}
+.log-date{color:#d9d9b7;font-size:12px;letter-spacing:.07em}
+.log-copy h2{margin:12px 0 14px;font:600 clamp(32px,6vw,47px)/1.08 "Songti SC","STSong",serif;letter-spacing:.04em;color:#fff9e8}
+.log-sign{padding:5px 12px;border:1px solid #b8c6aa;border-radius:2px;background:transparent;color:#fff9e8;min-height:34px;font-size:13px}
+.log-sign span{padding-left:8px}.log-person{display:flex;align-items:center;gap:8px;color:#fff;min-height:33px}.log-person h3{margin:0;overflow-wrap:anywhere;font-size:14px;color:inherit}.log-person img{width:27px;height:27px;object-fit:cover;border-radius:50%}.log-person span{font-size:11px}
+.log-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#e8eadb;color:#254b3e}.log-stats>*{min-height:49px;display:flex;justify-content:center;align-items:center;gap:6px;background:none;border:none;color:inherit;font-size:12px}.log-stats b{font:600 20px Georgia,serif}
+.mine .main-tabs{background:transparent;border-bottom:1px solid var(--rule);border-radius:0}.mine .main-tabs button.on{background:transparent;border-radius:0;color:var(--journal);box-shadow:inset 0 -2px var(--journal)}
+.daybook{padding:5px 1px 16px}.daybook h2{margin:7px 0;font:600 25px/1.35 "Songti SC","STSong",serif;color:#233f32}.daybook p{font-size:14px;color:#596456;line-height:1.65}
+.day-links{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding:5px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.day-links a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;color:#234f40;font-size:14px;font-weight:600}.day-links a+a{border-left:1px solid var(--rule)}.day-links i{font-style:normal;font-size:19px;color:#9d5b30}
+.agenda-list>a{display:flex;align-items:center;gap:12px;padding:12px 1px;border-bottom:1px dotted var(--rule)}.agenda-list em{flex:none;min-width:50px;font-size:13px;color:#83502b;font-weight:600;font-style:normal}.agenda-list div{flex:1;min-width:0}.agenda-list b,.agenda-list small{display:block}.agenda-list b{font-size:15px;color:#203f33}.agenda-list small{margin-top:3px;color:#64695f;font-size:13px}
+@media(min-width:700px){.log-cover{min-height:207px}.log-copy{padding:35px}.log-art{right:0;width:55%;height:132%;bottom:-19%}.daybook{padding:8px 14px 22px}}
+
+:global(.stage:has(> .mine)){width:min(100%,900px);background:#faf8ef}
+:global(.stage:has(> .mine) > .dock){width:min(100%,900px)}
+@media(min-width:760px){.mine{max-width:900px;padding:0 32px 25px}.log-cover{min-height:220px}.log-art{width:50%}.log-copy{max-width:58%}.log-copy h2{white-space:nowrap}.daybook .agenda-list>a{min-height:64px}}
 </style>

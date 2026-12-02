@@ -1,4 +1,22 @@
 <view class="radar-page">
+<view wx:if="{{!selected}}" class="radar-mode"><button class="{{pane==='guide'?'mode-on':''}}" data-pane="guide" bindtap="switchPane">赛事奖项</button><button class="{{pane==='personal'?'mode-on':''}}" data-pane="personal" bindtap="switchPane">{{loggedIn?'个人选赛':'模拟选赛'}}</button></view>
+<view wx:if="{{pane==='guide'}}" class="prize-guide">
+  <view class="prize-cover"><image class="prize-art" webp="true" src="./stopwatch.webp" mode="aspectFit"/><view class="prize-copy"><text>赛事奖金 · 历届成绩</text><view>领奖台有多远</view><text>选一个组别，看末位奖金和当届成绩。</text></view></view>
+  <view class="guide-controls"><view class="guide-switches"><view><button data-field="guideDistance" data-value="full" class="{{guideDistance==='full'?'mode-on':''}}" bindtap="guideFilter">全马</button><button data-field="guideDistance" data-value="half" class="{{guideDistance==='half'?'mode-on':''}}" bindtap="guideFilter">半马</button></view><view><button data-field="guideGender" data-value="男" class="{{guideGender==='男'?'mode-on':''}}" bindtap="guideFilter">男子</button><button data-field="guideGender" data-value="女" class="{{guideGender==='女'?'mode-on':''}}" bindtap="guideFilter">女子</button></view></view>
+    <view class="guide-category"><text>奖励类别</text><picker mode="selector" range="{{guideCategories}}" value="{{guideCategory}}" bindchange="guideCategoryChange"><view>{{guideCategories[guideCategory]}}　⌄</view></picker><block wx:if="{{guideCategory===1}}"><text>该届年龄</text><input type="number" maxlength="3" placeholder="岁" value="{{guideAge}}" bindinput="guideAgeInput" bindblur="fetchGuide" bindconfirm="fetchGuide"/></block></view>
+    <view class="guide-label">我的目标成绩 <text>选填 · 时:分:秒</text></view><view class="guide-input"><input aria-label="目标成绩" placeholder="例如 2:15:00" maxlength="9" value="{{guideDraft}}" bindinput="guideInput" bindconfirm="guideSubmit"/><button bindtap="guideSubmit">对照成绩</button></view></view>
+  <view class="guide-title"><view>逐届看奖项</view><text>{{guideEditions.length}} 届 · {{guideGender}}子{{guideDistance==='full'?'全马':'半马'}}</text></view>
+  <view wx:if="{{guideError}}" class="guide-error">{{guideError}} <button bindtap="fetchGuide">重试</button></view><view wx:elif="{{guideLoading}}" class="guide-state">正在读取奖项…</view>
+  <view wx:elif="{{!guideEditions.length}}" class="guide-state">该组别暂未收录奖项，可切换项目或奖励类别。</view>
+  <block wx:else><view wx:for="{{guideEditions}}" wx:key="id" wx:for-item="edition" class="guide-edition">
+    <view class="edition-toggle" data-id="{{edition.id}}" bindtap="openEdition" role="button"><view class="edition-date"><text>{{edition.dateLabel}}</text><text>{{edition.year}}</text></view><view class="edition-name"><view>{{edition.name}}</view><text>{{edition.period}} · {{edition.groups.length}} 类奖项</text></view><text class="edition-plus">{{guideOpen===edition.id?'−':'＋'}}</text></view>
+    <view wx:if="{{guideOpen===edition.id}}" class="edition-body"><view wx:for="{{edition.groups}}" wx:key="scope" wx:for-item="g" class="guide-group"><view class="group-line"><view>{{g.scope}}</view><text>{{g.timing}} · 前 {{g.depth}} 名</text></view>
+    <view class="prize-figures"><view><text>第 {{g.depth}} 名{{g.currency==='trophy'?'奖励':'税前奖金'}}</text><view>{{g.prizeLabel}}</view></view><view wx:if="{{g.reference}}"><text>{{g.reference.year}} 年第 {{g.depth}} 名成绩</text><view>{{g.reference.clock}}</view></view></view>
+    <view wx:if="{{g.gapLabel}}" class="guide-delta">{{g.gapLabel}}</view><view class="group-note">{{g.note}}</view><view wx:if="{{g.reference}}" class="guide-verify" bindtap="copyGuideSource" data-url="{{g.reference.source}}">{{g.reference.name}} · 复制当届成绩表链接 ↗</view></view>
+    <view class="edition-foot"><navigator url="/pages/race-archive/race-archive?id={{edition.series}}&year={{edition.year}}">赛事档案 ›</navigator><view role="button" bindtap="copyGuideSource" data-url="{{edition.source}}">复制本届规程链接 ↗</view></view></view>
+  </view></block>
+</view>
+<block wx:if="{{pane==='personal'}}">
 <block wx:if="{{!selected}}">
 <view class="intro">
 <view class="intro-copy">
@@ -144,5 +162,6 @@
 </view>
 <navigator wx:if="{{!preview}}" class="btn race-link" url="/pages/race/race?id={{selected.race.id}}">查看赛事详情 ↗</navigator>
 <view class="method-note">近三届同计时口径奖励线的中位数作为参考。目标成绩用于情景比较，PB 不等于本场必然表现；今年已知选手与历年榜单分开统计。</view>
+</block>
 </block>
 </view>

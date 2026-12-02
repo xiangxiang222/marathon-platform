@@ -181,7 +181,7 @@
       "webUrl": "",
       "scale": "",
       "detailChecked": false,
-      "pacerStatus": "awaiting_verified_public_roster"
+      "pacerStatus": "announcement_verified"
     },
     {
       "officialId": "1000480114",
@@ -3992,8 +3992,8 @@
     {
       "name": "广州马拉松",
       "officialRaceId": "1000483000",
-      "status": "not_yet_published",
-      "checkedAt": "2026-11-12"
+      "status": "announcement_verified",
+      "checkedAt": "2026-12-02"
     },
     {
       "name": "武汉马拉松",
@@ -4012,9 +4012,10 @@
     "classARaces": 221,
     "monitoredSites": 7,
     "sourceLookups": 221,
-    "withAnnouncements": 2,
+    "withAnnouncements": 3,
     "withTextGroups": 1,
     "withPhotos": 1,
-    "awaitingPublicRoster": 219
+    "awaitingPublicRoster": 218,
+    "withImageRosterTranscription": 1
   }
 }

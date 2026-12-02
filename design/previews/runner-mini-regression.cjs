@@ -416,7 +416,9 @@ async function main() {
     assert.match(markup, /<button wx:if="\{\{item.source === 'manual'\}\}"[^>]+bindtap="addShot"/);
     const web = fs.readFileSync(path.join(root, "web/src/views/Exercise.vue"), "utf8");
     const existingRecord = web.slice(web.indexOf('<article v-for="item in data.runs"'), web.indexOf('</article>') + 10);
-    assert.ok(existingRecord.includes('record-editor')); assert.doesNotMatch(existingRecord, /type="file"|pickShot|uploadShot/);
+    assert.ok(existingRecord.includes('record-editor')); const manualUpload = existingRecord.match(/<label v-if="item.source === 'manual'"[^>]*>[\s\S]*?<\/label>/)?.[0];
+    assert.match(manualUpload || '', /type="file"[^>]+uploadRowShot/);
+    assert.doesNotMatch(existingRecord.replace(manualUpload, ''), /type="file"|pickShot|uploadRowShot/);
   });
   await check("Mine dashboard preserves safe return paths, profile tabs and logout cleanup", async () => {
     const f = fixture("mine");
@@ -429,7 +431,7 @@ async function main() {
   });
   await check("Mine top-right settings preserve the previous tab and contain the only signed-in logout; real storage and private drafts clear", async () => {
     const markup = fs.readFileSync(path.join(mini, "pages/mine/mine.wxml"), "utf8");
-    const signedInCard = markup.slice(markup.indexOf('<view wx:if="{{nickname}}" class="surface account-hero">'), markup.indexOf('<view wx:else class="surface guest-hero">'));
+    const signedInCard = markup.slice(markup.indexOf('<view class="logbook">'), markup.indexOf('<view wx:if="{{!nickname && (showAccount'));
     assert.ok(!signedInCard.includes('bindtap="logout"'), "Account card stays focused on the runner");
     assert.match(markup.split('<view class="mine-page')[0], /class="header-settings(?: nav-settings)?" bindtap="openSettings" aria-label="设置"/);
     const settings = markup.slice(markup.indexOf(`<view wx:if="{{mainTab === 'settings'}}"`), markup.indexOf('  <block wx:else>'));
@@ -558,7 +560,7 @@ async function main() {
     const mineMarkup = fs.readFileSync(path.join(mini, "pages/mine/mine.wxml"), "utf8");
     assert.match(mineMarkup, /data-tab="overview" bindtap="pickMainTab">总览/);
     assert.match(mineMarkup, /class="runner-entry"/);
-    assert.match(mineMarkup, /class="account-stats"/); assert.match(mineMarkup, /career\.finished/); assert.match(mineMarkup, /class="best-grid career-best-grid"/); assert.match(mineMarkup, /class="service-icon" src="\{\{item\.icon\}\}"/); assert.match(mineMarkup, /url="\/pages\/history\/history"/); assert.match(mineMarkup, /bindtap="toggleHelp" role="button" aria-label="使用帮助"/);
+    assert.match(mineMarkup, /class="log-stats"/); assert.match(mineMarkup, /career\.finished/); assert.match(mineMarkup, /class="best-grid career-best-grid"/); assert.match(mineMarkup, /class="service-icon" src="\{\{item\.icon\}\}"/); assert.match(mineMarkup, /url="\/pages\/history\/history"/); assert.match(mineMarkup, /bindtap="toggleHelp" role="button" aria-label="使用帮助"/);
     assert.doesNotMatch(mineMarkup, /\{\{item\.mark\}\}/);
   });
   const markup = fs.readFileSync(path.join(mini, "pages/runner/runner.wxml"), "utf8");

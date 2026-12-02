@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "320px: guest real radar, historical comparison, gender/distance changes, demo exit, guest calendar, private agenda and direct running editor",
+    "390px: guest real radar, historical comparison, gender/distance changes, demo exit, guest calendar, private agenda and direct running editor",
+    "1440px: guest real radar, historical comparison, gender/distance changes, demo exit, guest calendar, private agenda and direct running editor"
+  ],
+  "errors": []
+}

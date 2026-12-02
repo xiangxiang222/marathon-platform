@@ -1,0 +1,69 @@
+{
+  "testedOn": "2026-12-02",
+  "environments": [
+    "Chromium responsive Web 390 × 844, desktop 1440 × 900",
+    "WeChat DevTools simulator, CSS viewport width 390"
+  ],
+  "backend": "Express against a disposable local SQLite database; 174 project race rows only, isolated accounts, club and activity",
+  "race": {
+    "id": "jinjiang",
+    "name": "2026泉州晋江马拉松"
+  },
+  "web": [
+    "guest discovery and public identity",
+    "join approval, signup/cancel",
+    "official race marked and sync",
+    "race outing join and leave",
+    "PASS"
+  ],
+  "mini": [
+    "viewport 390",
+    "guest browse",
+    "signup/cancel",
+    "marked, shared, joined & left outing",
+    "PASS"
+  ],
+  "assertions": [
+    "Guest directory requested without /me, name and city search available",
+    "Membership pending before manager approved, member-only page accessible afterwards",
+    "Training signup persisted, cancel returned signup status to false",
+    "Race selection opened the private plan for jinjiang in the selected club context",
+    "Mark persisted before sharing with selected club by explicit action",
+    "Carpool join and withdrawal persisted independently of the personal race record",
+    "Existing native roster route emitted id=jinjiang, clubId=1, outings=1, runtime outingFilterClubId=1"
+  ],
+  "regressions": {
+    "newRed": 3,
+    "secondRed": 1,
+    "newGreen": 4,
+    "legacyMini": 31,
+    "creationIdentity": 21,
+    "apiScenarios": 37,
+    "apiRequests": 777,
+    "apiEndpoints": 99,
+    "integratedMiniSourceAndNativeCompilation": true,
+    "webProductionBuild": true
+  },
+  "artifacts": [
+    "mini-club-overview.png",
+    "mini-discover.png",
+    "mini-join-status.png",
+    "mini-race-find.png",
+    "mini-race-outing.png",
+    "mini-training-signed.png",
+    "web-club-overview-1440.png",
+    "web-club-overview.png",
+    "web-discover-1440.png",
+    "web-discover-390.png",
+    "web-join-status.png",
+    "web-race-find.png",
+    "web-race-outing.png",
+    "web-training-signed.png"
+  ],
+  "desktopLayout": {
+    "viewport": 1440,
+    "publicDirectoryWidth": 1000,
+    "memberOverviewWidth": 960,
+    "horizontalOverflow": false
+  }
+}

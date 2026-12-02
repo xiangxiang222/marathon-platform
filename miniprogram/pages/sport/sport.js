@@ -56,6 +56,7 @@ Page({
   onShow() {
     const app = getApp();
     const ready = !!(app && app.globalData && app.globalData.token);
+    if (ready && app.globalData.openRunEditor) { this.setData({ recordOpen: true }); delete app.globalData.openRunEditor; }
     this.setData({ ready, month: this.data.month || thisMonth() });
     if (ready) this.load();
   },

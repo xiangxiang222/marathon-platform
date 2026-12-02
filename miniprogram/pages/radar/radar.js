@@ -13,23 +13,58 @@ function decorate(row) {
     historyLabel: row.history && row.history.sampleCount ? "近 " + row.history.sampleCount + " 届奖励线参考" : "历史奖励线待补充" };
 }
 Page({
-  data: { preview: false, hours:"", minutes:"", seconds:"", opportunityCount:0, loggedIn: false, loading: false, busy: false, ready: false, gender: "", birth: "", province: "", targets: {}, distance: "full", distances, target: "", rows: [], filtered: [], filter: "all", message: "", note: "", selected: null, selectedYear: 0, yearRows: [], yearSource: "", yearTiming: "", entryOpen: false, entryClock: "", entryDate: "", entryStatuses: ["中签", "已缴费", "已领物"], entryStatusIndex: 0, consent: false, entryMessage: "" },
-  onLoad(options) { this._raceId = options && options.raceId; },
-  onShow() { return this.load(); },
+  data: { pane:"guide", guideCategory:0, guideCategories:["全部奖项","大众年龄组","本地选手","大众名次奖","公开组","中国籍"], guideAge:"", guideGender:"男", guideDistance:"full", guideDraft:"", guideTarget:"", guideOpen:"", guideEditions:[], guideLoading:false, guideError:"", preview: false, hours:"", minutes:"", seconds:"", opportunityCount:0, loggedIn: false, loading: false, busy: false, ready: false, gender: "", birth: "", province: "", targets: {}, distance: "full", distances, target: "", rows: [], filtered: [], filter: "all", message: "", note: "", selected: null, selectedYear: 0, yearRows: [], yearSource: "", yearTiming: "", entryOpen: false, entryClock: "", entryDate: "", entryStatuses: ["中签", "已缴费", "已领物"], entryStatusIndex: 0, consent: false, entryMessage: "" },
+  onLoad(options = {}) {
+    this._raceId = options.raceId;
+    this._previewRequested = options.preview === "1";
+    this.setData({pane:options.raceId || this._previewRequested || options.mode === "personal" ? "personal" : "guide"});
+  },
+  onShow() {
+    this.setData({loggedIn:ready()});
+    return this.data.pane === "guide" ? this.fetchGuide() : this.load();
+  },
+  switchPane(e) {
+    const pane=e.currentTarget.dataset.pane;
+    this._previewRequested=pane === "personal" && !ready();
+    this.setData({pane, selected:null, preview:false});
+    return this.onShow();
+  },
+  guideCategoryChange(e) { this.setData({guideCategory:Number(e.detail.value)});return this.fetchGuide(); },
+  guideAgeInput(e) { this.setData({guideAge:e.detail.value}); },
+  guideInput(e) { this.setData({guideDraft:e.detail.value}); },
+  guideSubmit() { this.setData({guideTarget:this.data.guideDraft.trim()});return this.fetchGuide(); },
+  guideFilter(e) {
+    const {field,value}=e.currentTarget.dataset;
+    this.setData({[field]:value});return this.fetchGuide();
+  },
+  openEdition(e) { const id=e.currentTarget.dataset.id;this.setData({guideOpen:this.data.guideOpen===id?"":id}); },
+  copyGuideSource(e) { wx.setClipboardData({data:e.currentTarget.dataset.url}); },
+  async fetchGuide() {
+    const id=this._guideSequence=(this._guideSequence || 0)+1;
+    this.setData({guideLoading:true,guideError:""});
+    try {
+      const {guideDistance,guideGender,guideTarget}=this.data;
+      const data=await request("/radar/field-guide?distance="+guideDistance+"&gender="+encodeURIComponent(guideGender)+"&target="+encodeURIComponent(guideTarget)+"&category="+["all","age","local","amateur","open","china"][this.data.guideCategory]+"&age="+(this.data.guideCategory===1?encodeURIComponent(this.data.guideAge):""));
+      if(id!==this._guideSequence)return;
+      const editions=data.editions.map(e=>({...e,dateLabel:e.date.slice(5).replace("-",".")}));
+      this.setData({guideEditions:editions,guideOpen:editions.some(e=>e.id===this.data.guideOpen)?this.data.guideOpen:(editions[0]?.id || "")});
+    }catch(err){if(id===this._guideSequence)this.setData({guideError:err.message,guideEditions:[]});}
+    finally{if(id===this._guideSequence)this.setData({guideLoading:false});}
+  },
   async load() {
     const sequence = (this._loadSequence || 0) + 1; this._loadSequence = sequence;
-    if (!ready()) { this._realData=null; this.setData({ loggedIn: false, gender:"", targets:{}, rows:[], filtered:[], selected:null, loading: false, message: "" }); this.enterPreview(); return; }
+    if (!ready()) { this._realData=null; this.setData({ loggedIn: false, gender:"", targets:{}, rows:[], filtered:[], selected:null, loading: false, message: "",preview:false,ready:true }); if(this._previewRequested)this.enterPreview(); return; }
     this.setData({ loggedIn: true, loading: true, message: "" });
     try {
       const data = await request("/radar"); if (!ready() || sequence !== this._loadSequence) return;
       this._realData=data;
-      if (!data.opportunities || !data.opportunities.length) { this.setData({loading:false,ready:true}); this.enterPreview(); return; }
+      if (this._previewRequested) { this.enterPreview(); return; }
       const profile = data.profile || {}, rows = (data.opportunities || []).map(decorate);
       const selected = this.data.selected && rows.find(row => row.id === this.data.selected.id);
       this.setData({ preview:false, ...timeParts((profile.targets || {})[this.data.distance]), gender: profile.gender || "", birth: profile.birth || "", province: profile.province || "", targets: profile.targets || {}, target: (profile.targets || {})[this.data.distance] || "", rows, selected: selected || null, note: data.note || "", ready: true, loading: false });
       this.filterRows(); if (selected) this.showYear(this.data.selectedYear);
       if (this._raceId) { const row = rows.find(item => item.race.id === this._raceId && item.distance === this.data.distance) || rows.find(item => item.race.id === this._raceId); this._raceId = ""; if (row) this.openRow(row); }
-    } catch (err) { if (sequence !== this._loadSequence) return; if (err.status === 401) { this._realData=null; this.setData({ loggedIn: false, gender:"",targets:{},rows: [], filtered: [], selected: null }); } this.setData({ message: err.message, loading: false }); if(!this.data.rows.length)this.enterPreview(); }
+    } catch (err) { if (sequence !== this._loadSequence) return; if (err.status === 401) { this._realData=null; this.setData({ loggedIn: false, gender:"",targets:{},rows: [], filtered: [], selected: null }); } this.setData({ message: err.message, loading: false }); }
   },
   setGender(e) { this.setData({ gender: e.currentTarget.dataset.gender }); if(this.data.preview)this.refreshPreview(); else this.filterRows(); },
   setDistance(e) { const distance = e.currentTarget.dataset.distance; this.setData({ distance, ...timeParts(this.data.targets[distance]), target: this.data.targets[distance] || "" }); this.filterRows(); },
@@ -43,6 +78,8 @@ Page({
   },
   refreshPreview() { const demo=previewRadar({gender:this.data.gender,targets:this.data.targets});this.setData({rows:demo.opportunities.map(decorate)});this.filterRows(); },
   exitPreview() {
+    this._previewRequested=false;
+    this.setData({pane:"guide"});this.fetchGuide();
     const real=this._realData||{}, profile=real.profile||{}, targets=profile.targets||{};
     this.setData({preview:false,birth:profile.birth||"",province:profile.province||"",gender:profile.gender||"",targets,target:targets[this.data.distance]||"",...timeParts(targets[this.data.distance]),rows:(real.opportunities||[]).map(decorate),selected:null,filter:"all",message:""});this.filterRows();
   },

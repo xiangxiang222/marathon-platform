@@ -83,11 +83,11 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 import { api, runShotSrc, upload } from "../api";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import PageHeader from "../components/PageHeader.vue";
 const router = useRouter();
 const runModes = [{ value: 'unknown', label: '跑步·待确认' }, { value: 'road', label: '户外跑' }, { value: 'trail', label: '越野' }, { value: 'treadmill', label: '跑步机' }, { value: 'indoor', label: '室内跑' }, { value: 'track', label: '操场跑' }, { value: 'virtual', label: '虚拟跑' }];
-const recordOpen = ref(false);
+const recordOpen = ref(useRoute().query.record === "1");
 const targetOpen = ref(false);
 const expandedRun = ref(null);
 const runSceneSrc = import.meta.env.BASE_URL + 'images/art-shoe.png';
@@ -125,7 +125,7 @@ const targetPercent = computed(() => {
   return Number.isFinite(percent) ? percent : 0;
 });
 const progressPercent = computed(() => Math.max(0, Math.min(100, Number(targetPercent.value) || 0)));
-function login() { localStorage.setItem("marathon_return_after_login", "/sport"); router.push("/mine"); }
+function login() { localStorage.setItem("marathon_return_after_login", recordOpen.value ? "/sport?record=1" : "/sport"); router.push("/mine"); }
 
 const ready = ref(!!localStorage.getItem("marathon_token"));
 const data = ref(null);

@@ -21,6 +21,7 @@ Page({
     this._account = token;
     this.setData({ ready: ready(), directoryBusy: false });
     if (ready()) this.load();
+    else this.loadDirectory(false);
   },
   invalidate() {
     this.loadSeq = (this.loadSeq || 0) + 1;
@@ -29,7 +30,7 @@ Page({
   },
   onHide() { this._hidden = true; this.invalidate(); },
   onUnload() { this._disposed = true; this.invalidate(); },
-  scopeCurrent(token) { return !this._disposed && !this._hidden && ready() && token === accountKey(); },
+  scopeCurrent(token) { return !this._disposed && !this._hidden && token === accountKey(); },
   onMineQuery(e) { this.setData({ mineQuery: e.detail.value }); this.filterMine(); },
   filterMine() {
     const query = String(this.data.mineQuery || "").trim().toLowerCase();
@@ -53,6 +54,10 @@ Page({
   openCreate() {
     const continuing = this._account === accountKey() && this.data.application;
     wx.navigateTo({ url: "/pages/club-create/club-create" + (continuing ? "?continue=1" : "") });
+  },
+  jumpToSection(e) {
+    const id = e.currentTarget.dataset.section;
+    if (["my-clubs", "discover-clubs"].includes(id)) wx.pageScrollTo({ selector: "#" + id, duration: 250 });
   },
   openClub(e) {
     const id = Number(e.currentTarget.dataset.id);
@@ -93,7 +98,7 @@ Page({
     return Promise.all([mine, this.loadDirectory(false)]);
   },
   loadDirectory(append) {
-    if (!ready() || this._disposed || this._hidden || this.data.directoryBusy) return Promise.resolve();
+    if (this._disposed || this._hidden || this.data.directoryBusy) return Promise.resolve();
     if (append && this.data.directoryPage >= this.data.directoryPages) return Promise.resolve();
     const token = accountKey();
     const seq = this.directorySeq = (this.directorySeq || 0) + 1;
@@ -116,7 +121,6 @@ Page({
     });
   },
   search() {
-    if (!ready()) { this.setData({ message: "登录后即可搜索跑团，也可以用口令查看介绍" }); return; }
     clearTimeout(this.queryTimer); this.directorySeq = (this.directorySeq || 0) + 1;
     this.setData({ directoryBusy: false }); return this.loadDirectory(false);
   },

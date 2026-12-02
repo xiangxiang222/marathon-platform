@@ -10,12 +10,8 @@
     "pages/runner/runner",
     "pages/achievement-poster/achievement-poster",
     "pages/history/history",
-    "pages/radar/radar",
     "pages/race/race",
     "pages/race-catalog/race-catalog",
-    "pages/news/news",
-    "pages/news/detail",
-    "pages/news/editor",
     "pages/club/club",
     "pages/club-intro/club-intro",
     "pages/mileage/mileage",
@@ -37,7 +33,9 @@
     "pages/member-profile/member-profile"
   ],
   "subPackages": [
-    { "root": "pages/race-archive", "pages": ["race-archive"] }
+    { "root": "pages/radar", "pages": ["radar"] },
+    { "root": "pages/race-archive", "pages": ["race-archive"] },
+    { "root": "pages/news", "pages": ["news", "detail", "editor"] }
   ],
   "window": {
     "navigationBarBackgroundColor": "#ffffff",

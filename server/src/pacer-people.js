@@ -11,10 +11,28 @@ function normalizeClock(value) {
   return '';
 }
 function paceFor(target) { const seconds=clockSeconds(target); if(!seconds)return ''; const pace=Math.round(seconds/42.195);return Math.floor(pace/60)+':'+String(pace%60).padStart(2,'0'); }
-function assignmentStatus(value){return ({provisional:'入选公示',published:'已入选',confirmed:'已入选',completed:'已担任',cancelled:'已取消'})[value]||'已入选';}
+function assignmentStatus(value){return ({assembled:'集结名单',provisional:'入选公示',published:'已入选',confirmed:'已入选',completed:'已担任',cancelled:'已取消'})[value]||'已入选';}
 function buildPacerArticle(person,{asOf}={}){
   const first=person.assignments[0],gender=person.gender==='women'?'女子':person.gender==='men'?'男子':'';
   if(!first)return {title:person.name+'：跑者与配速履历',lead:person.bio||'',body:person.bio||'',version:1,updatedAt:asOf||person.verifiedAt};
+  if(first.status==='assembled'){
+    const lead=first.raceName+'的'+first.targetTime+'完赛组从'+first.departureZone+'区出发，'+person.name+'列在这一组的集结名单中。';
+    const clockText=first.timingBasis==='枪时'?'发令枪响时开始计时，等候通过起点的时间也计入六小时。':'以通过起点计时毯的时刻开始计时。';
+    const body=[(first.raceDate||'')+'，'+first.raceName+'。'+first.targetTime+'组采用'+first.timingBasis+'，'+clockText,
+      '若把'+first.targetTime+'均摊到42.195公里，每公里约'+first.pace+'。这个数字是全程平均用时，逐公里节奏会随道路与补给而变。'];
+    if(first.publicNoticeTargetTime && first.publicNoticeTargetTime!==first.targetTime)body.push(person.name+'最初公示在'+first.publicNoticeTargetTime+'组，赛前集结时调整到'+first.targetTime+'组。');
+    for(const fact of person.biographyFacts||[])if(fact.verified && fact.sourceUrl && fact.body)body.push(fact.body);
+    if(person.personalBest)body.push('名单列出的个人最佳是'+person.personalBest+'。本届领跑的目标时间是'+first.targetTime+'。');
+    return {title:person.name+'的'+first.targetTime+'配速任务',lead,body:body.join('\n\n'),version:2,updatedAt:asOf||person.verifiedAt};
+  }
+  if(first.status==='provisional' && first.timingBasis){
+    const withClock=first.timingBasis==='枪时'?'从发令枪响开始计时，等待通过起点的时间也计入目标。':'从跑者通过起点计时毯算起，排队等待过线的时间计在净时之外。';
+    const lead=person.name+'列入'+first.raceName+first.targetTime+'组的配速员公示名单。';
+    return {title:person.name+'的'+first.targetTime+'完赛组',lead,body:[
+      first.raceDate+'，'+first.raceName+'。这一组的目标是'+first.targetTime+'，采用'+first.timingBasis+'。'+withClock,
+      '按42.195公里折算，要达到这个目标，全程平均每公里约用'+first.pace+'。组委会当前发布的是公示名单，页面保留公示时的组别。'
+    ].join('\n\n'),version:2,updatedAt:asOf||person.verifiedAt};
+  }
   const lead=`${person.name}是一名${gender}马拉松跑者`+(person.personalBest?`，全程马拉松个人最佳为${person.personalBest}`:'')+`。${first.raceName}的配速任务，将${first.targetTime}作为目标完赛时间。`;
   const paragraphs=[`${person.name}的跑步履历包含个人比赛表现与官方配速任务两个部分。`+(person.personalBest?`全马个人最佳${person.personalBest}，是这份履历中已经明确的个人成绩。`:'')];
   const reviewed=(person.biographyFacts||[]).filter(s=>s.verified===true&&s.sourceUrl&&s.body);for(const fact of reviewed)paragraphs.push(fact.body);
@@ -44,8 +62,8 @@ function toPacerPeople(dataset) {
       for(const member of members) {
         if(!member.name||!/^[\p{L}· .'-]{2,80}$/u.test(member.name))continue;
         const id=personId(race,member),sourceUrl=member.sourceUrl||sourceFor(race),gender=normalizeGender(member.gender);
-        const status=member.assignmentStatus&&['completed','confirmed','published','provisional','cancelled'].includes(member.assignmentStatus)?member.assignmentStatus:race.rosterStatus==='provisional'||race.bio?.includes('初步公示')?'provisional':'published';
-        const assignment={raceId:race.officialRaceId||race.id,raceProfileId:race.id,raceName:race.name,raceDate:race.raceDate,edition:race.edition,city:race.city,raceGrade:'A',targetTime:group.targetTime,label:group.label,pace:group.pace||paceFor(group.targetTime),status,statusLabel:assignmentStatus(status),sourceUrl,announcementDate:race.announcementDate||'',personalBest:normalizeClock(member.personalBest),timingBasis:group.timingBasis||''};
+        const status=member.assignmentStatus&&['completed','confirmed','published','provisional','assembled','cancelled'].includes(member.assignmentStatus)?member.assignmentStatus:race.rosterStatus==='provisional'||race.bio?.includes('初步公示')?'provisional':'published';
+        const assignment={raceId:race.officialRaceId||race.id,raceProfileId:race.id,raceName:race.name,raceDate:race.raceDate,edition:race.edition,city:race.city,raceGrade:'A',targetTime:group.targetTime,label:group.label,pace:group.pace||paceFor(group.targetTime),status,statusLabel:assignmentStatus(status),sourceUrl,announcementDate:race.announcementDate||'',personalBest:normalizeClock(member.personalBest),timingBasis:group.timingBasis||'',departureZone:member.departureZone||'',publicNoticeTargetTime:member.publicNoticeTargetTime||''};
         let person=people.get(id);
         if(!person){person={id,type:'pacer',profileKind:'official_pacer_person',name:member.name,gender,seasonYear:race.seasonYear||race.edition,role:'A类赛事官方配速员',avatar:member.avatar||'',avatarSourceUrl:member.avatarSourceUrl||'',photoStatus:member.avatar?'verified_person_photo':'awaiting_verified_person_photo',personalBest:normalizeClock(member.personalBest),personalBestSource:member.personalBest?'赛事组委会公示':'',assignments:[],biographyFacts:(member.biographyFacts||[]).filter(s=>s.verified===true&&s.sourceUrl),gallery:(member.gallery||[]).filter(photo=>photo.personName===member.name),sources:[],verificationStatus:'verified_official_roster',verifiedAt:race.verifiedAt||dataset.asOf||'',identityStatus:member.verifiedIdentityKey?'source_linked_person':'identified_within_official_roster'};people.set(id,person);}
         if(!person.assignments.some(a=>a.raceId===assignment.raceId&&a.targetTime===assignment.targetTime))person.assignments.push(assignment);
@@ -71,7 +89,7 @@ function toPacerPeople(dataset) {
     p.raceBadges=p.assignments.map(a=>({raceId:a.raceId,raceName:a.raceName,label:a.raceName,status:a.status,statusLabel:assignmentStatus(a.status)})).filter((a,i,all)=>all.findIndex(b=>b.raceId===a.raceId)===i);
     p.verifiedPacerRaceNames=unique(p.assignments.filter(a=>a.status==='completed').map(a=>a.raceName));
     p.completedPacerRaceCount=p.verifiedPacerRaceNames.length;
-    p.article=buildPacerArticle(p,{asOf:dataset.asOf||p.verifiedAt});
+    p.article=buildPacerArticle(p,{asOf:p.verifiedAt||dataset.asOf});
   }
   profiles.sort((a,b)=>{const x=clockSeconds(a.primaryTargetTime),y=clockSeconds(b.primaryTargetTime);return x-y||a.assignments[0].raceDate.localeCompare(b.assignments[0].raceDate)||a.name.localeCompare(b.name,'zh');});
   const {profiles:ignored,...meta}=Array.isArray(dataset)?{}:dataset;

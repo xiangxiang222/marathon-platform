@@ -81,6 +81,22 @@ function articleSummary(row) {
   return plain.length > 180 ? plain.slice(0, 179) + "…" : plain;
 }
 
+const desk = require("../../shared/race-news-edition-desk.json");
+const deskArticles = desk.articles;
+const editionAliasGroups = new Map();
+for (const row of desk.scope.filter(item => item.canonicalRaceId)) {
+  const group = editionAliasGroups.get(row.canonicalRaceId) || [row.canonicalRaceId];
+  group.push(row.id);
+  editionAliasGroups.set(row.canonicalRaceId, group);
+  editionAliasGroups.set(row.id, group);
+}
+const deskByUrl = new Map(deskArticles.map(article => [new URL(article.sourceUrl).href, article]));
+const raceScheduleNotices = new Map(
+  deskArticles
+    .filter(article => article.race.revisedRaceDate || article.race.originalRaceDate || article.race.status === 'cancelled')
+    .map(article => [new URL(article.sourceUrl).href, article.race])
+);
+
 function present(row, extra, options) {
   const item = {
     id: row.id,
@@ -94,9 +110,32 @@ function present(row, extra, options) {
     publishedAt: row.published_at,
     ...extra
   };
+  const notice = raceScheduleNotices.get(row.url);
+  if (notice && row.race_id === notice.raceId && [notice.raceDate, notice.revisedRaceDate].includes(row.race_date)) {
+    if (notice.status === 'cancelled') {
+      item.eventStatus = 'cancelled';
+    } else {
+      item.originalRaceDate = notice.originalRaceDate || notice.raceDate;
+      item.raceDate = notice.revisedRaceDate || notice.raceDate;
+      if (notice.dateBasis === 'regulation') item.dateBasis = 'regulation';
+    }
+  }
   if (row.article_key) item.key = row.article_key;
   if (!options || options.withBody !== false) item.body = articleText(row);
   return item;
+}
+
+function editorialSources(db, rows) {
+  if (!rows.length) return [];
+  const stateTable = db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='recent_race_news_import_state'").get();
+  const imported = stateTable
+    ? db.prepare('SELECT news_id, source_refs FROM recent_race_news_import_state WHERE news_id IN (' + rows.map(() => '?').join(',') + ')').all(...rows.map(row => row.id))
+    : [];
+  const sources = new Map(imported.map(row => [row.news_id, JSON.parse(row.source_refs)]));
+  return rows.map(row => present(row, {
+    status: 'published', note: '',
+    sourceRefs: sources.get(row.id) || (row.url ? [{ title: '核验原文', url: row.url }] : [])
+  }));
 }
 
 function linesOf(row) {
@@ -198,7 +237,7 @@ function listAdmin(db, status, q, query) {
          LIMIT ? OFFSET ?`
       )
       .all(...params, window.limit, window.offset);
-    return { rows: rows.map((row) => present(row, { status: "published", note: "" })), pendingCount: count, ...pageFields(window) };
+    return { rows: editorialSources(db, rows), pendingCount: count, ...pageFields(window) };
   }
   const filter = text ? likeParams(text, ["s.title", "r.name", "r.city"]) : null;
   const params = [wanted, ...(filter ? filter.params : [])];
@@ -243,28 +282,43 @@ function listForRace(db, raceId) {
     )
     .all(raceId);
   return {
-    news: published.map((row) => present(row, { status: "published", note: "" })),
+    news: editorialSources(db, published),
     waiting: waiting.map((row) => present(row, { status: row.status, note: row.note || "" }))
   };
 }
 
+function issuePriority(row) {
+  const article = deskByUrl.get(row.url);
+  if (!article || article.race.raceId !== row.race_id) return 0;
+  const raceDay = article.race.revisedRaceDate || article.race.raceDate;
+  const daysToRace = (Date.parse(raceDay) - Date.parse(row.published_at)) / 86400000;
+  if (daysToRace < 0 || daysToRace > 30) return 0;
+  if (article.race.status === 'cancelled') return 4;
+  if (article.topic === '赛程变更' || article.race.originalRaceDate || article.race.revisedRaceDate) return 3;
+  if (['起点交通','候补','报名与服务','参赛办法'].includes(article.topic)) return 2;
+  return 1;
+}
+
 function listPublic(db, raceId, query) {
+  const ids = raceId ? (editionAliasGroups.get(raceId) || [raceId]) : [];
+  const placeholders = ids.map(() => "?").join(",");
   if (raceId) {
-    const race = db.prepare("SELECT id FROM races WHERE id = ?").get(raceId);
+    const race = db.prepare("SELECT id FROM races WHERE id IN (" + placeholders + ")").get(...ids);
     if (!race) return { error: "没有这场比赛", status: 404 };
   }
   const rows = db
     .prepare(
       `SELECT n.*, r.name AS race_name, r.race_date, r.city
        FROM news n JOIN races r ON r.id = n.race_id
-       ${raceId ? "WHERE n.race_id = ?" : ""}
+       ${raceId ? "WHERE n.race_id IN (" + placeholders + ")" : ""}
        ORDER BY n.published_at DESC, n.id DESC`
     )
-    .all(...(raceId ? [raceId] : []))
+    .all(...ids)
     .filter((row) => {
       const q = String((query && query.q) || "").trim().toLowerCase();
       return !q || [row.title, row.race_name, row.source].join(" ").toLowerCase().includes(q);
     })
+    .sort((a, b) => b.published_at.localeCompare(a.published_at) || issuePriority(b) - issuePriority(a) || b.id - a.id)
     .map((row) => present(row, {}, { withBody: false }));
   if (raceId) return { news: rows };
   const paged = slicePage(rows, query);

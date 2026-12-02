@@ -52,3 +52,30 @@ test('bad dates, unverified sources, sparse bodies and duplicate source articles
 test('apply requires a fresh backup and refuses overwriting an existing backup file',()=>{
   const f=setup();try{const before=fingerprint(f.db);assert.throws(()=>importRecentRaceNews(f.db,[article()],{now,dryRun:false}),/backup/);const opts=f.options();fs.writeFileSync(opts.backupFile,'existing');assert.throws(()=>importRecentRaceNews(f.db,[article()],opts),/EEXIST/);assert.equal(fs.readFileSync(opts.backupFile,'utf8'),'existing');assert.equal(fingerprint(f.db),before);}finally{f.close();}
 });
+test('edition dispatches publish concise verified notices with source evidence and leave existing demo records alone',()=>{
+  const f=setup();
+  try {
+    const raw=article();
+    raw.body='本届赛事按项目分时开放领物。完成身份核验后可前往号码布发放区，比赛当日不办理现场报到。参赛者可以在前一日下午完成领取。';
+    raw.sourceUrl='http://example.org/organizer-notice';
+    raw.sourceRefs=[{title:'本届组委会通知',url:raw.sourceUrl}];
+    const options={...f.options(),editionDispatch:true};
+    const result=importRecentRaceNews(f.db,[raw],options);
+    assert.equal(result.inserted,1);
+    assert.equal(result.deletedMockNews,0);
+    assert.equal(f.db.prepare('SELECT source_url FROM recent_race_news_import_state').get().source_url,raw.sourceUrl);
+    assert.equal(importRecentRaceNews(f.db,[raw],{...options,backupFile:f.options().backupFile}).skipped,1);
+  } finally {f.close();}
+});
+
+test('an edition moved across New Year keeps its original edition and matches the updated calendar date', () => {
+  const f=setup();
+  try {
+    const item=article();
+    item.race.originalRaceDate='2025-12-28';
+    item.race.edition=2025;
+    assert.equal(importRecentRaceNews(f.db,[item],{now,editionDispatch:true}).inserted,1);
+    delete item.race.originalRaceDate;
+    assert.throws(()=>importRecentRaceNews(f.db,[item],{now,editionDispatch:true}),/年份/);
+  } finally {f.close();}
+});

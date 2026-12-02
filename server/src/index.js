@@ -19,6 +19,7 @@ const { mountHistoryOcr } = require("./history-ocr");
 const { mountWearable } = require("./wearable");
 const { mountActivityFiles } = require("./activity-file");
 const { mountPartner } = require("./partner");
+const { personalAgenda } = require("./personal-agenda");
 const { mountRadar } = require("./radar");
 const { mountFeed } = require("./feed");
 const { mountDraws, ratesOf } = require("./draws");
@@ -541,6 +542,7 @@ app.get(BASE + "/api/me", (req, res) => {
     followedRaces,
     clubs,
     reminders,
+    agenda: personalAgenda(plans, reminders, cstDay()),
     conflicts: fullConflicts(plans, gapDays()),
     gapDays: gapDays(),
     results,

@@ -89,7 +89,10 @@ async function main() {
     assert.equal(await p.locator('.person-row').count(), 20); assert.ok((await p.locator('.person-row').first().innerText()).includes(women.profiles[0].name));
     await p.locator('.person-row').first().click(); await p.locator('.profile-hero h1').waitFor();
     assert.equal(await p.locator('.profile-hero h1').innerText(), women.profiles[0].name);
-    assert.ok((await p.locator('.profile-article .guide-md').innerText()).length>200); assert.equal(await p.locator('a[href^="http"]').count(),0);
+    assert.ok((await p.locator('.profile-article .guide-md').innerText()).length>200);
+    assert.equal(await p.locator('.source-box,.inline-citation,a[href^="http"]').count(), 0);
+    const editorial = await api('GET', '/content/profiles/' + women.profiles[0].id);
+    assert.ok(editorial.profile.feature.sourceCard.facts.length > 0);
   });
   await check('Pacer profiles match collected evidence without claiming a national ranking', async () => {
     const p = actorBrowser.p; await p.goto(base + '/news?tab=pacer', { waitUntil: 'networkidle' }); await p.locator('.person-row').nth(pacers.profiles.length - 1).waitFor();
@@ -161,7 +164,7 @@ async function main() {
   });
   await actorBrowser.ctx.close(); await adminBrowser.ctx.close();
   const scenes = [
-    ['hub', '/news', '.journal-row'], ['athletes-men', '/news?tab=athlete', '.person-row'],
+    ['hub', '/news', '.news-lead, .journal-row'], ['athletes-men', '/news?tab=athlete', '.person-row'],
     ['athletes-women', '/news?tab=athlete', '.person-row', 'women'], ['pacers', '/news?tab=pacer', '.person-row'],
     ['athlete-detail', '/news/profiles/' + women.profiles[0].id, '.profile-hero'], ['pacer-detail', '/news/profiles/' + pacers.profiles[0].id, '.profile-hero'],
     ['industry-detail', '/news/articles/' + industryId, '.journal-detail'], ['club-news', '/clubs/' + club.id + '/news', '.journal-row'],
@@ -202,7 +205,9 @@ async function main() {
     const reader = await context(null, width);
     await reader.p.goto(base + '/news', { waitUntil: 'networkidle' });
     await reader.p.locator('.journal-row').nth(1).waitFor();
-    assert.equal(await reader.p.locator('.journal-row').count(), Math.min(starters.length,20));
+    const articleLinks = await reader.p.locator('.news-lead, .journal-row').evaluateAll(links => links.map(link => link.href));
+    assert.equal(articleLinks.length, Math.min(starters.length,20));
+    assert.equal(new Set(articleLinks).size, articleLinks.length);
     assert.doesNotMatch(await reader.p.locator('.journal-content').innerText(), /临时验收|临时隔离/);
     await snapshot(reader.p, 'hub-curated');
     await reader.p.goto(base + '/news/articles/' + curatedArticle.id, { waitUntil: 'networkidle' });

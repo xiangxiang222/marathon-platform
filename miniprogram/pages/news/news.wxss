@@ -1,3 +1,98 @@
 @import "../../utils/journal.wxss";
 .pacer-race-filter{display:flex;align-items:center;gap:18rpx;margin:28rpx 0 16rpx;font-size:12px;color:var(--text-secondary)}.pacer-race-filter>text{flex:none}.pacer-race-filter>picker{flex:1;min-width:0}.race-filter-value{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12rpx;padding:0 20rpx;border:1rpx solid var(--border);border-radius:14rpx;background:var(--page-bg);color:var(--text);font-size:13px}.race-filter-value>text{flex:none}.pacer-race-filter>button{flex:none;width:auto;margin:0;padding:0 4rpx;min-height:44px;line-height:44px;color:var(--brand);background:transparent;font-size:13px}
 .race-badges{display:flex;gap:8rpx;flex-wrap:wrap;margin-top:12rpx}.race-badges>text{font-size:12px;line-height:1.65;padding:5rpx 10rpx;background:var(--page-bg);color:var(--text-secondary);border-radius:6rpx;word-break:break-all}.race-badges>text.provisional{background:var(--brand-soft);color:var(--brand)}.verified-race-label{font-size:12px;line-height:1.65;color:var(--text-secondary);margin-top:10rpx}
+
+.journal-edition {
+  --paper: #f8f2e8;
+  --ink: #22251f;
+  --rust: #c83b30;
+  --rule: #d8d3c8;
+  background: var(--paper);
+  color: var(--ink);
+}
+.journal-edition .journal-intro { position: relative; overflow: hidden; padding: 26px 17px 10px; background: var(--paper); }
+.journal-edition .intro-type { position: relative; z-index: 1; width: 60%; min-height: 91px; display: flex; flex-direction: column; justify-content: center; }
+.journal-edition .journal-heading { margin: 0 0 6px; font: 700 clamp(32px,8.8vw,45px)/1.14 Georgia,"Songti SC","Noto Serif CJK SC",serif; letter-spacing: -.05em; }
+.journal-edition .journal-subtitle { font-size: 13px; line-height: 1.55; color: #615b52; }
+.journal-edition .journal-subtitle text { display: block; }
+.cover-plate { position: absolute; width: 43%; height: 108px; top: 15px; right: 7px; pointer-events: none; }
+.cover-plate image { display: block; width: 100%; height: 100%; }
+.cover-plate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper), transparent 20%); }
+.journal-edition .journal-search { position: relative; margin: 15px 0 0; height: 42px; border: 1px solid #c9c4b9; border-radius: 3px; background: #fffdf8; }
+.journal-edition .journal-search button>text { background: var(--rust); border-radius: 2px; height: 32px; }
+.journal-edition .journal-content { background: var(--paper); padding: 0 17px 24px; }
+.journal-edition .journal-tabs { margin: 0 0 20px; border-color: var(--rule); }
+.journal-edition .journal-tab { margin-right: 0; width: 16.66%; min-height: 42px; display: inline-flex; justify-content: center; }
+.journal-edition .journal-tab.selected { color: var(--rust); }
+.journal-edition .journal-tab.selected::after { background: var(--rust); bottom: 1px; border-radius: 0; height: 2px; }
+.journal-edition .section-caption { align-items: baseline; margin: 0; }
+.journal-edition .section-caption .caption-title { flex: 1; font-family: Georgia,"Songti SC",serif; font-weight: 650; color: var(--ink); font-size: 21px; line-height: 1.4; }
+.athlete-journal .athlete-season { margin: 3px 0 7px; color: #655f56; }
+.athlete-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.athlete-journal .gender-tabs { width: auto; gap: 2px; margin: 0; }
+.athlete-journal .gender-tabs button { flex: none; width: 54px; min-height: 38px; border: 0; border-radius: 2px; background: transparent; color: #645f57; }
+.athlete-journal .gender-tabs .on { color: #fff; background: #30322f; font-weight: 600; }
+.athlete-journal button.ranking-toggle { display: flex; align-items: center; gap: 6px; padding: 0 2px; border: 0; background: transparent; color: #59554c; font-size: 13px; }
+.athlete-journal .toggle-mark { color: var(--rust); font-size: 15px; }
+.athlete-journal .ranking-note { margin: 0 0 12px; padding: 8px 10px; background: #f2eee3; border-left: 2px solid #bdad95; border-radius: 0; }
+.journal-edition .journal-list { padding: 0; background: transparent; border-top: 1px solid #a49f93; border-radius: 0; }
+.athlete-journal .person-row { min-height: 74px; padding: 10px 0; gap: 8px; border-color: var(--rule); }
+.athlete-journal .person-number { width: 18px; color: var(--rust); font: italic 16px/1.2 Georgia,serif; }
+.athlete-journal .person-portrait { border-radius: 3px; width: 40px; height: 47px; background: #ece7dc; color: #655c50; font-family: Georgia,"Songti SC",serif; }
+.athlete-journal .person-name { color: var(--ink); font: 650 17px/1.5 Georgia,"Songti SC",serif; }
+.athlete-journal .person-copy .row-kicker { display: none; }
+.athlete-journal .person-copy .feature-theme { color: #716a60; }
+.athlete-journal .person-time>view { font: 600 19px/1.2 Georgia,serif; color: var(--ink); }
+.athlete-journal .person-time>text { font-size: 12px; color: #736b60; }
+.athlete-journal .row-arrow { color: #888075; }
+@media(max-width:350px) {
+  .journal-edition .journal-heading { font-size: 32px; }
+  .journal-edition .journal-intro { padding-top: 19px; }
+  .cover-plate { height: 90px; }
+  .athlete-journal .person-row { gap: 5px; }
+}
+.athlete-journal .gender-tabs button { display: flex; align-items: center; justify-content: center; padding: 0; white-space: nowrap; line-height: 1.4; }
+
+.editorial-journal .intro-type { width: 55%; }
+.editorial-journal .editorial-cover { width: 44%; }
+.editorial-journal .journal-subtitle { max-width: 13em; text-wrap: balance; }
+.editorial-journal .section-caption { margin-bottom: 10px; }
+.editorial-journal .journal-row { gap: 12px; padding: 15px 0; border-color: var(--rule); }
+.editorial-journal .row-kicker { color: var(--accent); }
+.editorial-journal .featured-tag { padding: 0; border-radius: 0; color: var(--accent); background: transparent; }
+.editorial-journal .article-title { margin: 4px 0 6px; color: var(--ink); font: 600 17px/1.45 Georgia,"Songti SC",serif; }
+.editorial-journal .journal-row:first-child .article-title { font-size: 20px; }
+.editorial-journal .row-summary { color: #665f55; }
+.editorial-journal .article-photo { width: 86px; height: 74px; border-radius: 2px; }
+.editorial-journal .row-meta { color: #726b62; }
+.editorial-journal .journal-shortcuts { gap: 0; margin: 0 0 17px; border-block: 1px solid var(--rule); }
+.editorial-journal .journal-shortcuts>.profile-entry { position: relative; min-height: 96px; padding: 10px 8px 10px 0; border-radius: 0; background: transparent; }
+.editorial-journal .journal-shortcuts>.profile-entry + .profile-entry { padding-left: 15px; border-left: 1px solid var(--rule); }
+.editorial-journal .shortcut-title { margin: 0; color: var(--ink); font: 600 17px/1.5 Georgia,"Songti SC",serif; }
+.editorial-journal .shortcut-footer { min-height: 22px; padding-top: 4px; }
+.editorial-journal .shortcut-time,.editorial-journal .shortcut-wordmark { font: 600 17px/1.3 Georgia,serif; }
+.editorial-journal .shortcut-specific { min-height: 0; margin: 3px 0 0; }
+.editorial-journal .shortcut-kicker { display: none; }
+.editorial-journal .shortcut-subtitle { margin: 0; }
+.editorial-journal .shortcut-pace { flex-direction: row; align-items: baseline; gap: 4px; }
+.editorial-journal .shortcut-portrait { width: 22px; height: 22px; border-color: var(--paper); }
+.editorial-journal .shortcut-arrow { color: var(--accent); }
+.editorial-journal .pacer-race-filter { margin: 6px 0 14px; }
+.editorial-journal .race-filter-value { border: 1px solid #c3c4b7; border-radius: 2px; background: #fffdf8; }
+.editorial-journal .person-portrait { width: 46px; height: 54px; border-radius: 2px; background: #e1e4d9; color: var(--accent); }
+.editorial-journal .person-name { font: 650 17px/1.5 Georgia,"Songti SC",serif; }
+.editorial-journal .person-time>view { color: var(--accent); font: 650 20px/1.2 Georgia,serif; }
+.editorial-journal .race-badges>text { padding: 0; background: transparent; }
+.editorial-journal .journal-state { border-block: 1px solid var(--rule); }
+.editorial-journal .journal-state button,.editorial-journal .journal-state navigator { margin-top: 9px; border: 1px solid var(--rule); border-radius: 2px; color: var(--accent); background: #fffdf8; }
+.news-lead { display: block; padding: 0 0 13px; }
+.lead-byline { display: flex; align-items: baseline; justify-content: space-between; color: var(--accent); font-size: 12px; }
+.lead-byline text:last-child { color: #726b62; font-variant-numeric: tabular-nums; }
+.lead-title { margin: 5px 0; color: var(--ink); font: 650 22px/1.38 Georgia,"Songti SC",serif; }
+.news-lead .row-summary { margin: 0; }
+.lead-photo { width: 100%; height: 150px; margin-top: 10px; }
+.editorial-pacer .person-time { max-width: 100px; text-align: right; }
+.editorial-pacer .person-time>text { font-size: 12px; }
+.editorial-pacer .pacer-race-filter{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:6rpx 18rpx}
+.editorial-pacer .pacer-race-filter picker{width:100%;min-width:0}
+.editorial-pacer .pacer-race-filter button{grid-column:2;justify-self:end}

@@ -1,9 +1,11 @@
 <template>
   <main class="radar-page" :data-preview="preview">
     <header class="topbar"><router-link to="/" aria-label="返回">‹</router-link><h1>拿奖雷达</h1><button type="button" class="header-help" @click="showMethod = !showMethod" :aria-expanded="showMethod">说明</button></header>
-    <div v-if="preview" class="preview-bar" role="status"><span><b>模拟体验</b> · 非真实赛事</span><button type="button" @click="exitPreview">退出体验</button></div>
-    <div v-if="showMethod" class="method-banner"><p>按同项目、同性别、同计时口径比较，首期最多看前八。历史奖励线取近三届奖励末位的中位数；今年阵容独立参考，不与历史重复累计。</p><p>已知阵容可能不完整，PB 不等于比赛日发挥，不生成获奖概率。</p></div>
-    <div class="radar-body">
+    <nav v-if="!selected" class="radar-mode" aria-label="雷达工具"><button :aria-pressed="pane==='guide'" @click="switchPane('guide')">赛事奖项</button><button :aria-pressed="pane==='personal'" @click="switchPane('personal')">{{signedIn?'个人选赛':'模拟选赛'}}</button></nav>
+    <div v-if="showMethod" class="method-banner"><template v-if="pane==='guide'"><p>先按项目和组别选奖项。奖金是该名次的税前金额，原币种随当届规程。成绩旁的年份指实际产生这个名次的比赛。</p><p>年龄以所选届次规程为准。只在名次深度、计时与年龄划分可以对应时，才显示目标差值。</p></template><template v-else><p>个人选赛按同项目、同性别、同计时口径，比较前八以内的奖励名次。历史奖励线取近三届奖励末位的中位数。</p><p>已知参赛阵容单列，个人目标用于情景比较。</p></template></div>
+    <RadarFieldGuide v-if="pane==='guide'" />
+    <div v-if="preview && pane==='personal'" class="preview-bar" role="status"><span><b>模拟体验</b> · 非真实赛事</span><button type="button" @click="exitPreview">退出体验</button></div>
+    <div v-if="pane==='personal'" class="radar-body">
       <template v-if="!selected">
         <header class="hero">
           <div class="hero-copy"><span class="hero-kicker">成绩对照 · 选赛参考</span><h2>用成绩，选对下一场</h2><p>对照历年前八，关注今年参赛阵容</p></div>
@@ -54,8 +56,14 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
 import { api } from '../api';
 import { previewRadar } from '../radar-preview';
+import RadarFieldGuide from "../components/RadarFieldGuide.vue";
 import radarIcon from '../assets/quick/radar.svg';
 const router=useRouter(),route=useRoute();
+const pane=ref(route.query.raceId||route.query.preview==='1'||route.query.mode==='personal'?'personal':'guide');
+function switchPane(next){
+  if(next==='personal')router.replace({path:'/radar',query:signedIn.value?{mode:'personal'}:{preview:'1'}});
+  else{router.replace('/radar');}
+}
 const distances=[{key:'full',label:'全马'},{key:'half',label:'半马'},{key:'10k',label:'10 公里'},{key:'5k',label:'5 公里'}];
 const signedIn=ref(Boolean(localStorage.getItem('marathon_token'))),loading=ref(false),busy=ref(false),message=ref(''),preview=ref(false),showMethod=ref(false);
 const gender=ref(''),birth=ref(''),province=ref(''),distance=ref('full'),filter=ref('all'),rows=ref([]),targets=reactive({full:'',half:'','10k':'','5k':''});
@@ -70,19 +78,24 @@ function clockSeconds(raw){const p=String(raw||'').split(':').map(Number);if(p.l
 function scale(item){const personal=item.ability?.seconds??clockSeconds(item.ability?.clock),line=item.history.medianSeconds??clockSeconds(item.history.clock);if(personal==null||line==null||item.gap==null)return null;const values=(item.history.thresholds||[]).map(row=>row.seconds).filter(Number.isFinite);values.push(line);const low=Math.min(personal,...values),high=Math.max(personal,...values),pad=Math.max(60,(high-low)*.35),min=low-pad,max=high+pad;const position=value=>8+84*(value-min)/(max-min);return {me:position(personal),line:position(line),rangeLeft:position(Math.min(...values)),rangeWidth:Math.max(1,position(Math.max(...values))-position(Math.min(...values)))};}
 function timingLabel(value){return value==='gun'?'枪声成绩':value==='net'?'净计时':'计时口径待确认';}
 function gapLabel(value){if(value==null)return '待补充可比资料';if(value===0)return '与历史参考线相同';const sec=Math.abs(value);return '比奖励线'+(value>0?'快 ':'慢 ')+(sec>=60?Math.floor(sec/60)+'分':'')+(sec%60?sec%60+'秒':sec<60?'0秒':'');}
-function login(){localStorage.setItem('marathon_return_after_login','/radar');router.push('/mine');}
+function login(){localStorage.setItem('marathon_return_after_login','/radar?mode=personal');router.push('/mine');}
 function applyProfile(p={}){gender.value=p.gender||'';birth.value=p.birth||'';province.value=p.province||'';for(const item of distances)targets[item.key]=p.targets?.[item.key]||'';}
 function syncRoute(){const item=rows.value.find(row=>row.race.id===route.query.raceId&&(!route.query.groupId||row.groupId===route.query.groupId));selected.value=item||null;if(item&&!item.histories.some(year=>year.year===selectedYear.value))selectedYear.value=item.histories[0]?.year||0;}
 function open(item){entryOpen.value=false;consent.value=false;entryMessage.value='';selectedYear.value=item.histories[0]?.year||0;router.push({path:'/radar',query:{...(preview.value?{preview:'1'}:{}),raceId:item.race.id,groupId:item.groupId}});window.scrollTo({top:0});}
-function close(){entryOpen.value=false;router.push({path:'/radar',query:preview.value?{preview:'1'}:{}});window.scrollTo({top:0});}
+function close(){entryOpen.value=false;router.push({path:'/radar',query:preview.value?{preview:'1'}:{mode:'personal'}});window.scrollTo({top:0});}
 function enterPreview(){if(!preview.value){realProfile={gender:gender.value,birth:birth.value,province:province.value,targets:{...targets}};realRows=rows.value;}preview.value=true;gender.value=gender.value||'男';if(!targets.full)targets.full='2:20:00';if(!targets.half)targets.half='1:10:00';const data=previewRadar({gender:gender.value,targets:{...targets}});rows.value=data.opportunities||[];filter.value='all';entryOpen.value=false;message.value='';syncRoute();}
-function exitPreview(){preview.value=false;applyProfile(realProfile);rows.value=realRows;filter.value='all';message.value='';selected.value=null;entryOpen.value=false;router.replace('/radar');}
-async function load({fallback=true}={}){if(!signedIn.value){enterPreview();return;}const current=++sequence;loading.value=true;message.value='';try{const data=await api('/radar');if(current!==sequence)return;realProfile=structuredClone(data.profile||{});realRows=data.opportunities||[];if(!preview.value){applyProfile(realProfile);rows.value=realRows;}if(!realRows.length||route.query.preview==='1'){enterPreview();}else syncRoute();}catch(err){if(current!==sequence)return;if(!fallback)throw err;if(err.status===401){signedIn.value=false;localStorage.removeItem('marathon_token');realRows=[];realProfile={gender:'',targets:{}};}enterPreview();}finally{if(current===sequence)loading.value=false;}}
+function exitPreview(){preview.value=false;applyProfile(realProfile);rows.value=realRows;filter.value='all';message.value='';selected.value=null;entryOpen.value=false;switchPane('guide');}
+async function load({fallback=true}={}){if(pane.value!=='personal')return;if(!signedIn.value){if(route.query.preview==='1')enterPreview();return;}const current=++sequence;loading.value=true;message.value='';try{const data=await api('/radar');if(current!==sequence)return;realProfile=structuredClone(data.profile||{});realRows=data.opportunities||[];if(!preview.value){applyProfile(realProfile);rows.value=realRows;}if(route.query.preview==='1'){enterPreview();}else syncRoute();}catch(err){if(current!==sequence)return;if(!fallback)throw err;if(err.status===401){signedIn.value=false;localStorage.removeItem('marathon_token');realRows=[];realProfile={gender:'',targets:{}};}message.value=err.message;}finally{if(current===sequence)loading.value=false;}}
 async function search(){if(busy.value)return;if(!gender.value){message.value='先选择男子组或女子组。';return;}const raw=targets[distance.value];if(raw){const parts=raw.split(':').map(Number);if(parts.length!==3||parts.some(value=>!Number.isFinite(value))||parts[1]>59||parts[2]>59||clockSeconds(raw)<=0||clockSeconds(raw)>43200){message.value='请填写有效时间，分钟和秒为 00—59。';return;}}busy.value=true;message.value='';try{if(preview.value){rows.value=previewRadar({gender:gender.value,targets:{...targets}}).opportunities||[];filter.value='opportunity';syncRoute();return;}if(!signedIn.value){login();return;}await api('/me/radar',{method:'PUT',body:JSON.stringify({gender:gender.value,birth:birth.value,province:province.value,targets:{...targets}})});filter.value='opportunity';await load({fallback:false});}catch(err){message.value=err.message;}finally{busy.value=false;}}
 function openEntry(){if(preview.value||selected.value?.demo)return;const own=selected.value.myEntry;entry.clock=own?.clock||'';entry.pbDate=own?.pbDate||'';entry.status=['中签','已缴费','已领物'].includes(own?.status)?own.status:'中签';consent.value=false;entryMessage.value='';entryOpen.value=true;}
 async function saveEntry(){if(busy.value||preview.value)return;if(!consent.value){entryMessage.value='请先确认匿名展示的内容。';return;}const item=selected.value;busy.value=true;entryMessage.value='';try{await api('/me/radar/entries/'+encodeURIComponent(item.race.id),{method:'PUT',body:JSON.stringify({distance:item.distance,gender:item.gender,...entry,consent:true})});await load({fallback:false});entryOpen.value=false;}catch(err){entryMessage.value=err.message;}finally{busy.value=false;}}
 async function withdrawEntry(){if(busy.value||preview.value)return;busy.value=true;entryMessage.value='';try{await api('/me/radar/entries/'+encodeURIComponent(selected.value.race.id),{method:'DELETE'});await load({fallback:false});entryOpen.value=false;}catch(err){entryMessage.value=err.message;}finally{busy.value=false;}}
-watch(()=>route.query,syncRoute);onMounted(load);onBeforeUnmount(()=>{sequence++;});
+watch(()=>route.fullPath,()=>{
+  const wasGuide=pane.value==='guide';
+  pane.value=route.query.raceId||route.query.preview==='1'||route.query.mode==='personal'?'personal':'guide';
+  if(pane.value==='personal'){if(wasGuide||!rows.value.length||(route.query.preview==='1'&&!preview.value))load();else syncRoute();}
+  else { ++sequence;loading.value=false;selected.value=null;preview.value=false;applyProfile(realProfile);rows.value=realRows; }
+});onMounted(load);onBeforeUnmount(()=>{sequence++;});
 </script>
 <style scoped>
 .radar-page {
@@ -318,4 +331,9 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .metrics strong { font-size: 24px; }
   .detail-hero h2 { font-size: 22px; }
 }
+.radar-mode{display:flex;gap:22px;align-items:center;justify-content:center;background:#f8f4eb;border-bottom:1px solid #d7ccba}.radar-mode button{min-height:44px;border:0;border-bottom:2px solid transparent;background:none;color:#766b5e;font-size:14px}.radar-mode button[aria-pressed=true]{border-color:#815a2d;color:#3c3025;font-weight:650}
+:global(.stage:has(> .radar-page)){width:min(100%,960px);padding-bottom:0}
+.radar-page .topbar{background:#f8f4eb;color:#372d28;border-bottom:1px solid #d7ccba}
+.radar-page .topbar a,.radar-page .header-help{color:#594833}
+@media(min-width:750px){.radar-body{max-width:760px;margin:0 auto}.radar-page .topbar{padding:0 26px}}
 </style>

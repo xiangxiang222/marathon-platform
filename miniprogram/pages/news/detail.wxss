@@ -8,3 +8,32 @@
 .assignment-meta,.assignment-note{font-size:12px;color:var(--text-secondary);line-height:1.8;margin-top:10rpx}.assignment-note{margin-top:18rpx}
 .pacer-assignment .source-button{margin-top:14rpx;min-height:38px}
 .profile-article{margin:42rpx 0 50rpx}.profile-article-title{font-size:18px;font-weight:600;line-height:1.55;margin-bottom:28rpx}.profile-article-lead{font-size:16px;line-height:1.95;color:var(--text-secondary);margin-bottom:38rpx}.race-badges{display:flex;gap:10rpx;flex-wrap:wrap;margin:26rpx 0}.race-badges>text{font-size:12px;line-height:1.65;padding:6rpx 12rpx;background:var(--page-bg);color:var(--text-secondary);border-radius:8rpx;word-break:break-all}.race-badges>text.provisional{background:var(--brand-soft);color:var(--brand)}.verified-races{display:flex;flex-wrap:wrap;gap:12rpx;align-items:center;margin:26rpx 0;color:var(--text-secondary);font-size:12px}.verified-races>text:not(:first-child){background:var(--page-bg);padding:8rpx 14rpx;border-radius:8rpx;font-weight:500}
+
+.race-story-page,.race-story-page .journal-detail{background:#f9f4eb;color:#261e1b}
+.race-story-page .journal-detail{margin:0;padding:42rpx 36rpx;border-radius:0}
+.race-story-opening{border-top:7rpx solid #984137;border-bottom:1rpx solid #cbbcac;padding:30rpx 0}
+.race-story-kicker{color:#903e32;font-size:24rpx}
+.race-story-title{margin:24rpx 0 32rpx;font-family:"Songti SC",serif;font-size:52rpx;line-height:1.33;font-weight:700}
+.race-story-time{display:flex;flex-wrap:wrap;gap:10rpx 26rpx;color:#69574d;font-size:22rpx}
+.race-story-copy{margin:38rpx 0 50rpx}.race-story-copy .md{font-size:32rpx;line-height:1.9}
+.race-story-related{border-top:1rpx solid #cbbcac;border-bottom:1rpx solid #cbbcac;padding:26rpx 0;display:flex;align-items:center;justify-content:space-between;color:#63362c}
+.race-story-related view>text{font-size:22rpx;color:#79685b}
+
+.runner-reader,.runner-reader .journal-detail{background:#f8f2e8;color:#29271f}
+.runner-reader.pacer-reader,.pacer-reader .journal-detail{background:#f2f0e8}
+.runner-reader .journal-detail{margin:0;padding:32rpx;border-radius:0}
+.runner-reader .profile-hero{padding:0 0 28rpx;margin:0 0 20rpx;background:transparent;border-bottom:4rpx solid #ad3e2d;border-radius:0}
+.pacer-reader .profile-hero{border-color:#456651}
+.runner-reader .profile-name,.runner-reader .detail-title{font-family:"Songti SC",serif;font-size:70rpx;line-height:1.22}
+.runner-reader .pb-panel{margin-top:20rpx;padding:0;border:0}
+.runner-reader .pb-panel>text:last-child{font:italic 58rpx Georgia,serif;color:#a23f2e}
+.pacer-reader .pb-panel>text:last-child{color:#456651}
+.runner-reader .profile-portrait{border-radius:3rpx}
+.runner-intro{margin:24rpx 0 30rpx;font:600 37rpx/1.72 "Songti SC",serif}
+.runner-marks{display:flex;padding:18rpx 0;border-top:1rpx solid #d9d1c2;border-bottom:1rpx solid #d9d1c2;margin-bottom:28rpx}
+.runner-marks>view{flex:1;min-width:0;display:flex;flex-direction:column;gap:7rpx;padding:0 13rpx;border-left:1rpx solid #d9d1c2}
+.runner-marks>view:first-child{padding-left:0;border:0}
+.runner-marks text{font-size:23rpx;color:#645f55}
+.runner-marks text:nth-child(2){font:italic 39rpx Georgia,serif;color:#29271f}
+.task-strip text:nth-child(2){color:#456651}
+.runner-reader .chapter-toggle{display:block;width:100%;margin:0;padding:18rpx 0;border-bottom:1rpx solid #d9d1c2;text-align:left;background:transparent;color:#ad3e2d;font-size:26rpx}

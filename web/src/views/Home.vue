@@ -143,7 +143,7 @@ import { landmarkUrl } from "../race-landmarks";
 
 const base = import.meta.env.BASE_URL;
 const route = useRoute();
-const q = ref("");
+const q = ref(typeof route.query.q === "string" ? route.query.q.trim() : "");
 const page = ref(1);
 const pages = ref(1);
 const total = ref(0);

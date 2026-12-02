@@ -33,6 +33,8 @@ async function main() {
     await context.addInitScript(value=>localStorage.setItem('marathon_token',value),token);
     const page=await context.newPage(); page.on('pageerror',error=>report.errors.push(error.message));
     await page.goto(origin+'/marathon/radar');
+    await page.getByRole('heading',{name:'领奖台有多远'}).waitFor();
+    await page.getByRole('button',{name:'个人选赛',exact:true}).click();
     await page.getByRole('button',{name:'寻找拿奖机会'}).waitFor();
     await check('target search and responsive list '+width,async()=>{
       await page.getByRole('button',{name:'男子组',exact:true}).click();

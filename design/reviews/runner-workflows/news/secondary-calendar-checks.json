@@ -1,0 +1,46 @@
+{
+  "asOf": "2026-12-02",
+  "checked": [
+    {
+      "id": "chaoyang",
+      "sameEditionId": "caa-1000480151",
+      "decision": "读同一稿",
+      "match": "北京、2026-11-01、朝阳区滨河半程马拉松。体育总局11/1刊中国体育报原稿，正文起点奥林匹克中心区北中轴景观大道，终点温榆河公园东岸草坪。",
+      "sources": [
+        "https://www.sport.gov.cn/n20001280/n20001265/n20067706/c30141270/content.html"
+      ]
+    },
+    {
+      "id": "yuxi",
+      "sameEditionId": "caa-1000485004",
+      "decision": "新增一篇市政府发布的赛后报道，两个入口共用",
+      "match": "同届全称2026玉溪抚仙湖半程马拉松、澄江、11/22；official_races 明确将 1000485004 关联 yuxi。10/3 玉溪马拉松是另外一场。",
+      "sources": [
+        "https://www.yuxi.gov.cn/yxs/xwlb/20261123/1690403.html",
+        "https://www.sichuanbojiesports.com/"
+      ]
+    },
+    {
+      "id": "songshanhu",
+      "decision": "当前11/22赛历日期与同全称组委会规程不符；仅按规程12/6计划，未证实更期或实际举办",
+      "match": "最酷转载《2026东阳光药·东莞（松山湖）马拉松竞赛规程》原件长图，第一部分列东莞市政府主办，第六部分列12月6日7:00东莞松山湖，第七部分列5000全马10000半马；报名须知另有同名长图。原始组委会推文未取得。",
+      "sources": [
+        "https://zuicool.com/news/archives/318006",
+        "https://zc3wp-uploads.bkt.zuicool.com/2026/10/be426e7a5d802de48c1cbfffc5d00c7fb8009011.jpeg",
+        "https://zuicool.com/event/11596",
+        "https://wglt.dg.gov.cn/",
+        "https://ssl.dg.gov.cn/zjyq/yqdt/index.html"
+      ]
+    },
+    {
+      "id": "tmsk",
+      "decision": "保留缺口",
+      "match": "项目初始种子标明11/1图木舒克全马。核师市官网时事要闻、通知公告、基层动态各15页；标题覆盖7/20—11/30、4/8—12/1、8/12—11/30，均未找到当届路跑公告或赛报；本地官方赛事表也无同名条目。",
+      "sources": [
+        "http://www.xjbtnss.gov.cn/xwzx/ssyw/",
+        "http://www.xjbtnss.gov.cn/xwzx/tzgg/",
+        "http://www.xjbtnss.gov.cn/xwzx/jcdt/"
+      ]
+    }
+  ]
+}
