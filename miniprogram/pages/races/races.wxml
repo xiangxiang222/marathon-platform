@@ -33,20 +33,32 @@
   </view>
 
   <view wx:if="{{!searching && (edition.cover || edition.news || edition.athlete)}}" class="home-edition">
-    <navigator wx:if="{{edition.cover}}" class="edition-cover {{!edition.cover.image || coverImageFailed ? 'text-cover' : ''}}" url="{{edition.cover.url}}" aria-label="{{edition.cover.title}} {{edition.cover.dateLabel}}，查看赛事">
-      <image wx:if="{{edition.cover.image && !coverImageFailed}}" class="cover-art" webp="{{true}}" src="{{edition.cover.image}}" data-src="{{edition.cover.image}}" binderror="coverImageError" mode="aspectFill" aria-hidden="true" />
-      <view class="cover-haze" aria-hidden="true"></view>
-      <view class="cover-copy">
-        <view class="edition-label"><text class="edition-rule" aria-hidden="true"></text>当期赛场</view>
-        <view class="cover-title {{edition.cover.compact ? 'compact' : ''}}">
-          <block wx:if="{{edition.cover.splitTitle}}"><text class="cover-city-heading">{{edition.cover.city}}</text><text class="cover-discipline">{{edition.cover.discipline}}</text></block>
-          <text wx:else>{{edition.cover.displayTitle}}</text>
+    <swiper wx:if="{{edition.cover}}" class="edition-pager" current="{{coverIndex}}" autoplay="{{false}}" disable-touch="{{edition.covers.length < 2}}" duration="{{220}}" bindchange="onCoverSwipe">
+      <swiper-item wx:for="{{edition.covers}}" wx:for-item="cover" wx:key="url" class="edition-slide">
+        <navigator class="edition-cover {{!cover.image || cover.imageFailed ? 'text-cover' : ''}}" url="{{cover.url}}" aria-label="{{cover.title}} {{cover.dateLabel}}，查看赛事">
+          <image wx:if="{{cover.image && !cover.imageFailed}}" class="cover-art" webp="{{true}}" src="{{cover.image}}" data-src="{{cover.image}}" binderror="coverImageError" mode="aspectFill" aria-hidden="true" />
+          <view class="cover-haze" aria-hidden="true"></view>
+          <view class="cover-copy">
+            <view class="edition-label"><text class="edition-rule" aria-hidden="true"></text>当期赛场</view>
+            <view class="cover-title {{cover.compact ? 'compact' : ''}}">
+              <block wx:if="{{cover.splitTitle}}"><text class="cover-city-heading">{{cover.city}}</text><text class="cover-discipline">{{cover.discipline}}</text></block>
+              <text wx:else>{{cover.displayTitle}}</text>
+            </view>
+            <view wx:if="{{cover.showCity}}" class="cover-city">{{cover.city}}</view>
+            <view wx:if="{{cover.dateLabel}}" class="cover-date">{{cover.dateLabel}}</view>
+          </view>
+          <text wx:if="{{cover.image && !cover.imageFailed}}" class="art-credit">城市插画</text>
+        </navigator>
+      </swiper-item>
+    </swiper>
+    <view wx:if="{{edition.covers.length > 1}}" class="cover-cities">
+      <text class="cover-cities-label">同日开跑</text>
+      <scroll-view class="cover-city-scroll" scroll-x scroll-into-view="{{'cover-city-' + coverIndex}}" show-scrollbar="{{false}}">
+        <view class="cover-city-options" role="group" aria-label="切换赛事封面">
+          <button wx:for="{{edition.covers}}" wx:key="url" id="cover-city-{{index}}" class="cover-city-option {{index === coverIndex ? 'selected' : ''}}" data-index="{{index}}" bindtap="pickCoverCity" aria-pressed="{{index === coverIndex}}" aria-label="{{item.city || item.displayTitle}}，{{item.title}}">{{item.displayTitle || item.city}}</button>
         </view>
-        <view wx:if="{{edition.cover.showCity}}" class="cover-city">{{edition.cover.city}}</view>
-        <view wx:if="{{edition.cover.dateLabel}}" class="cover-date">{{edition.cover.dateLabel}}</view>
-      </view>
-      <text wx:if="{{edition.cover.image && !coverImageFailed}}" class="art-credit">城市插画</text>
-    </navigator>
+      </scroll-view>
+    </view>
     <view wx:if="{{edition.news || edition.athlete}}" class="edition-stories {{edition.news && edition.athlete ? '' : 'solo'}}">
       <navigator wx:if="{{edition.news}}" class="edition-news" url="{{edition.news.url}}" aria-label="{{edition.news.title}}，查看赛事快讯">
         <view class="edition-label">赛事快讯</view>
