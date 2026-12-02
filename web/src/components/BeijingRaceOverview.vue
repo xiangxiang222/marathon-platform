@@ -26,11 +26,22 @@
     <section v-if="features.length" class="feature-section" aria-labelledby="beijing-features-title">
       <h2 id="beijing-features-title" class="section-rule">赛事特点</h2>
       <div class="feature-list">
-        <article v-for="(item, index) in features" :key="item.title + index" class="feature-story">
+        <article v-for="(item, index) in features" :key="item.title + index" class="feature-story" :class="{'inline-feature': item.inline}">
           <img v-if="item.art" class="feature-plate" :src="artDirectory + 'feature-' + item.art + '.svg'" alt="" width="540" height="360" />
           <div class="feature-copy">
-            <h3><button type="button" @click="$emit('read', item)">{{ item.title }}<span aria-hidden="true">↗</span></button></h3>
+            <h3 v-if="item.inline">{{ item.title }}</h3>
+            <h3 v-else><button type="button" @click="$emit('read', item)">{{ item.title }}<span aria-hidden="true">↗</span></button></h3>
             <p v-if="item.body || item.summary">{{ item.body || item.summary }}</p>
+            <router-link v-if="item.art === 'pace'" :to="{path: '/news', query: {tab: 'pacer', raceId: '1000452015'}}" class="pacer-roster-link">查看 2026 北马官兔名单<RunnerIcon name="arrow" aria-hidden="true" /></router-link>
+            <details v-if="item.references.length" class="feature-references">
+              <summary>查看出处</summary>
+              <ul>
+                <li v-for="source in item.references" :key="source.id">
+                  <a :href="source.safeUrl" target="_blank" rel="noopener noreferrer">{{ source.title }}</a>
+                  <small>{{ [source.publisher, source.publishedAt].filter(Boolean).join(' · ') }}</small>
+                </li>
+              </ul>
+            </details>
           </div>
         </article>
       </div>
@@ -126,12 +137,17 @@ import { beijingFeatures, beijingHistoryPreview, beijingOverview, championPlot }
 const props = defineProps({
   archive: { type: Object, required: true },
   editions: { type: Array, required: true },
+  sources: { type: Array, required: true },
   expanded: Boolean
 });
 defineEmits(['navigate', 'read', 'toggle-history']);
 const latest = computed(() => props.editions[0]);
 const overview = computed(() => beijingOverview(props.editions));
-const features = computed(() => beijingFeatures(props.archive.highlights));
+const features = computed(() => beijingFeatures(props.archive.highlights).map(item => {
+  const inline = item.art === 'field' || item.art === 'pace';
+  const references = inline ? props.sources.filter(source => source.safeUrl && item.sourceIds?.includes(source.id)) : [];
+  return { ...item, inline, references };
+}));
 const artDirectory = import.meta.env.BASE_URL + 'images/race-archive-art/';
 const stopsPerBand = 4;
 const routeBands = computed(() => {

@@ -12,7 +12,7 @@ const archives = Object.fromEntries(catalog.races.map(race => [race.id, require(
 const copy = value => JSON.parse(JSON.stringify(value));
 const settle = async () => { await Promise.resolve(); await new Promise(resolve => setImmediate(resolve)); };
 const event = (dataset, value) => ({ currentTarget: { dataset: dataset || {} }, detail: { value } });
-function fixture(pageName = 'race-archive') {
+function fixture(pageName = 'race-archive', platform = {}) {
   let definition, reply;
   const requests = [], previews = [], patches = [];
   reply = async url => {
@@ -30,7 +30,7 @@ function fixture(pageName = 'race-archive') {
       assert.equal(name,'../../utils/request');
       return {request(url){requests.push(url);return Promise.resolve().then(()=>reply(url));}};
     },
-    wx:{setNavigationBarTitle(){},previewImage(value){previews.push(value);}}
+    wx:{setNavigationBarTitle(){},previewImage(value){previews.push(value);},...platform}
   },{filename:pageName+'.js'});
   const page={...definition,data:copy(definition.data),setData(patch){patches.push(copy(patch));for(const [key,value] of Object.entries(patch))this.data[key]=value;}};
   return {page,requests,previews,patches,setReply(fn){reply=fn;}};
@@ -353,4 +353,66 @@ test('directory consumes full certification options and preserves non-default ce
   const f=fixture('race-catalog');f.setReply(()=>({races:[],filterOptions:{worldAthletics:['白金标','金标','标牌'],caa:['A类','B类']}}));f.page.onLoad({wa:'标牌',caa:'B类'});await settle();
   assert.equal(f.page.data.waOptions[f.page.data.waIndex],'标牌');assert.equal(f.page.data.caaOptions[f.page.data.caaIndex],'B类');
   f.page.pickCaa(event({},'1'));await settle();assert.equal(new URL(f.requests.at(-1),'https://local.example').searchParams.get('caa'),'A类');
+});
+
+test('Beijing short features open their own sources in the overview and link to the Beijing pacer roster', async () => {
+  const copied = [];
+  const {page} = fixture('race-archive', { setClipboardData({data}) { copied.push(data); } });
+  await page.onLoad({id: 'beijing'});
+  const [city, field, pace] = page.data.overviewHighlights;
+  assert.equal(Boolean(city.inline), false);
+  assert.equal(field.inline, true);
+  assert.equal(pace.inline, true);
+  assert.equal(pace.pacerUrl, '/pages/news/news?tab=pacer&raceId=1000452015');
+  assert.ok(!field.pacerUrl);
+  assert.equal(field.body, archives.beijing.highlights[1].body);
+  assert.equal(pace.body, archives.beijing.highlights[2].body);
+  assert.deepEqual(copy(page.data.expandedFeatureSources), {});
+  for (const feature of [field, pace]) {
+    assert.deepEqual(copy(feature.citations.map(item => item.id)), feature.sourceIds);
+    for (const citation of feature.citations) {
+      const original = archives.beijing.sources.find(item => item.id === citation.id);
+      assert.equal(citation.publisher, original.publisher);
+      assert.equal(citation.publishedAt, original.publishedAt);
+      assert.equal(citation.url, original.url);
+    }
+    page.toggleFeatureSources(event({art: feature.art}));
+    assert.equal(page.data.expandedFeatureSources[feature.art], true);
+    assert.equal(page.data.tab, 'overview');
+    assert.equal(page.data.activeArticle, null);
+  }
+  page.copyFeatureCitation(event({url: pace.citations[0].url}));
+  page.copyFeatureCitation(event({url: 'javascript:noop()'}));
+  assert.deepEqual(copied, [pace.citations[0].url]);
+  page.toggleFeatureSources(event({art: 'field'}));
+  assert.equal(page.data.expandedFeatureSources.field, false);
+  assert.equal(page.data.expandedFeatureSources.pace, true);
+  page.openArticle(event({section: 'feature', index: 0}));
+  assert.equal(page.data.activeArticle.title, city.title);
+  page.closeArticle();
+  assert.equal(page.data.activeArticle, null);
+
+  const atlas = fs.readFileSync(path.join(ROOT, 'miniprogram/pages/race-archive/beijing-atlas.wxml'), 'utf8');
+  assert.match(atlas, /<view wx:if="{{item.inline}}"[^>]*>[\s\S]*?{{item.body}}/);
+  assert.match(atlas, /wx:if="{{expandedFeatureSources\[item.art\]}}"/);
+  assert.match(atlas, /bindtap="toggleFeatureSources"/);
+  assert.match(atlas, /<navigator wx:if="{{item.pacerUrl}}"[^>]*url="{{item.pacerUrl}}"/);
+  assert.match(atlas, /<button wx:else[^>]*data-section="feature"[^>]*bindtap="openArticle"/);
+});
+
+test('unavailable feature source links and other cities keep their own presentation', async () => {
+  const f = fixture();
+  const archive = copy(archives.beijing);
+  archive.highlights[1].sourceIds = ['missing', 'offline'];
+  archive.sources.push({id: 'offline', title: '纸本赛事手册', publisher: '赛事组委会', url: 'javascript:noop()'});
+  f.setReply(() => ({race: {id:'beijing',name:'北京马拉松'}, archive}));
+  await f.page.onLoad({id:'beijing'});
+  const field = f.page.data.overviewHighlights[1];
+  assert.equal(field.citations.length, 1);
+  assert.equal(field.citations[0].title, '纸本赛事手册');
+  assert.equal(field.citations[0].url, '');
+
+  const {page} = fixture();
+  await page.onLoad({id:'wuxi'});
+  assert.ok(page.data.overviewHighlights.every(item => !item.inline));
 });

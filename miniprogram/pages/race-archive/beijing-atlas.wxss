@@ -118,6 +118,18 @@
 .bj-feature:first-child .bj-feature-heading { font-size: 20px; }
 .bj-feature-arrow { flex: none; color: var(--bj-red); font-size: 16px; }
 .bj-feature-body { color: var(--bj-muted); font-size: 14px; line-height: 1.65; }
+.bj-page .bj-features .bj-feature-inline { grid-column: 1 / -1; border-top: 1px solid var(--bj-rule); padding-top: 16px; }
+.bj-inline-art { float: right; width: 29%; height: 86px; margin: 0 0 5px 12px; border-radius: 3px; }
+.bj-feature-inline .bj-feature-heading { margin: 0 0 6px; font-size: 18px; }
+.bj-feature-inline .bj-feature-body { font-size: 15px; line-height: 1.7; }
+.bj-feature-actions { clear: both; display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; }
+.bj-page .bj-feature-inline .bj-evidence-toggle, .bj-page .bj-feature-inline .bj-copy-citation,
+.bj-roster-link { display: flex; align-items: center; gap: 4px; width: auto; min-height: 44px; margin: 0; padding: 0; background: transparent; color: var(--bj-red); font-size: 14px; }
+.bj-page .bj-feature-inline .bj-copy-citation { font-size: 13px; }
+.bj-roster-link { font-weight: 650; }
+.bj-inline-sources { padding: 4px 0 0 12px; border-left: 2px solid var(--bj-rule); }
+.bj-feature-years { color: var(--bj-muted); font-size: 12px; }
+.bj-inline-source { margin-top: 8px; color: var(--bj-ink); font-size: 14px; line-height: 1.5; }
 .bj-page .archive-history { margin: 14px 0 0 4px; padding: 0 0 0 18px; border-left: 1px solid #b4c4b6; border-radius: 0; background: transparent; }
 .bj-page .archive-history button.archive-history-node {
   position: relative; display: block; overflow: visible; width: 100%; padding: 0 0 20px; border: 0; border-radius: 0;
