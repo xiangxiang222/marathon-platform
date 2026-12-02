@@ -28,7 +28,7 @@
       <nav ref="categoryNav" class="main-tabs" aria-label="赛事栏目"><button v-for="item in tabs" :key="item.id" type="button" :aria-selected="tab===item.id" @click="setTab(item.id)">{{ item.label }}</button></nav>
       <div ref="categoryContent" class="page-content">
         <router-link v-if="fromRace" class="return-link" :to="'/races/'+fromRace.id">‹ 返回 {{ fromRace.name }} 报名信息</router-link>
-        <BeijingRaceOverview v-if="isBeijingOverview" :archive="archive" :editions="editions" :expanded="historyExpanded"
+        <BeijingRaceOverview v-if="isBeijingOverview" :archive="archive" :editions="editions" :expanded="historyExpanded" :sources="sources"
           @toggle-history="historyExpanded=!historyExpanded" @navigate="openBeijingCategory" @read="openReader" />
         <template v-else-if="tab==='overview'">
           <div class="section-head"><div><p class="eyebrow">ABOUT THE RACE</p><h2>关于{{ race.shortName || race.name }}</h2></div></div>

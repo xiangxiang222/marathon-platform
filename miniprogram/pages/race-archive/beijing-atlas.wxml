@@ -23,11 +23,32 @@
 <view wx:if="{{overviewHighlights.length}}" class="bj-block bj-features">
   <view class="bj-heading"><view class="bj-heading-title">赛事特点</view></view>
   <view class="bj-feature-grid">
-    <button wx:for="{{overviewHighlights}}" wx:key="title" class="bj-feature" data-section="feature" data-index="{{index}}" bindtap="openArticle">
-      <image wx:if="{{item.art}}" class="bj-feature-art" src="./feature-{{item.art}}.jpg" mode="aspectFill" aria-hidden="true"/>
-      <view class="bj-feature-heading">{{item.title}}</view>
-      <view class="bj-feature-body">{{item.body}}<text class="bj-feature-arrow" aria-hidden="true"> ›</text></view>
-    </button>
+    <block wx:for="{{overviewHighlights}}" wx:key="title">
+      <view wx:if="{{item.inline}}" class="bj-feature bj-feature-inline">
+        <image class="bj-inline-art" src="./feature-{{item.art}}.jpg" mode="aspectFill" aria-hidden="true"/>
+        <view class="bj-feature-heading">{{item.title}}</view>
+        <view class="bj-feature-body">{{item.body}}</view>
+        <view class="bj-feature-actions">
+          <button wx:if="{{item.citations.length}}" class="bj-evidence-toggle" data-art="{{item.art}}" bindtap="toggleFeatureSources" aria-expanded="{{!!expandedFeatureSources[item.art]}}">
+            {{expandedFeatureSources[item.art] ? '收起出处' : '查看出处'}}<text aria-hidden="true">{{expandedFeatureSources[item.art] ? '−' : '+'}}</text>
+          </button>
+          <navigator wx:if="{{item.pacerUrl}}" class="bj-roster-link" url="{{item.pacerUrl}}">查看 2026 北马官兔名单 <text aria-hidden="true">›</text></navigator>
+        </view>
+        <view wx:if="{{expandedFeatureSources[item.art]}}" class="bj-inline-sources">
+          <view wx:if="{{item.yearLabel}}" class="bj-feature-years">专题涉及年份 · {{item.yearLabel}}</view>
+          <view wx:for="{{item.citations}}" wx:for-item="citation" wx:key="id" class="bj-inline-source">
+            <view>{{citation.title}}</view>
+            <view class="archive-meta">{{citation.publisher}}<text wx:if="{{citation.publishedAt}}"> · {{citation.publishedAt}}</text></view>
+            <button wx:if="{{citation.url}}" class="bj-copy-citation" data-url="{{citation.url}}" bindtap="copyFeatureCitation" aria-label="复制《{{citation.title}}》的原文链接">复制原文链接</button>
+          </view>
+        </view>
+      </view>
+      <button wx:else class="bj-feature" data-section="feature" data-index="{{index}}" bindtap="openArticle">
+        <image wx:if="{{item.art}}" class="bj-feature-art" src="./feature-{{item.art}}.jpg" mode="aspectFill" aria-hidden="true"/>
+        <view class="bj-feature-heading">{{item.title}}</view>
+        <view class="bj-feature-body">{{item.body}}<text class="bj-feature-arrow" aria-hidden="true"> ›</text></view>
+      </button>
+    </block>
   </view>
 </view>
 

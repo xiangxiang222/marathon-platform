@@ -88,6 +88,34 @@
 .feature-copy button span, .archive-history h3 span { margin-left: .32em; color: var(--red); font: 500 .76em/1 sans-serif; }
 .feature-copy p { color: var(--muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 
+
+.beijing-atlas .inline-feature h3 { margin-top: 8px; }
+.beijing-atlas .inline-feature p { margin-top: 5px; }
+.feature-copy .pacer-roster-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.pacer-roster-link svg { width: 15px; height: 15px; }
+.pacer-roster-link:hover, .feature-references a:hover { text-decoration: underline; }
+.feature-references { color: var(--muted); font-size: 13px; }
+.feature-references summary {
+  width: fit-content;
+  padding: 11px 0;
+  min-height: 44px;
+  line-height: 22px;
+  cursor: pointer;
+}
+.feature-references ul { margin: 0; padding: 0; list-style: none; }
+.feature-references li { padding: 7px 0; border-top: 1px solid var(--rule); }
+.feature-references a { display: block; color: var(--ink); line-height: 1.6; text-decoration: underline; text-underline-offset: 3px; }
+.feature-references small { display: block; margin: 3px 0; font-size: 12px; line-height: 1.5; }
+
 .data-spread, .history-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -231,6 +259,14 @@
   .feature-story + .feature-story h3 button { min-height: 0; }
   .feature-story + .feature-story p { margin-top: 4px; }
   .feature-copy p { font-size: 14px; line-height: 1.65; }
+  .feature-story.inline-feature { grid-template-columns: minmax(69px, 27%) minmax(0, 1fr); gap: 8px 13px; align-items: center; }
+  .inline-feature .feature-copy { display: contents; }
+  .inline-feature .feature-copy > :not(h3) { grid-column: 1 / -1; }
+  .inline-feature .feature-plate { grid-column: 1; }
+  .beijing-atlas .inline-feature h3, .beijing-atlas .inline-feature p { margin: 0; }
+  .inline-feature .feature-copy p { font-size: 15px; line-height: 1.75; }
+  .inline-feature .pacer-roster-link { justify-self: start; }
+
 }
 @media (max-width: 460px) {
   .beijing-atlas .key-figures { padding: 13px 0 15px; }

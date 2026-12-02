@@ -11,11 +11,16 @@ function harness() {
   const routes = [], queries = [];
   const wx = {
     pageScrollTo() {},
+    setNavigationBarTitle() {},
     switchTab({ url }) { routes.push(url); },
     navigateTo({ url }) { routes.push(url); }
   };
   async function request(url) {
     const path = new URL(url, 'https://test.invalid');
+    if (path.pathname === '/content/profiles') {
+      queries.push(path.searchParams);
+      return { profiles: [], meta: { raceFilters: [{ id: '1000452015', name: '2026北京马拉松' }] } };
+    }
     if (path.pathname === '/races') {
       queries.push(path.searchParams);
       return { races: [{ id: 'example', name: '2019江岸半程马拉松', raceDate: '2019-05-12' }], total: 1 };
@@ -70,4 +75,23 @@ test('race-news empty action with a blank query opens the monthly calendar', () 
   news.setData({ tab: 'race', query: '  ' });
   news[action]();
   assert.deepEqual(routes, ['/pages/calendar/calendar']);
+});
+
+test('a Beijing pacer link requests the Beijing edition and preserves it when shared', async () => {
+  const { news, queries } = harness();
+  news.onLoad({ tab: 'pacer', raceId: '1000452015' });
+  await news.load();
+  assert.equal(queries[0].get('raceId'), '1000452015');
+  assert.equal(news.data.raceFilterOptions[news.data.raceFilterIndex].name, '2026北京马拉松');
+  assert.equal(news.onShareAppMessage().path, '/pages/news/news?tab=pacer&raceId=1000452015');
+  news.resetPacerFilters();
+  assert.equal(queries.at(-1).has('raceId'), false);
+  assert.equal(news.onShareAppMessage().path, '/pages/news/news?tab=pacer');
+});
+
+test('other news tabs ignore a pacer edition in the entry URL', () => {
+  const { news } = harness();
+  news.onLoad({ tab: 'athlete', raceId: '1000452015' });
+  assert.equal(news.data.raceId, '');
+  assert.equal(news.onShareAppMessage().path, '/pages/news/news?tab=athlete');
 });

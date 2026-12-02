@@ -75,6 +75,25 @@ function indexFor(years, year) {
   return Math.max(0, years.indexOf(String(year)));
 }
 
+const CITATION_URL = /^https?:\/\/[^\s<>"\\]+$/i;
+
+function beijingOverviewFeatures(archive) {
+  const sources = new Map((archive.sources || []).map(source => [source.id, source]));
+  return beijingFeatures(archive.highlights).map(feature => {
+    if (feature.art !== 'field' && feature.art !== 'pace') return feature;
+    const citations = (feature.sourceIds || []).map(id => sources.get(id))
+      .filter(source => source && plainText(source.title))
+      .map(source => ({
+        id: source.id, title: plainText(source.title), publisher: plainText(source.publisher),
+        publishedAt: source.publishedAt || '', url: CITATION_URL.test(source.url || '') ? source.url : ''
+      }));
+    return {
+      ...feature, inline: true, citations, yearLabel: (feature.applicableYears || []).join('、'),
+      pacerUrl: feature.art === 'pace' ? '/pages/news/news?tab=pacer&raceId=1000452015' : ''
+    };
+  });
+}
+
 function courseRows(stops) {
   const rows = [];
   for (let i = 0; i < stops.length; i += 4) {
@@ -117,7 +136,7 @@ Page({
     galleryYearIndex: 0, storyYearIndex: 0, yearFilters: [], storyYearFilters: [],
     stories: [], activeArticle: null, latestEdition: null, fromRace: null, lotteryRows: [], history: [], visibleHistory: [],
     historyExpanded: false, records: [], entryNotes: [], entryTips: [], entryEvents: [], entryStatus: '',
-    overviewHighlights: [], beijing: null, championGroup: 'men', introExpanded: false,
+    overviewHighlights: [], expandedFeatureSources: {}, beijing: null, championGroup: 'men', introExpanded: false,
     directoryUrl: '/pages/race-catalog/race-catalog'
   },
 
@@ -205,7 +224,8 @@ Page({
         storyYearIndex: indexFor(storyYearFilters, storyYear), latestEdition: this._editions[0] || null,
         fromRace: linked || null, lotteryRows, history, visibleHistory: beijing ? beijingHistoryPreview(history) : history.slice(0, 5), historyExpanded: false,
         records: archive.records || [], entryNotes: Array.isArray(profile.entryNotes) ? profile.entryNotes : profile.entryNotes ? [profile.entryNotes] : [],
-        overviewHighlights: beijing ? beijingFeatures(archive.highlights || []) : (archive.highlights || []).slice(0, 3),
+        expandedFeatureSources: {},
+        overviewHighlights: beijing ? beijingOverviewFeatures(archive) : (archive.highlights || []).slice(0, 3),
         directoryUrl: '/pages/race-catalog/race-catalog' + (directoryQuery ? '?' + directoryQuery : ''),
         loading: false
       });
@@ -341,6 +361,17 @@ Page({
     this.paint();
   },
 
+  toggleFeatureSources(e) {
+    const { art } = e.currentTarget.dataset;
+    const feature = this.data.overviewHighlights.find(item => item.inline && item.art === art);
+    if (!feature?.citations.length) return;
+    const expanded = this.data.expandedFeatureSources;
+    this.setData({ expandedFeatureSources: { ...expanded, [art]: !expanded[art] } });
+  },
+  copyFeatureCitation(e) {
+    const { url } = e.currentTarget.dataset;
+    if (CITATION_URL.test(url || '')) wx.setClipboardData({ data: url });
+  },
   openArticle(e) {
     const { section, index, key } = e.currentTarget.dataset;
     const overviewItems = section === 'feature' ? this.data.overviewHighlights : section === 'history' ? this.data.visibleHistory : null;

@@ -47,7 +47,7 @@
         </details>
       </div>
       <div v-if="tab === 'athlete'" class="gender-tabs" aria-label="运动员性别"><button v-for="g in genders" :key="g.id" :class="{on:gender===g.id}" :aria-pressed="gender===g.id" type="button" @click="setGender(g.id)">{{ g.label }}</button></div>
-      <div v-if="tab === 'pacer'" class="pacer-race-filter"><label for="pacer-race">配速赛事</label><select id="pacer-race" v-model="raceId" @change="setRace"><option value="">全部赛事</option><option v-for="race in raceFilters" :key="race.id" :value="race.id">{{ race.name }} · {{ race.count }} 位</option></select><label for="pacer-target">完赛目标</label><select id="pacer-target" v-model="targetTime" @change="setTarget"><option value="">全部目标</option><option v-for="time in targetTimes" :key="time" :value="time">{{ time }}</option></select><button v-if="raceId || query || targetTime" type="button" @click="resetPacerFilters">重置</button></div>
+      <div v-if="tab === 'pacer'" class="pacer-race-filter"><label for="pacer-race">配速赛事</label><select id="pacer-race" :value="raceId" @change="setRace($event.target.value)"><option value="">全部赛事</option><option v-for="race in raceFilters" :key="race.id" :value="race.id">{{ race.name }} · {{ race.count }} 位</option></select><label for="pacer-target">完赛目标</label><select id="pacer-target" v-model="targetTime" @change="setTarget"><option value="">全部目标</option><option v-for="time in targetTimes" :key="time" :value="time">{{ time }}</option></select><button v-if="raceId || query || targetTime" type="button" @click="resetPacerFilters">重置</button></div>
       <div v-if="message" class="journal-state" role="alert"><span class="state-icon" aria-hidden="true">!</span><b>内容暂时无法加载</b><p>{{ message }}</p><button type="button" @click="load">重新加载</button></div>
       <div v-else-if="!ready" class="journal-state" role="status"><span class="loading-dot" aria-hidden="true"></span>正在加载内容…</div>
       <template v-else>
@@ -76,12 +76,13 @@
 
 <script setup>
 import {computed,onBeforeUnmount,ref,watch} from 'vue';
-import {useRoute} from 'vue-router';
+import {useRoute,useRouter} from 'vue-router';
 import {api} from '../api';
 import {contentDate} from '../content-date';
 import Pager from '../components/Pager.vue';
 import sections from '../../../miniprogram/utils/news-sections.js';
 const route=useRoute();
+const router=useRouter();
 const coverImage=import.meta.env.BASE_URL+'images/athlete-journal/cover.jpg';
 const currentYear=Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()));
 const tabs=[{id:'all',label:'精选',heading:'精选资讯'},{id:'industry',label:'业界',heading:'业界动态'},{id:'athlete',label:'运动员',heading:'中国马拉松运动员档案'},{id:'pacer',label:'官兔',heading:'官方配速员档案'},{id:'club',label:'跑团',heading:'跑团故事'},{id:'race',label:'赛事',heading:'赛事资讯'}];
@@ -141,9 +142,18 @@ rows.value=d.profiles||d.articles||d.news||[];total.value=d.total||0;pages.value
 function search(){query.value=draftQuery.value.trim();page.value=1;load();}
 function turnPage(n){page.value=n;load();}
 function setGender(v){gender.value=v;page.value=1;load();}
-function setRace(){targetTime.value='';setTarget();}
+function setRace(value){
+  const nextQuery={...route.query};
+  if(value)nextQuery.raceId=value;
+  else delete nextQuery.raceId;
+  return router.replace({query:nextQuery});
+}
 function setTarget(){page.value=1;load();}
-function resetPacerFilters(){targetTime.value='';raceId.value='';query.value='';draftQuery.value='';page.value=1;load();}
+function resetPacerFilters(){
+  targetTime.value='';query.value='';draftQuery.value='';page.value=1;
+  if(raceId.value)setRace('');
+  else load();
+}
 function rowLink(r){return isProfile.value?'/news/profiles/'+r.id:tab.value==='race'?'/news/'+r.id:'/news/articles/'+r.id;}
 function pacerTarget(row) {
   if (raceId.value || targetTime.value) {
@@ -160,7 +170,15 @@ function pacerRaceLabel(row){const assignments=row.assignments||[],first=assignm
 function categoryName(v){return ({industry:'业界观察',club:'跑团来稿',stories:'跑者故事'})[v]||'跑圈资讯';}
 function authorLabel(row){return row.rights==='digest'?'跑圈编辑部':row.category==='club'&&row.rights==='original'?(row.authorName||row.author||row.clubName||row.source||''):'';}
 let disposed=false;
-watch([tab,clubId],()=>{page.value=1;query.value='';draftQuery.value='';raceId.value='';raceFilters.value=[];targetTime.value='';targetTimes.value=[];previewSeq++;load();if(!clubId.value&&tab.value==='all')loadPreviews();},{immediate:true});
+const linkedRace=computed(()=>tab.value==='pacer' && typeof route.query.raceId==='string' ? route.query.raceId : '');
+watch([tab,clubId,linkedRace],([nextTab,nextClub,nextRace],previous)=>{
+  if(!previous || nextTab!==previous[0] || nextClub!==previous[1]){
+    query.value='';draftQuery.value='';raceFilters.value=[];
+  }
+  page.value=1;raceId.value=nextRace;targetTime.value='';targetTimes.value=[];previewSeq++;
+  load();
+  if(!nextClub && nextTab==='all')loadPreviews();
+},{immediate:true});
 onBeforeUnmount(()=>{disposed=true;requestId++;previewSeq++;});
 if(clubId.value)api('/clubs/'+clubId.value).then(d=>{if(disposed)return;clubName.value=d.club?.name||'';canManage.value=!!d.club?.staff;}).catch(()=>{});
 </script>
