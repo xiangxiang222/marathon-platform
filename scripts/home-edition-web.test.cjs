@@ -128,7 +128,22 @@ test('same-day editions let runners choose a city, swipe and return to its own r
       const choose = page.getByRole('group',{name:'同日赛事封面'});
       const sh = choose.getByRole('button',{name:'上海马拉松',exact:true});
       assert.equal(await choose.getByRole('button').count(),2);
-      await sh.click();
+      const layout = await cover.evaluate(el => {
+        const styles = getComputedStyle(el);
+        const search = document.querySelector('.home-search');
+        const button = search.querySelector('button');
+        return {
+          coverRadius: parseFloat(styles.borderTopLeftRadius),
+          clipped: styles.overflow === 'hidden',
+          buttonInset: search.getBoundingClientRect().right - button.getBoundingClientRect().right
+        };
+      });
+      assert.ok(layout.coverRadius >= 20 && layout.clipped, 'the city artwork is clipped by its soft frame');
+      assert.ok(layout.buttonInset >= 3, 'the search action sits inside the capsule');
+      await choose.getByRole('button').first().focus();
+      await page.keyboard.press('Tab');
+      assert.ok(await sh.evaluate(el => el.matches(':focus-visible')));
+      await page.keyboard.press('Enter');
       assert.equal(await sh.getAttribute('aria-pressed'),'true');
       assert.equal(await cover.locator('h2').innerText(),'上海马拉松');
       assert.match(await cover.locator('img').getAttribute('src'),/shanghai\.webp$/);
