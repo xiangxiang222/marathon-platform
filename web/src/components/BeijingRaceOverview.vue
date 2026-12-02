@@ -180,6 +180,6 @@ const visibleHistory = computed(() => (props.expanded ? history.value : previewH
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   return { ...item, yearLabel: match?.[1] || date, dayLabel: match ? match[2] + '.' + match[3] : '' };
 }));
-const collectionTypes = ['参赛服', '奖牌', '参赛包'];
+const collectionTypes = computed(() => ['参赛服','奖牌'].filter(category => props.editions.some(e => e.gear?.some(item => item.category === category))));
 </script>
 <style scoped src="./beijing-race-overview.css"></style>

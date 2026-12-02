@@ -35,29 +35,31 @@ async function main() {
   const existing = [];
   const queue = desk.articles.slice();
   const keyFor = url => 'race-news-'+crypto.createHash('sha256').update(new URL(url).href).digest('hex').slice(0,20);
+  async function readPublication(article, row) {
+    const data = (await get('/api/news/'+row.id)).news;
+    for (const field of ['title','body','summary','publishedAt']) assert.equal(data[field],article[field],article.race.raceId+' '+field);
+    assert.equal(data.raceId,article.race.raceId);
+    assert.ok([article.race.raceDate,article.race.revisedRaceDate].includes(data.raceDate));
+    for(const field of ['url','sourceUrl','sourceRefs']) assert.equal(data[field],undefined);
+    assert.doesNotMatch(data.body+' '+data.summary,/https?:\/\/|来源[：:]|出处[：:]|新华社|人民网记者|《.{1,12}日报》|现场报道记录/);
+    return {raceId:data.raceId,id:data.id,title:data.title,publicUrl:root+'/news/'+data.id,apiRaceDate:data.raceDate,bodySha256:crypto.createHash('sha256').update(data.body).digest('hex')};
+  }
   async function verify() {
     while (queue.length) {
       const article = queue.shift();
-      const key = keyFor(article.sourceUrl);
-      const row = byKey.get(key);
+      const row = byKey.get(keyFor(article.sourceUrl));
       if (!row) {
         localOnly.push({raceId:article.race.raceId,title:article.title});
         continue;
       }
-      const data = (await get('/api/news/'+row.id)).news;
-      for (const field of ['title','body','summary','publishedAt']) assert.equal(data[field],article[field],article.race.raceId+' '+field);
-      assert.equal(data.raceId,article.race.raceId);
-      assert.ok([article.race.raceDate,article.race.revisedRaceDate].includes(data.raceDate));
-      for(const field of ['url','sourceUrl','sourceRefs']) assert.equal(data[field],undefined);
-      assert.doesNotMatch(data.body+' '+data.summary,/https?:\/\/|来源[：:]|出处[：:]|新华社|人民网记者|《.{1,12}日报》|现场报道记录/);
-      receipt.push({raceId:data.raceId,id:data.id,title:data.title,publicUrl:root+'/news/'+data.id,apiRaceDate:data.raceDate,bodySha256:crypto.createHash('sha256').update(data.body).digest('hex')});
+      receipt.push(await readPublication(article,row));
     }
   }
   await Promise.all(Array.from({length:4},verify));
   for(const article of prior) {
     const row=byKey.get(keyFor(article.sourceUrl));
     assert.ok(row,article.title);
-    existing.push({raceId:row.raceId,id:row.id,title:row.title,publicUrl:root+'/news/'+row.id});
+    existing.push(await readPublication(article,row));
   }
   receipt.sort((a,b)=>a.id-b.id);
   localOnly.sort((a,b)=>a.raceId.localeCompare(b.raceId));

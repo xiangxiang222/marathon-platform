@@ -59,7 +59,7 @@ onMounted(load);
 </script>
 
 <style scoped>
-.look-page{padding-bottom:24px;background:var(--bg)}.look-page .large{padding:20px 16px 16px;background:linear-gradient(135deg,#fff0f2,#fffafa)}.look-page .large h1{font-size:24px;color:var(--ink)}.look-page .large p{margin-top:8px;color:var(--muted);font-size:12px}.list-caption{display:flex;align-items:center;justify-content:space-between;margin:20px 16px 12px}.list-caption h2{margin:0;font-size:18px}.list-caption span{color:var(--muted);font-size:12px}.look-page .stack{gap:12px}.look-page .load-error{margin:16px}.look-page .load-error button{color:var(--accent);margin-left:12px;min-height:44px}
+.look-page{padding-bottom:24px;background:var(--bg)}.look-page .large{padding:20px 16px 16px;background:var(--destination-wash)}.look-page .large h1{font-size:24px;color:var(--ink)}.look-page .large p{margin-top:8px;color:var(--muted);font-size:12px}.list-caption{display:flex;align-items:center;justify-content:space-between;margin:20px 16px 12px}.list-caption h2{margin:0;font-size:18px}.list-caption span{color:var(--muted);font-size:12px}.look-page .stack{gap:12px}.look-page .load-error{margin:16px}.look-page .load-error button{color:var(--accent);margin-left:12px;min-height:44px}
 </style>
 
 <style scoped src="../personal-ui.css"></style>

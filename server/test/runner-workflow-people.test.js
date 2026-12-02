@@ -27,6 +27,8 @@ test('the eighty Beijing pacers show the assembled group, starting corral and cl
     assert.ok(task.publicNoticeTargetTime);
     assert.ok(task.sourceUrl);
     assert.ok(p.article.body.includes(task.pace));
+    assert.ok(p.article.body.includes(task.timingBasis));
+    assert.ok(p.article.body.includes(task.departureZone + '区'));
   }
   const t=name=>rows.find(r=>r.p.name===name).task;
   assert.equal(t('汤敬刚').targetTime,'3:45');assert.equal(t('刁文亮').targetTime,'3:30');

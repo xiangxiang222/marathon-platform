@@ -9,7 +9,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 const { inspectUiPalette } = require('./ui-palette-metrics.cjs');
 const ROOT = path.resolve(__dirname, '..');
-const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#173e3a').toLowerCase();
+const expectedAccent = (process.env.UI_EXPECTED_ACCENT || '#593c91').toLowerCase();
 if (!/^#[0-9a-f]{6}$/.test(expectedAccent)) throw new Error('UI_EXPECTED_ACCENT must be a six-digit hex color');
 const out = path.resolve(ROOT, process.env.UI_AUDIT_OUT || 'design/previews/ui-refresh');
 const reportFile = path.resolve(ROOT, process.env.UI_AUDIT_REPORT || 'design/previews/ui-full-audit-report.json');
@@ -193,7 +193,7 @@ async function main() {
         assert.equal(item.primaryColor.toLowerCase(), expectedAccent);
         const oldBrand = /rgb(?:a)?\(255, ?24, ?56(?:,|\))|rgb(?:a)?\(232, ?49, ?80(?:,|\))/;
         const nonBrand = (item.colorRichness?.coloredSurfaces || []).filter(surface => oldBrand.test(surface.background) || oldBrand.test(surface.gradient));
-        assert.deepEqual(nonBrand, [], 'consumer navigation and surfaces use the field guide palette');
+        assert.deepEqual(nonBrand, [], 'consumer navigation and surfaces use the destination palette');
         assert.deepEqual(item.heavyText, [], 'body copy must use at most weight 600');
         assert.deepEqual(item.spacedText, [], 'Chinese body copy must retain natural letter spacing');
         if (view.id === 'activity-create') {

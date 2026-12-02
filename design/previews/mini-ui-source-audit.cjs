@@ -5,7 +5,7 @@ const clubOverviewFixture=require('./club-overview-fixture.cjs');
 const mileageAudit=process.env.MINI_MILEAGE_AUDIT==='1';
 const mileageFixture=require('./club-mileage-test-fixture.cjs');
 const ClubClock=class extends Date{constructor(...args){super(...(args.length?args:[clubOverviewFixture.now]))}static now(){return clubOverviewFixture.now}};
-const expectedAccent=(process.env.UI_EXPECTED_ACCENT||'#173e3a').toLowerCase();
+const expectedAccent=(process.env.UI_EXPECTED_ACCENT||'#593c91').toLowerCase();
 if(!/^#[0-9a-f]{6}$/.test(expectedAccent))throw Error('UI_EXPECTED_ACCENT must be a six-digit hex color');
 const root=path.resolve(__dirname,'../..'),mini=path.join(root,'miniprogram');
 const out=path.resolve(root,process.env.UI_AUDIT_OUT||'design/previews/mini-ui-20261105');const reportFile=process.env.UI_AUDIT_REPORT?path.resolve(root,process.env.UI_AUDIT_REPORT):path.join(out,'report.json');fs.mkdirSync(out,{recursive:true});const pageDefinitions=new Map(),dataErrors=[];

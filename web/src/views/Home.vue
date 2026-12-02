@@ -1,18 +1,29 @@
 <template>
-  <main class="home-page" :style="pageMinHeight ? { minHeight: pageMinHeight + 'px' } : undefined">
+  <main class="home-page" :class="{ 'finder-open': searching }" :style="pageMinHeight ? { minHeight: pageMinHeight + 'px' } : undefined">
     <section class="home-top">
-      <div class="home-brand">
-        <h1 class="home-page-title">赛事</h1>
-        <div class="home-brand-row">
-          <BrandWordmark />
-          <span class="home-date">{{ todayLabel }}</span>
+      <header class="destination-hero">
+        <img v-if="!failedHeroPhotos[heroCityKey]" :key="heroCityKey" class="destination-photo" :class="heroCityKey" :src="shortcutArtRoot + heroCityKey + '-harbor.webp'" alt="" fetchpriority="high" @error="failedHeroPhotos[heroCityKey] = true" />
+        <div class="destination-inner">
+          <div class="home-brand-row"><BrandWordmark inverse /><span class="home-date">{{ todayLabel }}</span></div>
+          <div class="hero-heading"><h1>下一站，去哪跑？</h1>
+            <span v-if="!failedHeroPhotos[heroCityKey]" class="hero-city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></svg>{{ heroPlace }}</span>
+          </div>
         </div>
-        <form class="home-search" role="search" @submit.prevent="submitSearch">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 4.5 4.5" /></svg>
-          <input v-model="q" aria-label="搜索赛事名称或城市" placeholder="搜索赛事名称 / 城市" @input="queueSearch" />
-          <button type="submit"><span>搜索</span></button>
-        </form>
-      </div>
+      </header>
+      <form class="race-finder home-search" role="search" aria-label="赛事查询" @submit.prevent="submitSearch">
+        <div class="finder-controls">
+          <label class="finder-field keyword-field"><span>赛事 / 城市</span>
+            <span class="input-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input v-model="draftKeyword" class="finder-keyword" aria-label="搜索赛事名称或城市" placeholder="输入赛事名称或城市" type="search" enterkeyhint="search" /></span>
+          </label>
+          <label class="finder-field select-field"><span>比赛月份</span>
+            <select v-model="draftMonth" class="finder-month" aria-label="比赛月份"><option value="">不限月份</option><option v-for="value in finderMonths" :key="value" :value="value">{{ formatMonth(value) }}</option></select>
+          </label>
+          <label class="finder-field select-field"><span>参赛项目</span>
+            <select v-model="draftDistance" class="finder-project" aria-label="参赛项目"><option value="">不限项目</option><option v-for="item in distanceOptions.slice(1)" :key="item.value" :value="item.value">{{ item.label }}</option></select>
+          </label>
+          <button type="submit" class="finder-submit">查找赛事<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5.5-5.5L16 10l-5.5 5.5"/></svg></button>
+        </div>
+      </form>
       <nav v-if="!searching" class="home-shortcuts" aria-label="常用功能">
         <router-link v-for="item in quickLinks" :key="item.to" :to="item.to">
           <img class="shortcut-plate" :src="shortcutArtRoot + item.icon + '.svg'" width="64" height="52" alt="" />
@@ -21,18 +32,7 @@
       </nav>
     </section>
     <section v-if="!searching && (cover || brief || athlete)" class="home-edition" :class="{ 'without-cover': !cover, 'cover-only': !brief && !athlete }" aria-label="本期赛事与人物">
-      <div v-if="cover" class="edition-lead">
-        <router-link class="edition-cover" :class="{ 'long-title': coverTitle.length > 11 }" :to="coverUrl"
-          @touchstart.passive="startCoverSwipe" @touchcancel="swipeOrigin = null" @touchend="finishCoverSwipe">
-          <img v-if="cover.cityKey && !failedCovers[cover.cityKey]" :key="cover.cityKey" class="cover-art" :src="coverArt" alt="" @error="failedCovers[cover.cityKey]=true" />
-          <div class="cover-copy">
-            <span class="cover-kicker">{{ cover.edition ? cover.edition + ' · ' : '' }}{{ cover.kind === 'archive' ? '赛事档案' : '本期赛事' }}</span>
-            <h2>{{ coverTitle }}</h2>
-            <div v-if="cover.date || coverDistances" class="cover-facts"><time v-if="cover.date" :datetime="cover.date">{{ cover.date.slice(5).replace('-', '.') }}<small>比赛日</small></time><span v-if="coverDistances">{{ coverDistances }}</span></div>
-            <span class="cover-action">{{ cover.kind === 'archive' ? '翻阅赛事档案' : '查看本届赛事' }}<span aria-hidden="true">↗</span></span>
-          </div>
-          <small v-if="cover.cityKey && !failedCovers[cover.cityKey]" class="art-credit">城市插画</small>
-        </router-link>
+      <div class="edition-heading"><h2>近期赛场</h2>
         <div v-if="covers.length > 1" class="cover-picker" role="group" aria-label="同日赛事封面">
           <span class="picker-caption">同日开跑</span>
           <div class="picker-cities">
@@ -42,6 +42,20 @@
             </button>
           </div>
         </div>
+      </div>
+      <div v-if="cover" class="edition-lead">
+        <router-link class="edition-cover" :class="{ 'long-title': coverTitle.length > 11 }" :to="coverUrl"
+          @touchstart.passive="startCoverSwipe" @touchcancel="swipeOrigin = null" @touchend="finishCoverSwipe">
+          <img v-if="cover.cityKey && !failedCovers[cover.cityKey]" :key="cover.cityKey" class="cover-art" :src="coverArt" alt="" @error="failedCovers[cover.cityKey]=true" />
+          <div class="cover-copy">
+            <span class="cover-kicker">{{ cover.edition ? cover.edition + ' · ' : '' }}{{ cover.kind === 'archive' ? '赛事档案' : '比赛日' }}</span>
+            <h2>{{ coverTitle }}</h2>
+            <div v-if="cover.date || coverDistances" class="cover-facts"><time v-if="cover.date" :datetime="cover.date">{{ cover.date.slice(5).replace('-', '.') }}</time><span v-if="coverDistances">{{ coverDistances }}</span></div>
+            <span class="cover-action">{{ cover.kind === 'archive' ? '翻阅赛事档案' : '查看本届赛事' }}<span aria-hidden="true">↗</span></span>
+          </div>
+          <small v-if="cover.cityKey && !failedCovers[cover.cityKey]" class="art-credit">城市插画</small>
+        </router-link>
+
       </div>
       <div v-if="brief || athlete" class="edition-side">
         <router-link v-if="brief" class="edition-news" :to="'/news/' + encodeURIComponent(brief.id)">
@@ -85,7 +99,8 @@
         <small v-if="reminders.length > 1">{{ reminderIndex % reminders.length + 1 }}/{{ reminders.length }}</small><span>›</span>
       </button>
     </div>
-    <section class="home-results">
+    <section class="home-results" ref="resultsPanel" tabindex="-1">
+      <div v-if="searching" class="finder-summary"><button type="button" class="results-back" aria-label="返回首页" @click="closeFinder">‹ 返回首页</button><span>{{ filterSummary }}</span></div>
       <div class="results-heading"><h2>{{ searching ? '搜索结果' : '全部赛事' }}</h2><span><template v-if="!searching">{{ statusLabel }} · </template>{{ total }} 场</span></div>
       <div v-if="!searching" class="filter-wrap home-filters">
         <div class="filter-navigation">
@@ -151,7 +166,7 @@
 
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { api } from "../api";
 import BrandWordmark from "../components/BrandWordmark.vue";
 import RaceCard from "../components/RaceCard.vue";
@@ -161,7 +176,15 @@ import { regions as places } from "../regions";
 import { landmarkUrl } from "../race-landmarks";
 
 const route = useRoute();
-const q = ref(typeof route.query.q === "string" ? route.query.q.trim() : "");
+const router = useRouter();
+const q = computed(() => typeof route.query.q === 'string' ? route.query.q.trim() : '');
+const finderMonth = computed(() => typeof route.query.month === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(route.query.month) ? route.query.month : '');
+const finderDistance = computed(() => ['full','half','10k'].includes(route.query.distance) ? route.query.distance : '');
+const draftKeyword = ref(q.value);
+const draftMonth = ref(finderMonth.value);
+const draftDistance = ref(finderDistance.value);
+const resultsPanel = ref(null);
+const failedHeroPhotos = ref({});
 const page = ref(1);
 const pages = ref(1);
 const total = ref(0);
@@ -184,7 +207,7 @@ const loading = ref(false);
 const reminders = ref([]);
 const reminderIndex = ref(0);
 const currentReminder = computed(() => reminders.value[reminderIndex.value % reminders.value.length] || null);
-const shortcutArtRoot = import.meta.env.BASE_URL + "images/field-guide/";
+const shortcutArtRoot = import.meta.env.BASE_URL + "images/destination/";
 const quickLinks = [
   { to: "/calendar", label: "赛事日历", icon: "calendar" },
   { to: "/radar", label: "拿奖雷达", icon: "radar" },
@@ -195,6 +218,8 @@ const covers = computed(() => edition.value.covers || []);
 const chosenRaceId = ref(window.history.state?.homeEditionRace || '');
 const cover = computed(() => covers.value.find(item => item.raceId === chosenRaceId.value)
   || covers.value[0] || edition.value.cover);
+const heroCityKey = computed(() => cover.value?.cityKey === 'shanghai' ? 'shanghai' : 'shenzhen');
+const heroPlace = computed(() => heroCityKey.value === 'shanghai' ? '上海 · 黄浦江' : '深圳湾公园');
 const brief = computed(() => covers.value.length > 1 ? cover.value.news : edition.value.news);
 const athlete = computed(() => edition.value.athlete);
 const failedCovers = ref({}), athleteImageFailed = ref(false);
@@ -271,14 +296,29 @@ async function loadCatalog() {
 function nextReminder() { reminderIndex.value = (reminderIndex.value + 1) % Math.max(1, reminders.value.length); }
 let reminderTimer;
 onMounted(() => { reminderTimer = window.setInterval(nextReminder, 5000); });
-onUnmounted(() => { window.clearInterval(reminderTimer); clearTimeout(searchTimer); });
-const searching = computed(() => !!q.value.trim());
-let searchTimer = 0;
+onUnmounted(() => { window.clearInterval(reminderTimer); });
+const searching = computed(() => route.query.finder === '1' || !!q.value);
+const filterSummary = computed(() => [q.value, formatMonth(finderMonth.value), distanceOptions.find(item => item.value && item.value === finderDistance.value)?.label].filter(Boolean).join(' · ') || '所有月份与项目');
 let loadSeq = 0;
 const province = ref("");
 const availableCities = ref([]), availableMonths = ref([]);
 const currentYear = new Date(Date.now() + 8 * 3600 * 1000).getUTCFullYear();
 const years = computed(() => [...new Set([currentYear - 1, currentYear, currentYear + 1, currentYear + 2, ...availableMonths.value.map(value => Number(value.slice(0, 4))), ...(month.value ? [Number(month.value.slice(0, 4))] : [])])].filter(year => year > 1900).sort((a, b) => a - b));
+const finderMonths = computed(() => {
+  const today = new Date();
+  const soon = Array.from({length: 13}, (_, i) => {
+    const date = new Date(today.getFullYear(), today.getMonth() + i, 1);
+    return ym(date.getFullYear(), date.getMonth() + 1);
+  });
+  return [...new Set([...availableMonths.value, ...soon, finderMonth.value].filter(Boolean))].sort((a,b) => {
+    const start = soon[0];
+    if ((a < start) !== (b < start)) return a < start ? 1 : -1;
+    return a < start ? b.localeCompare(a) : a.localeCompare(b);
+  });
+});
+function formatMonth(value) {
+  return value ? value.slice(0,4) + '年' + Number(value.slice(5)) + '月' : '';
+}
 const selectedYear = ref(currentYear);
 
 
@@ -330,19 +370,30 @@ function distanceParam() {
   return picked.length === 1 ? picked[0] : "";
 }
 
-function queueSearch() {
-  if (q.value.trim()) sheet.value = "";
-  page.value = 1;
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(load, 200);
+async function submitSearch() {
+  const query = {finder:'1'};
+  if (draftKeyword.value.trim()) query.q = draftKeyword.value.trim();
+  if (draftMonth.value) query.month = draftMonth.value;
+  if (draftDistance.value) query.distance = draftDistance.value;
+  await router.push({path:'/',query});
+  await nextTick();
+  resultsPanel.value?.focus({preventScroll:true});
+  resultsPanel.value?.scrollIntoView({block:'start', behavior:'auto'});
 }
-
-function submitSearch() {
-  clearTimeout(searchTimer);
-  page.value = 1;
-  return load();
+async function closeFinder() {
+  await router.push({path:'/'});
+  window.scrollTo({top:0, behavior:'auto'});
 }
-
+watch(() => route.fullPath, () => {
+  if (route.path !== '/') return;
+  pageMinHeight.value = 0;
+  draftKeyword.value = q.value;
+  draftMonth.value = finderMonth.value;
+  draftDistance.value = finderDistance.value;
+  sheet.value = '';
+  page.value = 1;
+  load();
+});
 function turnPage(next) {
   page.value = next;
   return load();
@@ -354,8 +405,11 @@ async function load(options = {}) {
   loadError.value = "";
   const query = q.value.trim();
   const params = new URLSearchParams({ scope: "public" });
-  if (query) {
-    params.set("q", query);
+  if (searching.value) {
+    if (route.query.finder === "1") params.set("finder", "1");
+    if (query) params.set("q", query);
+    if (finderMonth.value) params.set("month", finderMonth.value);
+    if (finderDistance.value) params.set("distance", finderDistance.value);
     params.set("status", "all");
   } else {
     if (city.value) params.set("city", city.value);

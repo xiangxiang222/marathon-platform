@@ -41,10 +41,10 @@ for (const file of runtime.filter(file => /\.(?:js|wxml|wxss|json)$/.test(file.n
     assert.ok(included(asset), file.name + ' references excluded asset ' + asset);
   }
 }
-// Both clients ship the same three index illustrations. Any other local image
+// Both clients ship the same three home shortcut symbols. Any other local image
 // referenced by a page is already checked against the packaging rules above.
 for (const key of ['calendar', 'radar', 'news']) {
-  assert.ok(assets.has('images/field-guide/' + key + '.png'), 'Required home illustration: ' + key);
+  assert.ok(assets.has('images/destination/' + key + '.png'), 'Required home shortcut: ' + key);
 }
 for (const option of ['minified', 'minifyWXSS', 'minifyWXML']) {
   assert.equal(config.setting[option], true, 'Enable ' + option + ' to preserve package headroom');

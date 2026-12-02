@@ -1,6 +1,6 @@
 {
   "raceId": "shanghai",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "intro": "上马始于1996年的上海国际市民马拉松赛。它把外滩、中心城区与海派文化串在一场42.195公里的奔跑中：2020年获得世界田联白金标，2024年进入雅培世界马拉松大满贯候选评估。年度档案分别记录规则、装备与成绩，避免把某一届的体验当成永久承诺。",
   "highlights": [
     {
@@ -56,6 +56,55 @@
           "title": "2026 上海马拉松全程赛道示意图",
           "holder": "跑圈编辑部",
           "attribution": "依据上海马拉松组委会当届路线图绘制"
+        },
+        "roadbook": [
+          {
+            "title": "由江岸进入街区",
+            "location": "外滩至南京路",
+            "fact": "从外滩金牛广场出发，进入南京路步行街，继续经过静安寺一带。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sh-reg-2026-cn",
+              "sh-map-2026-cn",
+              "sh-animated-map-2026"
+            ]
+          },
+          {
+            "title": "从市中心转入滨江",
+            "location": "新天地至龙腾大道",
+            "fact": "经新天地后进入滨江赛段，龙腾大道是后程地标。",
+            "analysis": "进入滨江后留意对向跑者与自己的行进方向，按公里牌决定加速时机。",
+            "focus": true,
+            "sourceIds": [
+              "sh-reg-2026-cn",
+              "sh-map-2026-cn",
+              "sh-animated-map-2026"
+            ]
+          },
+          {
+            "title": "从龙华转向终点",
+            "location": "龙华至徐家汇",
+            "fact": "全程收于中山南二路（徐家汇体育公园）。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sh-reg-2026-cn",
+              "sh-map-2026-cn",
+              "sh-animated-map-2026"
+            ]
+          }
+        ],
+        "revision": {
+          "previousYear": "2025",
+          "before": "从 12 号门进入上海体育场终点区域。",
+          "after": "终点安排在中山南二路，靠近徐家汇体育公园，原冲刺弯道改为较开阔的直道。",
+          "sourceIds": [
+            "sh-2025-guide-en",
+            "sh-reg-2026-cn",
+            "sh-map-2026-cn",
+            "sh-draw-city-nov26"
+          ]
         }
       },
       "registration": {
@@ -65,7 +114,7 @@
         "drawDate": "2026-06-30（下午）",
         "fee": "中国籍人民币200元；外国籍人民币1150元或160美元。",
         "qualification": "比赛日须年满20周岁，具有长跑锻炼基础并符合组委会健康要求。符合上马系列赛规定名次的跑者可走直通通道。",
-        "applicants": "",
+        "applicants": "381,900人（赛事报名总量，市政府英文网11月30日发布）",
         "eligibleApplicants": "",
         "lotteryPool": "",
         "drawQuota": "",
@@ -75,7 +124,8 @@
         "note": "迷你跑于12月5日独立举办，计划15000人，另开报名。全马报名总数、实际抽签人数、抽签名额和中签率待补。",
         "sourceIds": [
           "sh-reg-2026-cn",
-          "sh-2026-reg-en"
+          "sh-2026-reg-en",
+          "sh-draw-city-nov26"
         ],
         "payment": "普通中签者在2026-07-20 12:00前缴费确认。",
         "direct": "2026上海女子半马前200名、苏州河半马男子前150名及女子前100名、上海半马男子前200名及女子前100名按规程直通。"
@@ -143,20 +193,23 @@
         },
         "transport": {
           "start": "",
-          "finish": "",
+          "finish": "领取奖牌和完赛物资后，从上海体育场4号通道进入、1号通道离开。A1–A3、B1–B2存衣区从体育公园1号门离开，其余存衣区走2号门，均可前往上海体育馆地铁站（1、4号线）。",
           "expo": "",
-          "sourceIds": []
+          "sourceIds": [
+            "sh-city-raceday-2026"
+          ]
         },
         "raceDay": {
           "startTime": "竞速轮椅06:45；全马07:00。05:30起分区集结。",
           "timeLimit": "全马终点关门时间13:30；分段关门时间以官网当届路线图图例为准。",
           "bagDrop": "全马06:45前在起点存衣，14:30前凭大号码布在终点领回。",
-          "aidStations": "",
+          "aidStations": "5公里起每5公里设饮料与饮水站，7.5公里起每5公里设饮水和降温站。25公里提供能量胶，32.5公里、37.5公里提供香蕉。",
           "toilets": "",
           "medical": "报名公告说明赛道设补给站、医疗点和多语言志愿服务，具体点位待当届跑者指南。",
           "sourceIds": [
             "sh-reg-2026-cn",
-            "sh-map-2026-cn"
+            "sh-map-2026-cn",
+            "sh-city-raceday-2026"
           ]
         },
         "tips": [
@@ -275,7 +328,45 @@
           "holder": "跑圈编辑部",
           "attribution": "依据上海市政府发布的跑者指南与交通管制公告绘制",
           "sourceUrl": "https://english.shanghai.gov.cn/cmsres/5a/5a5fb96be0964cc0bbda5399a8b81537/f3eba255cfbbcb11b8ea087c999d3b1d.jpg"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "由江岸进入街区",
+            "location": "外滩至南京路",
+            "fact": "从外滩金牛广场出发，进入南京路步行街，继续经过静安寺一带。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sh-2025-preview",
+              "sh-2025-guide-en",
+              "sh-2025-traffic-en"
+            ]
+          },
+          {
+            "title": "从市中心转入滨江",
+            "location": "新天地至龙腾大道",
+            "fact": "经新天地后进入滨江赛段，龙腾大道是后程地标。",
+            "analysis": "进入滨江后留意对向跑者与自己的行进方向，按公里牌决定加速时机。",
+            "focus": true,
+            "sourceIds": [
+              "sh-2025-preview",
+              "sh-2025-guide-en",
+              "sh-2025-traffic-en"
+            ]
+          },
+          {
+            "title": "从龙华转向终点",
+            "location": "龙华至徐家汇",
+            "fact": "全程收于上海体育场（由12号门进入终点区域）。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sh-2025-preview",
+              "sh-2025-guide-en",
+              "sh-2025-traffic-en"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "上马官网或上马APP预报名，普通参赛资格通过抽签确定。官方称本届首次提前半年预报名、预报名期延长至一个月。",
@@ -606,7 +697,48 @@
           "title": "2024 上海马拉松全程赛道示意图",
           "holder": "跑圈编辑部",
           "attribution": "依据上海市体育局发布会路线图与赛前说明绘制"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "由江岸进入街区",
+            "location": "外滩至南京路",
+            "fact": "从外滩金牛广场出发，进入南京路步行街，继续经过静安寺一带。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sh-2024-launch",
+              "sh-2024-preview",
+              "sh-2024-preview-gallery",
+              "sh-2024-city-preview"
+            ]
+          },
+          {
+            "title": "从市中心转入滨江",
+            "location": "新天地至龙腾大道",
+            "fact": "经新天地后进入滨江赛段，龙腾大道是后程地标。",
+            "analysis": "进入滨江后留意对向跑者与自己的行进方向，按公里牌决定加速时机。",
+            "focus": true,
+            "sourceIds": [
+              "sh-2024-launch",
+              "sh-2024-preview",
+              "sh-2024-preview-gallery",
+              "sh-2024-city-preview"
+            ]
+          },
+          {
+            "title": "从龙华转向终点",
+            "location": "龙华至徐家汇",
+            "fact": "全程收于徐家汇体育公园庆典广场。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "sh-2024-launch",
+              "sh-2024-preview",
+              "sh-2024-preview-gallery",
+              "sh-2024-city-preview"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "上马官网或上马APP预报名，抽签确定普通参赛资格；中签后付费。符合系列赛直通条件者及慈善名额另设通道。",
@@ -898,7 +1030,7 @@
   "stories": [
     {
       "title": "一瓶水，下一年变成冰袖",
-      "body": "2024赛道回收的塑料水瓶经过分拣、清洗与再生处理，在2025年变成发给跑者的冰袖。比一句环保口号更直观的是：上一届消耗的材料，成为下一届可以继续使用的装备。",
+      "body": "2025年上海马拉松发给跑者的冰袖，原材料的一部分来自上一届赛道上回收的塑料水瓶。瓶子先被收集、分拣和清洗，再经再生处理成为新制品。2024年是材料的回收年份，2025年才是这件装备发到选手手里的年份。\n\n从赛道补水到下一次上场，能追踪的是这条具体的材料去向。收藏2025年上马物料时，冰袖与当届的号码布、完赛奖牌可以放在一起看；要解释它为何与上马有关，还要往前翻一届。",
       "sourceIds": [
         "sh-2025-preview",
         "sh-2025-recap"
@@ -907,7 +1039,7 @@
     },
     {
       "title": "大众奖牌与Tiffany奖项是两回事",
-      "body": "2024与2025的Tiffany合作针对特定领奖台名次。大众完赛者领取当届大众奖牌：2024的石库门与上马之星，2025上海造币厂铸造的“光芒”。看奖牌资讯时，应先辨认适用组别。",
+      "body": "2024年的上马大众完赛奖牌用石库门和“上马之星”作设计线索。到了2025年，大众跑者领到的是上海造币厂铸造、名为“光芒”的完赛牌。两枚奖牌从主题到年份，都可以分别辨认。\n\n同两届资讯里还会看到Tiffany的名字。这项合作对应特定领奖台名次，授予对象与大众完赛者不同。若是给自己的收藏配一张说明卡，先写参加哪一年、凭什么获得，再注明奖牌或奖项的名称，比仅写“上马纪念品”更准确。",
       "sourceIds": [
         "sh-2024-preview",
         "sh-2025-preview"
@@ -915,15 +1047,16 @@
     },
     {
       "title": "“小马达”的十周年",
-      "body": "2025年，上马志愿者“小马达”品牌迎来十周年。近4400名志愿者在检录、补给、存衣、医疗协助等岗位服务，官方还制作了十周年纪念徽章。",
+      "body": "2025年上海马拉松的志愿者有一个用了十年的名字——“小马达”。当届近4,400名志愿者分布在检录、存衣、赛道补给、医疗协助等岗位。对选手来说，从进区到冲线，会在一场比赛的不同阶段反复遇见他们。\n\n十周年还留下了一枚志愿者纪念徽章。它纪念的是这支志愿服务队伍的十年；同年大众跑者领取的“光芒”完赛奖牌记下的是各自跑过的42.195公里。两件藏品放在一起，能把选手和服务者的记忆分开。",
       "sourceIds": [
-        "sh-2025-recap"
+        "sh-2025-recap",
+        "sh-2025-preview"
       ],
       "editionYear": "2025"
     },
     {
       "title": "东方明珠和黄浦江藏在字母里",
-      "body": "上马30周年新标识的 G、O 连在一起，勾出东方明珠的轮廓，也组成向前出发的 GO；底部的 M 化作黄浦江。路线贯穿滨江地带，城市地标在比赛路线上和视觉标识里都能找到。",
+      "body": "2026年上马30周年标识里，先看上方相连的G和O。两个字母拼成出发的“GO”，连起来的线条又勾出东方明珠的轮廓。把目光往下移，M的线条取自黄浦江。\n\n这套标识把上海跑者熟悉的两个观景尺度放在一处：远处是天际线，脚边是沿江延伸的城市道路。在当届沿滨江地带的比赛路线上可以辨认这种联系。收藏号码布或其他当届物料时，也可以从这三个字母认出30周年版本。",
       "sourceIds": [
         "sh-brand-2026",
         "sh-reg-2026-cn"
@@ -1233,6 +1366,28 @@
         "2025"
       ],
       "verifiedAt": "2026-11-20"
+    },
+    {
+      "id": "sh-draw-city-nov26",
+      "publisher": "上海市人民政府英文网",
+      "title": "Shanghai Marathon draws record registrations in 30th anniversary year",
+      "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261130/7890f62e202b462d9474dc986628ac44.html",
+      "publishedAt": "2026-11-30",
+      "verifiedAt": "2026-12-02",
+      "applicableYears": [
+        "2026"
+      ]
+    },
+    {
+      "id": "sh-city-raceday-2026",
+      "title": "2026 Shanghai Marathon: Race-day guide for runners",
+      "publisher": "上海市人民政府英文网（上海市体育局、上海马拉松）",
+      "url": "https://english.shanghai.gov.cn/en-SportsEvents/20261125/979927a76d514cf0a2c0866aa8f8bf2d.html",
+      "publishedAt": "2026-11-25",
+      "applicableYears": [
+        "2026"
+      ],
+      "verifiedAt": "2026-12-02"
     }
   ],
   "schemaVersion": 2,
@@ -1334,7 +1489,6 @@
   "gaps": [
     {
       "fields": [
-        "editions.2026.registration.applicants",
         "editions.2026.registration.lotteryRate",
         "editions.2026.gear"
       ],
@@ -1366,6 +1520,28 @@
         "editions[].gear[].imageUrl"
       ],
       "reason": "2024 发布会现场图包含奖牌设计背景。2025 服装和奖牌有公开发布资料。两个已赛届次的实物图均待取得小程序展示许可。"
+    }
+  ],
+  "artDirection": {
+    "accent": "#5A8395",
+    "secondary": "#D6A65D",
+    "paper": "#F5F0E7",
+    "caption": "原创城市插画 · 上海东方明珠",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/shanghai.jpg"
+  },
+  "news": [
+    {
+      "id": "sh-draw-city-nov26-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-11-30",
+      "tag": "报名与服务",
+      "title": "2026上马报名达38.19万人，终点新增四处会合点",
+      "summary": "赛事披露了报名总量，并公布了上海体育场周边的亲友会合安排。",
+      "body": "2026上马收到381,900份报名，其中约14,000名报名者来自海外。全马计划规模为3万人。报名总数涵盖了不同资格渠道，常规抽签的入池人数和抽出名额还要分别确认，不能直接把3万除以381,900当作个人中签率。\n\n已经拿到号码布的选手，更值得先确认终点怎么找人。上海体育场周边增设四处亲友会合点，可在赛前与家人约好其中一处。比赛日，亲友可在“我的上马”微信小程序用号码布编号查看选手位置，再前往约定地点，避免在终点人群里临时碰面。",
+      "sourceIds": [
+        "sh-draw-city-nov26"
+      ]
     }
   ]
 }

@@ -17,6 +17,9 @@ for(const race of catalog.races){
   assert.equal(archive.raceId,race.id);
   const seed = { race, archive };
   validateArchiveInput(seed, seed, null, race.id, '/marathon');
+  const poster = archive.artDirection;
+  assert.equal(poster.coverUrl, '/marathon/images/race-archive-art/covers/'+race.id+'.jpg');
+  assert.ok(poster.caption && fs.existsSync(path.join(root,'web/public',poster.coverUrl.slice('/marathon/'.length))));
   assert.ok(fs.existsSync(path.join(root,'web/public/images/race-landmarks',race.id+'.svg')));
   assert.ok(fs.existsSync(path.join(root,'miniprogram/images/race-landmarks',race.id+'.png')));
   assert.ok(race.name&&race.city&&race.summary&&race.tagline);
@@ -40,6 +43,16 @@ for(const race of catalog.races){
     assert.ok(e.route&&e.registration&&e.participation&&Array.isArray(e.results)&&Array.isArray(e.gear));
     assert.ok(!e.status || ['completed','scheduled','cancelled','postponed'].includes(e.status), race.id+' '+e.year+' invalid edition status');
     assert.ok((e.route.analysis || []).every(item=>typeof item==='string'), race.id+' '+e.year+' route analysis must be displayable text');
+    const citesYear = (ids, year) => ids?.some(id => sources.get(id)?.applicableYears.map(String).includes(String(year)));
+    for (const stage of e.route.roadbook || []) {
+      assert.ok(citesYear(stage.sourceIds, e.year), race.id+' '+e.year+' roadbook segment needs evidence for its edition');
+    }
+    if (e.route.revision) {
+      const revision = e.route.revision;
+      for (const year of [revision.previousYear, e.year]) {
+        assert.ok(citesYear(revision.sourceIds, year), race.id+' course comparison needs evidence for '+year);
+      }
+    }
     assert.ok(e.gear.every(item=>['参赛服','奖牌','参赛包','完赛包'].includes(item.category)), race.id+' '+e.year+' invalid gallery category');
     if(e.date)assert.ok(e.dateSourceIds.length,race.id+' date evidence '+e.year);
     if(e.status==='scheduled' || (e.date && e.date>(archive.updatedAt||catalog.updatedAt))){assert.equal(e.results.length,0);assert.ok(!e.participation.starters&&!e.participation.finishers)}

@@ -9,12 +9,17 @@ async function main() {
     const entries = [];
     for (const family of ['navigation', 'quick']) {
       for (const name of fs.readdirSync(path.join(root, 'web/src/assets', family)).filter(name => name.endsWith('.svg'))) {
-        entries.push({ source: path.join(root, 'web/src/assets', family, name), target: path.join(root, 'miniprogram/images', (family === 'quick' ? 'quick-' : '') + name.replace('.svg', '.png')), size: family === 'quick' ? 120 : 72 });
+        entries.push({ source: path.join(root, 'web/src/assets', family, name), target: path.join(root, 'miniprogram/images', (family === 'quick' ? 'quick-' : '') + name.replace('.svg', '.png')), size: family === 'quick' ? 120 : 81 });
       }
     }
     for (const family of ['runner', 'club']) {
       for (const name of fs.readdirSync(path.join(root, 'miniprogram/images', family)).filter(name => name.endsWith('.svg'))) {
-        entries.push({ source: path.join(root, 'miniprogram/images', family, name), target: path.join(root, 'miniprogram/images', family, name.replace('.svg', '.png')), size: family === 'runner' ? 96 : 72 });
+        const source = path.join(root, 'miniprogram/images', family, name);
+        if (family === 'runner') {
+          const publicIcon = path.join(root, 'web/public/images/runner', name);
+          if (fs.existsSync(publicIcon)) fs.copyFileSync(source, publicIcon);
+        }
+        entries.push({ source, target: path.join(root, 'miniprogram/images', family, name.replace('.svg', '.png')), size: family === 'runner' ? 96 : 72 });
       }
     }
     for (const entry of entries) {

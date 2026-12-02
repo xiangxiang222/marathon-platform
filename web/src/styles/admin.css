@@ -422,7 +422,7 @@ a { color: var(--accent); }
 .accounts-panel>.check-form, .accounts-panel>.admin-disclosure>.check-form { max-width: 540px; }
 .admin-password-card { grid-column: 1/-1; }
 .admin-password-card form { max-width: 480px; }
-.login-page { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+.login-page { min-height:100vh; display:flex; flex-direction:column; background:linear-gradient(150deg,#eee9f6 0%,var(--bg) 52%,#fff 100%); }
 .login-brand { display: flex; align-items: center; gap: 12px; min-height: 84px; padding: 0 6vw; border-bottom: 1px solid var(--line); background: #fff; }
 .login-logo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent); color: #fff; }
 .login-logo svg { width: 25px; height: 25px; }
@@ -547,7 +547,7 @@ a { color: var(--accent); }
 .return-form .field input { width: 100%; }
 
 /* One desktop workbench scale, shared by the legacy forms and scoped submodules. */
-.admin { --red:var(--accent); --chip:var(--field-bg); --radius-card:12px; --radius-control:10px; font-size:14px; letter-spacing:normal; }
+.admin { --red:var(--accent); --chip:var(--field-bg); --radius-card:16px; --radius-control:10px; font-size:14px; letter-spacing:normal; }
 .admin :deep(*) { letter-spacing:normal; }
 .admin :deep(h1),.admin :deep(h2),.admin :deep(h3),.admin :deep(h4),.admin :deep(strong),.admin :deep(b) { font-weight:600; }
 .admin :deep(button),.admin :deep(input),.admin :deep(select),.admin :deep(textarea) { font-family:inherit; font-size:14px; }
@@ -584,3 +584,9 @@ a { color: var(--accent); }
 .admin :deep(.sidebar-brand strong) { font-weight:600; letter-spacing:normal; }
 .admin :deep(.identity-desk-intro),.admin :deep(.privacy-desk .desk-intro),.admin :deep(.feedback-metrics>button) { border-radius:12px; background:#fff; border-color:var(--line); }
 .admin :deep(.identity-desk-tabs button),.admin :deep(.feedback-filters button),.admin :deep(.feedback-admin-detail header button),.admin :deep(.shortcut-grid button) { border-radius:10px; }
+
+
+.admin .gate .gate-form { border:0; border-radius:22px; box-shadow:0 10px 40px #2b184609; }
+.admin .gate-form .primary,.admin .form-actions .save { border-radius:999px; background:var(--destination-fill); }
+.admin :deep(.operations-shell .navigation-item.is-active) { border-radius:12px; }
+.admin :deep(.overview-page .overview-welcome) { background:var(--destination-wash); border:0; border-radius:18px; }

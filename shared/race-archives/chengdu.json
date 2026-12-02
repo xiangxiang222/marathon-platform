@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "chengdu",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "intro": "成都马拉松创办于2017年。近年从金沙遗址博物馆出发，穿过老城街区，再向城南的新城地标延伸。2025年减少下穿隧道与公园内部路段，2026年加入杜甫草堂、四川博物院、青羊宫和琴台路，让这条线路的古蜀、诗意街巷与现代城市层次更加清晰。",
   "introSourceIds": [
     "cd-founding",
@@ -184,6 +184,57 @@
           "sourceUrl": "https://chengdumarathon.cn/column/articleDetail/130?column_id=68&lang=cn",
           "attribution": "依据成都马拉松组委会比赛路线图绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
+        },
+        "roadbook": [
+          {
+            "title": "从金沙跑进老城",
+            "location": "金沙遗址博物馆至天府广场",
+            "fact": "赛道经过杜甫草堂和青羊宫一带，向天府广场延伸。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-preview-2026",
+              "cd-report-2026",
+              "cd-map-2026",
+              "cd-gear-release-2026"
+            ]
+          },
+          {
+            "title": "商圈过后看准分流",
+            "location": "春熙路、望江楼公园周边",
+            "fact": "经过春熙路和熊猫塔周边后，向望江方向跑进。半马和全马终点不同。",
+            "analysis": "这里要在疲劳之前看清项目标志，全马仍要继续向城南行进。",
+            "focus": true,
+            "sourceIds": [
+              "cd-preview-2026",
+              "cd-report-2026",
+              "cd-map-2026",
+              "cd-gear-release-2026"
+            ]
+          },
+          {
+            "title": "收于城南",
+            "location": "世纪城新国际会展中心",
+            "fact": "全马终点设在世纪城新国际会展中心。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-preview-2026",
+              "cd-report-2026",
+              "cd-map-2026",
+              "cd-gear-release-2026"
+            ]
+          }
+        ],
+        "revision": {
+          "previousYear": "2025",
+          "before": "从金沙遗址博物馆东门起跑，经中心城区跑向城南。",
+          "after": "前 6 公里串联杜甫草堂、四川博物院、青羊宫与琴台路一带；成华区折返缩至双林北横路。",
+          "sourceIds": [
+            "cd-map-2025",
+            "cd-preview-2026",
+            "cd-map-2026"
+          ]
         }
       },
       "registration": {
@@ -523,6 +574,51 @@
           "sourceUrl": "https://chengdumarathon.cn/column/articleDetail/44?column_id=69&lang=cn",
           "attribution": "依据成都马拉松组委会赛事路线发布绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
+        },
+        "roadbook": [
+          {
+            "title": "出发地点",
+            "location": "金沙遗址博物馆东门",
+            "fact": "本届从金沙遗址博物馆东门起跑。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-report-2025",
+              "cd-map-2025"
+            ]
+          },
+          {
+            "title": "沿途地标",
+            "location": "本届路线摘要",
+            "fact": "从金沙遗址博物馆东门起跑，经过中心城区与城南新城；沿线景观包括宽窄巷子、春熙路、天府熊猫塔与望江楼公园。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-report-2025",
+              "cd-map-2025"
+            ]
+          },
+          {
+            "title": "终点位置",
+            "location": "全马：世纪城新国际会展中心；半马：四川大学望江校区",
+            "fact": "本届终点资料记为全马：世纪城新国际会展中心；半马：四川大学望江校区。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-report-2025",
+              "cd-map-2025"
+            ]
+          }
+        ],
+        "revision": {
+          "previousYear": "2024",
+          "before": "赛道经过桂溪生态公园内部路段。",
+          "after": "取消桂溪生态公园内部路段，并减少两处下穿隧道。",
+          "sourceIds": [
+            "cd-report-2024",
+            "cd-report-2025",
+            "cd-map-2025"
+          ]
         }
       },
       "registration": {
@@ -809,6 +905,41 @@
         "sourceIds": [
           "cd-report-2024",
           "cd24-entry-reprint"
+        ],
+        "roadbook": [
+          {
+            "title": "出发地点",
+            "location": "金沙遗址博物馆",
+            "fact": "本届从金沙遗址博物馆起跑。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-report-2024",
+              "cd24-entry-reprint"
+            ]
+          },
+          {
+            "title": "沿途地标",
+            "location": "本届路线摘要",
+            "fact": "全马、半马均从金沙遗址博物馆起跑。全马终点在世纪城新国际会展中心，半马终点在四川大学望江校区。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-report-2024",
+              "cd24-entry-reprint"
+            ]
+          },
+          {
+            "title": "终点位置",
+            "location": "全马：世纪城新国际会展中心；半马：四川大学望江校区",
+            "fact": "本届终点资料记为全马：世纪城新国际会展中心；半马：四川大学望江校区。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "cd-report-2024",
+              "cd24-entry-reprint"
+            ]
+          }
         ]
       },
       "registration": {
@@ -1273,6 +1404,17 @@
       "applicableYears": [
         "2025"
       ]
+    },
+    {
+      "id": "cd-invoice-2026",
+      "publisher": "成都马拉松组委会",
+      "title": "关于开具2026极氪汽车成都马拉松报名费发票的通知",
+      "url": "https://chengdumarathon.cn/column/articleDetail/171?column_id=70&lang=cn",
+      "publishedAt": "2026-11-09",
+      "verifiedAt": "2026-12-02",
+      "applicableYears": [
+        "2026"
+      ]
     }
   ],
   "gaps": [
@@ -1304,5 +1446,27 @@
       "reason": "2024当届赛道图入口返回拼图验证，能核到起终点和赛道大致经过区域，缺可读全程线路图。2025、2026已据当届发布图绘制示意。"
     }
   ],
-  "conflicts": []
+  "conflicts": [],
+  "artDirection": {
+    "accent": "#C79045",
+    "secondary": "#3F6E82",
+    "paper": "#F4F0E6",
+    "caption": "原创城市插画 · 成都天府熊猫塔",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/chengdu.jpg"
+  },
+  "news": [
+    {
+      "id": "cd-invoice-2026-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-11-09",
+      "tag": "赛后服务",
+      "title": "2026成马报名费发票在11月12日至19日受理",
+      "summary": "赛后开票须从官网选择对应的发票模板。",
+      "body": "2026成都马拉松报名费发票在赛后单独受理。11月9日公布的安排把申请窗口定在11月12日至19日。官网有专用发票、普通发票和个人发票三种模板，需要报销的选手先按实际用途选表，再填写与该模板对应的信息。\n\n申请通过公告指定的邮箱提交。工作人员核对无误后，同样以电子邮件送达发票。找不到纸质票时，可以先回想当时提交用的是哪一个邮箱，再核对回信。上述日期是2026届受理窗口，适用于查询这一笔报名费。",
+      "sourceIds": [
+        "cd-invoice-2026"
+      ]
+    }
+  ]
 }

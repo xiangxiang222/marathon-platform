@@ -1,5 +1,5 @@
 <template>
-  <main class="journal-page" :class="{'athlete-journal':tab==='athlete','news-journal':!clubId && tab!=='athlete'}" :data-tab="tab" :style="newsTheme && {'--news-paper':newsTheme.paper,'--news-accent':newsTheme.accent}">
+  <main class="journal-page" :class="{'athlete-journal':tab==='athlete','news-journal':!clubId && tab!=='athlete'}" :data-tab="tab">
     <header class="journal-top"><router-link :to="clubId ? '/clubs/' + clubId : '/'" aria-label="返回">‹</router-link><span>{{ clubId ? '跑团资讯' : '跑圈资讯' }}</span><router-link v-if="clubId && canManage" :to="'/clubs/' + clubId + '/news/manage'" class="publish-link">发布</router-link><span v-else class="top-spacer" aria-hidden="true"></span></header>
     <section class="journal-intro">
       <template v-if="tab==='athlete'">
@@ -56,8 +56,8 @@
           <template v-if="isProfile">
             <span v-if="tab === 'athlete'" class="person-number" aria-hidden="true">{{ row.editorialOrigin === 'manual' && !row.seasonRank && !row.rank ? '—' : String(row.pbRank || row.seasonRank || row.rank || (page - 1) * 20 + index + 1).padStart(2,'0') }}</span>
             <span class="person-portrait"><span aria-hidden="true">{{ row.name.slice(0,1) }}</span><img v-if="row.avatar || row.photo" :src="row.avatar || row.photo" :alt="row.name + '头像'" loading="lazy" @error="$event.target.hidden = true" /></span>
-            <div class="person-copy"><span class="row-kicker">{{ tab === 'pacer' ? (row.gender==='women'?'女子 · ':row.gender==='men'?'男子 · ':'')+'官方配速员' : (row.gender==='women'?'女子':'男子')+' · '+(row.editorialOrigin === 'manual' ? '运动员档案' : row.feature ? '人物专题 · PB榜' : (row.seasonYear || meta.seasonYear || currentYear)+'赛季') }}</span><h3>{{ row.name }}</h3><p v-if="tab !== 'pacer'" :class="{'feature-theme':row.feature}">{{ row.feature?.theme || row.seasonEventName || row.eventName || row.bio }}</p><template v-else><div v-if="row.raceBadges?.length" class="race-badges"><span v-for="(badge,bindex) in row.raceBadges" :key="badge.raceId + '-' + bindex" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '已确认' }}</span></div><p v-else>{{ pacerRaceLabel(row) }}</p><p v-if="row.verifiedPacerRaceNames?.length" class="verified-race-label">曾任官兔 · {{ row.verifiedPacerRaceNames.join('、') }}</p></template></div>
-            <div class="person-time"><b>{{ tab === 'pacer' ? pacerTarget(row) || '查看履历' : row.feature ? row.personalBest : row.seasonBest || row.personalBestDisplay || row.personalBest }}</b><small>{{ tab === 'pacer' ? pacerTimeLabel(row) : row.feature ? '全马 PB' : row.seasonBest ? '赛季最佳' : '全马 PB' }}</small></div><span class="row-arrow" aria-hidden="true">›</span>
+            <div class="person-copy"><span class="row-kicker">{{ tab === 'pacer' ? (row.gender==='women'?'女子 · ':row.gender==='men'?'男子 · ':'')+'官方配速员' : (row.gender==='women'?'女子':'男子')+' · '+(row.editorialOrigin === 'manual' ? '运动员档案' : row.feature ? '人物专题 · PB榜' : (row.seasonYear || meta.seasonYear || currentYear)+'赛季') }}</span><h3>{{ row.name }}</h3><p v-if="tab !== 'pacer'" :class="{'feature-theme':row.feature}">{{ row.feature?.theme || row.seasonEventName || row.eventName || row.bio }}</p><template v-else><div v-if="row.raceBadges?.length" class="race-badges"><span v-for="(badge,bindex) in row.raceBadges" :key="badge.raceId + '-' + bindex" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '名单记录' }}</span></div><p v-else>{{ pacerRaceLabel(row) }}</p><p v-if="row.verifiedPacerRaceNames?.length" class="verified-race-label">曾任官兔 · {{ row.verifiedPacerRaceNames.join('、') }}</p></template></div>
+            <div class="person-time"><b>{{ tab === 'pacer' ? pacerTarget(row) || '查看任务' : row.feature ? row.personalBest : row.seasonBest || row.personalBestDisplay || row.personalBest }}</b><small>{{ tab === 'pacer' ? pacerTimeLabel(row) : row.feature ? '全马 PB' : row.seasonBest ? '赛季最佳' : '全马 PB' }}</small></div><span class="row-arrow" aria-hidden="true">›</span>
           </template>
           <template v-else>
             <time v-if="newsTheme && tab==='race' && row.raceDate" class="dispatch-date" :datetime="row.raceDate"><b>{{ row.raceDate.slice(8) }}</b><span>{{ row.raceDate.slice(0,7) }}</span></time>
@@ -86,7 +86,7 @@ const router=useRouter();
 const coverImage=import.meta.env.BASE_URL+'images/athlete-journal/cover.jpg';
 const currentYear=Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()));
 const tabs=[{id:'all',label:'精选',heading:'精选资讯'},{id:'industry',label:'业界',heading:'业界动态'},{id:'athlete',label:'运动员',heading:'中国马拉松运动员档案'},{id:'pacer',label:'官兔',heading:'官方配速员档案'},{id:'club',label:'跑团',heading:'跑团故事'},{id:'race',label:'赛事',heading:'赛事资讯'}];
-const profileEntries=[{id:'athlete',kicker:'中国马拉松',title:'运动员档案',description:'成绩履历与成长故事'},{id:'pacer',kicker:'A 类赛事',title:'官兔档案',description:'配速任务与参赛经历'}];
+const profileEntries=[{id:'athlete',kicker:'中国马拉松',title:'运动员档案',description:'成绩履历与成长故事'},{id:'pacer',kicker:'A 类赛事',title:'官兔档案',description:'按赛事和目标时间查找'}];
 const previewPhotos=ref({athlete:[],pacer:[]}),previewTarget=ref(''),previewLabels=ref({athlete:'',pacer:''});
 const previewLoaded={athlete:false,pacer:false};
 let previewSeq=0;
@@ -166,7 +166,7 @@ function pacerTimeLabel(row) {
   const time=pacerTarget(row);
   return time ? (time.split(':').length===3 ? '时:分:秒' : '时:分')+' · 完赛目标' : '配速任务';
 }
-function pacerRaceLabel(row){const assignments=row.assignments||[],first=assignments[0]?.raceName;return first?first+(assignments.length>1?' 等 '+(row.raceCount||assignments.length)+' 场赛事':''):row.role||'查看官方配速履历';}
+function pacerRaceLabel(row){const assignments=row.assignments||[],first=assignments[0]?.raceName;return first?first+(assignments.length>1?' 等 '+(row.raceCount||assignments.length)+' 场赛事':''):row.role||'查看赛事配速任务';}
 function categoryName(v){return ({industry:'业界观察',club:'跑团来稿',stories:'跑者故事'})[v]||'跑圈资讯';}
 function authorLabel(row){return row.rights==='digest'?'跑圈编辑部':row.category==='club'&&row.rights==='original'?(row.authorName||row.author||row.clubName||row.source||''):'';}
 let disposed=false;

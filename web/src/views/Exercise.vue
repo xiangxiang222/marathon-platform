@@ -429,15 +429,15 @@ onMounted(() => {
 @media(max-width:350px){.exercise .compact-mileage{padding-right:14px;padding-left:14px}.exercise .month-art{width:32px;height:32px}.exercise .compact-mileage .month-block{gap:0}.exercise .compact-mileage .month-select{min-width:104px}}
 
 .exercise :deep(.compact .page-header-main) { min-height:56px; }
-.exercise .surface.guest-state { position:relative; isolation:isolate; overflow:hidden; margin:16px 0; padding:28px 22px; min-height:249px; border:0; border-block:2px solid var(--guide-ink); border-radius:0; background:#e9e7d6; text-align:left; }
+.exercise .surface.guest-state { position:relative; isolation:isolate; overflow:hidden; margin:16px 0; padding:28px 22px; min-height:249px; border:0; border:0; border-radius:22px; background:var(--destination-wash); text-align:left; }
 .guest-shoe {position:absolute; z-index:-1; right:-7%; bottom:7%; width:63%; height:62%; object-fit:contain; transform:rotate(-9deg);}
 .exercise .guest-state h2 {margin:0; font:700 clamp(27px,4vw,39px)/1.2 var(--guide-serif); color:var(--guide-ink);}
 .exercise .guest-state p {max-width:55%;margin:12px 0 22px;color:var(--guide-muted); }
 .exercise .guest-state .primary {width:auto; min-width:108px; padding-inline:16px; margin:0; }
-.exercise .compact-mileage { margin-top:15px; padding:16px; background:var(--guide-sheet); border-radius:0; border-top:2px solid var(--guide-ink); }
+.exercise .compact-mileage { margin-top:15px; padding:16px; background:var(--guide-sheet); border-radius:18px; border:0; }
 .exercise .compact-mileage .month-art { width:50px; height:40px; }
-.exercise .compact-mileage .mileage-value strong {color:var(--guide-ink);font:600 50px/1.1 Georgia,serif; }
-.exercise .trend-card { background:transparent; border-radius:0; border-top:1px solid var(--guide-line); }
+.exercise .compact-mileage .mileage-value strong {color:var(--guide-ink);font:600 50px/1.1 var(--font); }
+.exercise .trend-card { background:var(--card); border-radius:18px; border:0; }
 .exercise :is(.chart-heading h2,.records-heading h2) {font:650 22px/1.3 var(--guide-serif);}
 @media(min-width:760px) {
   :global(.stage:has(> .exercise)), :global(.stage:has(> .exercise) > .dock) {width:min(100%,900px);}

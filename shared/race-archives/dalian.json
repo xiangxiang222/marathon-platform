@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "raceId": "dalian",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-02",
   "intro": "大连马拉松创办于1987年。东港的海港景观与中山广场、人民广场等城市广场建筑群，是大马鲜明的辨识点。路线强调山海相连、穿城而行；赛期近年从2024年10月转到2025年5月、2026年4月，不能把某一年的季节写成赛事永久安排。",
   "introSourceIds": [
     "dl-report-2025",
@@ -174,7 +174,45 @@
           "sourceUrl": "https://news.qq.com/rain/a/20260418A06HFM00",
           "attribution": "依据大连马拉松组委会赛道图 · 大连本地宝刊载绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "由东港进入中心城区",
+            "location": "东港、人民路、中山路",
+            "fact": "全马与半马从东港出发，沿人民路和中山路前往星海湾。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-preview-2026",
+              "dl-course-roads-2026",
+              "dl-route-map-2026"
+            ]
+          },
+          {
+            "title": "星海湾分出两个终点",
+            "location": "星海湾",
+            "fact": "半马在星海湾附近收尾，全马继续回到港湾区域。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-preview-2026",
+              "dl-course-roads-2026",
+              "dl-route-map-2026"
+            ]
+          },
+          {
+            "title": "华乐街掉头后回港",
+            "location": "华乐街至东港",
+            "fact": "后程在华乐街折返，再回东港完赛。",
+            "analysis": "第一次回到港区时先控制节奏，掉头后再编排最后一段。",
+            "focus": true,
+            "sourceIds": [
+              "dl-preview-2026",
+              "dl-course-roads-2026",
+              "dl-route-map-2026"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "大众选手预报名后抽签，中签缴费；精英选手由组委会定向邀请。",
@@ -545,7 +583,42 @@
           "sourceUrl": "https://dl.bendibao.com/xiuxian/2025310/85991.shtm",
           "attribution": "依据大连马拉松组委会赛道图 · 大连本地宝刊载绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "由东港进入中心城区",
+            "location": "东港、人民路、中山路",
+            "fact": "全马与半马从东港出发，沿人民路和中山路前往星海湾。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-report-2025",
+              "dl25-course-reprint"
+            ]
+          },
+          {
+            "title": "星海湾分出两个终点",
+            "location": "星海湾",
+            "fact": "半马在星海湾附近收尾，全马继续回到港湾区域。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-report-2025",
+              "dl25-course-reprint"
+            ]
+          },
+          {
+            "title": "华乐街掉头后回港",
+            "location": "华乐街至东港",
+            "fact": "后程在华乐街折返，再回东港完赛。",
+            "analysis": "第一次回到港区时先控制节奏，掉头后再编排最后一段。",
+            "focus": true,
+            "sourceIds": [
+              "dl-report-2025",
+              "dl25-course-reprint"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "大众报名后抽签，符合年龄组成绩标准者可直通。",
@@ -751,7 +824,45 @@
           "sourceUrl": "https://news.sohu.com/a/815888926_100048098",
           "attribution": "依据第34届大连马拉松赛赛道图 · 跑步之声刊载绘制",
           "usageTerms": "依据当届路线事实原创绘制，供赛事回顾。"
-        }
+        },
+        "roadbook": [
+          {
+            "title": "出发地点",
+            "location": "东港商务区港浦路与珠荷街交汇处",
+            "fact": "本届从东港商务区港浦路与珠荷街交汇处起跑。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-preview-2024",
+              "dl24-entry-nen",
+              "dl24-course-and-kit-press"
+            ]
+          },
+          {
+            "title": "沿途地标",
+            "location": "本届路线摘要",
+            "fact": "赛前介绍从东港出发，将中山广场、人民路、中山路等城市建筑与街道纳入赛事景观；完整道路顺序未核实。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-preview-2024",
+              "dl24-entry-nen",
+              "dl24-course-and-kit-press"
+            ]
+          },
+          {
+            "title": "终点位置",
+            "location": "全马：港浦路与珠荷街交汇处；半马：会展路期货大厦；欢乐跑：港东五街",
+            "fact": "本届终点资料记为全马：港浦路与珠荷街交汇处；半马：会展路期货大厦；欢乐跑：港东五街。",
+            "analysis": "",
+            "focus": false,
+            "sourceIds": [
+              "dl-preview-2024",
+              "dl24-entry-nen",
+              "dl24-course-and-kit-press"
+            ]
+          }
+        ]
       },
       "registration": {
         "method": "官方报名渠道预报名，全马、半马和欢乐跑均抽签。",
@@ -1035,7 +1146,7 @@
       "publisher": "辽宁省人民政府／新华网",
       "publishedAt": "2026-04-28",
       "accessedAt": "2026-11-18",
-      "verifiedAt": "2026-11-18",
+      "verifiedAt": "2026-12-02",
       "applicableYears": [
         "1987",
         "2026"
@@ -1282,5 +1393,27 @@
       "reason": "已有2024与2026实物发布图出处，2025参赛服和奖牌原图及其余届可公开展示的实拍或许可待补。"
     }
   ],
-  "conflicts": []
+  "conflicts": [],
+  "artDirection": {
+    "accent": "#356F89",
+    "secondary": "#C6534E",
+    "paper": "#F4F2EC",
+    "caption": "原创城市插画 · 大连东港与东方水城",
+    "sourceType": "原创插画",
+    "coverUrl": "/marathon/images/race-archive-art/covers/dalian.jpg"
+  },
+  "news": [
+    {
+      "id": "dl-report-2026-brief",
+      "editionYear": "2026",
+      "publishedAt": "2026-04-28",
+      "tag": "赛场之外",
+      "title": "2026大马领物的三天，博览广场同时摆出了海钓与大连焖子",
+      "summary": "今年的领物行程与文体旅产业博览会在同一个场馆相遇。",
+      "body": "2026年4月23日至25日，选手到大连世界博览广场领取赛事物品时，也走进了同地举行的博览会。展厅里既能看到本地文创和大连焖子，还有海钓相关展示。对陪同到场的亲友，这一站也有号码布之外的内容可看。\n\n开幕首日参观超过1.4万人次。这个数字计的是展会访问量，选手与看展者都可能在其中。整理本届回忆时，展览日期可以用来定位领物照片；想知道比赛真正起跑了多少人，要另看赛事的起跑统计。",
+      "sourceIds": [
+        "dl-report-2026"
+      ]
+    }
+  ]
 }

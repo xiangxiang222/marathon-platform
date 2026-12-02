@@ -1,7 +1,7 @@
 {
   "navigationBarTitleText": "同跑",
   "navigationStyle": "custom",
-  "navigationBarBackgroundColor": "#f5f0e5",
-  "backgroundColor": "#f5f0e5",
-  "navigationBarTextStyle": "black"
+  "navigationBarBackgroundColor": "#405979",
+  "backgroundColor": "#f6f5f8",
+  "navigationBarTextStyle": "white"
 }

@@ -8,7 +8,26 @@ function archiveBaseline(id) {
   const race = catalog.races.find(item => item.id === id);
   return race ? JSON.parse(JSON.stringify({ race, archive: archives[id] })) : null;
 }
-function archiveRecord(id, db) { return mergeArchiveRecord(archiveBaseline(id), readArchiveEdit(db, id), previousSeeds[id]); }
+function archiveRecord(id, db) {
+  const seed = archiveBaseline(id);
+  const edit = readArchiveEdit(db, id);
+  const merged = mergeArchiveRecord(seed, edit, previousSeeds[id]);
+  if (!merged || !edit) return merged;
+  // Older editor snapshots may describe a different course for the same year.
+  // Keep the researched roadbook and revision attached to the course they describe.
+  for (const edition of merged.archive.editions) {
+    const original = seed.archive.editions.find(row => String(row.year) === String(edition.year))?.route;
+    const route = edition.route;
+    if (!original || !route) continue;
+    const courseChanged = ['summary', 'start', 'finish'].some(key => (route[key] || '') !== (original[key] || ''));
+    if (courseChanged && route.roadbook && JSON.stringify(route.roadbook) === JSON.stringify(original.roadbook)) {
+      delete route.roadbook;
+    }
+    if (route.revision && (courseChanged || (route.changes || '') !== (original.changes || ''))
+        && JSON.stringify(route.revision) === JSON.stringify(original.revision)) delete route.revision;
+  }
+  return merged;
+}
 
 function raceArchiveId(race) {
   if (!race || race.meet === 'online' || /trail/.test(String(race.kind || race.kinds || ''))) return '';

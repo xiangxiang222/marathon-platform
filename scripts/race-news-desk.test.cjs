@@ -49,3 +49,14 @@ test('a verified postponement preserves the prior calendar date and publishes th
     assert.match(desk.scope.find(row => row.id === id).status,/排除/)
   }
 })
+
+test('2026 Xingyi and Guangzhou youth trail reports keep each start and cutoff with its group', () => {
+  const articles = require('../shared/race-news-edition-desk.json').articles
+  const xingyi = articles.find(row => row.race.raceId === 'zuiku-33292')
+  assert.match(xingyi.body, /50K.{0,20}7时从马岭河/)
+  assert.match(xingyi.body, /28K[\s\S]{0,80}8时、9时/)
+  const guangzhou = articles.find(row => row.race.raceId === 'zuiku-99229')
+  assert.match(guangzhou.body, /8公里[\s\S]{0,65}12时15分关门/)
+  const nujiang = articles.find(row => row.race.raceId === 'zuiku-65697')
+  assert.match(nujiang.body, /40K和20K均在8时出发/)
+})

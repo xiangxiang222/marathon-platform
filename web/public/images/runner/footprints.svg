@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m6.5 5.4 20.85-2.65 3.1 25.75-21.2 3.2z" fill="#b4c2a9" stroke="#173e3a" stroke-width="1.7"/>
-    <path d="m4.75 4.65 20.35-2.4 3.2 25.5L8 30.55z" fill="#173e3a" stroke="#173e3a" stroke-width="1.65"/>
-    <g transform="rotate(-7 16.5 14)"><circle cx="16.5" cy="14" r="6" stroke="#faf5e6" stroke-width="1.25"/>
-      <ellipse cx="16.5" cy="14" rx="2.7" ry="6" stroke="#faf5e6" stroke-width="1"/><path d="M10.8 14h11.4" stroke="#faf5e6" stroke-width="1"/>
+    <path d="m6.5 5.4 20.85-2.65 3.1 25.75-21.2 3.2z" fill="#d4c5ed" stroke="#40374f" stroke-width="1.7"/>
+    <path d="m4.75 4.65 20.35-2.4 3.2 25.5L8 30.55z" fill="#40374f" stroke="#40374f" stroke-width="1.65"/>
+    <g transform="rotate(-7 16.5 14)"><circle cx="16.5" cy="14" r="6" stroke="#f7f3fc" stroke-width="1.25"/>
+      <ellipse cx="16.5" cy="14" rx="2.7" ry="6" stroke="#f7f3fc" stroke-width="1"/><path d="M10.8 14h11.4" stroke="#f7f3fc" stroke-width="1"/>
     </g>
     <path d="m13 24 9-1.2" stroke="#c7ab75" stroke-width="1.8"/>
 </svg>

@@ -21,11 +21,11 @@ test('home shows today as text and one shortcut per destination, with clubs in t
   const manifest = JSON.parse(readFileSync(join(mini,'app.json'), 'utf8'));
   assert.equal(manifest.tabBar.list.find(tab => tab.text === '跑团').pagePath, 'pages/clubs/clubs');
   for (const plate of ['calendar','radar','news']) {
-    const file = 'images/field-guide/' + plate + '.png';
+    const file = 'images/destination/' + plate + '.png';
     assert.ok(home.includes('src="/' + file + '"'), 'local shortcut art ' + plate);
     const png = readFileSync(join(mini,file));
     assert.equal(png.toString('ascii', 1, 4), 'PNG');
-    assert.ok(png.readUInt32BE(16) >= 3 * 59 && png.readUInt32BE(20) >= 3 * 48, 'native art is sharp at 3x');
+    assert.ok(png.readUInt32BE(16) >= 3 * 25 && png.readUInt32BE(20) >= 3 * 25, 'native art is sharp at 3x');
   }
   const header = home.slice(0, home.indexOf('<view class="home-header">'));
   assert.match(header, /<text[^>]*>{{todayLabel}}<\/text>/);
@@ -43,14 +43,25 @@ test('home keeps its archive and filtered race list, and queries only public rac
   await page.load();
   const input = '  北京  ';
   page.onQ(event({}, input));
-  clearTimeout(page.searchTimer);
-  assert.equal(page.data.searching, true);
-  await page.load();
-  assert.equal(page.data.races[0].id, race.id);
-  page.onQ(event({}, ''));
-  clearTimeout(page.searchTimer);
-  await page.load();
   assert.equal(page.data.searching, false);
+  page.openFinderMonth();
+  page.pickFinderMonth(event({value:'2026-12'}));
+  page.openFinderProject();
+  page.pickFinderProject(event({value:'full'}));
+  assert.equal(requests.filter(call => call.url.startsWith('/races?')).length,1);
+  await page.submitFinder();
+  assert.equal(page.data.searching,true);
+  assert.equal(page.data.races[0].id,race.id);
+  const combined = new URL(requests.filter(call => call.url.startsWith('/races?')).at(-1).url, 'https://example.test').searchParams;
+  assert.deepEqual([combined.get('finder'),combined.get('q'),combined.get('month'),combined.get('distance')],['1','北京','2026-12','full']);
+  page.onQ(event({}, '深圳'));
+  await page.load();
+  assert.ok(requests.filter(call => call.url.startsWith('/races?')).at(-1).url.includes(encodeURIComponent('北京')));
+  await page.resetFinder();
+  assert.equal(page.data.searching, false);
+  assert.equal(page.data.finderProject,'');
+  assert.equal(page.data.finderMonth,'');
+  assert.equal(page.data.finderQ,'');
   const urls = requests.map(request => new URL(request.url, 'https://example.test'));
   assert.equal(urls.find(url => url.searchParams.get('q') === '北京').searchParams.get('status'), 'all');
   assert.ok(urls.some(url => url.pathname === '/reminders'));
@@ -104,6 +115,31 @@ test('the current edition links three real stories to their details and its city
   page.coverImageError(event({src:cover.image}));
   assert.equal(page.data.edition.cover.imageFailed, true);
   assert.equal(page.data.edition.cover.url,cover.url);
+});
+
+test('the city caption accompanies its loaded photograph and ignores stale network callbacks', () => {
+  const { page } = fixture('races', () => ({}));
+  page.selectPhoto('深圳');
+  const first = page.data.heroSrc;
+  page.heroReady(event({src:first}));
+  assert.equal(page.data.heroLoaded, true);
+  assert.equal(page.data.heroLocation, '深圳湾公园');
+  page.selectPhoto('上海');
+  const second = page.data.heroSrc;
+  assert.ok(second.endsWith('/shanghai-harbor.webp'));
+  assert.equal(page.data.heroLoaded, false);
+  page.heroReady(event({src:first}));
+  page.heroError(event({src:first}));
+  assert.equal(page.data.heroLoaded, false);
+  assert.equal(page.data.heroFailed, false);
+  page.heroReady(event({src:second}));
+  assert.equal(page.data.heroLoaded, true);
+  assert.equal(page.data.heroLocation, '上海 · 黄浦江');
+  page.heroError(event({src:second}));
+  assert.equal(page.data.heroLoaded, false);
+  page.selectPhoto('其他城市');
+  assert.equal(page.data.heroLocation, '深圳湾公园');
+  assert.equal(page.data.heroSrc, first);
 });
 
 test('archive covers carry their edition and absent or failed stories leave the rest of the page usable', async () => {

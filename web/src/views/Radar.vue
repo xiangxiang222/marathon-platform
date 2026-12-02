@@ -57,7 +57,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { api } from '../api';
 import { previewRadar } from '../radar-preview';
 import RadarFieldGuide from "../components/RadarFieldGuide.vue";
-const radarIcon = import.meta.env.BASE_URL + 'images/field-guide/radar.svg';
+const radarIcon = import.meta.env.BASE_URL + 'images/destination/radar.svg';
 const router=useRouter(),route=useRoute();
 const pane=ref(route.query.raceId||route.query.preview==='1'||route.query.mode==='personal'?'personal':'guide');
 function switchPane(next){
@@ -158,7 +158,7 @@ watch(()=>route.fullPath,()=>{
 .hero-kicker { font-size: 12px; color: #fff; opacity: .85; }
 .hero h2 { margin: 7px 0 0; font-size: 24px; line-height: 1.45; font-weight: 600; }
 .hero p { margin: 7px 0 0; font-size: 12px; line-height: 1.8; color: #fff; opacity: .9; }
-.hero-art { filter:drop-shadow(0 0 8px #e5d9af40); position: relative; z-index: 1; flex: none; width: 76px; height: 76px; padding:5px; background:#f7f0de; border-radius:50%; object-fit: contain; }
+.hero-art { filter:drop-shadow(0 0 8px #e5d9af40); position: relative; z-index: 1; flex: none; width: 76px; height: 76px; padding:5px; background:var(--card); border-radius:50%; object-fit: contain; }
 .preview-bar {
   display: flex;
   align-items: center;
@@ -331,9 +331,14 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .metrics strong { font-size: 24px; }
   .detail-hero h2 { font-size: 22px; }
 }
-.radar-mode{display:flex;gap:22px;align-items:center;justify-content:center;background:#f8f4eb;border-bottom:1px solid #d7ccba}.radar-mode button{min-height:44px;border:0;border-bottom:2px solid transparent;background:none;color:#766b5e;font-size:14px}.radar-mode button[aria-pressed=true]{border-color:#815a2d;color:#3c3025;font-weight:650}
+.radar-mode{display:flex;gap:22px;align-items:center;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line)}.radar-mode button{min-height:44px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:14px}.radar-mode button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:650}
 :global(.stage:has(> .radar-page)){width:min(100%,960px);padding-bottom:0}
-.radar-page .topbar{background:#f8f4eb;color:#372d28;border-bottom:1px solid #d7ccba}
-.radar-page .topbar a,.radar-page .header-help{color:#594833}
+.radar-page .topbar{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.radar-page .topbar a,.radar-page .header-help{color:var(--ink-secondary)}
 @media(min-width:750px){.radar-body{max-width:760px;margin:0 auto}.radar-page .topbar{padding:0 26px}}
+
+.radar-mode { background:white; border:0; }
+.radar-page .hero { background:linear-gradient(115deg,#514170,#785d9d); border-radius:20px; }
+.radar-page .search-button {border-radius:999px;background:var(--destination-fill);}
+
 </style>

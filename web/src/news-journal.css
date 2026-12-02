@@ -3,12 +3,10 @@
   padding-bottom:0;
 }
 .news-journal {
-  --ink:#22251f;
-  --muted:#5d6159;
-  --line:color-mix(in srgb,var(--news-paper),var(--ink) 18%);
-  --accent:var(--news-accent);
-  --accent-soft:color-mix(in srgb,var(--news-paper),var(--accent) 9%);
-  --story-font:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif;
+  --news-paper:var(--bg);
+
+
+  --story-font:var(--font);
   --gutter:clamp(16px,3.6vw,50px);
   color:var(--ink);
   background:var(--news-paper);
@@ -34,7 +32,7 @@
 .news-cover-copy h1 {
   margin:0;
   color:var(--ink);
-  font:900 clamp(36px,9.6vw,90px)/1.13 var(--story-font);
+  font:700 clamp(32px,6vw,62px)/1.13 var(--story-font);
   letter-spacing:-.055em;
 }
 .news-cover-copy p {
@@ -53,34 +51,34 @@
 .news-journal .journal-search {
   position:relative;
   margin-top:12px;
-  border:1px solid color-mix(in srgb,var(--news-paper),var(--ink) 34%);
-  border-radius:3px;
-  background:color-mix(in srgb,var(--news-paper),white 55%);
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--card);
 }
 .news-journal .journal-search:focus-within {outline:2px solid var(--accent);outline-offset:2px}
 .news-journal .journal-search input {border:0;background:transparent;outline:0}
-.news-journal .journal-search button>span {border-radius:2px;background:var(--guide-ink)}
+.news-journal .journal-search button>span {border-radius:999px;background:var(--accent)}
 .news-journal .journal-tabs {margin:0 0 20px}
-.news-journal .journal-tabs .selected::after {background:var(--guide-ink)}
+.news-journal .journal-tabs .selected::after {background:var(--accent)}
 .news-journal .section-caption {margin:0 0 10px}
 .news-journal .section-caption h2 {font:700 clamp(19px,2.5vw,31px)/1.42 var(--story-font)}
 .news-journal .journal-list {
   overflow:visible;
-  padding:0;
-  border-radius:0;
-  border-top:1px solid var(--ink);
-  background:none;
+  padding:0 16px;
+  border-radius:16px;
+  border:0;
+  background:white;
 }
 .news-journal .journal-row {min-width:0;padding-block:16px}
-.news-journal .journal-row h3 {color:var(--ink);font:700 clamp(17px,1.7vw,23px)/1.45 var(--story-font)}
+.news-journal .journal-row h3 {color:var(--ink);font:600 clamp(16px,1.6vw,21px)/1.45 var(--story-font)}
 .news-journal .journal-row p {font-size:13px}
 .news-journal .row-kicker {gap:6px;color:var(--accent);font-weight:600}
 .news-journal .row-kicker i {font-weight:400}
 .news-journal .row-meta {justify-content:flex-start;align-items:center;gap:10px}
 .news-journal .row-meta>span:empty {display:none}
-.news-journal .article-photo {width:clamp(76px,14vw,142px);height:auto;aspect-ratio:1.3;border-radius:2px}
+.news-journal .article-photo {width:clamp(76px,14vw,142px);height:auto;aspect-ratio:1.3;border-radius:10px}
 .news-journal .news-front {display:grid;gap:18px;margin-bottom:22px}
-.news-lead {display:block;min-width:0;padding-top:10px;border-top:3px solid var(--accent)}
+.news-lead {display:block;min-width:0;padding:18px;border:0;border-radius:18px;background:white}
 .lead-byline {display:flex;align-items:baseline;gap:10px;color:var(--muted);font-size:12px}
 .lead-byline span {color:var(--accent);font-weight:600}
 .news-lead h2 {margin:8px 0;font:700 clamp(22px,3vw,34px)/1.35 var(--story-font)}
@@ -88,14 +86,14 @@
 .news-lead img {display:block;width:100%;height:auto;max-height:200px;margin-top:10px;object-fit:cover}
 .news-journal .journal-shortcuts {align-self:stretch;gap:0;margin:0;border-block:1px solid var(--line)}
 .news-journal .journal-shortcuts .profile-entry {
-  min-height:105px;padding:11px 12px;border-radius:0;
+  min-height:105px;padding:11px 12px;border-radius:16px;
   background:color-mix(in srgb,var(--news-paper),white 32%);
 }
 .news-journal .profile-entry+.profile-entry {border-left:1px solid var(--line)}
 .news-journal .shortcut-kicker::before {display:none}
 .news-journal .shortcut-footer {min-height:24px;padding-top:6px}
 .news-journal .shortcut-portrait {width:26px;height:26px}
-.news-journal .shortcut-wordmark,.news-journal .shortcut-pace strong {font:italic 20px/1.2 Georgia,serif}
+.news-journal .shortcut-wordmark,.news-journal .shortcut-pace strong {font:italic 20px/1.2 var(--font)}
 .news-journal .shortcut-specific {margin-top:3px}
 .news-journal .shortcut-pace {flex-direction:row;align-items:baseline;gap:4px}
 .news-journal .journal-shortcuts b {font:700 19px/1.4 var(--story-font);margin-top:3px}
@@ -109,14 +107,14 @@
   background:var(--accent-soft);
 }
 .news-journal .pacer-race-filter label {font-weight:600;color:var(--ink)}
-.news-journal .pacer-race-filter select {height:40px;padding-inline:8px;border-color:var(--line);border-radius:2px;background:var(--news-paper)}
-.news-journal .person-time b {color:var(--accent);font:italic 23px/1.25 Georgia,serif;white-space:nowrap}
+.news-journal .pacer-race-filter select {height:40px;padding-inline:8px;border-color:var(--line);border-radius:10px;background:var(--news-paper)}
+.news-journal .person-time b {color:var(--accent);font:italic 23px/1.25 var(--font);white-space:nowrap}
 .news-journal .person-time {min-width:max-content;max-width:none}
-.news-journal .race-badges>span {border-radius:2px;background:var(--accent-soft);color:var(--muted)}
+.news-journal .race-badges>span {border-radius:10px;background:var(--accent-soft);color:var(--muted)}
 .news-journal .person-portrait {border-radius:4px;background:var(--accent-soft);color:var(--accent)}
 .news-journal[data-tab="race"] .journal-row {align-items:flex-start}
 .dispatch-date {display:grid;flex:0 0 54px;gap:1px;text-align:left;padding-right:8px;border-right:1px solid var(--line)}
-.dispatch-date b {color:var(--accent);font:italic 32px/1 Georgia,serif}
+.dispatch-date b {color:var(--accent);font:italic 32px/1 var(--font)}
 .dispatch-date span {color:var(--muted);white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}
 .news-journal .journal-state {
   margin-top:8px;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -164,3 +162,12 @@
 }
 
 .news-journal .journal-tabs .selected {color:var(--guide-ink)}
+
+
+.news-journal .journal-intro { background:var(--destination-wash); }
+.news-journal .journal-top { background:white; }
+.news-journal .news-cover-image, .athlete-plate { mix-blend-mode:multiply; }
+.news-journal .journal-tabs .selected {color:var(--accent);}
+.news-journal .journal-list { background:white; }
+.news-journal .profile-entry { background:var(--accent-soft); border:0; border-radius:16px; }
+.news-journal .news-lead img { border-radius:10px; }

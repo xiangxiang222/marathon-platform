@@ -1,5 +1,5 @@
 <template>
-  <div class="stage" data-ui="jd" :data-scene="scene" :class="{ wide: route.meta.wide }">
+  <div class="stage" data-ui="destination" :data-scene="scene" :class="{ wide: route.meta.wide }">
     <router-view :key="route.meta.viewKey || route.path" />
     <TabBar v-if="!route.meta.hideTab" />
   </div>

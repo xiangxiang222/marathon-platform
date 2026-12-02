@@ -68,6 +68,17 @@ function pageNumbers(page, pages) {
 
 const PLACES = require("../../utils/regions");
 
+const DESTINATION_PHOTOS = {
+  深圳: { file: "shenzhen-harbor.webp", location: "深圳湾公园" },
+  上海: { file: "shanghai-harbor.webp", location: "上海 · 黄浦江" }
+};
+
+const FINDER_PROJECTS = [
+  { value: "", label: "不限项目" }, { value: "full", label: "全程马拉松" },
+  { value: "half", label: "半程马拉松" }, { value: "10k", label: "10公里" }
+];
+const HOME_FILTERS = { kind: "", city: "", month: "", full: false, half: false, ten: false, meet: "", status: "upcoming" };
+
 const KINDS = [
   { short: "全部赛事", kind: "" },
   { short: "路跑", kind: "road" },
@@ -133,6 +144,18 @@ function yearBlocks(selected, dates = []) {
 Page({
   data: {
     q: "",
+    finderQ: "",
+    finderMonth: "",
+    finderMonthLabel: "不限月份",
+    finderProject: "",
+    finderProjectLabel: "不限项目",
+    finderProjects: FINDER_PROJECTS,
+    heroSrc: "",
+    heroImages: [],
+    heroLocation: "",
+    navSolid: false,
+    heroLoaded: false,
+    heroFailed: false,
     searching: false,
     city: "",
     month: "",
@@ -187,8 +210,29 @@ Page({
   },
   onLoad() {
     this.setData(navigationMetrics());
+    this.selectPhoto();
   },
-  onPageScroll(e) { this._scrollTop = Math.max(0, Number(e.scrollTop) || 0); },
+  selectPhoto(city) {
+    const photo = DESTINATION_PHOTOS[city] || DESTINATION_PHOTOS["深圳"];
+    const origin = (getApp().globalData.baseUrl || "").replace(/\/$/, "");
+    const src = origin + "/marathon/images/destination/" + photo.file;
+    if (src !== this.data.heroSrc) this.setData({ heroSrc: src, heroImages: [{ src }], heroLocation: photo.location, heroLoaded: false, heroFailed: false });
+  },
+  heroReady(e) {
+    if (e.currentTarget.dataset.src === this.data.heroSrc) this.setData({ heroLoaded: true, heroFailed: false });
+  },
+  heroError(e) {
+    if (e.currentTarget.dataset.src === this.data.heroSrc) this.setData({ heroLoaded: false, heroFailed: true });
+  },
+  onPageScroll(e) {
+    this._scrollTop = Math.max(0, Number(e.scrollTop) || 0);
+    const navSolid = this._scrollTop > (this.data.searching ? 10 : 55);
+    if (this.data.navSolid === navSolid) return;
+    this.setData({ navSolid });
+    if (typeof wx.setNavigationBarColor === "function") wx.setNavigationBarColor({
+      frontColor: navSolid ? "#000000" : "#ffffff", backgroundColor: navSolid ? "#ffffff" : "#405979"
+    });
+  },
   onShow() {
     this._visible = true;
     this._viewVersion = (this._viewVersion || 0) + 1;
@@ -203,7 +247,8 @@ Page({
       delete state.newsRaceKeyword;
       clearTimeout(this.searchTimer);
       this._keepScroll = 0;
-      this.setData({ q, page: 1, sheet: "", races: [], loaded: false, searching: true });
+      this.rememberDirectoryFilters();
+      this.setData({ ...HOME_FILTERS, q, finderQ: q, finderMonth: "", finderMonthLabel: "不限月份", finderProject: "", finderProjectLabel: "不限项目", page: 1, sheet: "", races: [], loaded: false, searching: true });
     }
     this.setData({ followBusyId: "" });
     const today = todayInfo();
@@ -219,7 +264,9 @@ Page({
     const seq = this._editionSeq = (this._editionSeq || 0) + 1;
     return request('/home/edition').then(data => {
       if (seq !== this._editionSeq) return;
-      this.setData(editionView(data, getApp().globalData.baseUrl || '', this.data.edition.cover?.url));
+      const patch = editionView(data, getApp().globalData.baseUrl || '', this.data.edition.cover?.url);
+      this.setData(patch);
+      this.selectPhoto(patch.edition.cover?.city);
     }).catch(() => { /* The catalogue and race list load independently. */ });
   },
   selectCover(index) {
@@ -227,6 +274,7 @@ Page({
     const cover = edition.covers[index];
     if (!cover || index === coverIndex) return;
     this.setData({ coverIndex: index, edition: { ...edition, cover, news: cover.news } });
+    this.selectPhoto(cover.city);
   },
   pickCoverCity(e) { this.selectCover(Number(e.currentTarget.dataset.index)); },
   onCoverSwipe(e) {
@@ -283,13 +331,42 @@ Page({
         this.setData({ catalogLoaded: true, catalogLoading: false, catalogError: "赛事档案暂时无法加载" });
       });
   },
-  onQ(e) {
-    const q = e.detail.value || "";
-    this.data.q = q;
-    this.data.page = 1;
-    this.setData({ q, searching: !!q.trim(), sheet: "", races: [], loaded: false, page: 1 });
-    clearTimeout(this.searchTimer);
-    this.searchTimer = setTimeout(() => this.load(), 200);
+  onQ(e) { this.setData({ finderQ: e.detail.value || "" }); },
+  openFinderMonth() {
+    const selectedYear = this.data.finderMonth ? Number(this.data.finderMonth.slice(0, 4)) : new Date(Date.now() + 8 * 3600 * 1000).getUTCFullYear();
+    this.paint({ sheet: "finderMonth", selectedYear });
+  },
+  pickFinderMonth(e) {
+    const month = e.currentTarget.dataset.value || "";
+    const label = month ? Number(month.slice(0, 4)) + "年" + Number(month.slice(5)) + "月" : "不限月份";
+    this.setData({ sheet: "", finderMonth: month, finderMonthLabel: label });
+  },
+  openFinderProject() { this.setData({ sheet: "finderProject" }); },
+  pickFinderProject(e) {
+    const project = FINDER_PROJECTS.find(item => item.value === e.currentTarget.dataset.value) || FINDER_PROJECTS[0];
+    this.setData({ sheet: "", finderProject: project.value, finderProjectLabel: project.label });
+  },
+  rememberDirectoryFilters() {
+    if (this.data.searching) return;
+    this._directoryFilters = {};
+    for (const key of Object.keys(HOME_FILTERS)) this._directoryFilters[key] = this.data[key];
+  },
+  submitFinder() {
+    this.rememberDirectoryFilters();
+    const { finderQ, finderMonth, finderProject } = this.data;
+    this._keepScroll = 0;
+    this.paint({ ...HOME_FILTERS, q: finderQ.trim(), month: finderMonth, full: finderProject === "full",
+      half: finderProject === "half", ten: finderProject === "10k", searching: true, page: 1,
+      pageFloor: 0, loaded: false, message: "", races: [], sheet: "" });
+    return this.load();
+  },
+  resetFinder() {
+    this._keepScroll = 0;
+    this.paint({ ...(this._directoryFilters || HOME_FILTERS), q: "", finderQ: "", finderMonth: "", finderMonthLabel: "不限月份",
+      finderProject: "", finderProjectLabel: "不限项目", searching: false, sheet: "", page: 1,
+      pageFloor: 0, loaded: false, message: "", races: [] });
+    this._directoryFilters = null;
+    return this.load();
   },
   paint(extra) {
     const next = Object.assign({}, this.data, extra || {});
@@ -383,16 +460,14 @@ Page({
     const q = (this.data.q || "").trim();
     const seq = (this.loadSeq = (this.loadSeq || 0) + 1);
     const params = ["scope=public"];
-    if (q) {
-      params.push("q=" + encodeURIComponent(q), "status=all");
-    } else {
-      params.push("status=" + (this.data.status || "upcoming"));
-      if (this.data.kind) params.push("kind=" + encodeURIComponent(this.data.kind));
-      if (this.data.meet) params.push("meet=" + encodeURIComponent(this.data.meet));
-      if (this.data.city) params.push("city=" + encodeURIComponent(this.data.city));
-      if (this.data.month) params.push("month=" + encodeURIComponent(this.data.month));
-      if (this.data.distance) params.push("distance=" + this.data.distance);
-    }
+    if (this.data.searching) params.push("finder=1");
+    if (q) params.push("q=" + encodeURIComponent(q));
+    params.push("status=" + (this.data.searching && (q || this.data.month) ? "all" : (this.data.status || "upcoming")));
+    if (this.data.kind) params.push("kind=" + encodeURIComponent(this.data.kind));
+    if (this.data.meet) params.push("meet=" + encodeURIComponent(this.data.meet));
+    if (this.data.city) params.push("city=" + encodeURIComponent(this.data.city));
+    if (this.data.month) params.push("month=" + encodeURIComponent(this.data.month));
+    if (this.data.distance) params.push("distance=" + this.data.distance);
     params.push("page=" + (this.data.page || 1));
     request("/reminders?scope=public")
       .then((data) => {
@@ -429,7 +504,6 @@ Page({
           races,
           loaded: true,
           message: "",
-          searching: !!q,
           page: data.page || 1,
           pages: data.pages || 1,
           pageNumbers: pageNumbers(data.page || 1, data.pages || 1),

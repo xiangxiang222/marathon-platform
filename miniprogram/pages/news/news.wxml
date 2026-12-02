@@ -1,4 +1,4 @@
-<view class="journal-page {{clubId ? '' : 'journal-edition'}} {{tab === 'athlete' && !clubId ? 'athlete-journal' : clubId ? '' : 'editorial-journal editorial-' + tab}}" style="{{!clubId && tab !== 'athlete' ? '--paper:' + newsSections[tab].paper + ';--accent:' + newsSections[tab].accent : ''}}"><view class="journal-intro">
+<view class="journal-page {{clubId ? '' : 'journal-edition'}} {{tab === 'athlete' && !clubId ? 'athlete-journal' : clubId ? '' : 'editorial-journal editorial-' + tab}}"><view class="journal-intro">
   <view class="intro-type">
     <view wx:if="{{tab === 'athlete' && !clubId}}" class="journal-heading">赛道人物</view>
     <view wx:elif="{{!clubId}}" class="journal-heading">{{newsSections[tab].title}}</view>

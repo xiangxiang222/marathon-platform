@@ -232,6 +232,26 @@ function validateArchiveInput(body, current, db, id, base) {
     const y = year(item.year);
     const previous = current.archive.editions.find(edition => String(edition.year) === y) || {};
     const route = { ...fields(item.route, ROUTE_FIELDS, '赛道'), analysis: texts(item.route?.analysis, '赛道分析', 20), sourceIds: refs(item.route?.sourceIds) };
+    const sameCourse = ['summary', 'start', 'finish'].every(key => route[key] === (previous.route?.[key] || ''));
+    const book = item.route?.roadbook ?? (sameCourse ? previous.route?.roadbook : undefined);
+    if (book && (sameCourse || JSON.stringify(book) !== JSON.stringify(previous.route?.roadbook))) {
+      route.roadbook = list(book, '分段路书', 50).map(part => {
+        object(part, '赛段');
+        const segment = fields(part, ['title', 'location', 'fact', 'analysis'], '赛段');
+        const sourceIds = refs(part.sourceIds);
+        if (!segment.title || !segment.fact || !sourceIds.length) throw error('赛段须有标题、事实和出处');
+        return { ...segment, focus: part.focus === true, sourceIds };
+      });
+    }
+    const sameRevision = sameCourse && route.changes === (previous.route?.changes || '');
+    const revision = item.route?.revision ?? (sameRevision ? previous.route?.revision : undefined);
+    if (revision && (sameRevision || JSON.stringify(revision) !== JSON.stringify(previous.route?.revision))) {
+      const previousYear = year(revision.previousYear, '对照届次');
+      const { before, after } = fields(revision, ['before', 'after'], '两届路线');
+      const sourceIds = refs(revision.sourceIds);
+      if (previousYear >= y || !before || !after || !sourceIds.length) throw error('路线对照须有较早届次、两届说明和出处');
+      route.revision = { previousYear, before, after, sourceIds };
+    }
     route.mapUrl = legacyOrUpload(item.route?.mapUrl, previous.route?.mapUrl, '路线图');
     route.mapSourceUrl = previous.route?.mapSourceUrl || '';
     route.images = media(item.route?.images, '路线图片');
@@ -244,6 +264,10 @@ function validateArchiveInput(body, current, db, id, base) {
       if (!['参赛服', '奖牌', '参赛包', '完赛包'].includes(category)) throw error('请选择参赛服、奖牌、参赛包或完赛包');
       const image = legacyOrUpload(g.imageUrl, prior.imageUrl, '物品图片');
       return { category, name: text(g.name, '物品名称', 160), description: text(g.description, '物品介绍'),
+        ...(['参赛包', '完赛包'].includes(category) ? {
+          collectionStage: text(g.collectionStage ?? prior.collectionStage, '领取阶段', 80),
+          inventoryComplete: (g.inventoryComplete ?? prior.inventoryComplete) === true
+        } : {}),
         items: texts(g.items, '物品清单', 60), imageUrl: image, images: media(g.images, '物品图片组'), sourceIds: refs(g.sourceIds), sourceUrl: prior.sourceUrl || '',
         mediaRights: image && image.startsWith(uploadPrefix) ? rightsFor(image) : prior.mediaRights };
     });
@@ -292,6 +316,7 @@ function validateArchiveInput(body, current, db, id, base) {
   if (new Set(editions.map(item => item.year)).size !== editions.length) throw error('同一年份只能保存一份年度资料');
   const heroImage = upload(input.hero?.imageUrl, '封面');
   const archive = {
+    ...(current.archive.artDirection ? { artDirection: current.archive.artDirection } : {}),
     schemaVersion: 2, raceId: id, updatedAt: new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10), intro: text(input.intro, '赛事简介', 12000), introSourceIds: refs(input.introSourceIds),
     profile: { foundingYear: year(input.profile?.foundingYear, '创办年份', true), foundingYearSourceIds: refs(input.profile?.foundingYearSourceIds), positioning: text(input.profile?.positioning, '赛事定位', 3000), positioningSourceIds: refs(input.profile?.positioningSourceIds), entryNotes: text(input.profile?.entryNotes, '报名特点', 6000), entrySourceIds: refs(input.profile?.entrySourceIds) },
     hero: { imageUrl: heroImage, alt: text(input.hero?.alt, '封面说明', 240), mediaRights: heroImage ? rightsFor(heroImage) : undefined },

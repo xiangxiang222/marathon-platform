@@ -1,0 +1,540 @@
+{
+  "routePatterns": [
+    "/",
+    "/race-catalog",
+    "/race-catalog/:id",
+    "/calendar",
+    "/radar",
+    "/news",
+    "/news/articles/:id",
+    "/news/profiles/:id",
+    "/news/:id",
+    "/races/:id",
+    "/sport",
+    "/look",
+    "/clubs",
+    "/clubs/new",
+    "/clubs/reports",
+    "/clubs/:id/edit",
+    "/clubs/:id/identity",
+    "/clubs/:id/report",
+    "/clubs/invite/:code",
+    "/clubs/:id/public",
+    "/clubs/:id",
+    "/clubs/:id/news",
+    "/clubs/:id/news/manage",
+    "/clubs/:id/members/:uid",
+    "/clubs/:id/activities/new",
+    "/clubs/:id/activities/:aid",
+    "/clubs/:id/activities/:aid/signup",
+    "/clubs/:id/activities/:aid/album",
+    "/clubs/:id/calls/:cid",
+    "/clubs/:id/meetups/:mid",
+    "/clubs/:id/internals/:rid",
+    "/mine",
+    "/legal/:document?",
+    "/runner",
+    "/achievement-poster",
+    "/history",
+    "/feedback",
+    "/feedback/:id",
+    "/admin",
+    "/:pathMatch(.*)*"
+  ],
+  "scope": "浏览器分别挂载全部网页路由，包括访客、资料缺失和兜底状态。真实登录、编辑和城市档案路径另列。",
+  "routeMounts": {
+    "widths": [
+      390,
+      1440
+    ],
+    "passed": 80
+  },
+  "consumerWorkflows": {
+    "fixture": "隔离 SQLite 下的访客、跑者、团长及管理员账号",
+    "widths": [
+      320,
+      390,
+      1440
+    ],
+    "passed": 240,
+    "scenes": [
+      {
+        "id": "home",
+        "route": "/",
+        "role": "owner"
+      },
+      {
+        "id": "calendar",
+        "route": "/calendar",
+        "role": "owner"
+      },
+      {
+        "id": "radar",
+        "route": "/radar",
+        "role": "owner"
+      },
+      {
+        "id": "news",
+        "route": "/news",
+        "role": "owner"
+      },
+      {
+        "id": "news-detail",
+        "route": "/news/1",
+        "role": "owner"
+      },
+      {
+        "id": "race",
+        "route": "/races/hand-423c7c24",
+        "role": "owner"
+      },
+      {
+        "id": "clubs",
+        "route": "/clubs",
+        "role": "owner"
+      },
+      {
+        "id": "club-create",
+        "route": "/clubs/new",
+        "role": "owner"
+      },
+      {
+        "id": "club-edit",
+        "route": "/clubs/1/edit",
+        "role": "owner"
+      },
+      {
+        "id": "reports",
+        "route": "/clubs/reports",
+        "role": "owner"
+      },
+      {
+        "id": "club-report",
+        "route": "/clubs/1/report",
+        "role": "owner"
+      },
+      {
+        "id": "club-identity",
+        "route": "/clubs/1/identity",
+        "role": "owner"
+      },
+      {
+        "id": "club-public",
+        "route": "/clubs/1/public",
+        "role": "owner"
+      },
+      {
+        "id": "club-invite",
+        "route": "/clubs/invite/261D6EEC50E4",
+        "role": "owner"
+      },
+      {
+        "id": "club-overview",
+        "route": "/clubs/1",
+        "role": "owner"
+      },
+      {
+        "id": "club-race",
+        "route": "/clubs/1?tab=race",
+        "role": "owner"
+      },
+      {
+        "id": "club-training",
+        "route": "/clubs/1?tab=act",
+        "role": "owner"
+      },
+      {
+        "id": "club-meetups",
+        "route": "/clubs/1?tab=act&view=meetup",
+        "role": "owner"
+      },
+      {
+        "id": "club-internals",
+        "route": "/clubs/1?tab=act&view=internal",
+        "role": "owner"
+      },
+      {
+        "id": "club-mileage",
+        "route": "/clubs/1?tab=km",
+        "role": "owner"
+      },
+      {
+        "id": "club-members",
+        "route": "/clubs/1?tab=people&view=members",
+        "role": "owner"
+      },
+      {
+        "id": "club-fees",
+        "route": "/clubs/1?tab=people&view=fees",
+        "role": "owner"
+      },
+      {
+        "id": "club-manage",
+        "route": "/clubs/1?tab=people&view=manage",
+        "role": "owner"
+      },
+      {
+        "id": "club-albums",
+        "route": "/clubs/1?tab=album",
+        "role": "owner"
+      },
+      {
+        "id": "club-feed",
+        "route": "/clubs/1?tab=feed",
+        "role": "owner"
+      },
+      {
+        "id": "club-partner",
+        "route": "/clubs/1?tab=partner",
+        "role": "owner"
+      },
+      {
+        "id": "activity-create",
+        "route": "/clubs/1/activities/new",
+        "role": "owner"
+      },
+      {
+        "id": "activity",
+        "route": "/clubs/1/activities/1",
+        "role": "owner"
+      },
+      {
+        "id": "signup",
+        "route": "/clubs/1/activities/1/signup",
+        "role": "owner"
+      },
+      {
+        "id": "album",
+        "route": "/clubs/1/activities/1/album",
+        "role": "owner"
+      },
+      {
+        "id": "call",
+        "route": "/clubs/1/calls/1",
+        "role": "owner"
+      },
+      {
+        "id": "meetup",
+        "route": "/clubs/1/meetups/1",
+        "role": "owner"
+      },
+      {
+        "id": "internal",
+        "route": "/clubs/1/internals/1",
+        "role": "owner"
+      },
+      {
+        "id": "sport",
+        "route": "/sport",
+        "role": "owner"
+      },
+      {
+        "id": "look",
+        "route": "/look",
+        "role": "owner"
+      },
+      {
+        "id": "mine",
+        "route": "/mine",
+        "role": "owner"
+      },
+      {
+        "id": "mine-plans",
+        "route": "/mine",
+        "role": "owner"
+      },
+      {
+        "id": "mine-results",
+        "route": "/mine",
+        "role": "owner"
+      },
+      {
+        "id": "mine-profile",
+        "route": "/mine",
+        "role": "owner"
+      },
+      {
+        "id": "history",
+        "route": "/history",
+        "role": "owner"
+      },
+      {
+        "id": "history-import",
+        "route": "/history",
+        "role": "owner"
+      },
+      {
+        "id": "history-review",
+        "route": "/history?race=exp%3A1",
+        "role": "owner"
+      },
+      {
+        "id": "feedback",
+        "route": "/feedback",
+        "role": "owner"
+      },
+      {
+        "id": "feedback-detail",
+        "route": "/feedback/1",
+        "role": "owner"
+      },
+      {
+        "id": "not-found",
+        "route": "/unknown-audit-page",
+        "role": "owner"
+      },
+      {
+        "id": "guest-home",
+        "route": "/",
+        "role": "guest"
+      },
+      {
+        "id": "guest-clubs",
+        "route": "/clubs",
+        "role": "guest"
+      },
+      {
+        "id": "guest-mine",
+        "route": "/mine",
+        "role": "guest"
+      },
+      {
+        "id": "manager-club-overview",
+        "route": "/clubs/1",
+        "role": "manager"
+      },
+      {
+        "id": "manager-club-members",
+        "route": "/clubs/1?tab=people&view=members",
+        "role": "manager"
+      },
+      {
+        "id": "manager-club-manage",
+        "route": "/clubs/1?tab=people&view=manage",
+        "role": "manager"
+      },
+      {
+        "id": "manager-club-training",
+        "route": "/clubs/1?tab=act&view=training",
+        "role": "manager"
+      },
+      {
+        "id": "manager-activity",
+        "route": "/clubs/1/activities/1",
+        "role": "manager"
+      },
+      {
+        "id": "mine-settings",
+        "route": "/mine",
+        "role": "owner"
+      },
+      {
+        "id": "sport-target",
+        "route": "/sport",
+        "role": "owner"
+      },
+      {
+        "id": "sport-create",
+        "route": "/sport",
+        "role": "owner"
+      },
+      {
+        "id": "sport-edit",
+        "route": "/sport",
+        "role": "owner"
+      },
+      {
+        "id": "race-share-expanded",
+        "route": "/races/hand-423c7c24",
+        "role": "owner"
+      },
+      {
+        "id": "club-news",
+        "route": "/clubs/1/news",
+        "role": "owner"
+      },
+      {
+        "id": "club-news-editor",
+        "route": "/clubs/1/news/manage",
+        "role": "owner"
+      },
+      {
+        "id": "achievement-poster",
+        "route": "/achievement-poster",
+        "role": "owner"
+      },
+      {
+        "id": "member-info",
+        "route": "/clubs/1/members/1?profileTab=info",
+        "role": "owner"
+      },
+      {
+        "id": "member-mileage",
+        "route": "/clubs/1/members/1?profileTab=mileage",
+        "role": "owner"
+      },
+      {
+        "id": "member-races",
+        "route": "/clubs/1/members/1?profileTab=races",
+        "role": "owner"
+      },
+      {
+        "id": "member-results",
+        "route": "/clubs/1/members/1?profileTab=results",
+        "role": "owner"
+      },
+      {
+        "id": "member-album",
+        "route": "/clubs/1/members/1?profileTab=album",
+        "role": "owner"
+      },
+      {
+        "id": "runner-stats",
+        "route": "/runner?view=stats",
+        "role": "owner"
+      },
+      {
+        "id": "runner-career",
+        "route": "/runner?view=career",
+        "role": "owner"
+      },
+      {
+        "id": "runner-footprints",
+        "route": "/runner?view=footprints",
+        "role": "owner"
+      },
+      {
+        "id": "runner-honors",
+        "route": "/runner?view=honors",
+        "role": "owner"
+      },
+      {
+        "id": "runner-media",
+        "route": "/runner?view=media",
+        "role": "owner"
+      },
+      {
+        "id": "runner-devices",
+        "route": "/runner?view=devices",
+        "role": "owner"
+      },
+      {
+        "id": "runner-help",
+        "route": "/runner?view=help",
+        "role": "owner"
+      },
+      {
+        "id": "legal-terms",
+        "route": "/legal/terms",
+        "role": "owner"
+      },
+      {
+        "id": "legal-privacy",
+        "route": "/legal/privacy",
+        "role": "owner"
+      },
+      {
+        "id": "legal-collection",
+        "route": "/legal/collection",
+        "role": "owner"
+      },
+      {
+        "id": "legal-sharing",
+        "route": "/legal/sharing",
+        "role": "owner"
+      },
+      {
+        "id": "legal-rights",
+        "route": "/legal/rights",
+        "role": "owner"
+      },
+      {
+        "id": "legal-permissions",
+        "route": "/legal/permissions",
+        "role": "owner"
+      },
+      {
+        "id": "legal-children",
+        "route": "/legal/children",
+        "role": "owner"
+      }
+    ]
+  },
+  "archive": {
+    "cities": [
+      "beijing",
+      "shanghai",
+      "xiamen",
+      "wuxi",
+      "wuhan",
+      "guangzhou",
+      "chongqing",
+      "dongying",
+      "hengshuihu",
+      "xian",
+      "taiyuan",
+      "changsha",
+      "chengdu",
+      "dalian",
+      "lanzhou",
+      "shenzhen",
+      "hangzhou"
+    ],
+    "tabs": [
+      "overview",
+      "entry",
+      "route",
+      "results",
+      "gallery",
+      "updates"
+    ],
+    "widths": [
+      390,
+      1440
+    ],
+    "passed": 204,
+    "journeys": [
+      {
+        "race": "beijing",
+        "width": 390,
+        "paths": [
+          "qualification and fee → source",
+          "course → roadbook",
+          "results → women → Chinese ranking → sourced point"
+        ]
+      },
+      {
+        "race": "wuxi",
+        "width": 390,
+        "paths": [
+          "qualification and fee → source",
+          "course → roadbook",
+          "results → women → Chinese ranking → sourced point"
+        ]
+      },
+      {
+        "race": "beijing",
+        "width": 1440,
+        "paths": [
+          "qualification and fee → source",
+          "course → roadbook",
+          "results → women → Chinese ranking → sourced point"
+        ]
+      },
+      {
+        "race": "wuxi",
+        "width": 1440,
+        "paths": [
+          "qualification and fee → source",
+          "course → roadbook",
+          "results → women → Chinese ranking → sourced point"
+        ]
+      }
+    ]
+  },
+  "admin": {
+    "fixture": "浏览器实际交互，编辑保存使用独立模拟数据",
+    "functionalChecks": 80,
+    "layoutAndStateChecks": 138
+  }
+}

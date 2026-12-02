@@ -43,3 +43,10 @@
   </view>
   <view wx:if="{{message}}" class="err">{{message}}</view>
 </view>
+<view wx:else class="pad">
+  <view class="card" role="status">
+    <view class="title">{{message ? '暂时无法打开跑团合作' : '正在加载跑团合作…'}}</view>
+    <view wx:if="{{message}}" class="src">{{message}}</view>
+    <button wx:if="{{message}}" class="btn" bindtap="load">重试</button>
+  </view>
+</view>

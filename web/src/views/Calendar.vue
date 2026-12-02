@@ -188,37 +188,37 @@ onMounted(load);
 <style scoped>
 :global(.stage:has(> .calendar)) {width:min(100%,1040px);padding-bottom:0}
 .calendar {min-height:100vh;padding-bottom:32px;background:var(--guide-paper);color:var(--guide-ink)}
-.calendar .topbar {border-bottom:1px solid var(--guide-line);background:var(--guide-paper);color:var(--guide-ink)}
+.calendar .topbar {border-bottom:1px solid var(--guide-line);background:var(--card);color:var(--guide-ink)}
 .calendar .topbar h1 {font:650 18px/1.3 var(--guide-serif)}
 .almanac {padding:18px clamp(14px,3.6vw,32px)}
-.calendar-board {min-width:0;align-self:start;border-top:3px solid var(--guide-ink)}
+.calendar-board {min-width:0;align-self:start;padding:clamp(10px,2vw,24px);border-radius:22px;background:var(--card)}
 .month {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px 14px}
 .month-heading {display:flex;align-items:baseline;gap:10px}
-.month-heading>span {order:2;color:var(--guide-muted);font:500 15px Georgia,var(--guide-serif)}
-.month-heading b {font:600 58px/.98 Georgia,var(--guide-serif);letter-spacing:-.065em}
+.month-heading>span {order:2;color:var(--guide-muted);font:500 15px var(--font)}
+.month-heading b {color:var(--accent);font:600 52px/.98 var(--font);letter-spacing:-.065em}
 .month-heading small {margin-left:4px;font:650 22px/1 var(--guide-serif)}
 .month-tools {display:flex;align-items:center}
 .month-tools>span {margin-right:7px;color:var(--guide-muted);font-size:12px}
-.month-tools button {width:40px;min-height:44px;font:400 29px/1 Georgia,serif}
+.month-tools button {width:40px;min-height:44px;font:400 29px/1 var(--font)}
 .week,.grid {display:grid;gap:0;padding:0;grid-template-columns:repeat(7,minmax(0,1fr))}
-.week {padding:8px 0;border-block:1px solid var(--guide-line);color:var(--guide-muted);font-size:12px;text-align:center}
+.week {padding:8px 0;color:var(--guide-muted);font-size:12px;text-align:center}
 .week .end {color:var(--guide-copper)}
-.cell {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-width:0;min-height:61px;padding:5px 0 2px;border-bottom:1px solid var(--guide-line);border-radius:0;color:var(--guide-ink)}
+.cell {display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;min-width:0;min-height:61px;padding:5px 0 2px;border:0;border-radius:12px;color:var(--guide-ink)}
 .cell:not(:disabled):hover {background:var(--guide-tint)}
-.num {font:600 20px/1.14 Georgia,serif}.lunar,.count {font-size:12px;line-height:1.4;white-space:nowrap}.lunar {color:var(--guide-muted)}.count {color:var(--guide-copper);font-weight:650}
-.out .num,.out .lunar {color:#8c9086}.today .num {color:var(--guide-copper)}
-.cell.picked,.cell.picked:hover {background:var(--guide-ink)}.cell.picked :is(.num,.lunar,.count) {color:#fff9e9}
+.num {font:600 20px/1.14 var(--font)}.lunar,.count {font-size:12px;line-height:1.4;white-space:nowrap}.lunar {color:var(--guide-muted)}.count {color:var(--guide-copper);font-weight:650}
+.out .num,.out .lunar {color:#827b89}.today .num {color:var(--guide-copper)}
+.cell.picked,.cell.picked:hover {background:var(--accent)}.cell.picked :is(.num,.lunar,.count) {color:#fff}
 .almanac-day {min-width:0;margin-top:22px}
-.day-races {padding:0}.day-races h2 {margin:0;padding:12px 0;border-block:1px solid var(--guide-ink);font:650 24px/1.3 var(--guide-serif)}
+.day-races {padding:18px;border-radius:18px;background:var(--card)}.day-races h2 {margin:0;padding:2px 0 14px;border-bottom:1px solid var(--line);font:650 24px/1.3 var(--guide-serif)}
 .calendar-race-row {display:flex;align-items:center;min-width:0;gap:8px;border-bottom:1px solid var(--guide-line)}
 .race {flex:1;display:block;min-width:0;padding:14px 0}.race b {display:block;font:650 17px/1.45 var(--guide-serif)}.race span,.race em,.my-status {display:block;margin-top:4px;color:var(--guide-muted);font-size:12px;font-style:normal}.race em {color:var(--guide-copper)}
-.poster-btn {display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 16px;border-left:3px solid var(--guide-copper);background:#e9e7d8;text-align:left}
-.poster-day {min-width:36px;font:600 30px/1 Georgia,serif}.poster-copy {flex:1}.poster-copy b,.poster-copy small {display:block}.poster-copy small,.none {color:var(--guide-muted)}.poster-go {font-size:22px}
+.poster-btn {display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 16px;border-radius:14px;background:var(--accent-soft);text-align:left}
+.poster-day {min-width:36px;font:600 30px/1 var(--font)}.poster-copy {flex:1}.poster-copy b,.poster-copy small {display:block}.poster-copy small,.none {color:var(--guide-muted)}.poster-go {font-size:22px}
 .none,.load-error {padding:16px 0;font-size:14px}.load-error button {min-height:44px;padding:0 8px;color:var(--guide-copper)}
 .poster-layer {position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#18312bea}.poster-scroll {flex:1;overflow:auto;padding:16px 22px 8px}.poster-scroll img {display:block;width:min(100%,570px);height:auto;margin:auto}.poster-hint {margin:0;padding:8px 0 calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:white;font-size:12px}
 @media(min-width:760px){
   .almanac {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;padding-top:32px}
-  .almanac-day {margin:0;border-top:3px solid var(--guide-ink);padding-top:14px}
+  .almanac-day {margin:0;align-self:start}
   .cell {min-height:76px}.num {font-size:23px}.month {padding-top:18px;padding-bottom:20px}
 }
 </style>

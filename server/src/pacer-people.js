@@ -12,38 +12,42 @@ function normalizeClock(value) {
 }
 function paceFor(target) { const seconds=clockSeconds(target); if(!seconds)return ''; const pace=Math.round(seconds/42.195);return Math.floor(pace/60)+':'+String(pace%60).padStart(2,'0'); }
 function assignmentStatus(value){return ({assembled:'集结名单',provisional:'入选公示',published:'已入选',confirmed:'已入选',completed:'已担任',cancelled:'已取消'})[value]||'已入选';}
-function buildPacerArticle(person,{asOf}={}){
-  const first=person.assignments[0],gender=person.gender==='women'?'女子':person.gender==='men'?'男子':'';
-  if(!first)return {title:person.name+'：跑者与配速履历',lead:person.bio||'',body:person.bio||'',version:1,updatedAt:asOf||person.verifiedAt};
-  if(first.status==='assembled'){
-    const lead=first.raceName+'的'+first.targetTime+'完赛组从'+first.departureZone+'区出发，'+person.name+'列在这一组的集结名单中。';
-    const clockText=first.timingBasis==='枪时'?'发令枪响时开始计时，等候通过起点的时间也计入六小时。':'以通过起点计时毯的时刻开始计时。';
-    const body=[(first.raceDate||'')+'，'+first.raceName+'。'+first.targetTime+'组采用'+first.timingBasis+'，'+clockText,
-      '若把'+first.targetTime+'均摊到42.195公里，每公里约'+first.pace+'。这个数字是全程平均用时，逐公里节奏会随道路与补给而变。'];
-    if(first.publicNoticeTargetTime && first.publicNoticeTargetTime!==first.targetTime)body.push(person.name+'最初公示在'+first.publicNoticeTargetTime+'组，赛前集结时调整到'+first.targetTime+'组。');
-    for(const fact of person.biographyFacts||[])if(fact.verified && fact.sourceUrl && fact.body)body.push(fact.body);
-    if(person.personalBest)body.push('名单列出的个人最佳是'+person.personalBest+'。本届领跑的目标时间是'+first.targetTime+'。');
-    return {title:person.name+'的'+first.targetTime+'配速任务',lead,body:body.join('\n\n'),version:2,updatedAt:asOf||person.verifiedAt};
+function describeAssignment(name, assignment) {
+  const { raceName, targetTime, status } = assignment;
+  const group = targetTime ? targetTime + '完赛组' : '配速组';
+  if (status === 'cancelled') return name + '原定参加' + raceName + group + '，该配速任务已取消。';
+  if (status === 'completed') return name + '担任' + raceName + group + '官方配速员。';
+  if (status === 'provisional') return name + '列入' + raceName + group + '的配速员公示名单。';
+  if (status === 'assembled') return name + '列在' + raceName + group + '的赛前集结名单中。';
+  return name + '入选' + raceName + group + '的配速员名单。';
+}
+
+function buildPacerArticle(person, { asOf } = {}) {
+  const [first, ...otherAssignments] = person.assignments;
+  const updatedAt = asOf || person.verifiedAt;
+  if (!first) return {title: person.name, lead: person.bio || '', body: person.bio || '', version: 3, updatedAt};
+  const lead = describeAssignment(person.name, first);
+  const paragraphs = [];
+  if (first.status === 'cancelled') {
+    paragraphs.push([first.raceDate, lead].filter(Boolean).join('，'));
+  } else {
+    const raceDay = [first.raceDate, first.raceName].filter(Boolean).join('，');
+    const departure = first.departureZone ? '，从' + first.departureZone + '区出发' : '';
+    paragraphs.push(raceDay + '。本组目标为' + first.targetTime + departure + '。');
+    if (first.timingBasis === '枪时') paragraphs.push('本组采用枪时。计时从发令枪响开始，等候通过起点的时间也计入目标。');
+    if (['净时', '净计时'].includes(first.timingBasis)) paragraphs.push('本组采用' + first.timingBasis + '。计时从跑者通过起点计时毯开始。');
+    if (first.pace) paragraphs.push('按42.195公里计算，全程平均每公里约' + first.pace + '。');
+    if (first.publicNoticeTargetTime && first.publicNoticeTargetTime !== first.targetTime)
+      paragraphs.push(person.name + '最初公示在' + first.publicNoticeTargetTime + '组，赛前集结时调整到' + first.targetTime + '组。');
   }
-  if(first.status==='provisional' && first.timingBasis){
-    const withClock=first.timingBasis==='枪时'?'从发令枪响开始计时，等待通过起点的时间也计入目标。':'从跑者通过起点计时毯算起，排队等待过线的时间计在净时之外。';
-    const lead=person.name+'列入'+first.raceName+first.targetTime+'组的配速员公示名单。';
-    return {title:person.name+'的'+first.targetTime+'完赛组',lead,body:[
-      first.raceDate+'，'+first.raceName+'。这一组的目标是'+first.targetTime+'，采用'+first.timingBasis+'。'+withClock,
-      '按42.195公里折算，要达到这个目标，全程平均每公里约用'+first.pace+'。组委会当前发布的是公示名单，页面保留公示时的组别。'
-    ].join('\n\n'),version:2,updatedAt:asOf||person.verifiedAt};
+  for (const assignment of otherAssignments) {
+    paragraphs.push([assignment.raceDate, describeAssignment(person.name, assignment)].filter(Boolean).join('，'));
   }
-  const lead=`${person.name}是一名${gender}马拉松跑者`+(person.personalBest?`，全程马拉松个人最佳为${person.personalBest}`:'')+`。${first.raceName}的配速任务，将${first.targetTime}作为目标完赛时间。`;
-  const paragraphs=[`${person.name}的跑步履历包含个人比赛表现与官方配速任务两个部分。`+(person.personalBest?`全马个人最佳${person.personalBest}，是这份履历中已经明确的个人成绩。`:'')];
-  const reviewed=(person.biographyFacts||[]).filter(s=>s.verified===true&&s.sourceUrl&&s.body);for(const fact of reviewed)paragraphs.push(fact.body);
-  paragraphs.push(...person.assignments.map(a=>{
-    const date=a.raceDate?`${a.raceDate.replace(/-/g,'年').replace(/年(\d+)$/,'月$1日')}，`:'';
-    const task=a.status==='completed'?`担任${a.raceName}官方配速员`:a.status==='provisional'?`进入${a.raceName}官方配速员公示名单`:`入选${a.raceName}官方配速员阵容`;
-    return `${date}${person.name}${task}，分在${a.targetTime}完赛组。`+(a.pace?`按照42.195公里全程距离换算，对应平均配速约${a.pace}/公里。`:'')+(a.status==='provisional'?'这一条配速经历标记为入选公示。':'');
-  }));
-  if(person.personalBest){const margin=clockSeconds(first.targetTime)-clockSeconds(person.personalBest);if(margin>0)paragraphs.push(`个人最好成绩与本次配速目标之间相差${Math.floor(margin/60)}分${margin%60?margin%60+'秒':''}。个人参赛以完赛成绩衡量表现，担任配速员则围绕约定时间组织行进节奏，两种身份在同一份跑者履历中并存。`);}
-  const completed=person.assignments.filter(a=>a.status==='completed');if(completed.length)paragraphs.push(`在已完成的官方配速经历中，${person.name}曾担任${unique(completed.map(a=>a.raceName)).join('、')}的官兔。`);
-  return {title:person.name+'：个人成绩与官方配速履历',lead,body:paragraphs.join('\n\n'),version:1,updatedAt:asOf||person.verifiedAt};
+  if (person.personalBest) paragraphs.push('名单列出的全马个人最佳为' + person.personalBest + '。');
+  for (const fact of person.biographyFacts || []) {
+    if (fact.verified === true && fact.sourceUrl && fact.body) paragraphs.push(fact.body);
+  }
+  return {title: person.name + '的配速任务', lead, body: paragraphs.join('\n\n'), version: 3, updatedAt};
 }
 function sourceFor(race) { return (race.sources||[]).find(s=>/官网官兔|公示|名单/.test(s.title||'')&&!/认证/.test(s.title||''))?.url || race.sources?.[0]?.url || ''; }
 function personId(race,member) {
@@ -81,9 +85,9 @@ function toPacerPeople(dataset) {
     p.targetTimes=unique(p.assignments.map(a=>a.targetTime));p.primaryTargetTime=p.targetTimes[0]||'';
     p.raceCount=unique(p.assignments.map(a=>a.raceId)).length;
     p.city=p.assignments[0]?.city||'';p.raceName=p.assignments[0]?.raceName||'';
-    const first=p.assignments[0],gender=p.gender==='women'?'女子':p.gender==='men'?'男子':'';
-    p.bio=`${p.name}是一名${gender}马拉松跑者，`+(p.personalBest?`全马个人最佳${p.personalBest}。`:'')+`${first.raceName}${first.status==='provisional'?'官兔入选公示':'官方配速'}任务为${first.targetTime}完赛组，对应平均配速约${first.pace}/公里。`;
-    p.biographySections=[{title:'配速员介绍',body:p.bio,sourceUrl:first.sourceUrl},{title:'官方配速履历',body:p.assignments.map(a=>`${a.raceDate}，${a.raceName}（中国田协A类赛事）：${a.targetTime}完赛组，平均约${a.pace}/公里，${a.statusLabel}。`).join('\n\n'),sourceUrl:first.sourceUrl}];
+    const first = p.assignments[0];
+    p.bio = describeAssignment(p.name, first);
+    p.biographySections=[{title:'配速员介绍',body:p.bio,sourceUrl:first.sourceUrl},{title:'赛事配速任务',body:p.assignments.map(a=>[a.raceDate,describeAssignment(p.name,a)].filter(Boolean).join('，')).join('\n\n'),sourceUrl:first.sourceUrl}];
     if(p.personalBest)p.biographySections.push({title:'公开成绩记录',body:`赛事组委会在配速员名单中将${p.name}的全马PB列为${p.personalBest}。这项成绩来自官兔资格公示，原公告没有给出对应比赛的日期和地点；个人成绩详情以成绩证书或比赛官方记录为准。`,sourceUrl:first.sourceUrl});
     p.verificationNote=p.identityStatus==='identified_within_official_roster'?'已核实该姓名与当届官方配速任务；跨赛事的同名人物须进一步核实身份。':'';
     p.raceBadges=p.assignments.map(a=>({raceId:a.raceId,raceName:a.raceName,label:a.raceName,status:a.status,statusLabel:assignmentStatus(a.status)})).filter((a,i,all)=>all.findIndex(b=>b.raceId===a.raceId)===i);
@@ -93,6 +97,6 @@ function toPacerPeople(dataset) {
   }
   profiles.sort((a,b)=>{const x=clockSeconds(a.primaryTargetTime),y=clockSeconds(b.primaryTargetTime);return x-y||a.assignments[0].raceDate.localeCompare(b.assignments[0].raceDate)||a.name.localeCompare(b.name,'zh');});
   const {profiles:ignored,...meta}=Array.isArray(dataset)?{}:dataset;
-  return {...meta,version:3,classification:'person',rankingBasis:'按官方公示的配速员姓名建立个人档案，赛事为配速履历。',rankingNotice:`已从${unique(profiles.flatMap(p=>p.assignments.map(a=>a.raceId))).length}场A类赛事公示识别${profiles.length}位官兔，按人展示姓名、PB与配速履历。初步公示人员保留状态标注；照片仅使用可对应到本人的公开图片。`,coverage:{...(meta.coverage||{}),people:profiles.length,withPersonalBest:profiles.filter(p=>p.personalBest).length,withAnnouncementPhotos:meta.coverage?.withPhotos||0,withPhotos:profiles.filter(p=>p.avatar).length,withPersonPhotos:profiles.filter(p=>p.avatar).length,sourceRaces:unique(profiles.flatMap(p=>p.assignments.map(a=>a.raceId))).length},profiles};
+  return {...meta,version:3,classification:'person',rankingBasis:'按赛事名单中的姓名收录配速员，分别记录当届任务与已完成的配速经历。',rankingNotice:'按赛事和目标时间查找配速员。赛前公示、集结名单和已完成的任务分别标注；名单提供个人最好成绩时一并展示。',coverage:{...(meta.coverage||{}),people:profiles.length,withPersonalBest:profiles.filter(p=>p.personalBest).length,withAnnouncementPhotos:meta.coverage?.withPhotos||0,withPhotos:profiles.filter(p=>p.avatar).length,withPersonPhotos:profiles.filter(p=>p.avatar).length,sourceRaces:unique(profiles.flatMap(p=>p.assignments.map(a=>a.raceId))).length},profiles};
 }
 module.exports={toPacerPeople,normalizeClock,paceFor,personId,buildPacerArticle};

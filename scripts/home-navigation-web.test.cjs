@@ -73,7 +73,8 @@ test('race home keeps one route per shortcut, plus clubs in the dock and athlete
       await cards.first().click();
       await page.waitForURL('**/race-catalog/*');
       await page.goBack();
-      await page.getByRole('textbox', { name: '搜索赛事名称或城市' }).fill('朝阳');
+      await page.getByRole('searchbox', { name: '搜索赛事名称或城市' }).fill('朝阳');
+      await page.getByRole('button', {name:'查找赛事'}).click();
       await page.getByRole('heading', { name: '搜索结果' }).waitFor();
       await page.locator('.home-results .race-card').filter({ hasText: '朝阳' }).first().waitFor();
       assert.ok(apiCalls.some(url => url.pathname === '/marathon/api/races' && url.searchParams.get('q') === '朝阳' && url.searchParams.get('scope') === 'public'));

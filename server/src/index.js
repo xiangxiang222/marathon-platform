@@ -265,21 +265,22 @@ app.get(BASE + "/api/races", (req, res) => {
     const needle = fold(q);
     rows = rows.filter((r) => [r.name, r.city, r.place, r.province].some((part) => fold(part).includes(needle)));
   }
-  if (!q && city) rows = rows.filter((r) => r.city === city || r.province === city);
-  if (!q && month) rows = rows.filter((r) => r.raceDate.slice(0, 7) <= month && (r.raceEndDate || r.raceDate).slice(0, 7) >= month);
-  if (!q && distance) rows = rows.filter((r) => r.distances.includes(distance));
-  if (!q && kind) rows = rows.filter((r) => inChannel(r, kind));
-  if (!q && meet) rows = rows.filter((r) => r.meet === meet);
-  if (!q && status === "upcoming") {
+  const applyFilters = !q || req.query.finder === "1";
+  if (applyFilters && city) rows = rows.filter((r) => r.city === city || r.province === city);
+  if (applyFilters && month) rows = rows.filter((r) => r.raceDate.slice(0, 7) <= month && (r.raceEndDate || r.raceDate).slice(0, 7) >= month);
+  if (applyFilters && distance) rows = rows.filter((r) => r.distances.includes(distance));
+  if (applyFilters && kind) rows = rows.filter((r) => inChannel(r, kind));
+  if (applyFilters && meet) rows = rows.filter((r) => r.meet === meet);
+  if (applyFilters && status === "upcoming") {
     const today = cstDay(now);
     rows = rows.filter((r) => (r.raceEndDate || r.raceDate) >= today);
   }
-  if (!q && status === "open") rows = rows.filter((r) => r.regStatus === "报名中");
-  if (!q && status === "wait") rows = rows.filter((r) => ['待开赛', '报名已截止', '报名已满'].includes(r.regStatus));
-  if (!q && status === "live") rows = rows.filter((r) => r.regStatus === "比赛中");
-  if (!q && status === "soon") rows = rows.filter((r) => r.regStatus === "未开始");
-  if (!q && status === "closed") rows = rows.filter((r) => r.regStatus === "已结束");
-  if (!q && status === "unannounced") rows = rows.filter((r) => r.regStatus === "报名时间未录入");
+  if (applyFilters && status === "open") rows = rows.filter((r) => r.regStatus === "报名中");
+  if (applyFilters && status === "wait") rows = rows.filter((r) => ['待开赛', '报名已截止', '报名已满'].includes(r.regStatus));
+  if (applyFilters && status === "live") rows = rows.filter((r) => r.regStatus === "比赛中");
+  if (applyFilters && status === "soon") rows = rows.filter((r) => r.regStatus === "未开始");
+  if (applyFilters && status === "closed") rows = rows.filter((r) => r.regStatus === "已结束");
+  if (applyFilters && status === "unannounced") rows = rows.filter((r) => r.regStatus === "报名时间未录入");
   const cities = [...new Set(catalog.map(row => row.city))].sort();
   const months = [...new Set(catalog.map(row => row.race_date.slice(0, 7)))];
   const paged = slicePage(rows, req.query);

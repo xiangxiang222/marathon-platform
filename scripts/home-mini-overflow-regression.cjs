@@ -35,6 +35,7 @@ async function prepare(_route, _initial, scenario) {
     return {};
   });
   if (scenario === 'edition') {
+    edition.covers = [{...edition.cover, news:edition.news}, {...edition.cover, city:'上海',cityKey:'shanghai',raceId:'other-city',title:'2026上海马拉松'}];
     await f.page.loadEdition();
     const localArt = name => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'web/public/images/home-edition', name)).toString('base64');
     f.page.data.edition.cover.image = localArt('shenzhen.webp');
@@ -66,19 +67,21 @@ async function audit({ page, scenario, width }) {
   const errors = [];
   const expect = (condition, message) => { if (!condition) errors.push(message); };
   if (scenario === 'edition') {
-    const lead = await page.locator('.edition-cover').boundingBox();
-    const title = await page.locator('.cover-title').boundingBox();
-    const date = await page.locator('.cover-date').boundingBox();
+    const lead = await page.locator('.edition-cover').first().boundingBox();
+    const title = await page.locator('.cover-title').first().boundingBox();
+    const date = await page.locator('.cover-date').first().boundingBox();
     const headline = await page.locator('.edition-headline').boundingBox();
     const pb = await page.locator('.edition-pb').boundingBox();
     expect(await page.locator('.edition-headline').evaluate(e => getComputedStyle(e).webkitLineClamp === 'none' && e.scrollHeight <= e.clientHeight + 1), 'The date, earlier trains and closed exits must all remain readable in the news headline');
-    expect(lead && title && date && title.y >= lead.y && date.y + date.height <= 560, 'City title and dated cover must both fit the first mobile screen');
+    const finder = await page.locator('.finder').boundingBox(), search = await page.locator('.find').boundingBox();
+    expect(finder && search && search.y > finder.y && search.y + search.height < 520, 'All finder controls and the submit action fit on the opening screen');
+    expect(lead && title && date && title.y >= lead.y && date.y >= lead.y && title.y + title.height <= lead.y + lead.height, 'The city title and race date fit on their own cover');
     expect(headline && pb && headline.x + headline.width <= pb.x && pb.x + pb.width <= width, 'The reported story and athlete time have separate readable columns');
     for (const plate of await page.locator('.quick-entry .quick-icon').all()) {
       const box = await plate.boundingBox();
-      expect(box && box.width >= 48 && box.height >= 40, 'Each guide illustration remains legible at phone width');
+      expect(box && box.width >= 32 && box.height >= 32, 'Each service icon remains legible at phone width');
     }
-    for (const item of await page.locator('.quick-entry,.edition-news,.edition-athlete').all()) {
+    for (const item of await page.locator('.finder-field,.find,.quick-entry,.cover-city-option,.edition-news,.edition-athlete').all()) {
       const box = await item.boundingBox();
       expect(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= width, 'Each edition destination must be a reachable mobile touch target');
     }
@@ -108,7 +111,7 @@ async function audit({ page, scenario, width }) {
   expect(pan.scrollX === 0 && Math.abs(pan.rootLeft) < 1 && Math.abs(pan.headerRight - width) < 1, 'A horizontal pan must not shift the entire page away from the native tab bar');
   await page.evaluate(() => scrollTo(0, 250));
   const sticky = await page.locator('.home-navigation').evaluate(e => ({ top: e.getBoundingClientRect().top, position: getComputedStyle(e).position }));
-  expect(sticky.position === 'sticky' && Math.abs(sticky.top) < 1, 'The home navigation must keep its sticky position after horizontal containment');
+  expect(sticky.position === 'fixed' && Math.abs(sticky.top) < 1, 'The home navigation must keep its sticky position after horizontal containment');
   if (['more', 'city', 'time'].includes(scenario)) {
     const drawer = await page.locator('.drop').evaluate(e => {
       const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, viewportHeight: innerHeight };

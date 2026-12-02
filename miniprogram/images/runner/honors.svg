@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m7.1 2.7 7.75 1.2 6.6 11.25-6.4 2.35z" fill="#ad4b31" stroke="#173e3a" stroke-width="1.45"/>
-    <path d="M20.05 3.9 28 2.7l-8 14.8-6.25-2.35z" fill="#b4c2a9" stroke="#173e3a" stroke-width="1.45"/>
-    <circle cx="17.6" cy="22.7" r="9.4" fill="#c7ab75" stroke="#173e3a" stroke-width="1.75"/>
-    <circle cx="17.6" cy="22.7" r="7.15" stroke="#173e3a" stroke-width="1"/>
-    <path d="m17.6 17.9 1.45 2.96 3.23.46-2.34 2.26.56 3.19-2.9-1.51-2.9 1.51.56-3.19-2.34-2.26 3.24-.46z" fill="#173e3a"/>
+    <path d="m7.1 2.7 7.75 1.2 6.6 11.25-6.4 2.35z" fill="#7a55a6" stroke="#40374f" stroke-width="1.45"/>
+    <path d="M20.05 3.9 28 2.7l-8 14.8-6.25-2.35z" fill="#d4c5ed" stroke="#40374f" stroke-width="1.45"/>
+    <circle cx="17.6" cy="22.7" r="9.4" fill="#c7ab75" stroke="#40374f" stroke-width="1.75"/>
+    <circle cx="17.6" cy="22.7" r="7.15" stroke="#40374f" stroke-width="1"/>
+    <path d="m17.6 17.9 1.45 2.96 3.23.46-2.34 2.26.56 3.19-2.9-1.51-2.9 1.51.56-3.19-2.34-2.26 3.24-.46z" fill="#40374f"/>
 </svg>
