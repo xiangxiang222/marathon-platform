@@ -59,12 +59,15 @@
     </section>
     </div>
     </div>
-    <div v-if="posterUrl" class="poster-layer" @click="closePoster">
-      <div class="poster-scroll">
-        <img :src="posterUrl" alt="当天赛事长图" @click.stop />
+    <dialog ref="posterDialog" class="poster-layer" aria-label="同跑赛事日历长图" @close="posterUrl = ''">
+      <div class="poster-scroll" @click.self="posterDialog.close()">
+        <img v-if="posterUrl" :src="posterUrl" :alt="picked + ' 同跑赛事日历长图'" />
       </div>
-      <p class="poster-hint">长按图片可以保存</p>
-    </div>
+      <div class="poster-actions">
+        <button type="button" autofocus @click="posterDialog.close()">关闭</button>
+        <a v-if="posterUrl" :href="posterUrl" :download="'同跑赛历-' + picked + '.png'">保存长图</a>
+      </div>
+    </dialog>
   </main>
 </template>
 
@@ -85,6 +88,7 @@ const ready = ref(false);
 const loadError = ref("");
 let loadSeq = 0;
 const posterUrl = ref("");
+const posterDialog = ref(null);
 
 const cells = computed(() => {
   const first = new Date(Date.UTC(year.value, month.value - 1, 1));
@@ -167,10 +171,8 @@ function openPoster() {
     races: dayRaces.value
   });
   posterUrl.value = canvas.toDataURL("image/png");
-}
-
-function closePoster() {
-  posterUrl.value = "";
+  posterDialog.value.showModal();
+  posterDialog.value.querySelector(".poster-scroll").scrollTop = 0;
 }
 
 function shift(delta) {
@@ -215,7 +217,13 @@ onMounted(load);
 .poster-btn {display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 16px;border-radius:14px;background:var(--accent-soft);text-align:left}
 .poster-day {min-width:36px;font:600 30px/1 var(--font)}.poster-copy {flex:1}.poster-copy b,.poster-copy small {display:block}.poster-copy small,.none {color:var(--guide-muted)}.poster-go {font-size:22px}
 .none,.load-error {padding:16px 0;font-size:14px}.load-error button {min-height:44px;padding:0 8px;color:var(--guide-copper)}
-.poster-layer {position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:#18312bea}.poster-scroll {flex:1;overflow:auto;padding:16px 22px 8px}.poster-scroll img {display:block;width:min(100%,570px);height:auto;margin:auto}.poster-hint {margin:0;padding:8px 0 calc(16px + env(safe-area-inset-bottom,0px));text-align:center;color:white;font-size:12px}
+.poster-layer {position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#281e34;color:white}
+.poster-layer[open] {display:flex;flex-direction:column}
+.poster-scroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 16px 8px}
+.poster-scroll img {display:block;width:min(100%,570px);height:auto;margin:auto}
+.poster-actions {display:flex;justify-content:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.poster-actions button,.poster-actions a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 24px;border:1px solid #918699;border-radius:24px;color:white;font:600 15px var(--font);text-decoration:none}
+.poster-actions a {border-color:transparent;background:#f1e7fa;color:#392746}
 @media(min-width:760px){
   .almanac {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;padding-top:32px}
   .almanac-day {margin:0;align-self:start}
