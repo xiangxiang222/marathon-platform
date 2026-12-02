@@ -152,4 +152,4 @@ function mountRaceCatalog(app, { BASE, getDb }) {
   });
 }
 
-module.exports = { mountRaceCatalog, listCatalog, getArchive, raceArchiveId, editionCoverage, mediaCanPublish, publicEdition, archiveBaseline };
+module.exports = { mountRaceCatalog, listCatalog, getArchive, raceArchiveId, editionCoverage, mediaCanPublish, publicEdition, archiveBaseline, archiveRecord };

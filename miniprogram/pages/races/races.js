@@ -2,6 +2,35 @@ const { request, ready } = require("../../utils/request");
 function accountToken() { return typeof getApp === "function" ? (getApp().globalData || {}).token || "" : ""; }
 const { landmarkSrc } = require('../../utils/race-landmarks');
 
+function editionView(data, origin) {
+  const { cover, news, athlete } = data || {};
+  const artRoot = origin.replace(/\/$/, '') + '/marathon/images/home-edition/';
+  let lead = null;
+  if (cover && cover.title) {
+    const year = String(cover.edition || '').match(/^\d{4}$/)?.[0] || '';
+    let url = '';
+    if (cover.kind === 'race' && cover.raceId) url = '/pages/race/race?id=' + encodeURIComponent(cover.raceId);
+    if (cover.kind === 'archive' && cover.archiveId) {
+      url = '/pages/race-archive/race-archive?id=' + encodeURIComponent(cover.archiveId) + (year ? '&year=' + year : '');
+    }
+    if (url) {
+      const displayTitle = year && cover.title.startsWith(year) ? cover.title.slice(4).replace(/^[年\s·]+/, '') || cover.title : cover.title;
+      const dateLabel = /^\d{4}-\d{2}-\d{2}$/.test(cover.date || '') ? cover.date.replace(/-/g, '.') : year ? year + ' 届' : '';
+      const image = /^[a-z][a-z0-9-]*$/.test(cover.cityKey || '') ? artRoot + cover.cityKey + '.webp' : '';
+      const city = String(cover.city || '').replace(/市$/, '');
+      const discipline = city && displayTitle.startsWith(city) ? displayTitle.slice(city.length) : '';
+      const splitTitle = /^(?:半程)?马拉松(?:赛)?$/.test(discipline);
+      lead = { title: cover.title, displayTitle, compact: displayTitle.length > 9, splitTitle, discipline,
+        city, showCity: city && !displayTitle.includes(city), dateLabel, image, url };
+    }
+  }
+  return {
+    cover: lead,
+    news: news?.id && news.title ? { title: news.title, date: String(news.date || '').slice(0, 10), url: '/pages/news/detail?type=race&id=' + encodeURIComponent(news.id) } : null,
+    athlete: athlete?.id && athlete.name && athlete.pb ? { name: athlete.name, pb: athlete.pb, image: artRoot + 'racing-shoe.webp', url: '/pages/news/detail?type=profile&id=' + encodeURIComponent(athlete.id) } : null
+  };
+}
+
 function pageNumbers(page, pages) {
   const total = Math.max(1, Number(pages) || 1);
   const current = Math.min(Math.max(1, Number(page) || 1), total);
@@ -112,6 +141,8 @@ Page({
     kinds: KINDS,
     meets: MEETS,
     races: [],
+    edition: { cover: null, news: null, athlete: null },
+    coverImageFailed: false,
     catalogRaces: [],
     catalogLoading: false,
     catalogLoaded: false,
@@ -161,9 +192,21 @@ Page({
     this.paint();
     this.load();
     this.loadCatalog();
+    this.loadEdition();
   },
   onHide() { this._visible = false; this.loadSeq = (this.loadSeq || 0) + 1; this._viewVersion = (this._viewVersion || 0) + 1; },
-  onUnload() { this.onHide(); },
+  onUnload() { this.onHide(); this._editionSeq = (this._editionSeq || 0) + 1; },
+  loadEdition() {
+    const seq = this._editionSeq = (this._editionSeq || 0) + 1;
+    return request('/home/edition').then(data => {
+      if (seq !== this._editionSeq) return;
+      const edition = editionView(data, getApp().globalData.baseUrl || '');
+      this.setData({ edition, coverImageFailed: false });
+    }).catch(() => { /* The catalogue and race list load independently. */ });
+  },
+  coverImageError(e) {
+    if (this.data.edition.cover?.image === e.currentTarget.dataset.src) this.setData({ coverImageFailed: true });
+  },
   toggleFollow(e) {
     const id = String(e.currentTarget.dataset.id), race = this.data.races.find(item => String(item.id) === id);
     if (!race || this.data.followBusyId) return;

@@ -69,3 +69,48 @@ test('runners can still open the athlete directory from running news', async () 
   assert.equal(page.data.tab, 'athlete');
   assert.ok(requests.some(item => new URL(item.url, 'https://example.test').searchParams.get('type') === 'athlete'));
 });
+
+test('the current edition links three real stories to their details and its city art to the configured server', async () => {
+  const edition = {
+    cover: {kind:'race',cityKey:'shenzhen',archiveId:'shenzhen',edition:'2026',title:'2026深圳马拉松',city:'深圳',date:'2026-12-06',raceId:'race-深圳',distances:['全马']},
+    news: {id:37,title:'深圳公布赛事路线',date:'2026-11-28',raceId:'race-深圳',city:'深圳'},
+    athlete: {id:'pb-1',name:'选手甲',pb:'2:06:57',gender:'男'}
+  };
+  const {page,requests} = fixture('races', url => url === '/home/edition' ? edition : {});
+  page.onShow();
+  await settle();
+  assert.equal(requests.filter(item=>item.url === '/home/edition').length,1);
+  const {cover,news,athlete} = page.data.edition;
+  assert.equal(cover.url, '/pages/race/race?id='+encodeURIComponent('race-深圳'));
+  assert.equal(cover.image, 'https://runner.example/marathon/images/home-edition/shenzhen.webp');
+  assert.equal(cover.displayTitle, '深圳马拉松');
+  assert.equal(cover.dateLabel, '2026.12.06');
+  assert.equal(news.url, '/pages/news/detail?type=race&id=37');
+  assert.equal(athlete.url, '/pages/news/detail?type=profile&id=pb-1');
+  assert.equal(athlete.pb, '2:06:57');
+  assert.match(home, /wx:if="{{!searching && \(edition.cover \|\| edition.news \|\| edition.athlete\)}}" class="home-edition"/);
+  assert.ok(home.indexOf('class="quick-entries"') < home.indexOf('class="home-edition"'));
+  assert.ok(home.indexOf('class="home-edition"') < home.indexOf('class="home-race-catalog"'));
+  assert.doesNotMatch(css, /\.edition-headline\s*\{[^}]*line-clamp/, 'The full reported news headline must remain visible on small screens');
+  for (const slot of ['cover','news','athlete']) assert.ok(home.includes('url="{{edition.'+slot+'.url}}"'));
+  page.coverImageError(event({src:cover.image}));
+  assert.equal(page.data.coverImageFailed, true);
+  assert.equal(page.data.edition.cover.url,cover.url);
+});
+
+test('archive covers carry their edition and absent or failed stories leave the rest of the page usable', async () => {
+  let reply = { cover: {kind:'archive',archiveId:'beijing',edition:'2025',title:'北京马拉松',cityKey:'../unknown'}, news:null, athlete:null };
+  const {page} = fixture('races', () => reply);
+  await page.loadEdition();
+  assert.equal(page.data.edition.cover.url, '/pages/race-archive/race-archive?id=beijing&year=2025');
+  assert.equal(page.data.edition.cover.image,'');
+  assert.equal(page.data.edition.news,null);
+  reply = {cover:null,news:{id:'a/b',title:'赛事新闻'},athlete:{name:'没有详情'}};
+  await page.loadEdition();
+  assert.equal(page.data.edition.cover,null);
+  assert.equal(page.data.edition.news.url,'/pages/news/detail?type=race&id=a%2Fb');
+  assert.equal(page.data.edition.athlete,null);
+  reply = Promise.reject(Error('offline'));
+  await page.loadEdition();
+  assert.equal(page.data.edition.news.title,'赛事新闻');
+});

@@ -53,6 +53,7 @@ function loadEnv() {
 
 loadEnv();
 
+const { homeEdition, isPublicCalendarRace } = require("./home-edition");
 const BASE = process.env.BASE_PATH || "/marathon";
 const COMPANY = "北京华创科技有限公司";
 const ICP = "京ICP备2026060284号-2";
@@ -154,12 +155,7 @@ function resultsFor(userId, now = new Date()) {
 function calendarRows(scope) {
   const rows = getDb().prepare("SELECT * FROM races ORDER BY race_date, id").all();
   if (scope !== "public") return rows;
-  const exampleTag = /^\s*(?:【(?:模拟|体验|测试)】|\[(?:模拟|体验|测试)\])/u;
-  return rows.filter(row =>
-    row.id !== "closed-sample" && !row.id.startsWith("radar-demo-") &&
-    !/^account-experiences-v1-(?:plan|history)-\d+$/.test(row.id) &&
-    ![row.name, row.source, row.organizer].some(value => exampleTag.test(value || ""))
-  );
+  return rows.filter(isPublicCalendarRace);
 }
 
 function remindable(now = new Date(), scope) {
@@ -249,6 +245,7 @@ app.get(BASE + "/api/meta", (_req, res) => {
   res.json({ company: COMPANY, icp: ICP, product: "赛历" });
 });
 
+app.get(BASE + "/api/home/edition", (_req, res) => res.json(homeEdition(getDb())));
 mountRaceCatalog(app, { BASE, getDb });
 mountArchiveEditor(app, { BASE, getDb, requireAdmin, oneUpload, baseline: archiveBaseline, listCatalog });
 

@@ -7,7 +7,7 @@ const Module = require('node:module');
 const { fixture, event, settle } = require('./participation-mini-regression.cjs');
 const root = path.resolve(__dirname, '..');
 const route = 'pages/races/races';
-const scenarios = ['base', 'long-selected', 'native-buttons', 'long-native', 'sdk-buttons', 'long-sdk', 'large-count', 'more', 'city', 'time'];
+const scenarios = ['base', 'edition', 'long-selected', 'native-buttons', 'long-native', 'sdk-buttons', 'long-sdk', 'large-count', 'more', 'city', 'time'];
 const fullWidthPressure = 'button{width:100%;margin-left:auto;margin-right:auto}';
 // Local WeChat WAWebview.js uses wx-button:not([size=mini]) at 184px. The mirror
 // maps wx-button to button, preserving the selector's specificity and dimensions.
@@ -23,7 +23,23 @@ const rows = [
 const catalog = ['beijing', 'shanghai', 'xiamen'].map((id, index) => ({ id, name: ['北京马拉松', '上海马拉松', '厦门马拉松'][index], worldAthletics: { label: '金标', year: 2026 }, caa: { label: 'A类', year: 2026 }, years: [2026, 2025] }));
 
 async function prepare(_route, _initial, scenario) {
-  const f = fixture('races', url => url.startsWith('/races?') ? { races: rows, total: 238, page: 1, pages: 1 } : url === '/race-catalog' ? { races: catalog } : {});
+  const edition = {
+    cover: { kind: 'race', raceId: 'city-race', city: '深圳', cityKey: 'shenzhen', title: '2026深圳马拉松', edition: '2026', date: '2026-12-06' },
+    news: { id: 'race-story', title: '深圳马拉松比赛日交通安排：12月6日多条地铁线路提前至5:30发车，市民中心站四个出口临时关闭', date: '2026-12-01' },
+    athlete: { id: 'runner', name: '样例选手', pb: '2:06:57' }
+  };
+  const f = fixture('races', url => {
+    if (url === '/home/edition') return edition;
+    if (url === '/race-catalog') return { races: catalog };
+    if (url.startsWith('/races?')) return { races: rows, total: 238, page: 1, pages: 1 };
+    return {};
+  });
+  if (scenario === 'edition') {
+    await f.page.loadEdition();
+    const localArt = name => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'web/public/images/home-edition', name)).toString('base64');
+    f.page.data.edition.cover.image = localArt('shenzhen.webp');
+    f.page.data.edition.athlete.image = localArt('racing-shoe.webp');
+  }
   f.page.paint();
   await f.page.load();
   await f.page.loadCatalog();
@@ -49,6 +65,20 @@ async function prepare(_route, _initial, scenario) {
 async function audit({ page, scenario, width }) {
   const errors = [];
   const expect = (condition, message) => { if (!condition) errors.push(message); };
+  if (scenario === 'edition') {
+    const lead = await page.locator('.edition-cover').boundingBox();
+    const title = await page.locator('.cover-title').boundingBox();
+    const date = await page.locator('.cover-date').boundingBox();
+    const headline = await page.locator('.edition-headline').boundingBox();
+    const pb = await page.locator('.edition-pb').boundingBox();
+    expect(await page.locator('.edition-headline').evaluate(e => getComputedStyle(e).webkitLineClamp === 'none' && e.scrollHeight <= e.clientHeight + 1), 'The date, earlier trains and closed exits must all remain readable in the news headline');
+    expect(lead && title && date && title.y >= lead.y && date.y + date.height <= 560, 'City title and dated cover must both fit the first mobile screen');
+    expect(headline && pb && headline.x + headline.width <= pb.x && pb.x + pb.width <= width, 'The reported story and athlete time have separate readable columns');
+    for (const item of await page.locator('.quick-entry,.edition-news,.edition-athlete').all()) {
+      const box = await item.boundingBox();
+      expect(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= width, 'Each edition destination must be a reachable mobile touch target');
+    }
+  }
   const metrics = await page.evaluate(() => {
     const box = e => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
     const outside = [...document.querySelectorAll('body *')].map(e => ({ tag: e.tagName, cls: e.className, text: e.textContent.slice(0, 50), ...box(e) })).filter(e => e.width > 0 && (e.right > innerWidth + 1 || e.left < -1));
@@ -70,11 +100,11 @@ async function audit({ page, scenario, width }) {
   expect(kindButtons.length === 3 && kindButtons.every(e => e.width < width / 2), 'Category buttons must use their content width under SDK and width-pressure rules');
   expect(await page.locator('.race-name').count() === 3, 'Long-name and empty-date race fixtures must still render');
   await page.evaluate(() => scrollTo(110, 0));
-  const pan = await page.evaluate(() => ({ scrollX, rootLeft: document.querySelector('.page').getBoundingClientRect().left, headerRight: document.querySelector('.home-header').getBoundingClientRect().right }));
+  const pan = await page.evaluate(() => ({ scrollX, rootLeft: document.querySelector('.page').getBoundingClientRect().left, headerRight: document.querySelector('.home-navigation').getBoundingClientRect().right }));
   expect(pan.scrollX === 0 && Math.abs(pan.rootLeft) < 1 && Math.abs(pan.headerRight - width) < 1, 'A horizontal pan must not shift the entire page away from the native tab bar');
   await page.evaluate(() => scrollTo(0, 250));
   const sticky = await page.locator('.home-navigation').evaluate(e => ({ top: e.getBoundingClientRect().top, position: getComputedStyle(e).position }));
-  expect(sticky.position === 'sticky' && Math.abs(sticky.top) < 1, 'The red navigation must keep its sticky position after horizontal containment');
+  expect(sticky.position === 'sticky' && Math.abs(sticky.top) < 1, 'The home navigation must keep its sticky position after horizontal containment');
   if (['more', 'city', 'time'].includes(scenario)) {
     const drawer = await page.locator('.drop').evaluate(e => {
       const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, viewportHeight: innerHeight };
@@ -125,7 +155,7 @@ async function audit({ page, scenario, width }) {
 
 module.exports = { cases: scenarios.map(scenario => ({ route, scenario })), prepare, audit };
 if (require.main === module) {
-  Object.assign(process.env, { MINI_AUDIT_FIXTURE: __filename, MINI_AUDIT_ROUTES: route, UI_AUDIT_OUT: out, UI_AUDIT_REPORT: path.join(out, 'report.json') });
+  Object.assign(process.env, { MINI_AUDIT_FIXTURE: __filename, MINI_AUDIT_ROUTES: route, UI_EXPECTED_ACCENT: '#c84832', UI_AUDIT_OUT: out, UI_AUDIT_REPORT: path.join(out, 'report.json') });
   // Reuse the repository's WXML renderer and asset resolver, adding the affected
   // 402px iPhone width to its normal 320/390 sweep without modifying that harness.
   const renderer = path.join(root, 'design/previews/mini-ui-source-audit.cjs');

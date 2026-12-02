@@ -70,11 +70,15 @@ function parseArticle(body, current, clubId) {
 const SELECT = 'SELECT a.*, c.name AS club_name FROM content_articles a LEFT JOIN clubs c ON c.id=a.club_id';
 const PUBLIC = "a.status='published' AND a.published_at <= ? AND (a.club_id IS NULL OR (c.id IS NOT NULL AND c.public_status != 'restricted'))";
 
+function profileFile(filename) {
+  const runtimeFile = path.join(process.env.CONTENT_DATA_DIR || path.join(__dirname, '../data/content'), filename);
+  return fs.existsSync(runtimeFile) ? runtimeFile : path.join(__dirname, '../../shared', filename);
+}
+
 function readProfileData(type) {
   const filename = ['pacer','pacerRace'].includes(type) ? 'official-pacers.json' : type === 'privatePacer' ? 'pacer-profiles.json' : type === 'historicalAthlete' ? 'elite-athletes-history.json' : type === 'athleteFeature' ? 'china-marathon-feature.json' : 'elite-athletes.json';
   try {
-    const runtimeFile = path.join(process.env.CONTENT_DATA_DIR || path.join(__dirname, '../data/content'), filename);
-    let raw = JSON.parse(fs.readFileSync(fs.existsSync(runtimeFile) ? runtimeFile : path.join(__dirname, '../../shared', filename), 'utf8'));
+    let raw = JSON.parse(fs.readFileSync(profileFile(filename), 'utf8'));
     if(['pacer','pacerRace'].includes(type))raw=reviewedPacerRosters(raw);
     if(type==='pacer')raw=toPacerPeople(raw);
     const list = Array.isArray(raw) ? raw : raw.profiles || raw.athletes || raw.pacers || [];
@@ -217,4 +221,4 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
     fail(res,404,'没有这份人物档案');
   });
 }
-module.exports = { installContent, mountContent, parseArticle, readProfileData };
+module.exports = { installContent, mountContent, parseArticle, readProfileData, profileFile };

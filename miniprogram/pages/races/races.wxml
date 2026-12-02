@@ -2,7 +2,7 @@
   <view class="home-navigation">
     <view style="height: {{statusBarHeight}}px;"></view>
     <view class="home-nav" style="height: {{navHeight}}px; padding-right: {{headerRight}}px;">
-      <view class="tongpao tongpao-inverse"><view class="tongpao-mark" aria-hidden="true"></view><text>同跑</text></view>
+      <view class="tongpao"><view class="tongpao-mark" aria-hidden="true"></view><text>同跑</text></view>
       <text class="home-date">{{todayLabel}}</text>
     </view>
   </view>
@@ -30,6 +30,37 @@
         </navigator>
       </view>
     </block>
+  </view>
+
+  <view wx:if="{{!searching && (edition.cover || edition.news || edition.athlete)}}" class="home-edition">
+    <navigator wx:if="{{edition.cover}}" class="edition-cover {{!edition.cover.image || coverImageFailed ? 'text-cover' : ''}}" url="{{edition.cover.url}}" aria-label="{{edition.cover.title}} {{edition.cover.dateLabel}}，查看赛事">
+      <image wx:if="{{edition.cover.image && !coverImageFailed}}" class="cover-art" webp="{{true}}" src="{{edition.cover.image}}" data-src="{{edition.cover.image}}" binderror="coverImageError" mode="aspectFill" aria-hidden="true" />
+      <view class="cover-haze" aria-hidden="true"></view>
+      <view class="cover-copy">
+        <view class="edition-label"><text class="edition-rule" aria-hidden="true"></text>当期赛场</view>
+        <view class="cover-title {{edition.cover.compact ? 'compact' : ''}}">
+          <block wx:if="{{edition.cover.splitTitle}}"><text class="cover-city-heading">{{edition.cover.city}}</text><text class="cover-discipline">{{edition.cover.discipline}}</text></block>
+          <text wx:else>{{edition.cover.displayTitle}}</text>
+        </view>
+        <view wx:if="{{edition.cover.showCity}}" class="cover-city">{{edition.cover.city}}</view>
+        <view wx:if="{{edition.cover.dateLabel}}" class="cover-date">{{edition.cover.dateLabel}}</view>
+      </view>
+      <text wx:if="{{edition.cover.image && !coverImageFailed}}" class="art-credit">城市插画</text>
+    </navigator>
+    <view wx:if="{{edition.news || edition.athlete}}" class="edition-stories {{edition.news && edition.athlete ? '' : 'solo'}}">
+      <navigator wx:if="{{edition.news}}" class="edition-news" url="{{edition.news.url}}" aria-label="{{edition.news.title}}，查看赛事快讯">
+        <view class="edition-label">赛事快讯</view>
+        <view class="edition-headline">{{edition.news.title}}</view>
+        <view wx:if="{{edition.news.date}}" class="edition-dateline">{{edition.news.date}}</view>
+      </navigator>
+      <navigator wx:if="{{edition.athlete}}" class="edition-athlete" url="{{edition.athlete.url}}" aria-label="{{edition.athlete.name}}，个人最好成绩 {{edition.athlete.pb}}，查看运动员档案">
+        <image class="edition-shoe" webp="{{true}}" src="{{edition.athlete.image}}" mode="aspectFit" aria-hidden="true" />
+        <view class="edition-label">赛道人物</view>
+        <view class="edition-name">{{edition.athlete.name}}</view>
+        <view class="edition-pb">{{edition.athlete.pb}}</view>
+        <view class="edition-dateline">个人最好成绩</view>
+      </navigator>
+    </view>
   </view>
 
   <view wx:if="{{!searching}}" class="home-race-catalog">
