@@ -37,7 +37,7 @@ function archiveCandidates(db) {
   return archives;
 }
 
-function coverFor(db, today, until, now) {
+function coversFor(db, today, until, now) {
   const archives = archiveCandidates(db);
   const rows = db.prepare(`SELECT id,name,city,race_date,distances,meet,kinds,source,organizer
     FROM races WHERE race_date BETWEEN ? AND ? ORDER BY race_date,id`).all(today,until);
@@ -61,17 +61,26 @@ function coverFor(db, today, until, now) {
       city:row.city,date:row.race_date,raceId:row.id,distances});
   }
   options.sort((a,b) => a.date.localeCompare(b.date) || artCities.indexOf(a.cityKey) - artCities.indexOf(b.cityKey));
-  if (options.length) return options[0];
+  if (options.length) {
+    const cities = new Set();
+    return options.filter(cover => {
+      if (cover.date !== options[0].date || cities.has(cover.cityKey)) return false;
+      cities.add(cover.cityKey);
+      return true;
+    });
+  }
   const archive = [...archives.values()].find(a => a.editions.some(e => e.status === 'completed' && e.date <= today));
-  return archive ? {kind:'archive',cityKey:archive.id,archiveId:archive.id,edition:'',title:archive.name,
-    city:archive.city,date:'',raceId:'',distances:[]} : null;
+  return archive ? [{kind:'archive',cityKey:archive.id,archiveId:archive.id,edition:'',title:archive.name,
+    city:archive.city,date:'',raceId:'',distances:[]}] : [];
 }
 
-function currentReport(db, today, since, until, cover) {
+function currentReport(db, today, since, until, raceId = '') {
+  const raceFilter = raceId ? 'AND n.race_id = ?' : '';
+  const parameters = raceId ? [since,today,raceId] : [since,today];
   const rows = db.prepare(`SELECT n.id AS article_id,n.title,n.published_at,n.article_key,n.source AS author,
     r.id,r.name,r.city,r.race_date,r.source,r.organizer FROM news n JOIN races r ON n.race_id=r.id
-    WHERE n.published_at BETWEEN ? AND ? AND n.body != ''
-    ORDER BY (r.id=?) DESC,n.published_at DESC,n.id DESC`).iterate(since,today,cover?.raceId || '');
+    WHERE n.published_at BETWEEN ? AND ? AND n.body != '' ${raceFilter}
+    ORDER BY n.published_at DESC,n.id DESC`).iterate(...parameters);
   for (const row of rows) {
     if (!isPublicCalendarRace(row) || exampleTag.test(row.title) || exampleTag.test(row.author) || /^scenario-news-[1-8]$/.test(row.article_key || '')) continue;
     const raceDate = scheduleNotices.get(row.id)?.revisedRaceDate || row.race_date;
@@ -105,8 +114,14 @@ function homeEdition(db, now = new Date()) {
   const beijingDay = now.getTime() + 8 * 60 * 60 * 1000;
   const day = offset => new Date(beijingDay + offset * dayMs).toISOString().slice(0,10);
   const today = day(0), until = day(nearbyDays);
-  const cover = coverFor(db,today,until,now);
-  return {cover,news:currentReport(db,today,day(-nearbyDays),until,cover),athlete:featuredRunner(db,today)};
+  const since = day(-nearbyDays);
+  const candidates = coversFor(db,today,until,now);
+  const covers = candidates.map(cover => ({
+    ...cover,
+    news: cover.raceId ? currentReport(db,today,since,until,cover.raceId) : null
+  }));
+  const news = covers[0]?.news || currentReport(db,today,since,until);
+  return {cover:candidates[0] || null,covers,news,athlete:featuredRunner(db,today)};
 }
 
 module.exports = { homeEdition, isPublicCalendarRace };

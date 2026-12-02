@@ -22,16 +22,28 @@
       </nav>
     </section>
     <section v-if="!searching && (cover || brief || athlete)" class="home-edition" :class="{ 'without-cover': !cover, 'cover-only': !brief && !athlete }" aria-label="本期赛事与人物">
-      <router-link v-if="cover" class="edition-cover" :class="{ 'long-title': coverTitle.length > 11 }" :to="coverUrl">
-        <img v-if="cover.cityKey && !coverImageFailed" class="cover-art" :src="coverArt" alt="" @error="coverImageFailed=true" />
-        <div class="cover-copy">
-          <span class="cover-kicker">{{ cover.edition ? cover.edition + ' · ' : '' }}{{ cover.kind === 'archive' ? '赛事档案' : '本期赛事' }}</span>
-          <h2>{{ coverTitle }}</h2>
-          <div v-if="cover.date || coverDistances" class="cover-facts"><time v-if="cover.date" :datetime="cover.date">{{ cover.date.slice(5).replace('-', '.') }}<small>比赛日</small></time><span v-if="coverDistances">{{ coverDistances }}</span></div>
-          <span class="cover-action">{{ cover.kind === 'archive' ? '翻阅赛事档案' : '查看本届赛事' }}<span aria-hidden="true">↗</span></span>
+      <div v-if="cover" class="edition-lead">
+        <router-link class="edition-cover" :class="{ 'long-title': coverTitle.length > 11 }" :to="coverUrl"
+          @touchstart.passive="startCoverSwipe" @touchcancel="swipeOrigin = null" @touchend="finishCoverSwipe">
+          <img v-if="cover.cityKey && !failedCovers[cover.cityKey]" :key="cover.cityKey" class="cover-art" :src="coverArt" alt="" @error="failedCovers[cover.cityKey]=true" />
+          <div class="cover-copy">
+            <span class="cover-kicker">{{ cover.edition ? cover.edition + ' · ' : '' }}{{ cover.kind === 'archive' ? '赛事档案' : '本期赛事' }}</span>
+            <h2>{{ coverTitle }}</h2>
+            <div v-if="cover.date || coverDistances" class="cover-facts"><time v-if="cover.date" :datetime="cover.date">{{ cover.date.slice(5).replace('-', '.') }}<small>比赛日</small></time><span v-if="coverDistances">{{ coverDistances }}</span></div>
+            <span class="cover-action">{{ cover.kind === 'archive' ? '翻阅赛事档案' : '查看本届赛事' }}<span aria-hidden="true">↗</span></span>
+          </div>
+          <small v-if="cover.cityKey && !failedCovers[cover.cityKey]" class="art-credit">城市插画</small>
+        </router-link>
+        <div v-if="covers.length > 1" class="cover-picker" role="group" aria-label="同日赛事封面">
+          <span class="picker-caption">同日开跑</span>
+          <div class="picker-cities">
+            <button v-for="item in covers" :key="item.raceId" type="button"
+              :aria-pressed="item.raceId === cover.raceId" @click="chooseCover(item)">
+              {{ shortCoverTitle(item) }}
+            </button>
+          </div>
         </div>
-        <small v-if="cover.cityKey && !coverImageFailed" class="art-credit">城市插画</small>
-      </router-link>
+      </div>
       <div v-if="brief || athlete" class="edition-side">
         <router-link v-if="brief" class="edition-news" :to="'/news/' + encodeURIComponent(brief.id)">
           <div class="side-heading"><span>赛事快讯</span><span class="side-arrow" aria-hidden="true">↗</span></div>
@@ -180,11 +192,38 @@ const quickLinks = [
   { to: "/news", label: "跑圈资讯", icon: "news" }
 ];
 const edition = ref({});
-const cover = computed(() => edition.value.cover);
-const brief = computed(() => edition.value.news);
+const covers = computed(() => edition.value.covers || []);
+const chosenRaceId = ref(window.history.state?.homeEditionRace || '');
+const cover = computed(() => covers.value.find(item => item.raceId === chosenRaceId.value)
+  || covers.value[0] || edition.value.cover);
+const brief = computed(() => covers.value.length > 1 ? cover.value.news : edition.value.news);
 const athlete = computed(() => edition.value.athlete);
-const coverImageFailed = ref(false), athleteImageFailed = ref(false);
-const coverTitle = computed(() => String(cover.value?.title || '').replace(/^\d{4}年?\s*/, ''));
+const failedCovers = ref({}), athleteImageFailed = ref(false);
+function shortCoverTitle(item) {
+  return String(item?.title || '').replace(/^\d{4}年?\s*/, '');
+}
+const coverTitle = computed(() => shortCoverTitle(cover.value));
+function chooseCover(item) {
+  if (item.raceId === cover.value.raceId) return;
+  chosenRaceId.value = item.raceId;
+  window.history.replaceState({...window.history.state, homeEditionRace:item.raceId}, '');
+}
+let swipeOrigin = null;
+function startCoverSwipe(event) {
+  swipeOrigin = covers.value.length > 1 && event.touches.length === 1 ? event.touches[0] : null;
+}
+function finishCoverSwipe(event) {
+  const start = swipeOrigin;
+  swipeOrigin = null;
+  const end = event.changedTouches[0];
+  if (!start || !end || start.identifier !== end.identifier || event.touches.length) return;
+  const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+  if (Math.abs(dx) < 44 || Math.abs(dx) <= Math.abs(dy) * 1.4) return;
+  event.preventDefault();
+  const index = covers.value.indexOf(cover.value) + (dx < 0 ? 1 : -1);
+  const next = covers.value[index];
+  if (next) chooseCover(next);
+}
 const coverUrl = computed(() => cover.value?.kind === 'archive'
   ? '/race-catalog/' + encodeURIComponent(cover.value.archiveId)
   : '/races/' + encodeURIComponent(cover.value?.raceId || ''));
@@ -198,13 +237,17 @@ const coverDistances = computed(() => {
 async function loadHomeEdition() {
   try {
     edition.value = await api('/home/edition');
-    coverImageFailed.value = false;
+    failedCovers.value = {};
   } catch {
     edition.value = {};
   }
 }
 const catalogCandidates = ref([]), catalogLoading = ref(true), catalogError = ref(false);
-const catalogRaces = computed(() => catalogCandidates.value.filter(race => race.id !== cover.value?.archiveId).slice(0,3));
+const catalogRaces = computed(() => {
+  const leadIds = new Set(covers.value.map(item => item.archiveId));
+  leadIds.add(cover.value?.archiveId);
+  return catalogCandidates.value.filter(race => !leadIds.has(race.id)).slice(0,3);
+});
 const failedLandmarks = ref({});
 function commonCertificationYear(race) { const year = race.worldAthletics?.year; return year && year === race.caa?.year ? year : ''; }
 function certificationLabel(value) {
