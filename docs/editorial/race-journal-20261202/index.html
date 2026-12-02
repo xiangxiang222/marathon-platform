@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>赛事档案 · 双端检阅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#283c38;background:#f7f4ed;font:16px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:1420px;margin:auto;padding:40px clamp(16px,5vw,72px) 80px}h1,h2{font:600 clamp(30px,4vw,55px)/1.2 Georgia,"Songti SC",serif;margin:0 0 14px}p{margin:0;color:#52625d}header{padding-bottom:24px;border-bottom:2px solid #2a4440}form{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;position:sticky;top:0;background:#f7f4edf5;padding:14px 0;border-bottom:1px solid #c8cec3;z-index:1}label{display:flex;align-items:center;gap:8px}select{max-width:100%;font:inherit;padding:6px 8px;color:inherit;background:white;border:1px solid #9cae9f;border-radius:3px}article{margin:32px 0 50px}h2{font-size:25px}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.7fr);gap:clamp(10px,1.8vw,22px);align-items:start}figure{margin:0;min-width:0}figcaption{font-size:13px;padding:0 0 6px;color:#4e635a}img{width:100%;height:auto;display:block;background:#fff;box-shadow:0 4px 15px #25413a16}a{color:#275948}footer{margin-top:28px}a:focus-visible,select:focus-visible{outline:3px solid #a44554;outline-offset:2px}@media(max-width:720px){main{padding-top:23px}section{grid-template-columns:1fr 1fr}figure:last-child{grid-column:1/-1}form{gap:7px;font-size:14px;position:static}label{flex-wrap:wrap}h1{font-size:32px}}
+</style>
+<main><header><h1>赛事档案 · 双端检阅</h1><p>选择赛事和栏目，并排查看微信开发者工具手机模拟器、390 像素网页与 1440 像素桌面网页。点图查看完整尺寸。</p></header>
+<form><label>赛事 <select id="race"></select></label><label>栏目 <select id="tab"><option value="">全部六页</option></select></label></form><div id="pages"></div>
+<footer><h2>成绩图表细节</h2>
+<p><a href="details/beijing-record-mini.png">北马手机纪录页</a> · <a href="details/beijing-record.png">北马桌面纪录页</a> · <a href="details/wuxi-record.png">锡马赛会纪录</a> · <a href="details/wuxi-2025-winner.png">锡马 2025 冠军与出处</a></p>
+<p><a href="../race-archives-20261202-matrix.md">全赛事调研矩阵</a> · <a href="acceptance.md">三条跑者路径与验收记录</a></p></footer></main>
+<script>
+const cities = [["beijing", "北京马拉松"], ["shanghai", "上海马拉松"], ["xiamen", "厦门马拉松"], ["wuxi", "无锡马拉松"], ["wuhan", "武汉马拉松"], ["guangzhou", "广州马拉松赛"], ["chongqing", "重庆马拉松"], ["dongying", "黄河口（东营）马拉松"], ["hengshuihu", "衡水湖马拉松"], ["xian", "西安马拉松赛"], ["taiyuan", "太原马拉松"], ["changsha", "长沙马拉松"], ["chengdu", "成都马拉松"], ["dalian", "大连马拉松"], ["lanzhou", "兰州马拉松"], ["shenzhen", "深圳马拉松"], ["hangzhou", "杭州马拉松"]];
+const pages = {overview:'概况',entry:'参赛',route:'赛道',results:'成绩',gallery:'图鉴',updates:'动态'};
+const citySelect=document.querySelector('#race'),tabSelect=document.querySelector('#tab');
+for(const [id,name] of cities) citySelect.add(new Option(name,id));
+for(const [id,name] of Object.entries(pages)) tabSelect.add(new Option(name,id));
+function display(){
+ const requested=new URLSearchParams(location.hash.slice(1));
+ const city=cities.find(([id])=>id===requested.get('race'))||cities[0];
+ citySelect.value=city[0];tabSelect.value=Object.hasOwn(pages,requested.get('tab'))?requested.get('tab'):'';
+ const gallery=document.querySelector('#pages');gallery.replaceChildren();
+ for(const [id,name] of Object.entries(pages)){
+  if(tabSelect.value&&id!==tabSelect.value) continue;
+  const article=document.createElement('article'),heading=document.createElement('h2'),grid=document.createElement('section');
+  heading.textContent=city[1]+' · '+name;article.append(heading,grid);
+  for(const [label,suffix] of [['微信小程序','mini'],['网页 · 窄屏','390'],['网页 · 桌面','1440']]){
+   const figure=document.createElement('figure'),title=document.createElement('figcaption'),link=document.createElement('a'),img=document.createElement('img');
+   title.textContent=label;link.href='screens/'+city[0]+'-'+id+'-'+suffix+'.webp';img.src=link.href;img.alt=city[1]+' '+name+' '+label;img.loading='lazy';link.append(img);figure.append(title,link);grid.append(figure);
+  }
+  gallery.append(article);
+ }
+}
+document.querySelector('form').addEventListener('change',()=>{const query=new URLSearchParams({race:citySelect.value});if(tabSelect.value)query.set('tab',tabSelect.value);location.hash=query.toString()});
+window.addEventListener('hashchange',display);display();
+</script></html>

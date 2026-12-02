@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">范文静：报道中的不同领跑任务线索</title>
+<desc id="desc">北京日报客户端2026年4月7日报道提及范文静2014年开始跑步、北京二环特训队，以及600、500、400、收尾组别。组别未逐年核实，本届同名身份未确认，不作履历时间轴。</desc>
+<rect width="1200" height="800" fill="#f6f2ec"/>
+<rect x="40" y="40" width="1120" height="720" rx="24" fill="#fff" stroke="#e0d5c7"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#242424">
+<text x="85" y="110" font-size="32" font-weight="bold">同一条赛道，不同的领跑位置</text>
+<text x="85" y="154" font-size="23">范文静 · 来自一篇署名报道的人物研究线索</text>
+<rect x="80" y="190" width="1040" height="65" rx="10" fill="#fff0e8"/>
+<text x="102" y="232" font-size="23" fill="#9e3e2d">身份与场次待核；不作2026北马已确认人物履历发布</text>
+<g font-size="25" font-weight="bold"><text x="85" y="316">2014年开始跑步</text><text x="650" y="316">北京二环特训队</text></g>
+<g font-size="21" fill="#555"><text x="85" y="355">报道所述；跑步契机及首场赛事待补</text><text x="650" y="355">报道中的跑团归属，待本届身份连接</text></g>
+<text x="85" y="418" font-size="24">报道提及的任务组别（未逐年对应，不表示连续任职或速度进步）</text>
+<g fill="#f6f2ec" stroke="#dbd0c0"><rect x="85" y="450" width="225" height="95" rx="12"/><rect x="350" y="450" width="225" height="95" rx="12"/><rect x="615" y="450" width="225" height="95" rx="12"/><rect x="880" y="450" width="225" height="95" rx="12"/></g>
+<g font-size="32" font-weight="bold" fill="#9e3e2d"><text x="158" y="509">600</text><text x="423" y="509">500</text><text x="688" y="509">400</text><text x="945" y="509">收尾</text></g>
+<text x="85" y="601" font-size="21" fill="#555">待追问：各组对应哪一年？如何准备？哪次调整有可核记录？</text>
+<line x1="80" y1="636" x2="1120" y2="636" stroke="#ddd3c6"/>
+<text x="85" y="678" font-size="19" fill="#666">来源：FWJ-S01《副马铁杆跑友说》，北京日报客户端，页面日期2026-04-07。</text>
+<text x="85" y="716" font-size="19" fill="#666">跑团动态资料整理制作 · 2026-11-17 · 累计次数未逐场核实，未制成数据统计图。</text>
+</g>
+</svg>
