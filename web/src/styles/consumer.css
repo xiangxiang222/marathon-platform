@@ -1,3 +1,34 @@
+/* The consumer edition shares one ink and paper stock across navigation and tools. */
+body:has(.stage:not([data-scene="admin"])),
+.stage:not([data-scene="admin"]) {
+  --guide-ink: #173e3a;
+  --guide-muted: #59685f;
+  --guide-paper: #f5f0e6;
+  --guide-sheet: #fffaf0;
+  --guide-line: #c6c7b9;
+  --guide-tint: #e4e9db;
+  --guide-copper: #a4442e;
+  --guide-serif: "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif;
+  --ink: var(--guide-ink);
+  --ink-secondary: #42584f;
+  --muted: var(--guide-muted);
+  --bg: var(--guide-paper);
+  --card: var(--guide-sheet);
+  --field-bg: #faf7ee;
+  --chip: #ebe8dd;
+  --line: var(--guide-line);
+  --accent: var(--guide-ink);
+  --accent-soft: var(--guide-tint);
+  --brand-header: var(--guide-ink);
+  --action-fill: var(--guide-ink);
+  --red: #a4372e;
+  --radius-card: 4px;
+  --radius-control: 3px;
+  --card-shadow: none;
+  color: var(--ink);
+}
+body:has(.stage:not([data-scene="admin"])) { background: #eae6dc; }
+.stage:not([data-scene="admin"]) .ui-identity { background: var(--guide-tint); }
 /* Shared consumer controls. Page styles own layout; this layer keeps interactive
    states, type and surfaces consistent across the complete route inventory. */
 .stage[data-ui="jd"] :is(.primary, .club-primary, .runner-primary, .action-primary, .login-go) {

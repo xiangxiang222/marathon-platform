@@ -17,7 +17,7 @@ test('race home keeps one route per shortcut, plus clubs in the dock and athlete
   }
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
   t.after(() => browser.close());
-  for (const width of [390, 1440]) {
+  for (const width of [320, 390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 960 } });
     try {
       const apiCalls = [];
@@ -30,6 +30,14 @@ test('race home keeps one route per shortcut, plus clubs in the dock and athlete
         link => Math.abs(link.getBoundingClientRect().width - nav.clientWidth / 3) <= 1
       ));
       assert.ok(equalWidths, 'the three shortcuts evenly fill one row');
+      for (const link of await shortcuts.getByRole('link').all()) {
+        const plate = link.locator('img');
+        assert.equal(await plate.count(), 1);
+        await plate.evaluate(image => image.decode());
+        const image = await plate.boundingBox(), target = await link.boundingBox();
+        assert.ok(image.width >= 48 && image.height >= 40, 'illustrations remain legible on a phone');
+        assert.ok(target.height >= 70, 'the whole index entry is tappable');
+      }
       assert.match(await page.locator('.home-brand-row').innerText(), /\d+月\d+日 星期[日一二三四五六]/);
       assert.equal(await page.locator('.home-brand-row a, .home-brand-row button').count(), 0);
       assert.equal(await page.getByText(/^(近期赛历|跑圈新鲜事|见证中国速度)$/).count(), 0);

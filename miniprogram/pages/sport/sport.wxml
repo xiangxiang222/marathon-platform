@@ -1,10 +1,10 @@
-<page-header title="运动" compact />
+<page-header title="运动" compact><text class="sport-masthead">运动</text></page-header>
 <view class="sport-page mini-sport-sport">
-  <view wx:if="{{!ready}}" class="surface guest-state"><view class="guest-mark">＋</view><view class="guest-title">我的运动记录</view><view class="hint">登录后记录跑步，查看自己的跑量与进步。</view><button class="primary" bindtap="login">登录后记录</button></view>
+  <view wx:if="{{!ready}}" class="surface guest-state"><image class="guest-track" src="/images/field-guide/track.png" mode="aspectFit" aria-hidden="true" /><view class="guest-title">我的运动记录</view><view class="hint">登录后记录跑步，查看自己的跑量与进步。</view><button class="primary" bindtap="login">登录后记录</button></view>
   <block wx:elif="{{summary}}">
     <view class="surface mileage-hero compact-mileage">
       <view class="hero-top">
-        <view class="month-block"><image class="month-art" src="/images/art-shoe.png" mode="aspectFit" aria-hidden="true"/><view class="month-control"><button class="month-step" data-offset="-1" bindtap="shiftMonth" aria-label="上一个月">‹</button><picker mode="date" fields="month" value="{{month}}" bindchange="onMonth"><view class="month-value">{{monthLabel}}</view></picker><button class="month-step" data-offset="1" bindtap="shiftMonth" aria-label="下一个月">›</button></view></view>
+        <view class="month-block"><image class="month-art" src="/images/field-guide/track.png" mode="aspectFit" aria-hidden="true"/><view class="month-control"><button class="month-step" data-offset="-1" bindtap="shiftMonth" aria-label="上一个月">‹</button><picker mode="date" fields="month" value="{{month}}" bindchange="onMonth"><view class="month-value">{{monthLabel}}</view></picker><button class="month-step" data-offset="1" bindtap="shiftMonth" aria-label="下一个月">›</button></view></view>
         <button wx:if="{{summary.month.canFlag}}" class="target-link" bindtap="toggleTarget">{{summary.month.target ? '修改目标' : '设置目标'}}</button>
       </view>
       <view class="hero-overview"><view class="mileage-copy"><view class="hero-kicker">本月累计</view><view class="mileage-value"><text class="mileage-number">{{summary.month.km}}</text><text class="mileage-unit">km</text></view></view></view>

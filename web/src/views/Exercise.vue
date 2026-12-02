@@ -1,7 +1,7 @@
 <template>
   <main class="exercise">
-    <PageHeader title="运动" compact />
-    <section v-if="!ready" class="surface guest-state"><span class="guest-mark" aria-hidden="true">＋</span><h2>我的运动记录</h2><p>登录后记录跑步，查看自己的跑量与进步。</p><button class="primary" type="button" @click="login">登录后记录</button></section>
+    <PageHeader title="运动" compact><BrandWordmark /></PageHeader>
+    <section v-if="!ready" class="surface guest-state"><img class="guest-shoe" :src="runSceneSrc" alt="" /><h2>我的运动记录</h2><p>登录后记录跑步，查看自己的跑量与进步。</p><button class="primary" type="button" @click="login">登录后记录</button></section>
     <template v-else-if="data">
       <section class="surface mileage-hero compact-mileage" :aria-busy="loading">
         <div class="hero-top">
@@ -84,13 +84,14 @@
 import { computed, onMounted, ref } from "vue";
 import { api, runShotSrc, upload } from "../api";
 import { useRoute, useRouter } from "vue-router";
+import BrandWordmark from "../components/BrandWordmark.vue";
 import PageHeader from "../components/PageHeader.vue";
 const router = useRouter();
 const runModes = [{ value: 'unknown', label: '跑步·待确认' }, { value: 'road', label: '户外跑' }, { value: 'trail', label: '越野' }, { value: 'treadmill', label: '跑步机' }, { value: 'indoor', label: '室内跑' }, { value: 'track', label: '操场跑' }, { value: 'virtual', label: '虚拟跑' }];
 const recordOpen = ref(useRoute().query.record === "1");
 const targetOpen = ref(false);
 const expandedRun = ref(null);
-const runSceneSrc = import.meta.env.BASE_URL + 'images/art-shoe.png';
+const runSceneSrc = import.meta.env.BASE_URL + 'images/home-edition/racing-shoe.webp';
 const monthLabel = computed(() => {
   const [year, selectedMonth] = month.value.split('-');
   return `${year}年${Number(selectedMonth)}月`;
@@ -381,7 +382,7 @@ onMounted(() => {
 .mileage-footnote { display: none; }
 .runner-strip { height: 100px; justify-content: center; padding: 0; background: transparent; border-radius:0; }
 .runner-photo { width: 90px; height: 82px; margin: 0; }
-.runner-strip strong { font-size:12px; font-weight: 500; color: #ff1838; }
+.runner-strip strong { font-size:12px; font-weight: 500; color: var(--guide-ink); }
 .strip-detail { display: none; }
 .run-metrics { margin-top: 13px; }
 .run-metrics div,.run-metrics div:first-child,.run-metrics div:last-child { text-align: left; }
@@ -418,7 +419,7 @@ onMounted(() => {
 
 <style scoped>
 /* Month navigation and real training data lead the root page. */
-.exercise .compact-mileage{margin-top:8px;padding:12px 16px 16px;background:linear-gradient(125deg,#fff5f6,#fff 70%)}
+.exercise .compact-mileage{margin-top:8px;padding:12px 16px 16px;background:linear-gradient(125deg,var(--guide-paper),#fff 70%)}
 .exercise .compact-mileage .month-block{display:flex;flex-direction:row;align-items:center;gap:4px}
 .exercise .month-art{display:block;flex:none;width:36px;height:36px;object-fit:contain}
 .exercise .compact-mileage .hero-overview{margin:10px 0 0}
@@ -426,4 +427,22 @@ onMounted(() => {
 .exercise .compact-mileage .mileage-value strong{font-size:36px}
 .exercise .compact-mileage .record-actions{margin-top:12px}
 @media(max-width:350px){.exercise .compact-mileage{padding-right:14px;padding-left:14px}.exercise .month-art{width:32px;height:32px}.exercise .compact-mileage .month-block{gap:0}.exercise .compact-mileage .month-select{min-width:104px}}
+
+.exercise :deep(.compact .page-header-main) { min-height:56px; }
+.exercise .surface.guest-state { position:relative; isolation:isolate; overflow:hidden; margin:16px 0; padding:28px 22px; min-height:249px; border:0; border-block:2px solid var(--guide-ink); border-radius:0; background:#e9e7d6; text-align:left; }
+.guest-shoe {position:absolute; z-index:-1; right:-7%; bottom:7%; width:63%; height:62%; object-fit:contain; transform:rotate(-9deg);}
+.exercise .guest-state h2 {margin:0; font:700 clamp(27px,4vw,39px)/1.2 var(--guide-serif); color:var(--guide-ink);}
+.exercise .guest-state p {max-width:55%;margin:12px 0 22px;color:var(--guide-muted); }
+.exercise .guest-state .primary {width:auto; min-width:108px; padding-inline:16px; margin:0; }
+.exercise .compact-mileage { margin-top:15px; padding:16px; background:var(--guide-sheet); border-radius:0; border-top:2px solid var(--guide-ink); }
+.exercise .compact-mileage .month-art { width:50px; height:40px; }
+.exercise .compact-mileage .mileage-value strong {color:var(--guide-ink);font:600 50px/1.1 Georgia,serif; }
+.exercise .trend-card { background:transparent; border-radius:0; border-top:1px solid var(--guide-line); }
+.exercise :is(.chart-heading h2,.records-heading h2) {font:650 22px/1.3 var(--guide-serif);}
+@media(min-width:760px) {
+  :global(.stage:has(> .exercise)), :global(.stage:has(> .exercise) > .dock) {width:min(100%,900px);}
+  .exercise {padding-inline:36px;}
+  .exercise .surface.guest-state {margin:28px 0;min-height:286px;padding:42px;}
+  .guest-shoe {right:1%;height:90%;width:47%;bottom:1%;}
+}
 </style>

@@ -73,7 +73,7 @@
         <view class="field-label">成团人数</view><input class="staff-input" data-key="minPeople" type="number" placeholder="成团人数" value="{{draft.minPeople}}" bindinput="onDraft" aria-label="成团人数" />
         <view class="field-label">计分最低里程 · 公里</view><input class="staff-input" data-key="minKm" type="digit" placeholder="计分公里" value="{{draft.minKm}}" bindinput="onDraft" aria-label="计分公里" />
         <view class="field-label">活动积分</view><input class="staff-input" data-key="points" type="number" placeholder="活动积分" value="{{draft.points}}" bindinput="onDraft" aria-label="活动积分" />
-        <view class="review-setting"><text>活动相册内容需要管理员审核</text><switch color="#ff1838" checked="{{draft.review}}" bindchange="toggleReview"/></view>
+        <view class="review-setting"><text>活动相册内容需要管理员审核</text><switch color="#173e3a" checked="{{draft.review}}" bindchange="toggleReview"/></view>
         <button class="staff-primary" loading="{{actionBusy}}" bindtap="saveActivity">保存活动</button>
       </view>
       <view class="group-add">

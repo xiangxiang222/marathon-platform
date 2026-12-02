@@ -19,12 +19,12 @@
 .cover-plate image { display: block; width: 100%; height: 100%; }
 .cover-plate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--paper), transparent 20%); }
 .journal-edition .journal-search { position: relative; margin: 15px 0 0; height: 42px; border: 1px solid #c9c4b9; border-radius: 3px; background: #fffdf8; }
-.journal-edition .journal-search button>text { background: var(--rust); border-radius: 2px; height: 32px; }
+.journal-edition .journal-search button>text { background: var(--brand); border-radius: 2px; height: 32px; }
 .journal-edition .journal-content { background: var(--paper); padding: 0 17px 24px; }
 .journal-edition .journal-tabs { margin: 0 0 20px; border-color: var(--rule); }
 .journal-edition .journal-tab { margin-right: 0; width: 16.66%; min-height: 42px; display: inline-flex; justify-content: center; }
-.journal-edition .journal-tab.selected { color: var(--rust); }
-.journal-edition .journal-tab.selected::after { background: var(--rust); bottom: 1px; border-radius: 0; height: 2px; }
+.journal-edition .journal-tab.selected { color: var(--brand); }
+.journal-edition .journal-tab.selected::after { background: var(--brick); bottom: 1px; border-radius: 0; height: 2px; }
 .journal-edition .section-caption { align-items: baseline; margin: 0; }
 .journal-edition .section-caption .caption-title { flex: 1; font-family: Georgia,"Songti SC",serif; font-weight: 650; color: var(--ink); font-size: 21px; line-height: 1.4; }
 .athlete-journal .athlete-season { margin: 3px 0 7px; color: #655f56; }
@@ -96,3 +96,8 @@
 .editorial-pacer .pacer-race-filter{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:6rpx 18rpx}
 .editorial-pacer .pacer-race-filter picker{width:100%;min-width:0}
 .editorial-pacer .pacer-race-filter button{grid-column:2;justify-self:end}
+
+.journal-edition .journal-heading { color: var(--brand); }
+.journal-edition .journal-intro { border-top: 2px solid var(--brand); }
+
+.journal-edition .lead-title { color: var(--brand); }

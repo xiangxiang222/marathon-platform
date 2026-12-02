@@ -1,6 +1,5 @@
 /* Personal pages use the race-page design system. No independent palette. */
 .exercise,.mine,.runner-page,.history-page,.achievement-studio,.feedback-page,.legal-page,.look-page,.privacy-rights,.runner-dashboard {
-  --bg:#f5f5f5;--card:#fff;--ink:#1a1a1a;--ink-secondary:#555;--muted:#777;--line:#eee;--accent:#ff1838;--accent-soft:#fff0f2;
   color:var(--ink);font-size:14px;font-weight:400;line-height:1.5;
 }
 .feedback-page {padding-right:16px;padding-left:16px;background:#f5f5f5}
@@ -10,7 +9,7 @@
 .feedback-page .feedback-hero h2 {font-size:20px;font-weight:600}
 .feedback-page .hero-stats {border-top:1px solid #eee;background:#fff}
 .feedback-page .hero-stats b {font-size:20px;font-weight:600}
-.feedback-page .primary {border-radius:8px;background:#ff1838;color:#fff;min-height:44px}
+.feedback-page .primary {border-radius:8px;background:var(--guide-ink);color:#fff;min-height:44px}
 .legal-page .legal-hero {padding:20px 0;background:transparent}
 .legal-page .legal-hero h1 {font-size:24px;font-weight:600}
 .legal-page .legal-hero p {font-size:14px;line-height:1.8;color:#777}
@@ -24,7 +23,7 @@
 .not-found{padding:40px 16px;background:#f5f5f5;color:#1a1a1a}
 .not-found h1{font-size:24px;font-weight:600}
 .not-found .missing-code{font-size:40px;color:#999}
-.not-found .primary{min-height:44px;border-radius:8px;background:#ff1838}
+.not-found .primary{min-height:44px;border-radius:8px;background:var(--guide-ink)}
 .not-found .secondary{min-height:44px;border-radius:8px}
 
 /* Nav bleeds match the shared 16px page gutter. */
@@ -41,7 +40,7 @@
 .exercise>.surface:first-of-type,.mine>.account-hero{margin-top:12px}
 .exercise .surface,.mine .sheet,.mine .account-hero{border:0;border-radius:12px;background:#fff;box-shadow:none}
 .exercise .surface,.mine .sheet{padding:16px;margin-bottom:12px}
-.mine .account-hero{margin:12px 0;overflow:hidden;background:linear-gradient(115deg,#fff1f3,#fff 80%)}
+.mine .account-hero{margin:12px 0;overflow:hidden;background:linear-gradient(115deg,var(--guide-tint),#fff 80%)}
 .mine .identity-panel{display:block;min-height:0;padding:18px 16px 14px;background:transparent}
 .mine .identity-copy{width:100%;min-width:0}
 .mine .identity-kicker{display:none}
@@ -99,7 +98,7 @@
 .mine .feedback-entry-icon{background:transparent;color:#555}
 .mine .feedback-entry small{font-size:12px}
 .mine .header-settings{width:auto;white-space:nowrap;color:#555}
-.exercise .mileage-hero{padding:14px 16px 16px;background:linear-gradient(125deg,#fff2f4,#fff 64%)}
+.exercise .mileage-hero{padding:14px 16px 16px;background:linear-gradient(125deg,var(--guide-tint),#fff 64%)}
 .exercise .hero-top{align-items:center;gap:8px;padding:0;border:0}
 .exercise .month-caption{display:none}
 .exercise .month-control{gap:2px}
@@ -135,7 +134,7 @@
 .exercise .chart-heading h2,.exercise .section-heading h2{font-size:18px;font-weight:600}
 .exercise .chart-subtitle{font-size:12px;color:#777;margin-top:3px}
 .exercise .bar-track{height:62px;border-radius:3px;background:#f7f7f7}
-.exercise .bar-track i{border-radius:3px;background:#ffb5bf}
+.exercise .bar-track i{border-radius:3px;background:var(--guide-line)}
 .exercise .bar-track i.peak{background:var(--accent)}
 .exercise .chart-bars{margin-top:14px;gap:22px}
 .exercise .bar-value,.exercise .bar-label{font-size:12px}
@@ -162,20 +161,20 @@
 
 /* Runner archive: compact data summaries, record lists and image collections. */
 .runner-page,.history-page{padding:0 16px 24px;background:#f5f5f5}
-.runner-header,.history-header{display:flex;align-items:center;gap:10px;min-height:72px;height:auto;margin:0 -16px;padding:12px 16px;background:linear-gradient(110deg,#fff0f2,#fff 84%)}
+.runner-header,.history-header{display:flex;align-items:center;gap:10px;min-height:72px;height:auto;margin:0 -16px;padding:12px 16px;background:linear-gradient(110deg,var(--guide-tint),#fff 84%)}
 .runner-header h1,.history-header h1{margin:0;font-size:24px;font-weight:600}
 .runner-header .eyebrow,.runner-header .header-icon,.history-header .eyebrow{display:none}
 .runner-header .back,.history-header .back-link{width:36px;min-width:36px;height:44px;min-height:44px;padding:0;flex:none}
 .runner-nav{display:flex;justify-content:space-between;margin:0 -16px 12px;padding:0 12px;border:0;border-radius:0;background:#fff;gap:0}
 .runner-nav a{min-height:44px;padding:10px 5px;border-radius:0;background:transparent;color:#777;font-size:13px}
-.runner-nav a.on{background:transparent;color:#1a1a1a;box-shadow:inset 0 -3px #ff1838;font-weight:600}
+.runner-nav a.on{background:transparent;color:#1a1a1a;box-shadow:inset 0 -3px var(--guide-ink);font-weight:600}
 .runner-card,.history-card{padding:16px;margin-bottom:12px;border:0;border-radius:12px;background:#fff;box-shadow:none}
 .runner-page .segmented,.runner-page .metric-tabs{margin-bottom:12px;padding:3px;border:0;border-radius:8px;background:#ebebeb;gap:2px}
 .runner-page .segmented>button,.runner-page .metric-tabs>button{min-height:38px;border:0;border-radius:6px;font-size:13px;color:#777;background:transparent}
 .runner-page .segmented>button.on,.runner-page .metric-tabs>button.on{background:#fff;color:#1a1a1a;box-shadow:none}
 .runner-page .section-heading{margin-bottom:12px}
 .runner-page .section-heading h2{font-size:18px;font-weight:600}
-.runner-page .training-card,.runner-page .career-hero{background:linear-gradient(120deg,#fff2f4,#fff 72%)}
+.runner-page .training-card,.runner-page .career-hero{background:linear-gradient(120deg,var(--guide-tint),#fff 72%)}
 .runner-page .period-control{margin:0 0 12px;min-height:36px}
 .runner-page .period-control h2{font-size:14px;font-weight:500}
 .runner-page .period-control button{min-height:36px;height:36px;width:36px}
@@ -230,9 +229,9 @@
 .runner-page .timeline-date{width:42px;padding-top:12px}
 .runner-page .timeline-date b{font-size:16px}
 .runner-page .timeline-date span{font-size:12px}
-.runner-page .passport{padding:16px;margin-bottom:12px;border:0;border-radius:12px;background:linear-gradient(120deg,#fff2f4,#fff 80%)}
+.runner-page .passport{padding:16px;margin-bottom:12px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--guide-tint),#fff 80%)}
 .runner-page .passport-top{font-size:12px;color:#777}
-.runner-page .passport-top>svg{width:18px;height:18px;color:#ff1838}
+.runner-page .passport-top>svg{width:18px;height:18px;color:var(--guide-ink)}
 .runner-page .passport h2{margin:8px 0 3px;font-size:18px;line-height:1.4}
 .runner-page .passport>p{margin:0;font-size:12px;color:#777}
 .runner-page .passport-metrics{margin:16px 0 0;padding:0;gap:12px}
@@ -241,13 +240,13 @@
 .runner-page .passport-bottom{margin-top:14px;padding-top:10px;border-top:1px solid #eee;font-size:12px}
 .runner-page .city-stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .runner-page .city-stamps>button{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:14px;border:0;border-radius:12px;background:#fff;text-align:left}
-.runner-page .city-stamps>button.selected{background:#fff0f2;box-shadow:inset 0 0 0 1px #ffb8c2}
+.runner-page .city-stamps>button.selected{background:var(--guide-tint);box-shadow:inset 0 0 0 1px var(--guide-line)}
 .runner-page .city-stamps>button>svg{position:absolute;right:13px;top:14px;width:20px;height:20px;color:#ddd}
 .runner-page .city-stamps .stamp-index{display:none}
 .runner-page .city-stamps b{font-size:18px;margin:0 0 4px}
 .runner-page .city-stamps>button>span:not(.stamp-index){font-size:12px}
 .runner-page .city-stamps i{font-size:12px;margin-top:12px;color:#777}
-.runner-page .collection-banner{display:block;text-align:left;padding:16px;margin-bottom:12px;border:0;border-radius:12px;background:linear-gradient(120deg,#fff2f4,#fff 80%)}
+.runner-page .collection-banner{display:block;text-align:left;padding:16px;margin-bottom:12px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--guide-tint),#fff 80%)}
 .runner-page .collection-banner>svg,.runner-page .collection-banner .eyebrow{display:none}
 .runner-page .collection-banner h2{margin:0;font-size:18px}
 .runner-page .collection-banner p{margin:5px 0 0;font-size:12px;color:#777}
@@ -259,7 +258,7 @@
 .runner-page .gallery-item h3{font-size:14px;margin:9px 0 5px}
 .runner-page .media-meta{font-size:12px}
 .runner-page .media-cover{border-radius:7px;background:#eee}
-.runner-page .device-import-card{padding:16px;border:0;border-radius:12px;background:linear-gradient(120deg,#fff2f4,#fff 80%)}
+.runner-page .device-import-card{padding:16px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--guide-tint),#fff 80%)}
 .runner-page .device-wordmark{font-size:12px;color:#777;font-weight:400}
 .runner-page .device-import-card>h2{font-size:20px;margin:14px 0 7px}
 .runner-page .device-import-card>p{font-size:13px;line-height:1.7;margin-bottom:16px}
@@ -277,11 +276,11 @@
 .runner-page .privacy-note{font-size:12px;line-height:1.6;margin:14px 0}
 .runner-page .text-link{font-size:12px;min-height:36px}
 /* Team member identity keeps the group context; its content is organized by task. */
-.club-member-page{--bg:#f5f5f5;--card:#fff;--ink:#1a1a1a;--muted:#777;--line:#eee;--accent:#ff1838;--accent-soft:#fff0f2;background:#f5f5f5}
+.club-member-page{background:#f5f5f5}
 .club-member-page .member-topbar{min-height:60px;padding:0 16px;grid-template-columns:44px 1fr 64px;background:#fff;font-size:16px}
 .club-member-page .profile-header-scope{font-size:12px;color:#999;font-weight:400;white-space:nowrap}
-.club-member-page .member-profile{margin:12px 16px 0;padding:16px 16px 0;border-radius:12px;background:linear-gradient(115deg,#fff1f3,#fff 80%);overflow:hidden}
-.club-member-page .profile-avatar{width:50px;height:50px;border:2px solid #fff;border-radius:50%;background:#fff;color:#ff1838;font-size:22px}
+.club-member-page .member-profile{margin:12px 16px 0;padding:16px 16px 0;border-radius:12px;background:linear-gradient(115deg,var(--guide-tint),#fff 80%);overflow:hidden}
+.club-member-page .profile-avatar{width:50px;height:50px;border:2px solid #fff;border-radius:50%;background:#fff;color:var(--guide-ink);font-size:22px}
 .club-member-page .profile-name h1{font-size:20px}
 .club-member-page .profile-role{margin:4px 0 0;font-size:12px;gap:7px}
 .club-member-page .profile-joined{margin-top:4px;font-size:12px}
@@ -311,11 +310,11 @@
 .club-member-page .chapter-heading p{margin-top:4px;font-size:12px}
 .club-member-page .content-filters{margin:0 0 12px;gap:6px}
 .club-member-page .content-filters button{font-size:13px;min-height:36px;border:0;border-radius:6px;padding:0 12px;background:#fff}
-.club-member-page .content-filters button.on{background:#fff0f2;color:#ff1838}
+.club-member-page .content-filters button.on{background:var(--guide-tint);color:var(--guide-ink)}
 .club-member-page .profile-race-card h3{font-size:15px;margin:7px 0}
 .club-member-page .profile-race-card p,.club-member-page .race-card-meta,.club-member-page .race-card-bottom{font-size:12px}
 .club-member-page .race-status{background:#f5f5f5;color:#777}
-.club-member-page .race-status.mint,.club-member-page .race-status.peach{background:#fff0f2;color:#ff1838}
+.club-member-page .race-status.mint,.club-member-page .race-status.peach{background:var(--guide-tint);color:var(--guide-ink)}
 .club-member-page .race-card-bottom{margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0}
 .club-member-page .race-card-bottom b{font-size:12px;font-weight:500}
 .club-member-page .profile-achievement-entry{margin:0 0 12px;padding:14px 16px;border:0;border-radius:12px;background:#fff}
@@ -351,7 +350,7 @@
 /* Race history keeps totals close to its filters and lets real memories carry the image. */
 .history-page .history-nav{margin:0 -16px 12px;padding:0 16px;background:#fff;border:0;border-radius:0}
 .history-page .history-nav button{min-height:44px;font-size:14px;border-radius:0;background:transparent;color:#777}
-.history-page .history-nav button.on{color:#1a1a1a;background:transparent;box-shadow:inset 0 -3px #ff1838}
+.history-page .history-nav button.on{color:#1a1a1a;background:transparent;box-shadow:inset 0 -3px var(--guide-ink)}
 .history-page .page-intro{padding:6px 2px 12px;margin:0}
 .history-page .page-intro h2{margin:0;font-size:20px;line-height:1.5}
 .history-page .page-intro p{font-size:12px;color:#777;margin:4px 0 0}
@@ -363,7 +362,7 @@
 .history-page .view-switch{margin:0 0 12px;padding:3px;border:0;border-radius:8px;background:#ebebeb}
 .history-page .view-switch button{min-height:38px;border-radius:6px;background:transparent;font-size:14px;color:#777}
 .history-page .view-switch button.on{background:#fff;color:#1a1a1a;box-shadow:none}
-.history-page .growth-highlight{padding:16px;background:linear-gradient(120deg,#fff2f4,#fff 80%)}
+.history-page .growth-highlight{padding:16px;background:linear-gradient(120deg,var(--guide-tint),#fff 80%)}
 .history-page .growth-highlight h3{font-size:16px;line-height:1.6;margin:10px 0 8px}
 .history-page .highlight-time{font-size:32px;font-weight:600;line-height:1.2}
 .history-page .highlight-bottom{margin-top:12px;padding-top:12px;border-top:1px solid #eee}
@@ -379,14 +378,14 @@
 .history-page .timeline-copy time,.history-page .timeline-copy p{font-size:12px}
 .history-page .timeline-result strong{font-size:22px;font-weight:600}
 .history-page .timeline-result span{font-size:12px}
-.history-page .growth-node{padding:0;margin-top:8px;font-size:12px;background:transparent;color:#ff1838}
+.history-page .growth-node{padding:0;margin-top:8px;font-size:12px;background:transparent;color:var(--guide-ink)}
 .history-page .memory-card{padding:0;overflow:hidden;border:0;background:#fff}
 .history-page .memory-copy{padding:14px}
 .history-page .memory-copy h3{font-size:16px}
 .history-page .memory-copy p{font-size:13px;line-height:1.7}
-.history-page .memory-date{background:#fff0f2;color:#ff1838}
+.history-page .memory-date{background:var(--guide-tint);color:var(--guide-ink)}
 .history-page .memory-date strong{font-size:34px}
-.history-page .review-score{padding:16px;background:linear-gradient(120deg,#fff2f4,#fff 80%)}
+.history-page .review-score{padding:16px;background:linear-gradient(120deg,var(--guide-tint),#fff 80%)}
 .history-page .review-score strong{font-size:32px}
 .history-page .review-difference strong{font-size:24px}
 .history-page .review-insight,.history-page .personal-story{padding:16px;margin:0 0 12px;border:0;border-radius:12px;background:#fff}
@@ -399,14 +398,14 @@
 .history-page .file-copy b{font-size:15px}
 .history-page .file-copy small{font-size:12px}
 .history-page .import-step{margin-bottom:14px}
-.history-page .import-step>span{font-size:12px;background:#fff0f2;color:#ff1838;width:27px;height:27px}
+.history-page .import-step>span{font-size:12px;background:var(--guide-tint);color:var(--guide-ink);width:27px;height:27px}
 .history-page .import-step h3{font-size:18px}
 .history-page .history-dialog{border:0;border-radius:12px}
 .history-page .history-dialog::backdrop{background:rgba(26,26,26,.45)}
 /* Poster creation is a workspace: preview first, then records, theme and export. */
 .achievement-studio .studio-header{min-height:60px;background:#fff;font-size:16px}
 .achievement-studio .studio-mark{display:none}
-.achievement-studio .studio-intro{padding:18px 16px 14px;background:linear-gradient(115deg,#fff0f2,#fff 85%);text-align:left}
+.achievement-studio .studio-intro{padding:18px 16px 14px;background:linear-gradient(115deg,var(--guide-tint),#fff 85%);text-align:left}
 .achievement-studio .studio-kicker{display:none}
 .achievement-studio .studio-intro h1{font-size:24px;margin:0;font-weight:600;line-height:1.4}
 .achievement-studio .studio-intro p{margin:5px 0 0;color:#777;font-size:12px;line-height:1.6}
@@ -429,7 +428,7 @@
 .achievement-studio .selection-copy span,.achievement-studio .selection-copy small{font-size:12px}
 .achievement-studio .selection-row>strong{font-size:18px;font-weight:600}
 .achievement-studio .theme-option{padding:8px;border:1px solid transparent;border-radius:8px;background:#f7f7f7}
-.achievement-studio .theme-option.on{border-color:#ffb8c2;background:#fff0f2}
+.achievement-studio .theme-option.on{border-color:var(--guide-line);background:var(--guide-tint)}
 .achievement-studio .theme-swatch{height:52px}
 .achievement-studio .theme-option>span:last-child{font-size:12px}
 .achievement-studio .options-control summary{font-size:14px;min-height:32px}

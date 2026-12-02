@@ -20,6 +20,13 @@ test('home shows today as text and one shortcut per destination, with clubs in t
   assert.ok(!links.includes('/pages/news/news?tab=athlete'));
   const manifest = JSON.parse(readFileSync(join(mini,'app.json'), 'utf8'));
   assert.equal(manifest.tabBar.list.find(tab => tab.text === '跑团').pagePath, 'pages/clubs/clubs');
+  for (const plate of ['calendar','radar','news']) {
+    const file = 'images/field-guide/' + plate + '.png';
+    assert.ok(home.includes('src="/' + file + '"'), 'local shortcut art ' + plate);
+    const png = readFileSync(join(mini,file));
+    assert.equal(png.toString('ascii', 1, 4), 'PNG');
+    assert.ok(png.readUInt32BE(16) >= 3 * 59 && png.readUInt32BE(20) >= 3 * 48, 'native art is sharp at 3x');
+  }
   const header = home.slice(0, home.indexOf('<view class="home-header">'));
   assert.match(header, /<text[^>]*>{{todayLabel}}<\/text>/);
   assert.doesNotMatch(header, /<navigator|bindtap=|›|calendar-mark/);

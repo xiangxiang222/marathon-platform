@@ -40,7 +40,7 @@ function inspectUiPalette() {
     const rect = element.getBoundingClientRect(), raw = parse(getComputedStyle(element).backgroundColor);
     return raw?.[3] > 0 && rect.width * rect.height >= 400 && luminance(effective(element)) < 0.2 && Math.max(...raw.slice(0, 3)) - Math.min(...raw.slice(0, 3)) < 48;
   }).map(element => ({ tag: element.tagName, class: element.className, text: (element.innerText || element.getAttribute('aria-label') || '').slice(0, 40), background: getComputedStyle(element).backgroundColor }));
-  const tokens = getComputedStyle(document.body);
+  const tokens = getComputedStyle(document.querySelector('.stage') || document.body);
   const token = (...names) => {
     let value = names.map(name => tokens.getPropertyValue(name).trim().toLowerCase()).find(Boolean) || '';
     if (/^#[0-9a-f]{3}$/.test(value)) value = '#' + value.slice(1).split('').map(character => character + character).join('');

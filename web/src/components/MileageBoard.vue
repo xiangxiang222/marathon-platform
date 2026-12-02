@@ -84,7 +84,7 @@ onBeforeUnmount(() => { version++; toolsVersion++; groupsVersion++; reportVersio
 </script>
 
 <style scoped>
-.mileage-board,.training-sheet{--ink:#1a1a1a;--muted:#777;--ink-secondary:#777;--line:#eee;--card:#fff;--field-bg:#f5f5f5;--accent:#ff1838;--accent-soft:#fff0f2;color:var(--ink);font-size:14px;line-height:1.5}
+.mileage-board,.training-sheet{--ink:#1a1a1a;--muted:#777;--ink-secondary:#777;--line:#eee;--card:#fff;--field-bg:#f5f5f5;--accent:var(--guide-ink);--accent-soft:var(--guide-tint);color:var(--ink);font-size:14px;line-height:1.5}
 .mileage-board{padding:16px;background:var(--field-bg)}
 .mileage-board button,.training-sheet button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:44px;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .mileage-board button:disabled,.training-sheet button:disabled{opacity:.35;cursor:default}

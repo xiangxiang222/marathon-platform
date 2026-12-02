@@ -28,7 +28,7 @@ Page({
     nextRace: null,
     authOpen: false,
     profileOpen: false,
-    quickLinks: [{ url: "/pages/calendar/calendar", label: "赛事日历", icon: "/images/quick-calendar.png" }, { url: "/pages/radar/radar", label: "拿奖雷达", icon: "/images/quick-radar.png" }, { url: "/pages/clubs/clubs", label: "发现跑团", icon: "/images/quick-clubs.png", tab: true }, { url: "/pages/news/news", label: "跑圈资讯", icon: "/images/quick-news.png" }],
+    quickLinks: [{ url: "/pages/calendar/calendar", label: "赛事日历", icon: "/images/field-guide/calendar.png" }, { url: "/pages/radar/radar", label: "拿奖雷达", icon: "/images/field-guide/radar.png" }, { url: "/pages/clubs/clubs", label: "发现跑团", icon: "/images/field-guide/club-pennant.png", tab: true }, { url: "/pages/news/news", label: "跑圈资讯", icon: "/images/field-guide/news.png" }],
     nickname: "",
     nicknameDraft: "",
     avatar: "",

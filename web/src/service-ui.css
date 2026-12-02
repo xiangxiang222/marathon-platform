@@ -1,5 +1,5 @@
-/* Consumer service routes share the race catalogue's red, black and white system. */
-.service-page { --accent:#ff1838; --accent-soft:#fff0f2; --bg:#f5f5f5; --card:#fff; --ink:#1a1a1a; --ink-secondary:#777; --muted:#777; --line:#eee; --field-bg:#f5f5f5; color:var(--ink); background:var(--bg); font-size:14px; line-height:1.5; }
+/* Service pages inherit the consumer navigation palette. */
+.service-page {          color:var(--ink); background:var(--bg); font-size:14px; line-height:1.5; }
 .service-page :is(button,input,textarea,select) { font-family:inherit; }
 .service-page :is(button,a,input,textarea,select):focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .service-page :is(button,.primary,.undo,.outline,.quiet-button,.action-button,.club-form-primary,.club-form-secondary) { min-width:44px; min-height:44px; border-radius:8px; font-size:14px; font-weight:500; box-shadow:none; }
@@ -148,7 +148,7 @@
 .service-page .journal-editor .editor-preview p { font-size:16px; line-height:1.8; }
 .intro-share-overlay .intro-share-dialog { padding-right:16px; padding-left:16px; border-radius:12px 12px 0 0; }
 .intro-share-overlay .share-close { min-width:44px; min-height:44px; }
-.intro-share-overlay .share-copy { min-height:44px; border-radius:8px; color:#fff; background:#ff1838; }
+.intro-share-overlay .share-copy { min-height:44px; border-radius:8px; color:#fff; background:var(--guide-ink); }
 
 .service-page.club-detail-page .block { margin:12px 16px; }
 
@@ -159,14 +159,14 @@
 
 /* Appointments, personal state and the current task anchor every service route. */
 .service-session :is(.block,.detail-panel,.utility-panel,.event-heading,.form-section,.success-panel) { border:0; }
-.service-session :is(.detail-hero,.event-heading,.event-hero,.album-hero) { background:linear-gradient(135deg,#fff0f2 0%,#fff 76%); }
+.service-session :is(.detail-hero,.event-heading,.event-hero,.album-hero) { background:linear-gradient(135deg,var(--guide-tint) 0%,#fff 76%); }
 .service-session .event-hero { display:block; border:0; }
 .service-session .event-hero h2 { margin:12px 0 16px; }
 .service-session .session-appointment { display:grid; grid-template-columns:72px minmax(0,1fr); align-items:baseline; gap:8px 12px; margin:14px 0; font-size:14px; line-height:1.65; }
 .service-session .session-appointment p { margin:0; color:var(--ink); }
 .service-session .session-appointment small { font-size:12px; color:var(--muted); }
 .service-session .appointment-label { color:var(--muted); font-size:12px; }
-.service-session .session-my-state { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:16px; padding:12px 0 0; border-top:1px solid #efdee1; color:var(--ink); font-size:12px; line-height:1.6; }
+.service-session .session-my-state { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-top:16px; padding:12px 0 0; border-top:1px solid var(--guide-line); color:var(--ink); font-size:12px; line-height:1.6; }
 .service-session .session-my-state>span:first-child { color:var(--accent); font-weight:500; }
 .service-session .session-my-state strong { font-size:15px; font-weight:600; }
 .service-session .quickfacts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); background:#fff; }
@@ -178,7 +178,7 @@
 .service-session .stage-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
 .service-session .stage-actions :is(button,.file-pick) { margin:0; }
 .service-session .stage-actions .undo { padding:0 12px; color:var(--muted); border:1px solid var(--line); background:#fff; }
-.service-session .service-distribution { margin-top:12px; border-top:1px solid #efdee1; }
+.service-session .service-distribution { margin-top:12px; border-top:1px solid var(--guide-line); }
 .service-session .service-distribution summary { display:flex; align-items:center; justify-content:space-between; cursor:pointer; color:var(--muted); }
 .service-session .service-distribution summary::after { content:'⌄'; font-size:16px; }
 .service-session .detail-hero .sum { margin-top:12px; padding:0; background:transparent; font-size:12px; color:var(--muted); }
@@ -210,16 +210,16 @@
 .service-form .form-target-heading { margin:16px 0 8px; padding-top:14px; border-top:1px solid var(--line); }
 .service-form .form-target-heading>span { color:var(--muted); font-size:12px; }
 .service-form .form-target-heading h2 { margin:6px 0 0; }
-.service-form .form-identity-summary { background:linear-gradient(135deg,#fff0f2,#fff); }
+.service-form .form-identity-summary { background:linear-gradient(135deg,var(--guide-tint),#fff); }
 .service-form .club-form-grid.with-preview { align-items:start; }
-.service-form .preview-card { background:linear-gradient(135deg,#fff0f2,#fff); }
+.service-form .preview-card { background:linear-gradient(135deg,var(--guide-tint),#fff); }
 .service-form .preview-card .club-form-eyebrow { display:none; }
 .service-form .preview-card footer { margin-top:16px; padding-top:12px; }
 .service-form .preview-distance-line { margin:8px 0; font-size:14px; color:var(--muted); }
 .service-form .template-library { margin:16px 0; }
 .service-form .journal-editor>form { border:0; background:#fff; padding:16px; border-radius:12px; }
 .service-form .journal-editor form .form-task-section>label { display:grid; gap:8px; margin-top:16px; color:var(--ink); font-size:14px; }
-.service-form .editor-task-header { display:flex; gap:16px; justify-content:space-between; align-items:flex-start; padding:16px; margin-bottom:12px; border-radius:12px; background:linear-gradient(135deg,#fff0f2,#fff); }
+.service-form .editor-task-header { display:flex; gap:16px; justify-content:space-between; align-items:flex-start; padding:16px; margin-bottom:12px; border-radius:12px; background:linear-gradient(135deg,var(--guide-tint),#fff); }
 .service-form .editor-task-header h1 { margin:0; font-size:24px; }
 .service-form .editor-task-header p { font-size:14px; color:var(--muted); line-height:1.7; }
 .service-form .editor-task-header .club-form-eyebrow { margin:0 0 8px; font-size:12px; }
@@ -232,7 +232,7 @@
 .service-form .create-task-form>.form-task-section,.service-form.club-edit-page form.club-form-panel>.form-task-section { padding:16px; margin-bottom:12px; border:0; border-radius:12px; background:#fff; }
 .service-form .create-task-form>.club-form-hint,.service-form.club-edit-page form.club-form-panel>.club-form-hint { padding:0 4px; }
 .service-form .create-task-form>.club-form-primary { margin-top:12px; }
-.service-form .form-page-heading { padding:16px; margin-bottom:12px; border-radius:12px; background:linear-gradient(135deg,#fff0f2,#fff); }
+.service-form .form-page-heading { padding:16px; margin-bottom:12px; border-radius:12px; background:linear-gradient(135deg,var(--guide-tint),#fff); }
 .service-form .form-page-heading .club-form-eyebrow { margin:0 0 8px; }
 .service-form .form-page-heading .club-form-title { margin:0; }
 .service-form .form-page-heading .club-form-lead { margin:10px 0 0; }

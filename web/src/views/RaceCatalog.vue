@@ -1,5 +1,5 @@
 <template>
-  <main class="archive-page">
+  <main class="archive-page catalogue-index">
     <header class="archive-header"><router-link to="/" aria-label="返回赛事首页">‹</router-link><span>赛事档案</span><span></span></header>
     <section class="archive-intro"><span class="archive-kicker">一场比赛，一份年度记忆</span><h1>认识你的下一场马拉松</h1><p>从路线到中签，从完赛到奖牌，按年份读懂一场比赛。</p></section>
     <section class="archive-body">
@@ -44,3 +44,15 @@ function search(){query.value=draft.value.trim();filter();}function clear(){draf
 onBeforeUnmount(()=>sequence++);load();
 </script>
 <style src="../race-archive.css"></style>
+
+<style scoped>
+.catalogue-index { background:var(--guide-paper);color:var(--guide-ink); }
+.catalogue-index :is(.archive-header,.archive-intro) { background:var(--guide-paper);border-bottom:1px solid var(--guide-line); }
+.catalogue-index .archive-intro h1 { font:700 clamp(30px,5vw,48px)/1.2 var(--guide-serif); }
+.catalogue-index .archive-search { border-color:var(--guide-line);border-radius:3px;background:var(--guide-sheet); }
+.catalogue-index .archive-search button { border-radius:2px;background:var(--guide-ink); }
+.catalogue-index .archive-directory-card { background:var(--guide-sheet);border-radius:2px;border-top:2px solid var(--guide-ink); }
+.catalogue-index .archive-city-action { color:var(--guide-ink); }
+.catalogue-index .archive-city-landmark { background:transparent; }
+.catalogue-index :is(.archive-list-heading h2,.archive-city-copy h2) {font-family:var(--guide-serif);color:var(--guide-ink);}
+</style>

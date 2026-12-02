@@ -99,8 +99,8 @@
 }
 
 .entry-summary {
-  border-color: #f2dde2;
-  background: #fff7f8;
+  border-color: var(--guide-line);
+  background: var(--guide-tint);
 }
 
 .entry-card h3 {

@@ -59,9 +59,9 @@
 }
 .news-journal .journal-search:focus-within {outline:2px solid var(--accent);outline-offset:2px}
 .news-journal .journal-search input {border:0;background:transparent;outline:0}
-.news-journal .journal-search button>span {border-radius:2px;background:var(--accent)}
+.news-journal .journal-search button>span {border-radius:2px;background:var(--guide-ink)}
 .news-journal .journal-tabs {margin:0 0 20px}
-.news-journal .journal-tabs .selected::after {background:var(--accent)}
+.news-journal .journal-tabs .selected::after {background:var(--guide-ink)}
 .news-journal .section-caption {margin:0 0 10px}
 .news-journal .section-caption h2 {font:700 clamp(19px,2.5vw,31px)/1.42 var(--story-font)}
 .news-journal .journal-list {
@@ -162,3 +162,5 @@
 @media (min-width: 760px) {
   .news-journal[data-tab="race"] .news-front { grid-template-columns: minmax(0, 1fr) }
 }
+
+.news-journal .journal-tabs .selected {color:var(--guide-ink)}

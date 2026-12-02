@@ -24,7 +24,7 @@
 <view class="intro-title">用成绩，<text>选对下一场</text></view>
 <view class="intro-caption">历年前八 · 今年阵容 · 我的目标</view>
 </view>
-<image class="intro-art" src="/images/quick-radar.png" mode="aspectFit" aria-hidden="true" />
+<image class="intro-art" src="/images/field-guide/radar.png" mode="aspectFit" aria-hidden="true" />
 </view>
 <view class="target-panel">
 <view wx:if="{{preview}}" class="preview-bar">
@@ -75,7 +75,7 @@
 </view>
 <view wx:if="{{loading}}" class="empty loading-state"><view class="loading-dot"></view><view>正在比较赛事资料…</view></view>
 <view wx:elif="{{ready && !filtered.length}}" class="empty">
-<view class="empty-mark"><image src="/images/quick-radar.png" mode="aspectFit" aria-hidden="true" /></view>
+<view class="empty-mark"><image src="/images/field-guide/radar.png" mode="aspectFit" aria-hidden="true" /></view>
 <view class="empty-title">{{filter === 'opportunity' ? '这个目标暂未匹配到比赛' : '这个项目暂未收录可比赛事'}}</view>
 <view class="copy">{{filter === 'opportunity' ? '试着调整目标，或查看全部赛事的历史门槛。' : '资料收录后会出现在这里。可以先体验完整的选赛流程。'}}</view>
 <button wx:if="{{!preview}}" class="outline" bindtap="enterPreview">查看模拟赛事<text aria-hidden="true">›</text></button>
@@ -154,7 +154,7 @@
 <picker mode="date" value="{{entryDate}}" bindchange="onEntryDate"><view class="picker-field">{{entryDate || '选择成绩日期'}}</view></picker>
 <view class="target-label">当前参赛状态</view>
 <picker range="{{entryStatuses}}" value="{{entryStatusIndex}}" bindchange="onEntryStatus"><view class="picker-field">{{entryStatuses[entryStatusIndex]}}</view></picker>
-<checkbox-group bindchange="onConsent"><label class="consent"><checkbox value="agree" checked="{{consent}}" color="#ff1838" /><text>同意将以上内容匿名用于今年阵容分析，可随时撤回。</text></label></checkbox-group>
+<checkbox-group bindchange="onConsent"><label class="consent"><checkbox value="agree" checked="{{consent}}" color="#173e3a" /><text>同意将以上内容匿名用于今年阵容分析，可随时撤回。</text></label></checkbox-group>
 <view wx:if="{{entryMessage}}" class="err">{{entryMessage}}</view>
 <button class="btn" disabled="{{busy}}" loading="{{busy}}" bindtap="saveEntry">保存参赛线索</button>
 <button wx:if="{{selected.myEntry}}" class="outline" disabled="{{busy}}" bindtap="withdrawEntry">撤回雷达授权</button>

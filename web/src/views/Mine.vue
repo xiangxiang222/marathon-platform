@@ -107,10 +107,6 @@ import RunnerDashboard from "../components/RunnerDashboard.vue";
 import RaceCard from '../components/RaceCard.vue';
 import { normalizeResults } from "../achievement-model";
 
-import calendarIcon from "../assets/quick/calendar.svg";
-import radarIcon from "../assets/quick/radar.svg";
-import clubsIcon from "../assets/quick/clubs.svg";
-import newsIcon from "../assets/quick/news.svg";
 const router = useRouter();
 const section = ref("overview");
 let settingsReturn = "overview";
@@ -140,7 +136,6 @@ function applyRunnerCareer() {
   results.value = results.value.map(item => ({ ...item, pb: item.race.kind === 'road' && (data.results.find(next => next.race.id === item.race.id && next.distance === item.distance)?.race.meet !== 'online') && item.race.raceDate <= data.asOf && summary.pb.some(best => best.distance === item.distance && best.seconds === item.seconds) }));
 }
 const authOpen = ref(Boolean(localStorage.getItem("marathon_return_after_login")));
-const quickLinks = [{to:"/calendar",label:"赛事日历",icon:calendarIcon},{to:"/radar",label:"拿奖雷达",icon:radarIcon},{to:"/clubs",label:"发现跑团",icon:clubsIcon},{to:"/news",label:"跑圈资讯",icon:newsIcon}];
 function openAuth() { authOpen.value = !authOpen.value; if (authOpen.value && authTab.value === "login" && !captchaImage.value) loadCaptcha(); }
 watch(section, next => { if (next !== "profile") { profileOpen.value = false; cancelPassword(); } });
 const nickname = ref(localStorage.getItem("marathon_token") ? localStorage.getItem("marathon_name") || "" : "");
@@ -583,11 +578,11 @@ h3 { margin: 0; font-size:16px; line-height: 24px; font-weight: 600; }.hint, .em
 .profile-section-title > div { min-width: 0; }
 .profile-section-title h3 { margin: 0; color: #777; line-height: 1.5; }
 .profile-section-title small { margin-top: 2px; color: #999; font-size:12px; line-height: 1.5; }
-.profile-section-icon { position: relative; width: 32px; height: 32px; flex: none; border-radius:10px; background: #f5f5f5; color: #ff1838; }
+.profile-section-icon { position: relative; width: 32px; height: 32px; flex: none; border-radius:10px; background: #f5f5f5; color: var(--guide-ink); }
 .profile-section-icon::before,.profile-section-icon::after { display: block; position: absolute; box-sizing: border-box; content: ''; }
 .profile-section-icon-user::before { top: 7px; left: 13px; width: 7px; height: 7px; border: 1.5px solid currentColor; border-radius: 50%; }
 .profile-section-icon-user::after { bottom: 6px; left: 9px; width: 15px; height: 9px; border: 1.5px solid currentColor; border-radius:8px 8px 3px 3px; }
-.profile-section-icon-lock { color: #ff1838; background: #f5f5f5; }
+.profile-section-icon-lock { color: var(--guide-ink); background: #f5f5f5; }
 .profile-section-icon-lock::before { top: 6px; left: 11px; width: 10px; height: 11px; border: 1.5px solid currentColor; border-radius:7px 7px 0 0; }
 .profile-section-icon-lock::after { top: 14px; left: 8px; width: 16px; height: 12px; border: 1.5px solid currentColor; border-radius:3px; background: #f5f5f5; }
 .profile-section-icon-club { color: #777; background: #f5f5f5; }
@@ -611,7 +606,7 @@ h3 { margin: 0; font-size:16px; line-height: 24px; font-weight: 600; }.hint, .em
 <style scoped>
 .mine-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px}
 .mine-nav .header-settings{padding-inline:8px 0;color:var(--muted);background:transparent}
-.mine .identity-summary{margin:0 -16px 12px;padding:0 16px;border-radius:0;background:linear-gradient(115deg,#fff5f6,#fff 85%)}
+.mine .identity-summary{margin:0 -16px 12px;padding:0 16px;border-radius:0;background:linear-gradient(115deg,var(--guide-paper),#fff 85%)}
 .mine .identity-summary .identity-panel{display:flex;align-items:center;gap:12px;padding:14px 0 12px}
 .mine .identity-summary .identity-copy{flex:1;min-width:0}
 .mine .identity-summary .who-top{gap:12px}
