@@ -18,17 +18,32 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  for(const figure of await photos.all()){const img=figure.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(image=>image.decode());assert.ok(await img.getAttribute('alt'));assert.match(await figure.locator('figcaption a').first().getAttribute('href'),/^https?:/);}
  await page.locator('.profile-portrait img').evaluate(img=>img.decode());assert.equal(await page.locator('.source-box,.inline-citation').count(),0);assert.ok(await page.locator('.article-contents a').count()>0);await page.getByRole('button',{name:'收藏档案',exact:true}).click();assert.equal(await page.getByRole('button',{name:'已收藏',exact:true}).getAttribute('aria-pressed'),'true');await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'已收藏',exact:true}).waitFor();await page.locator('.chapter-index summary').click();await page.locator('.article-contents a').first().click();assert.ok((await page.evaluate(()=>location.hash)).includes('#chapter-'));const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(overflow.scroll<=width+1,JSON.stringify(overflow));await page.screenshot({path:path.join(OUT,'profile-'+width+'.png'),fullPage:true});report.screenshots.push('women-'+width+'.png','profile-'+width+'.png');await ctx.close();}
  assert.deepEqual(report.errors,[]);report.checks.push('320/390/1440px list, gender switch, full reader without research citations, TOC, persistent bookmark and no horizontal overflow');
- for (const [name, athleteId] of [['丰配友', '14913520'], ['何杰', '14795227'], ['杨绍辉', '14523268'], ['毛金虎', '14913625'], ['吴向东', '14430085']]) {
+ const suppliedProfiles = [
+   ['丰配友', '14913520', 4],
+   ['何杰', '14795227', 4],
+   ['杨绍辉', '14523268', 4],
+   ['毛金虎', '14913625', 4],
+   ['吴向东', '14430085', 4],
+   ['陈天宇', '14694073', 3],
+   ['董国建', '14172732', 4],
+   ['索朗才仁', '14694176', 3],
+   ['王佳浩', '15111707', 5],
+   ['李大林', '15182213', 4],
+ ];
+ for (const [name, athleteId, photoCount] of suppliedProfiles) {
    const page = await browser.newPage({viewport:{width:390,height:900}});
    page.on('pageerror',error=>report.errors.push(error.message));
    await page.goto(base+'/news?tab=athlete',{waitUntil:'networkidle'});
-   await page.locator('.person-row').filter({has:page.getByRole('heading',{name,exact:true})}).click();
+   const row = page.locator('.person-row').filter({has:page.getByRole('heading',{name,exact:true})});
+   const expectedPortrait = '/'+athleteId+'-portrait.webp';
+   assert.ok((await row.locator('img').getAttribute('src')).endsWith(expectedPortrait));
+   await row.click();
    const portrait = page.locator('.profile-portrait img');
-   assert.ok((await portrait.getAttribute('src')).endsWith('/'+athleteId+'-portrait.webp'));
+   assert.ok((await portrait.getAttribute('src')).endsWith(expectedPortrait));
    await portrait.evaluate(image=>image.decode());
    const figures = page.locator('.story-figure');
-   assert.equal(await figures.count(),5);
-   assert.equal(await figures.locator('img[src*="/'+athleteId+'-"]').count(),4);
+   assert.equal(await figures.count(),photoCount + 1);
+   assert.equal(await figures.locator('img[src*="/'+athleteId+'-"]').count(),photoCount);
    for (const figure of await figures.all()) {
      const img = figure.locator('img');
      await img.scrollIntoViewIfNeeded();
@@ -44,7 +59,7 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
    await page.close();
  }
  assert.deepEqual(report.errors,[]);
- report.checks.push('Five long profiles with supplied portraits, four supplied images, a results chart and captions without credits');
+ report.checks.push(suppliedProfiles.length+' long profiles with supplied portraits, supplied race photos, a results chart and captions without credits');
  report.passed=true;
 }
 main().catch(e=>{report.passed=false;report.error=e.stack;process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();if(server)await new Promise(r=>server.close(r));require('../server/src/db').getDb().close();fs.rmSync(temp,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));});
