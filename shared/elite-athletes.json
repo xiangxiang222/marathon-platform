@@ -69,8 +69,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14913520.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14913520-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -159,8 +159,7 @@
       "sourceRank": "1",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2026/08/22/VIDEKYthv8KmbZgPyI2NisYU260822.shtml",
-      "photoSourceTitle": "[田径]丰配友亚运马拉松战靴上海发布",
+      "photoSourceTitle": "用户提供的灰底正面照，裁取上半身",
       "biographySections": [
         {
           "id": "overview",

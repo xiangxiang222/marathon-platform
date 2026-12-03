@@ -73,13 +73,14 @@ for (const p of athletes) {
     p.feature.editorialAnswers.whyRead = story.lead;
   }
   assert.ok(story.title && story.lead && story.body && story.sources.length, p.name);
+  const updatedAt = story.updatedAt || editionDate;
   const byUrl = new Map(p.sources.map(source => [source.url, source]));
   let nextId = Math.max(...p.sources.map(source => Number(source.id.slice(1)) || 0)) + 1;
   const sourceIds = story.sources.map(({label, url}) => {
     assert.ok(label && /^https?:\/\//.test(url), p.name + ' article source');
     let source = byUrl.get(url);
     if (!source) {
-      source = {id: 'S' + nextId++, title: label, url, retrievedAt: editionDate};
+      source = {id: 'S' + nextId++, title: label, url, retrievedAt: updatedAt};
       p.sources.push(source);
       byUrl.set(url, source);
     }
@@ -107,7 +108,7 @@ for (const p of athletes) {
   chart.afterBlock = chartSlots[Math.floor(chartSlots.length * (figures.length ? 2 / 3 : 1 / 2))];
   figures.push(chart);
   p.article = {title: story.title, lead: story.lead, body, figures, sourceIds,
-    photoReports: photos.photoReports || [], version: 4, updatedAt: editionDate,
+    photoReports: photos.photoReports || [], version: story.version || 4, updatedAt,
     characterCount: (body.match(/[\p{Script=Han}]/gu) || []).length};
   p.bio = story.lead;
   p.feature.theme = story.title;
@@ -116,16 +117,18 @@ for (const p of athletes) {
   p.photoStatus = p.avatar ? 'identified_portrait' : 'awaiting_identifiable_portrait';
   if (p.avatar) {
     const original = photos.figures?.[0];
-    p.avatarSourceUrl = photos.avatarSourceUrl || original?.sourceUrl;
+    const sourceUrl = photos.avatarSourceUrl || original?.sourceUrl;
+    if (sourceUrl) p.avatarSourceUrl = sourceUrl;
+    else delete p.avatarSourceUrl;
     p.photoSourceTitle = photos.avatarCredit || original?.credit;
-    assert.ok(p.avatarSourceUrl && p.photoSourceTitle, p.name + ' portrait attribution');
+    assert.ok((sourceUrl || photos.status === 'user-supplied') && p.photoSourceTitle, p.name + ' portrait attribution');
   } else {
     delete p.avatarSourceUrl;
     delete p.photoSourceTitle;
   }
 }
 output.coverage.withPhotos = athletes.filter(p => p.avatar).length;
-output.articleUpdatedAt = editionDate;
+output.articleUpdatedAt = athletes.reduce((latest, p) => p.article.updatedAt > latest ? p.article.updatedAt : latest, editionDate);
 const target=path.join(ROOT,'shared/china-marathon-feature.json');fs.writeFileSync(target,JSON.stringify(output,null,2)+'\n');
 console.log(JSON.stringify({file:path.relative(ROOT,target),profiles:40,characters:athletes.reduce((n,p)=>n+p.article.characterCount,0),rankingStatus:output.rankingStatus}));
 module.exports={athletes,output};
