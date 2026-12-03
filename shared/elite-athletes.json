@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 12
+    "withPhotos": 16
   },
   "sources": [
     {
@@ -1266,8 +1266,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/14694176-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "5000米",
@@ -1530,7 +1530,8 @@
         "body": "索朗才仁（Cairen SUOLANG）出生于1999年7月28日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2019年9月29日，索朗才仁在柏林马拉松跑出2:15:03。2023年，他在无锡马拉松的年度最佳为2:12:47。2024年，他在无锡马拉松的年度最佳为2:10:31。2025赛季的年度最佳为2:12:10，取得于2025年3月16日的首尔马拉松。\n\n从2019赛季到2024赛季，他把全马年度最佳从2:15:03提高到2:10:31，缩短了4分32秒。\n\n## 职业生涯的关键比赛\n\n索朗才仁在2023年2月19日举行的2022深圳马拉松半程项目中夺得男子冠军，扎西多杰与洛桑曲杰分列第二、第三。\n\n索朗才仁在2018年6月8日的亚洲青年田径锦标赛参加10000米比赛，以30:01.51完赛，获得第1名。\n\n## 2026赛季\n\n索朗才仁在2026年3月22日的无锡马拉松跑出2:08:20，获得第6名。他在2026年10月18日的北京马拉松跑出2:14:03，获得第33名。在全马之外，2026年4月19日的全国中长跑比赛，他以30:49.94完成10000米，获得第12名；2026年6月26日的全国田径比赛，他以29:59.38完成10000米，获得第15名。\n\n## 从其他距离看长跑履历\n\n索朗才仁的5000米个人最佳为14:22.10，取得于2017年4月11日的郑州。他的10000米个人最佳为29:19.97，取得于2021年9月21日的西安。他的半程马拉松个人最佳为1:02:42，取得于2026年3月15日的眉山。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的第二张灰底正面照，裁取头肩像"
     },
     {
       "id": "athlete-men-10",
@@ -1575,8 +1576,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/15111707-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "5000米",
@@ -1898,7 +1899,9 @@
         "body": "王佳浩（Jiahao WANG）出生于2000年7月6日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2023年12月17日，王佳浩在杭州马拉松跑出2:16:48。2024年，他在苏州太湖马拉松的年度最佳为2:12:18。2025赛季的年度最佳为2:13:03，取得于2025年11月16日的南京马拉松。\n\n从2023赛季到2024赛季，他把全马年度最佳从2:16:48提高到2:12:18，缩短了4分30秒。\n\n## 职业生涯的关键比赛\n\n2026年3月15日，王佳浩在南京半程马拉松获得男子亚军，冠军为李子成，第三名为狄鋆。比赛在南京江心洲生态科技岛举行，全程采用环岛沿江路线。\n\n## 2026赛季\n\n王佳浩在2026年2月15日的塞维利亚田径赛跑出2:11:17，获得第29名。他在2026年9月27日的柏林马拉松跑出2:08:21，获得第15名。在全马之外，2026年7月26日的中国田径协会10公里精英赛，他以31:02完成10公里路跑，获得第5名；2026年8月12日的全国田径锦标赛，他以30:41.63完成10000米，获得第18名。\n\n## 从其他距离看长跑履历\n\n王佳浩的半程马拉松个人最佳为1:03:00，取得于2025年2月23日的眉山。他的5000米个人最佳为14:42.67，取得于2026年5月15日的青岛。他的10000米个人最佳为30:01.31，取得于2026年5月16日的青岛。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "跑步吧 · 用户提供的第六张白外套正面照，裁取头肩像",
+      "avatarSourceUrl": "https://www.toutiao.com/article/7690553025726841353/"
     },
     {
       "id": "athlete-men-11",
@@ -1943,8 +1946,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/15182213-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "5000米",
@@ -2148,7 +2151,8 @@
         "body": "李大林（Dalin LI）出生于2002年8月8日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2024年12月15日，李大林在福州马拉松跑出2:14:45。2025赛季的年度最佳为2:11:26，取得于2025年11月2日的北京马拉松。\n\n从2024赛季到2025赛季，他把全马年度最佳从2:14:45提高到2:11:26，缩短了3分19秒。\n\n## 职业生涯的关键比赛\n\n2026年8月2日，李大林以2小时21分47秒获得楚雄马拉松男子亚军。他与冠军吴正林均跑进了张治豪在2024年留下的2小时22分55秒赛会纪录。\n\n## 2026赛季\n\n李大林在2026年1月11日的厦门马拉松跑出2:13:24，获得第9名。他在2026年10月18日的北京马拉松跑出2:08:30，获得第4名。在全马之外，2026年4月16日的布莱恩·克雷田径邀请赛，他以30:21.90完成10000米，获得第6名；2026年7月26日的中国田径协会10公里精英赛，他以30:51完成10公里路跑，获得第4名。\n\n## 从其他距离看长跑履历\n\n李大林的5000米个人最佳为15:07.79，取得于2024年7月16日的南平。他的半程马拉松个人最佳为1:04:20，取得于2025年4月20日的北京。他的10000米个人最佳为30:21.90，取得于2026年4月16日的阿祖萨。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的第五张赛后采访近照，原画面标注 BRTV"
     },
     {
       "id": "athlete-men-13",
@@ -2809,8 +2813,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14694073.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14694073-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "3000米",
@@ -2909,8 +2913,7 @@
       "sourceRank": "10",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2024/11/03/VIDEn2m8FUp2SX4VF6M4y42g241103.shtml",
-      "photoSourceTitle": "[田径]陈天宇夺得北京马拉松季军",
+      "photoSourceTitle": "用户提供的第一张灰底正面照",
       "biographySections": [
         {
           "id": "overview",
@@ -8553,8 +8556,8 @@
         }
       ],
       "bio": "中国男子马拉松选手，2026赛季已取得2:12:22的有效全马成绩，列本次中国籍男子榜第31；比赛日期2026-03-22，地点Wuhan (CHN)。已收录全马个人最佳2:08:12。",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/14172732-portrait.webp",
+      "photoStatus": "identified_portrait",
       "nameVerificationStatus": "official_romanized_name",
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
@@ -8899,7 +8902,8 @@
         "body": "Guojian DONG出生于1987年3月16日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2010年4月18日，Guojian DONG在大连马拉松跑出2:13:23。2023年，他在首尔马拉松的年度最佳为2:09:29。2024年，他在大阪马拉松的年度最佳为2:08:12。2025赛季的年度最佳为2:10:59，取得于2025年3月23日的无锡马拉松。\n\n从2010赛季到2024赛季，他把全马年度最佳从2:13:23提高到2:08:12，缩短了5分11秒。\n\n## 职业生涯的关键比赛\n\nGuojian DONG在2018年8月25日的亚运会参加全程马拉松比赛，以2:23:55完赛，获得第7名。他还曾在2019年9月29日的柏林马拉松参加全程马拉松比赛，以2:08:28完赛，获得第7名。\n\n## 2026赛季\n\nGuojian DONG在2026年1月18日的重庆马拉松跑出2:13:02，获得第5名。他在2026年3月22日的武汉马拉松跑出2:12:22，获得第5名。他在2026年10月18日的西安马拉松跑出2:13:29，获得第2名。在全马之外，2026年4月12日的南京仙林半程马拉松，他以1:04:49完成半程马拉松，获得第6名。\n\n## 从其他距离看长跑履历\n\nGuojian DONG的半程马拉松个人最佳为1:02:51，取得于2009年4月26日的扬州。他的10000米个人最佳为28:17.60，取得于2009年10月21日的济南。他的5000米个人最佳为13:43.47，取得于2009年10月26日的济南。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的第四张红背心肖像，原图标注抖音号 malaquan"
     },
     {
       "worldAthleticsId": "14902360",

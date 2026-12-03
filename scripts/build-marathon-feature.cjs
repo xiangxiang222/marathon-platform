@@ -118,7 +118,7 @@ for (const p of athletes) {
   p.photoStatus = p.avatar ? 'identified_portrait' : 'awaiting_identifiable_portrait';
   if (p.avatar) {
     const original = photos.figures?.[0];
-    const sourceUrl = photos.avatarSourceUrl || original?.sourceUrl;
+    const sourceUrl = photos.avatarSourceUrl || (photos.status === 'user-supplied' ? undefined : original?.sourceUrl);
     if (sourceUrl) p.avatarSourceUrl = sourceUrl;
     else delete p.avatarSourceUrl;
     p.photoSourceTitle = photos.avatarCredit || original?.credit;

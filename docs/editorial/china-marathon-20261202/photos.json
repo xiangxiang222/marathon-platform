@@ -286,89 +286,267 @@
   "14694073": {
     "figures": [
       {
-        "src": "/marathon/images/athletes/14694073.jpg",
-        "alt": "陈天宇夺得北京马拉松季军。",
-        "caption": "陈天宇夺得北京马拉松季军。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2024/11/03/VIDEn2m8FUp2SX4VF6M4y42g241103.shtml",
-        "afterBlock": 2
+        "src": "/marathon/images/athlete-portraits/14694073-track-training.webp",
+        "alt": "陈天宇身穿橙白外套，沿田径场跑道慢跑。",
+        "caption": "训练中的陈天宇。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 3
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14694073-beijing-running.webp",
+        "alt": "陈天宇身穿云南队背心，2026年北马海报记录他的成绩为2小时09分09秒。",
+        "caption": "2026年北京马拉松成绩海报。陈天宇跑出2小时09分09秒，位列中国籍男子第二。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 29
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14694073-beijing-finish.webp",
+        "alt": "陈天宇身穿云南队红色背心穿过冲线带，志愿者在终点两侧迎接。",
+        "caption": "北京马拉松终点，陈天宇冲线。",
+        "credit": "用户提供",
+        "afterBlock": 30
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14694073.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2024/11/03/VIDEn2m8FUp2SX4VF6M4y42g241103.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
-    "crop": [
-      164,
-      5,
-      221,
-      62
+    "photoReports": [
+      {
+        "label": "陈天宇谈2023年北马的个人最好成绩",
+        "url": "https://m.bjnews.com.cn/detail/1698551927169738.html"
+      },
+      {
+        "label": "2026年北马终点的陈天宇赛后采访（视频）",
+        "url": "https://www.chinanews.com.cn/ty/shipin/2026/10-18/news1072162.shtml"
+      }
     ],
-    "name": "陈天宇"
+    "avatar": "/marathon/images/athlete-portraits/14694073-portrait.webp",
+    "avatarCredit": "用户提供的第一张灰底正面照",
+    "status": "user-supplied",
+    "crop": [
+      615,
+      36,
+      1935,
+      1356
+    ],
+    "name": "陈天宇",
+    "hideFigureCredits": true
   },
   "14172732": {
     "figures": [
       {
-        "src": "/marathon/images/athlete-portraits/14172732-race.webp",
-        "alt": "2023年柏林马拉松，董国建跑过25公里处。",
-        "caption": "2023年柏林马拉松，董国建跑过25公里处。",
-        "credit": "IgorCalzone1",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berlin-Marathon_2023_Dong_Guojian_bei_Kilometer_25_A.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "afterBlock": 4
+        "src": "/marathon/images/athlete-portraits/14172732-track-wave.webp",
+        "alt": "董国建穿着红色中国队比赛服，佩戴197号号码布向看台挥手。",
+        "caption": "2018年雅加达亚运会，佩戴197号号码布的董国建举手致意。",
+        "credit": "用户提供",
+        "afterBlock": 11
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14172732-berlin-running.webp",
+        "alt": "董国建跑过柏林马拉松赛道边的蓝色围挡，身后是观众。",
+        "caption": "2019年柏林马拉松，董国建以2小时08分28秒获得第七名。",
+        "credit": "用户提供",
+        "afterBlock": 15
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14172732-xiamen-2024.webp",
+        "alt": "2024年厦门马拉松，董国建跑向终点，抬起右手。",
+        "caption": "2024年厦门马拉松，董国建在终点前挥手。",
+        "credit": "文广体育 · 用户提供",
+        "afterBlock": 23
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14172732-road-running.webp",
+        "alt": "董国建身穿灰色背心，在树荫下沿弯道跑过。",
+        "caption": "2024年无锡马拉松，董国建沿弯道跑过。",
+        "credit": "用户提供，原图署名 @W董国cc建",
+        "afterBlock": 25
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14172732.webp",
-    "avatarSourceUrl": "https://commons.wikimedia.org/wiki/File:Berlin-Marathon_2023_Dong_Guojian_bei_Kilometer_25_A.jpg",
-    "avatarCredit": "IgorCalzone1",
-    "status": "open-license",
-    "crop": [
-      236,
-      1074,
-      764,
-      1602
+    "photoReports": [
+      {
+        "label": "董国建回忆柏林马拉松的配速选择",
+        "url": "https://www.toutiao.com/article/6771254251495621134/"
+      },
+      {
+        "label": "厦门马拉松组委会的2024年赛事报道",
+        "url": "https://www.xmim.org/information/detail/1744609880382361601"
+      }
     ],
-    "derivativeNote": "头像为原图裁切，正文图已缩放并转换格式。",
-    "name": "董国建"
+    "avatar": "/marathon/images/athlete-portraits/14172732-portrait.webp",
+    "avatarCredit": "用户提供的第四张红背心肖像，原图标注抖音号 malaquan",
+    "status": "user-supplied",
+    "crop": [
+      52,
+      128,
+      668,
+      744
+    ],
+    "name": "董国建",
+    "hideFigureCredits": true
   },
   "14694176": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14694176-shanghai-interview.webp",
+        "alt": "索朗才仁身穿黑色运动外套，手持话筒坐在红色背景板前。",
+        "caption": "索朗才仁在上海半程马拉松活动现场。",
+        "credit": "上海半程马拉松 · 用户提供",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14694176-renshou-running.webp",
+        "alt": "索朗才仁穿着浅蓝色背心和白色袖套，接近仁寿半马终点。",
+        "caption": "2026年仁寿半马，索朗才仁跑出1小时02分42秒，获全国半程马拉松锦标赛仁寿站男子组季军。",
+        "credit": "安踏跑步 · 用户提供",
+        "afterBlock": 25
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14694176-wuxi-finish.webp",
+        "alt": "无锡马拉松终点，索朗才仁身穿白色背心经过计时线，身旁一位跑者俯身喘息。",
+        "caption": "2026年无锡马拉松，索朗才仁跑出2小时08分20秒，获男子全场第六。",
+        "credit": "98跑 · 用户提供",
+        "sourceUrl": "https://www.toutiao.com/article/7620281589507654154/",
+        "afterBlock": 27
+      }
+    ],
     "photoReports": [
       {
         "label": "索朗才仁在2020南京马拉松途中",
         "url": "https://m.yangshipin.cn/video?type=0&vid=p0000154uy2&channel=ysyy_aoyun",
         "credit": "央视频／央视体育"
+      },
+      {
+        "label": "98跑拍摄的2026年无锡马拉松终点现场",
+        "url": "https://www.toutiao.com/article/7620281589507654154/"
       }
     ],
     "name": "索朗才仁",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "avatar": "/marathon/images/athlete-portraits/14694176-portrait.webp",
+    "avatarCredit": "用户提供的第二张灰底正面照，裁取头肩像",
+    "crop": [
+      146,
+      48,
+      514,
+      416
+    ],
+    "hideFigureCredits": true
   },
   "15111707": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/15111707-road-running.webp",
+        "alt": "王佳浩戴着黄框运动眼镜，穿绿色背心和粉白袖套，沿公路跑过。",
+        "caption": "赛道上的王佳浩，号码布上印着他的名字。",
+        "credit": "用户提供",
+        "afterBlock": 3
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15111707-qingdao-running.webp",
+        "alt": "王佳浩穿着白色背心和红色跑鞋，号码布上印着 A16715。他举起双手跑过观众区。",
+        "caption": "2024年青岛马拉松，王佳浩在终点前举起双手。这一场，他获得中国籍男子第一。",
+        "credit": "用户提供",
+        "afterBlock": 9
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15111707-seville-pack.webp",
+        "alt": "王佳浩身佩154号号码布，和一组跑者一起跑过路旁的观众。",
+        "caption": "2026年塞维利亚马拉松，王佳浩以2小时11分17秒完赛，刷新当时的个人最好成绩。",
+        "credit": "头条 @跑步吧 · 用户提供",
+        "sourceUrl": "https://www.toutiao.com/article/7690553025726841353/",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15111707-nanjing-finish.webp",
+        "alt": "王佳浩戴着黑色手套，展开双臂跑过南京北岸马拉松的粉色终点带。",
+        "caption": "2026年南京北岸马拉松，王佳浩以2小时11分32秒夺冠。",
+        "credit": "用户提供",
+        "afterBlock": 19
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15111707-baoji-2026.webp",
+        "alt": "王佳浩在写有「2026宝鸡马拉松」的蓝色终点带前张开双臂。",
+        "caption": "2026年宝鸡马拉松，王佳浩以2小时12分33秒卫冕男子全程冠军。",
+        "credit": "用户提供",
+        "afterBlock": 29
+      }
+    ],
     "photoReports": [
       {
         "label": "王佳浩的正保跑步俱乐部队员照",
         "url": "https://m.med66.com/zhengbaopaotuan/julebudongtai/zh2412187823.shtml",
         "credit": "正保跑步俱乐部"
+      },
+      {
+        "label": "跑步吧镜头里的王佳浩与塞维利亚马拉松",
+        "url": "https://www.toutiao.com/article/7690553025726841353/"
       }
     ],
     "name": "王佳浩",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "avatar": "/marathon/images/athlete-portraits/15111707-portrait.webp",
+    "avatarCredit": "跑步吧 · 用户提供的第六张白外套正面照，裁取头肩像",
+    "hideFigureCredits": true,
+    "avatarSourceUrl": "https://www.toutiao.com/article/7690553025726841353/",
+    "crop": [
+      368,
+      366,
+      788,
+      786
+    ]
   },
   "15182213": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/15182213-road-racing.webp",
+        "alt": "李大林穿着白橙色背心，佩戴印有姓名的深蓝色号码布，沿围栏跑过观众。",
+        "caption": "李大林在公路比赛途中。",
+        "credit": "用户提供",
+        "afterBlock": 7
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15182213-road-training.webp",
+        "alt": "李大林戴着白色发带和红色袖套，沿山边的公路训练。",
+        "caption": "李大林在昆明的公路上训练。",
+        "credit": "受访者供图／新京报 · 用户提供",
+        "sourceUrl": "https://www.toutiao.com/article/7699385624210260523/",
+        "afterBlock": 10
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15182213-beijing-running.webp",
+        "alt": "李大林戴着白色发带和运动眼镜，胸前是A0003号号码布。",
+        "caption": "2025年北京马拉松，李大林佩戴A0003号号码布。这张赛道照次年被用在他的北马成绩海报上。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 14
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15182213-beijing-finish.webp",
+        "alt": "李大林身穿黄色背心、蓝色短裤，撞开北京马拉松的红色终点带。",
+        "caption": "2026年北京马拉松，李大林以2小时08分30秒获得全场第四，卫冕中国籍男子冠军。",
+        "credit": "用户提供",
+        "afterBlock": 25
+      }
+    ],
     "photoReports": [
       {
         "label": "李大林在昆明的公路上训练",
         "url": "https://www.toutiao.com/article/7699385624210260523/",
         "credit": "受访者供图／新京报"
+      },
+      {
+        "label": "北京马拉松组委会公布的2025年男子前八名成绩及号码布",
+        "url": "https://pub.mararun.com/cms/pic/BJCN/3bf48f3d21063432b710a8a2e37924af.png"
       }
     ],
     "name": "李大林",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "avatar": "/marathon/images/athlete-portraits/15182213-portrait.webp",
+    "avatarCredit": "用户提供的第五张赛后采访近照，原画面标注 BRTV",
+    "hideFigureCredits": true,
+    "crop": [
+      102,
+      2,
+      420,
+      320
+    ]
   },
   "14821206": {
     "figures": [
