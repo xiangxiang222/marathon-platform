@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 10
+    "withPhotos": 11
   },
   "sources": [
     {
@@ -389,8 +389,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/14913625-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -621,7 +621,8 @@
         "body": "毛金虎（Jinhu MAO）出生于2002年2月8日，参加男子长跑与公路跑比赛。\n\n## 职业生涯的关键比赛\n\n在2025年12月28日于四川眉山举行的中国田径协会10公里精英赛总决赛中，毛金虎以28分59秒夺得男子冠军。该场参赛阵容包括蒋发坤、丰配友、杨绍辉等中长跑选手，蒋发坤和丰配友最终分获第二、第三名。\n\n## 2026赛季\n\n毛金虎在2026年3月22日的无锡马拉松跑出2:07:36，获得第2名。他在2026年10月18日的北京马拉松跑出2:10:39，获得第8名。在全马之外，2026年8月12日的全国田径锦标赛，他以30:44.13完成10000米，获得第19名；2026年8月16日的全国田径锦标赛，他以14:00.61完成5000米，获得第3名。\n\n## 从其他距离看长跑履历\n\n毛金虎的10000米个人最佳为29:17.33，取得于2021年4月2日的成都。他的5000米个人最佳为13:50.42，取得于2024年9月14日的衢州。他的半程马拉松个人最佳为1:02:42，取得于2025年2月23日的眉山。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的无锡马拉松赛后照片，裁取上半身"
     },
     {
       "id": "athlete-men-5",

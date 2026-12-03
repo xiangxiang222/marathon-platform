@@ -168,16 +168,60 @@
     "name": "杨绍辉"
   },
   "14913625": {
-    "figures": [],
-    "photoReports": [
+    "figures": [
       {
-        "label": "毛金虎在无锡马拉松后接受采访",
-        "url": "https://tv.cctv.com/2026/03/22/VIDEo0slfhCLr3R3xPFCsRrn260322.shtml",
-        "credit": "中央广播电视总台／央视网"
+        "src": "/marathon/images/athlete-portraits/14913625-meishan-10k.webp",
+        "alt": "2025年中国田径协会10公里精英赛总决赛，毛金虎以28分59秒夺冠，举起印有眉山字样的冲线带。",
+        "caption": "2025年中国田径协会10公里精英赛总决赛，毛金虎以28分59秒夺冠，举起印有眉山字样的冲线带。",
+        "credit": "用户提供",
+        "afterBlock": 17
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913625-wuxi-running.webp",
+        "alt": "2026年无锡马拉松赛道上的毛金虎，胸前号码布印有姓名。",
+        "caption": "2026年无锡马拉松赛道上的毛金虎，胸前号码布印有姓名。",
+        "credit": "图中水印 @绝对伏特加 · 用户提供",
+        "afterBlock": 20
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913625-wuxi-finish.webp",
+        "alt": "毛金虎在2026年无锡马拉松终点前张开双臂。",
+        "caption": "毛金虎在2026年无锡马拉松终点前张开双臂。",
+        "credit": "用户提供",
+        "afterBlock": 22
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913625-debut-poster.webp",
+        "alt": "2026年3月22日，毛金虎首次挑战全马，获得无锡马拉松全场亚军、中国籍第一。",
+        "caption": "2026年3月22日，毛金虎首次挑战全马，获得无锡马拉松全场亚军、中国籍第一。",
+        "credit": "用户提供",
+        "afterBlock": 23
       }
     ],
-    "name": "毛金虎",
-    "status": "reported-image"
+    "photoReports": [
+      {
+        "label": "毛金虎回忆安山村童年和无锡首马",
+        "url": "https://www.toutiao.com/article/7621862001773429298/"
+      },
+      {
+        "label": "无锡马拉松组委会公布的比赛结果",
+        "url": "https://www.wuximarathon.com/post-q97BYe8DO6WrmL54MpQv.html"
+      },
+      {
+        "label": "毛金虎获得2026年东亚半程马拉松锦标赛银牌",
+        "url": "https://www.athletics.org.cn/news/marathon/2026/0330/692901.html"
+      }
+    ],
+    "avatar": "/marathon/images/athlete-portraits/14913625-portrait.webp",
+    "avatarCredit": "用户提供的无锡马拉松赛后照片，裁取上半身",
+    "status": "user-supplied",
+    "crop": [
+      205,
+      379,
+      1010,
+      1184
+    ],
+    "name": "毛金虎"
   },
   "14430085": {
     "figures": [],
