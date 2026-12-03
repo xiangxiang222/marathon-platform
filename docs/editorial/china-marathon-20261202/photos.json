@@ -2,30 +2,56 @@
   "14913520": {
     "figures": [
       {
-        "src": "/marathon/images/athletes/14913520.jpg",
-        "alt": "丰配友亚运马拉松战靴上海发布。",
-        "caption": "丰配友亚运马拉松战靴上海发布。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2026/08/22/VIDEKYthv8KmbZgPyI2NisYU260822.shtml",
-        "afterBlock": 7
+        "src": "/marathon/images/athlete-portraits/14913520-tokyo.webp",
+        "alt": "2026年东京马拉松终点附近，丰配友胸前号码布印有 FENG 106。",
+        "caption": "2026年东京马拉松终点附近，丰配友胸前号码布印有 FENG 106。",
+        "credit": "用户提供",
+        "afterBlock": 19
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913520-record.webp",
+        "alt": "丰配友以2小时05分58秒刷新男子马拉松全国纪录。",
+        "caption": "丰配友以2小时05分58秒刷新男子马拉松全国纪录。",
+        "credit": "中国田径协会／中国马拉松 · 用户提供",
+        "afterBlock": 20
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913520-team.webp",
+        "alt": "爱知·名古屋亚运会男子马拉松铜牌海报，背景为东京马拉松赛场照片。",
+        "caption": "爱知·名古屋亚运会男子马拉松铜牌海报，背景为东京马拉松赛场照片。",
+        "credit": "@TEAMCHINA中国国家队 · 用户提供",
+        "afterBlock": 23
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913520-asiad.webp",
+        "alt": "丰配友展示亚运会男子马拉松铜牌和赛事吉祥物。",
+        "caption": "丰配友展示亚运会男子马拉松铜牌和赛事吉祥物。",
+        "credit": "图中水印 @湛江小黃同學 · 用户提供",
+        "afterBlock": 24
       }
     ],
     "photoReports": [
       {
-        "label": "丰配友参加东京马拉松",
-        "url": "https://people.cctv.com/2026/04/28/ARTITFPjxl2NrKgaXUpl9zGQ260428.shtml",
-        "credit": "受访者供图／央视网"
+        "label": "中南大学报道丰配友刷新全国纪录",
+        "url": "https://szyjy.csu.edu.cn/info/1025/2847.htm"
+      },
+      {
+        "label": "组委会公布的东京马拉松分段成绩",
+        "url": "https://www.marathon.tokyo/en/about/past/2026/press-release/pdf/f9e9c812824822e2701ec65d550c8bf05c434cef.pdf"
+      },
+      {
+        "label": "中新社拍摄的亚运会比赛影像及赛后采访",
+        "url": "https://www.chinanews.com.cn/ty/2026/09-26/10704099.shtml"
       }
     ],
-    "avatar": "/marathon/images/athlete-portraits/14913520.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2026/08/22/VIDEKYthv8KmbZgPyI2NisYU260822.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
+    "avatar": "/marathon/images/athlete-portraits/14913520-portrait.webp",
+    "avatarCredit": "用户提供的灰底正面照，裁取上半身",
+    "status": "user-supplied",
     "crop": [
-      184,
-      0,
-      504,
-      320
+      142,
+      115,
+      526,
+      499
     ],
     "name": "丰配友"
   },
