@@ -18,7 +18,7 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  for(const figure of await photos.all()){const img=figure.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(image=>image.decode());assert.ok(await img.getAttribute('alt'));assert.match(await figure.locator('figcaption a').first().getAttribute('href'),/^https?:/);}
  await page.locator('.profile-portrait img').evaluate(img=>img.decode());assert.equal(await page.locator('.source-box,.inline-citation').count(),0);assert.ok(await page.locator('.article-contents a').count()>0);await page.getByRole('button',{name:'收藏档案',exact:true}).click();assert.equal(await page.getByRole('button',{name:'已收藏',exact:true}).getAttribute('aria-pressed'),'true');await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'已收藏',exact:true}).waitFor();await page.locator('.chapter-index summary').click();await page.locator('.article-contents a').first().click();assert.ok((await page.evaluate(()=>location.hash)).includes('#chapter-'));const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(overflow.scroll<=width+1,JSON.stringify(overflow));await page.screenshot({path:path.join(OUT,'profile-'+width+'.png'),fullPage:true});report.screenshots.push('women-'+width+'.png','profile-'+width+'.png');await ctx.close();}
  assert.deepEqual(report.errors,[]);report.checks.push('320/390/1440px list, gender switch, full reader without research citations, TOC, persistent bookmark and no horizontal overflow');
- for (const [name, athleteId] of [['丰配友', '14913520'], ['何杰', '14795227']]) {
+ for (const [name, athleteId] of [['丰配友', '14913520'], ['何杰', '14795227'], ['杨绍辉', '14523268']]) {
    const page = await browser.newPage({viewport:{width:390,height:900}});
    page.on('pageerror',error=>report.errors.push(error.message));
    await page.goto(base+'/news?tab=athlete',{waitUntil:'networkidle'});
@@ -41,7 +41,7 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
    await page.close();
  }
  assert.deepEqual(report.errors,[]);
- report.checks.push('Feng Peiyou and He Jie long profiles with supplied portraits and four supplied images each');
+ report.checks.push('Feng Peiyou, He Jie and Yang Shaohui long profiles with supplied portraits and four supplied images each');
  report.passed=true;
 }
 main().catch(e=>{report.passed=false;report.error=e.stack;process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();if(server)await new Promise(r=>server.close(r));require('../server/src/db').getDb().close();fs.rmSync(temp,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));});

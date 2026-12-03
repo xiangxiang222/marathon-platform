@@ -114,28 +114,57 @@
   "14523268": {
     "figures": [
       {
-        "src": "/marathon/images/athlete-portraits/14523268-race.webp",
-        "alt": "杨绍辉在2023年布达佩斯世锦赛马拉松赛道上，胸前号码布印有姓氏。",
-        "caption": "杨绍辉在2023年布达佩斯世锦赛马拉松赛道上，胸前号码布印有姓氏。",
-        "credit": "Narnabi",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yang_Shaohui_2023_Budapest.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "afterBlock": 2
+        "src": "/marathon/images/athlete-portraits/14523268-training-portrait.webp",
+        "alt": "杨绍辉身穿黑色背心的资料照。",
+        "caption": "杨绍辉身穿黑色背心的资料照。",
+        "credit": "用户提供",
+        "afterBlock": 5
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14523268-tokyo-olympics.webp",
+        "alt": "东京奥运会男子马拉松在札幌举行。杨绍辉身穿中国队服，胸前号码布写着 YANG。",
+        "caption": "东京奥运会男子马拉松在札幌举行。杨绍辉身穿中国队服，胸前号码布写着 YANG。",
+        "credit": "用户提供",
+        "afterBlock": 12
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14523268-wuxi.webp",
+        "alt": "杨绍辉身穿云南队队服参加无锡马拉松。",
+        "caption": "杨绍辉身穿云南队队服参加无锡马拉松。",
+        "credit": "图中水印 搜狐号@跑者排球视角 · 用户提供",
+        "afterBlock": 25
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14523268-worlds.webp",
+        "alt": "2025年东京田径世锦赛男子马拉松，杨绍辉胸前号码布印有 YANG 和参赛号 2205。",
+        "caption": "2025年东京田径世锦赛男子马拉松，杨绍辉胸前号码布印有 YANG 和参赛号 2205。",
+        "credit": "用户提供",
+        "afterBlock": 28
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14523268.webp",
-    "avatarSourceUrl": "https://commons.wikimedia.org/wiki/File:Yang_Shaohui_2023_Budapest.jpg",
-    "avatarCredit": "Narnabi",
-    "status": "open-license",
-    "crop": [
-      392,
-      154,
-      757,
-      519
+    "photoReports": [
+      {
+        "label": "札幌奥运马拉松赛后，杨绍辉复盘怎样追回名次",
+        "url": "https://www.thepaper.cn/newsDetail_forward_13974677"
+      },
+      {
+        "label": "福冈国际马拉松组委会公布的分段成绩",
+        "url": "https://www.fukuoka-international-marathon.jp/wp-content/uploads/2024/05/a0c665395a40efd958dd4ff68c166ec0.pdf"
+      },
+      {
+        "label": "巴黎奥运会赛后，杨绍辉谈前程领跑和赛道陡坡",
+        "url": "https://www.chinanews.com/ty/2024/08-10/10266915.shtml"
+      }
     ],
-    "derivativeNote": "头像为原图裁切，正文图已缩放并转换格式。",
+    "avatar": "/marathon/images/athlete-portraits/14523268-portrait.webp",
+    "avatarCredit": "用户提供的橙色背景侧身照，裁取上半身",
+    "status": "user-supplied",
+    "crop": [
+      117,
+      14,
+      676,
+      573
+    ],
     "name": "杨绍辉"
   },
   "14913625": {
