@@ -551,110 +551,293 @@
   "14821206": {
     "figures": [
       {
-        "src": "/marathon/images/athletes/14821206.jpg",
-        "alt": "找寻中国马拉松更多的贾俄仁加。",
-        "caption": "找寻中国马拉松更多的贾俄仁加。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2023/02/28/VIDEAwQwwkQZULXnmYJ1GmJV230228.shtml",
-        "afterBlock": 1
+        "src": "/marathon/images/athlete-portraits/14821206-track-training.webp",
+        "alt": "雪山下的红色田径跑道上，贾俄仁加身穿黑色上衣奔跑，双脚腾空。",
+        "caption": "贾俄仁加在雪山下的田径场跑步。",
+        "credit": "用户提供",
+        "afterBlock": 8
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14821206-outdoor-portrait.webp",
+        "alt": "贾俄仁加戴着蓝色运动眼镜，身穿渐变背心，双手叉腰站在草地前。",
+        "caption": "贾俄仁加在户外的肖像。",
+        "credit": "用户提供",
+        "afterBlock": 13
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14821206-lanzhou-2026-race.webp",
+        "alt": "贾俄仁加身穿粉白背心，戴着运动眼镜，胸前佩戴12号号码布，沿兰州马拉松赛道跑过。",
+        "caption": "2026年兰州马拉松途中，贾俄仁加佩戴12号号码布。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 21
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14821206-lanzhou-2026-finish.webp",
+        "alt": "贾俄仁加张开双臂跨过兰州马拉松终点计时垫，两侧观众在护栏边观看。",
+        "caption": "2026年兰州马拉松，贾俄仁加以2小时17分15秒完赛，获中国籍男子第二。",
+        "credit": "用户提供",
+        "afterBlock": 22
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14821206.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2023/02/28/VIDEAwQwwkQZULXnmYJ1GmJV230228.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
-    "crop": [
-      162,
-      3,
-      305,
-      146
+    "photoReports": [
+      {
+        "label": "兰州马拉松组委会公布的2026年比赛成绩",
+        "url": "https://www.lzmarathon.com/news/detailNews.html?id=5139"
+      },
+      {
+        "label": "波士顿马拉松组委会的贾俄仁加完赛及分段成绩",
+        "url": "https://results.baa.org/2025/?content=detail&fpid=list&pid=list&idp=9TGHS6FF1AECF9&lang=EN_CAP&event=R"
+      }
     ],
-    "name": "贾俄仁加"
+    "avatar": "/marathon/images/athlete-portraits/14821206-portrait.webp",
+    "avatarCredit": "用户提供的第一张正面照，原图手持2025年波士顿马拉松完赛奖牌",
+    "status": "user-supplied",
+    "crop": [
+      253,
+      38,
+      783,
+      568
+    ],
+    "name": "贾俄仁加",
+    "hideFigureCredits": true
   },
   "14754426": {
+    "name": "杨克古",
+    "avatar": "/marathon/images/athlete-portraits/14754426-portrait.webp",
+    "avatarCredit": "用户提供的第一张照片，摄于2026年全国田径锦标赛",
+    "status": "user-supplied",
+    "crop": [
+      963,
+      124,
+      2113,
+      1274
+    ],
+    "hideFigureCredits": true,
     "figures": [
       {
-        "src": "/marathon/images/athletes/14754426.jpg",
-        "alt": "杨克古创赛季最佳夺得男子万米冠军。",
-        "caption": "杨克古创赛季最佳夺得男子万米冠军。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2026/08/13/VIDEUxrJl4EXPkCM0fdlGHv4260813.shtml",
-        "afterBlock": 6
+        "src": "/marathon/images/athlete-portraits/14754426-sichuan-track.webp",
+        "caption": "2022年田径训练基地特许赛暨第三届川渝田径对抗赛，杨克古在雨中奔跑。",
+        "alt": "杨克古身穿四川队蓝色背心，跑过积水的田径场。",
+        "credit": "用户提供",
+        "afterBlock": 8
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14754426-chengdu-universiade.webp",
+        "caption": "2023年成都大运会，杨克古获得男子半程马拉松铜牌，赛后举起国旗。",
+        "alt": "杨克古身穿中国队比赛服，双手举起国旗。",
+        "credit": "用户提供",
+        "afterBlock": 11
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14754426-shanghai-finish.webp",
+        "caption": "2025年上海马拉松，杨克古以2小时12分00秒获得中国籍男子第二。",
+        "alt": "杨克古举起双臂，跨过蓝色终点计时垫。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14754426-road-running.webp",
+        "caption": "公路上的杨克古。",
+        "alt": "杨克古身穿橙红背心和白色袖套，从路边的展台前跑过。",
+        "credit": "用户提供",
+        "afterBlock": 20
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14754426.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2026/08/13/VIDEUxrJl4EXPkCM0fdlGHv4260813.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
-    "crop": [
-      344,
-      10,
-      648,
-      314
-    ],
-    "name": "杨克古"
+    "photoReports": [
+      {
+        "label": "央视体育 · 杨克古夺得2026年全国田径锦标赛男子万米冠军",
+        "url": "https://tv.cctv.com/2026/08/13/VIDEUxrJl4EXPkCM0fdlGHv4260813.shtml"
+      }
+    ]
   },
   "15058848": {
-    "figures": [],
-    "photoReports": [
-      {
-        "label": "洪跃在长寿湖半程马拉松冲线",
-        "url": "https://www.chinanews.com.cn/tp/2023/04-15/9990588.shtml",
-        "credit": "何蓬磊／中国新闻网"
-      }
-    ],
     "name": "洪跃",
-    "status": "reported-image"
-  },
-  "14714456": {
-    "figures": [],
-    "photoReports": [
-      {
-        "label": "桑吉东知在南昌象湖半马的男子冠军领奖台",
-        "url": "https://www.chinanews.com.cn/ty/2024/04-21/10203060.shtml",
-        "credit": "赛事主办方供图／中国新闻网"
-      }
+    "avatar": "/marathon/images/athlete-portraits/15058848-portrait.webp",
+    "avatarCredit": "用户提供的第一张灰底肖像，天眼新闻《五秒憾负》采访配图",
+    "avatarSourceUrl": "https://www.toutiao.com/article/7688206961162338839/",
+    "status": "user-supplied",
+    "crop": [
+      220,
+      86,
+      860,
+      726
     ],
-    "name": "桑吉东知",
-    "status": "reported-image"
-  },
-  "14839796": {
+    "hideFigureCredits": true,
     "figures": [
       {
-        "src": "/marathon/images/athletes/14839796.jpg",
-        "alt": "蒋发坤获得男子一万米冠军。",
-        "caption": "蒋发坤获得男子一万米冠军。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2025/11/20/VIDEIGk7BGbM3Kri3JRxXUez251120.shtml",
-        "afterBlock": 4
+        "src": "/marathon/images/athlete-portraits/15058848-road-race.webp",
+        "caption": "洪跃在公路赛道上。",
+        "alt": "洪跃戴眼镜，身穿橙粉色比赛服和粉色袖套，沿一条宽阔的公路奔跑。",
+        "credit": "用户提供",
+        "afterBlock": 3
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15058848-wuxi-finish.webp",
+        "caption": "2026年无锡马拉松，洪跃以2小时08分50秒刷新个人最好成绩，赛后握拳庆祝。",
+        "alt": "洪跃披着粉色完赛巾，在无锡马拉松终点握紧双拳。",
+        "credit": "用户提供",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15058848-uphill-training.webp",
+        "caption": "洪跃和跑友一起跑坡。",
+        "alt": "洪跃穿紫色上衣跑在坡道上，两位穿白色背心的跑者跟在身后。",
+        "credit": "用户提供",
+        "afterBlock": 21
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15058848-shaoxing-finish.webp",
+        "caption": "2026年绍兴马拉松，洪跃以2小时13分28秒卫冕男子全程冠军。",
+        "alt": "洪跃举起右拳，冲过2026年绍兴马拉松橙色终点带。",
+        "credit": "用户提供",
+        "afterBlock": 29
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14839796.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2025/11/20/VIDEIGk7BGbM3Kri3JRxXUez251120.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
-    "crop": [
-      296,
-      0,
-      520,
-      224
-    ],
-    "name": "蒋发坤"
-  },
-  "14750614": {
-    "figures": [],
     "photoReports": [
       {
-        "label": "高鹏在深圳马拉松冲向终点",
-        "url": "https://tv.cctv.com/2025/12/07/VIDElMj19wUgPE5lQZkfpghn251207.shtml",
-        "credit": "中央广播电视总台／央视网"
+        "label": "无锡马拉松组委会公布的2026年比赛成绩",
+        "url": "https://www.wuximarathon.com/post-q97BYe8DO6WrmL54MpQv.html"
+      }
+    ]
+  },
+  "14714456": {
+    "name": "桑吉东知",
+    "avatar": "/marathon/images/athlete-portraits/14714456-portrait.webp",
+    "avatarCredit": "用户提供的第一张照片，原为98跑的2026年西安马拉松海报",
+    "status": "user-supplied",
+    "crop": [
+      60,
+      41,
+      405,
+      386
+    ],
+    "hideFigureCredits": true,
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14714456-gansu-race.webp",
+        "caption": "桑吉东知身穿甘肃队比赛服，佩戴124号号码布。",
+        "alt": "桑吉东知穿红白色甘肃队背心，跑过蓝色看台。",
+        "credit": "甘肃体育 · 用户提供",
+        "afterBlock": 2
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14714456-lanzhou-finish.webp",
+        "caption": "2023年兰州马拉松，桑吉东知获得中国籍男子第一，赛后戴着奖牌举拳。",
+        "alt": "桑吉东知身穿黑色背心、反戴帽子，在赛后控制中心外举起右拳。",
+        "credit": "用户提供",
+        "afterBlock": 8
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14714456-wuxi-recovery.webp",
+        "caption": "2024年无锡马拉松赛后，一名现场工作人员扶着桑吉东知。",
+        "alt": "桑吉东知穿红白色甘肃队赛服，工作人员在终点搀扶他。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 14
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14714456-wuxi-clock.webp",
+        "caption": "2024年无锡马拉松终点。照片中的计时钟显示2小时09分31秒，桑吉东知的正式成绩为2小时09分29秒。",
+        "alt": "桑吉东知走过无锡马拉松终点，头顶计时钟显示2小时09分31秒。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 15
       }
     ],
+    "photoReports": [
+      {
+        "label": "桑吉东知复盘无锡马拉松最后几公里",
+        "url": "https://www.163.com/dy/article/IU7E5H38052994R0.html"
+      }
+    ]
+  },
+  "14839796": {
+    "name": "蒋发坤",
+    "avatar": "/marathon/images/athlete-portraits/14839796-portrait.webp",
+    "avatarCredit": "用户提供的第一张照片，新华社记者摄，裁取头肩像",
+    "avatarSourceUrl": "https://www.xinhuanet.com/sports/20251120/51aad4df41124b1e869911b5855c44ea/c.html",
+    "status": "user-supplied",
+    "crop": [
+      306,
+      260,
+      780,
+      734
+    ],
+    "hideFigureCredits": true,
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14839796-national-games-track.webp",
+        "caption": "十五运会田径赛场上，蒋发坤身穿云南队队服。",
+        "alt": "蒋发坤身穿红色云南队背心，沿跑道内侧奔跑。",
+        "credit": "用户提供",
+        "afterBlock": 15
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14839796-beijing-trophy.webp",
+        "caption": "2026年北京马拉松赛后，蒋发坤手持奖杯。他以2小时09分29秒获得中国籍男子第三。",
+        "alt": "拿着奖杯的蒋发坤面对镜头，竖起拇指。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 22
+      }
+    ],
+    "photoReports": [
+      {
+        "label": "新华社 · 十五运会男子10000米赛后成绩更正",
+        "url": "https://www.xinhuanet.com/sports/20251120/51aad4df41124b1e869911b5855c44ea/c.html"
+      }
+    ]
+  },
+  "14750614": {
     "name": "高鹏",
-    "status": "reported-image"
+    "avatar": "/marathon/images/athlete-portraits/14750614-portrait.webp",
+    "avatarCredit": "用户提供的第一张水边肖像，见98跑专访",
+    "avatarSourceUrl": "https://dy.163.com/article/HNJQCIHM052994R0.html",
+    "status": "user-supplied",
+    "crop": [
+      326,
+      24,
+      744,
+      442
+    ],
+    "hideFigureCredits": true,
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14750614-yunnan-race.webp",
+        "caption": "2025年第十五届全运会男子马拉松，高鹏获得银牌。",
+        "alt": "身穿云南队红色背心的高鹏在马拉松终点举起双拳。",
+        "credit": "新华社记者丁汀摄，曲靖市体育训练中心转发 · 用户提供",
+        "afterBlock": 17
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750614-road-fist.webp",
+        "caption": "2025年深圳马拉松，高鹏以2小时13分59秒获得全场第三、中国籍男子第一。",
+        "alt": "身穿白色背心的高鹏在深圳马拉松终点附近举起右拳。",
+        "credit": "用户提供",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750614-shiyan-finish.webp",
+        "caption": "2026年十堰马拉松，高鹏举起双拳冲线，获得男子全程冠军。",
+        "alt": "高鹏冲过十堰马拉松蓝色终点带，双手握拳。",
+        "credit": "用户提供",
+        "afterBlock": 21
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750614-hangzhou-finish.webp",
+        "caption": "2026年杭州马拉松，高鹏以2小时13分19秒获得中国籍男子第一。",
+        "alt": "高鹏在杭州马拉松终点的红色跑道上张开双臂。",
+        "credit": "杭州马拉松 · 用户提供",
+        "afterBlock": 23
+      }
+    ],
+    "photoReports": [
+      {
+        "label": "新华社 · 十五运会男子马拉松赛况",
+        "url": "https://www.toutiao.com/article/7572766816464847402/"
+      },
+      {
+        "label": "曲靖融媒 · 2026年杭州马拉松赛况",
+        "url": "https://www.toutiao.com/article/7703867934015226378/"
+      }
+    ]
   },
   "15136844": {
     "figures": [],
