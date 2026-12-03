@@ -35,7 +35,12 @@
               <p :id="'chapter-'+b.i" :class="'md md-'+b.kind"><span v-if="b.mark" class="md-mark">{{ b.mark }}</span><template v-for="r in b.runs" :key="r.j"><strong v-if="r.strong">{{ r.text }}</strong><template v-else>{{ r.text }}</template></template></p>
               <figure v-for="photo in b.figures" :key="photo.src" class="story-figure">
                 <img :src="photo.src" :alt="photo.alt" loading="lazy" />
-                <figcaption>{{ photo.caption }} <a v-if="photo.sourceUrl" :href="photo.sourceUrl" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a><span v-else>{{ photo.credit }}</span><a v-if="photo.licenseUrl" :href="photo.licenseUrl" target="_blank" rel="noopener noreferrer"> · {{ photo.license }}</a><span v-if="photo.derivativeNote"> · {{ photo.derivativeNote }}</span></figcaption>
+                <figcaption>
+                  {{ photo.caption }}
+                  <template v-if="!profileArticle.hideFigureCredits">
+                    <a v-if="photo.sourceUrl" :href="photo.sourceUrl" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a><span v-else>{{ photo.credit }}</span><a v-if="photo.licenseUrl" :href="photo.licenseUrl" target="_blank" rel="noopener noreferrer"> · {{ photo.license }}</a><span v-if="photo.derivativeNote"> · {{ photo.derivativeNote }}</span>
+                  </template>
+                </figcaption>
               </figure>
             </template>
           </div>
