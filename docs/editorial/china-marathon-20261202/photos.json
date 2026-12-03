@@ -58,28 +58,57 @@
   "14795227": {
     "figures": [
       {
-        "src": "/marathon/images/athlete-portraits/14795227-race.webp",
-        "alt": "2023年布达佩斯世锦赛，何杰身穿中国队队服参加男子马拉松。",
-        "caption": "2023年布达佩斯世锦赛，何杰身穿中国队队服参加男子马拉松。",
-        "credit": "Narnabi",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:He_Jie_2023_Budapest.jpg",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-        "afterBlock": 4
+        "src": "/marathon/images/athlete-portraits/14795227-orange-portrait.webp",
+        "alt": "何杰身穿红黑外套的资料照。",
+        "caption": "何杰身穿红黑外套的资料照。",
+        "credit": "用户提供",
+        "afterBlock": 3
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14795227-record.webp",
+        "alt": "2023年无锡马拉松，180号何杰以2小时07分30秒打破当时的男子马拉松全国纪录。",
+        "caption": "2023年无锡马拉松，180号何杰以2小时07分30秒打破当时的男子马拉松全国纪录。",
+        "credit": "用户提供",
+        "afterBlock": 9
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14795227-asiad-race.webp",
+        "alt": "何杰参加杭州亚运会男子马拉松，胸前佩戴56号号码布。",
+        "caption": "何杰参加杭州亚运会男子马拉松，胸前佩戴56号号码布。",
+        "credit": "用户提供",
+        "afterBlock": 12
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14795227-asiad-finish.webp",
+        "alt": "何杰在杭州亚运会男子马拉松冲线时握拳庆祝，为中国队拿下该项目的首枚亚运金牌。",
+        "caption": "何杰在杭州亚运会男子马拉松冲线时握拳庆祝，为中国队拿下该项目的首枚亚运金牌。",
+        "credit": "用户提供",
+        "afterBlock": 13
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14795227.webp",
-    "avatarSourceUrl": "https://commons.wikimedia.org/wiki/File:He_Jie_2023_Budapest.jpg",
-    "avatarCredit": "Narnabi",
-    "status": "open-license",
-    "crop": [
-      204,
-      60,
-      683,
-      539
+    "photoReports": [
+      {
+        "label": "世界田联公布的2023年无锡成绩",
+        "url": "https://worldathletics.org/competition/calendar-results/results/7191895?eventId=10229634"
+      },
+      {
+        "label": "新华社记录杭州亚运会男子马拉松夺金现场",
+        "url": "https://www.toutiao.com/article/7286390609672536636/"
+      },
+      {
+        "label": "深圳湾大桥上的十五运会跨境马拉松",
+        "url": "https://www.news.cn/sports/20251115/2469b7d936394be6bb9a3f5cdd2c5ce9/c.html"
+      }
     ],
-    "derivativeNote": "头像为原图裁切，正文图已缩放并转换格式。",
+    "avatar": "/marathon/images/athlete-portraits/14795227-portrait.webp",
+    "avatarCredit": "用户提供的红色背心正面照，裁取上半身",
+    "status": "user-supplied",
+    "crop": [
+      213,
+      55,
+      1767,
+      1609
+    ],
     "name": "何杰"
   },
   "14523268": {

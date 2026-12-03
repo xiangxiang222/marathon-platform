@@ -969,8 +969,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14795227.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14795227-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "3000米",
@@ -1033,8 +1033,7 @@
       "sourceRank": "4",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2026/03/22/VIDEBibfEkBjGb9Optwb1scv260322.shtml",
-      "photoSourceTitle": "[田径]何杰卫冕武汉马拉松国内冠军",
+      "photoSourceTitle": "用户提供的红色背心正面照，裁取上半身",
       "biographySections": [
         {
           "id": "overview",
