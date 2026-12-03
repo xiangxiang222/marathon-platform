@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 16
+    "withPhotos": 19
   },
   "sources": [
     {
@@ -2201,8 +2201,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14754426.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14754426-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -2335,8 +2335,7 @@
       "sourceRank": "8",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2026/08/13/VIDEUxrJl4EXPkCM0fdlGHv4260813.shtml",
-      "photoSourceTitle": "[田径]杨克古创赛季最佳夺得男子万米冠军",
+      "photoSourceTitle": "用户提供的第一张照片，摄于2026年全国田径锦标赛",
       "biographySections": [
         {
           "id": "overview",
@@ -2597,8 +2596,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/15058848-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "半程马拉松",
@@ -2764,7 +2763,9 @@
         "body": "洪跃（Yue HONG）出生于1997年4月8日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2023年9月24日，洪跃在衡水湖马拉松跑出2:16:03。2024年，他在衡水湖马拉松的年度最佳为2:14:23。2025赛季的年度最佳为2:13:17，取得于2025年3月23日的无锡马拉松。\n\n从2023赛季到2025赛季，他把全马年度最佳从2:16:03提高到2:13:17，缩短了2分46秒。\n\n## 职业生涯的关键比赛\n\n洪跃在2025年4月20日以2小时18分43秒获得雄安马拉松男子全程冠军。当年3月30日，他还以1小时03分18秒夺得石家庄马拉松男子半程冠军。一个月内，他分别在半程和全程赛场登顶。\n\n## 2026赛季\n\n洪跃在2026年1月11日的厦门马拉松跑出2:15:19，获得第11名。他在2026年3月22日的无锡马拉松跑出2:08:50，获得第8名。他在2026年9月13日的哈尔滨马拉松跑出2:12:46，获得第2名。\n\n## 从其他距离看长跑履历\n\n洪跃的半程马拉松个人最佳为1:02:15，取得于2025年2月23日的眉山。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的第一张灰底肖像，天眼新闻《五秒憾负》采访配图",
+      "avatarSourceUrl": "https://www.toutiao.com/article/7688206961162338839/"
     },
     {
       "id": "athlete-men-6",
@@ -3142,8 +3143,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14839796.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14839796-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "5000米",
@@ -3214,8 +3215,8 @@
       "sourceRank": "11",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2025/11/20/VIDEIGk7BGbM3Kri3JRxXUez251120.shtml",
-      "photoSourceTitle": "[全运会]蒋发坤获得男子一万米冠军",
+      "avatarSourceUrl": "https://www.xinhuanet.com/sports/20251120/51aad4df41124b1e869911b5855c44ea/c.html",
+      "photoSourceTitle": "用户提供的第一张照片，新华社记者摄，裁取头肩像",
       "biographySections": [
         {
           "id": "overview",
@@ -4564,8 +4565,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14821206.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14821206-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "10000米",
@@ -4617,8 +4618,7 @@
       "sourceRank": "16",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2023/02/28/VIDEAwQwwkQZULXnmYJ1GmJV230228.shtml",
-      "photoSourceTitle": "[田径]找寻中国马拉松更多的贾俄仁加",
+      "photoSourceTitle": "用户提供的第一张正面照，原图手持2025年波士顿马拉松完赛奖牌",
       "biographySections": [
         {
           "id": "overview",
@@ -5796,8 +5796,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/14750614-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "3000米",
@@ -6066,7 +6066,9 @@
         "body": "高鹏（Peng GAO）出生于1996年8月16日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2018年9月29日，高鹏在衡水湖马拉松跑出2:17:55。2022年，他在厦门马拉松的年度最佳为2:13:57。2023年，他在北京马拉松的年度最佳为2:09:34。2025赛季的年度最佳为2:12:37，取得于2025年3月23日的无锡马拉松。\n\n从2018赛季到2023赛季，他把全马年度最佳从2:17:55提高到2:09:34，缩短了8分21秒。\n\n## 职业生涯的关键比赛\n\n2023年4月16日，高鹏在南京江岛半程马拉松以1小时05分19秒夺得男子冠军。同场女子冠军为张德顺，成绩为1小时11分41秒。\n\n高鹏在2019年12月22日的亚洲马拉松锦标赛参加全程马拉松比赛，以2:15:56完赛，获得第4名。\n\n## 2026赛季\n\n高鹏在2026年1月18日的香港马拉松跑出2:22:52，获得第22名。他在2026年3月22日的无锡马拉松跑出2:10:54，获得第15名。他在2026年10月18日的北京马拉松跑出2:13:51，获得第32名。在全马之外，2026年3月29日的扬州半程马拉松，他以1:08:22完成半程马拉松，获得第19名；2026年4月12日的北京半程马拉松，他以1:04:56完成半程马拉松，获得第4名。\n\n## 从其他距离看长跑履历\n\n高鹏的10000米个人最佳为29:19.45，取得于2018年9月17日的太原。他的5000米个人最佳为14:27.02，取得于2019年4月7日的肇庆。他的半程马拉松个人最佳为1:04:02，取得于2025年2月23日的眉山。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的第一张水边肖像，见98跑专访",
+      "avatarSourceUrl": "https://dy.163.com/article/HNJQCIHM052994R0.html"
     },
     {
       "worldAthleticsId": "14750664",
@@ -12442,8 +12444,8 @@
         }
       ],
       "bio": "中国男子马拉松选手，2026赛季已取得2:14:02的有效全马成绩，列本次中国籍男子榜第48；比赛日期2026-03-22，地点Wuxi (CHN)。已收录全马个人最佳2:09:29。",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/14714456-portrait.webp",
+      "photoStatus": "identified_portrait",
       "nameVerificationStatus": "official_romanized_name",
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
@@ -12616,7 +12618,8 @@
         "body": "Jidongzhi SANG出生于1997年11月10日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2020年11月29日，Jidongzhi SANG在全国马拉松锦标赛跑出2:18:11。2023年，他在衡水湖马拉松的年度最佳为2:12:31。2024年，他在无锡马拉松的年度最佳为2:09:29。2025赛季的年度最佳为2:19:14，取得于2025年5月25日的兰州马拉松。\n\n从2020赛季到2024赛季，他把全马年度最佳从2:18:11提高到2:09:29，缩短了8分42秒。\n\n## 2026赛季\n\nJidongzhi SANG在2026年3月22日的无锡马拉松跑出2:14:02，获得第21名。他在2026年10月18日的西安马拉松跑出2:14:03，获得第3名。在全马之外，2026年3月15日的上海半程马拉松，他以1:03:19完成半程马拉松，获得第4名。\n\n## 从其他距离看长跑履历\n\nJidongzhi SANG的5000米个人最佳为14:02.69，取得于2024年4月9日的肇庆。他的10000米个人最佳为29:38.38，取得于2024年5月14日的青岛。他的半程马拉松个人最佳为1:03:19，取得于2026年3月15日的上海。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的第一张照片，原为98跑的2026年西安马拉松海报"
     },
     {
       "worldAthleticsId": "14913508",

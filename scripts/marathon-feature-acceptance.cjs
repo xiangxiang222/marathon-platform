@@ -29,6 +29,12 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
    ['索朗才仁', '14694176', 3],
    ['王佳浩', '15111707', 5],
    ['李大林', '15182213', 4],
+   ['贾俄仁加', '14821206', 4],
+   ['杨克古', '14754426', 4],
+   ['洪跃', '15058848', 4],
+   ['桑吉东知', '14714456', 4],
+   ['蒋发坤', '14839796', 2],
+   ['高鹏', '14750614', 4],
  ];
  for (const [name, athleteId, photoCount] of suppliedProfiles) {
    const page = await browser.newPage({viewport:{width:390,height:900}});
