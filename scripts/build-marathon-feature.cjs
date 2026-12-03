@@ -109,6 +109,7 @@ for (const p of athletes) {
   figures.push(chart);
   p.article = {title: story.title, lead: story.lead, body, figures, sourceIds,
     photoReports: photos.photoReports || [], version: story.version || 4, updatedAt,
+    ...(photos.hideFigureCredits ? {hideFigureCredits: true} : {}),
     characterCount: (body.match(/[\p{Script=Han}]/gu) || []).length};
   p.bio = story.lead;
   p.feature.theme = story.title;

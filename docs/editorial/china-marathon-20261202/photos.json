@@ -26,8 +26,9 @@
         "src": "/marathon/images/athlete-portraits/14913520-asiad.webp",
         "alt": "丰配友展示亚运会男子马拉松铜牌和赛事吉祥物。",
         "caption": "丰配友展示亚运会男子马拉松铜牌和赛事吉祥物。",
-        "credit": "图中水印 @湛江小黃同學 · 用户提供",
-        "afterBlock": 24
+        "credit": "用户提供 · 原图署名 @湛江小黄同學",
+        "afterBlock": 24,
+        "derivativeNote": "移除画面水印，收去相机品牌边框。"
       }
     ],
     "photoReports": [
@@ -53,7 +54,8 @@
       526,
       499
     ],
-    "name": "丰配友"
+    "name": "丰配友",
+    "hideFigureCredits": true
   },
   "14795227": {
     "figures": [
@@ -109,7 +111,8 @@
       1767,
       1609
     ],
-    "name": "何杰"
+    "name": "何杰",
+    "hideFigureCredits": true
   },
   "14523268": {
     "figures": [
@@ -131,8 +134,9 @@
         "src": "/marathon/images/athlete-portraits/14523268-wuxi.webp",
         "alt": "杨绍辉身穿云南队队服参加无锡马拉松。",
         "caption": "杨绍辉身穿云南队队服参加无锡马拉松。",
-        "credit": "图中水印 搜狐号@跑者排球视角 · 用户提供",
-        "afterBlock": 25
+        "credit": "用户提供 · 原图署名 搜狐号@跑者排球视角",
+        "afterBlock": 25,
+        "derivativeNote": "修复原图右下角水印覆盖的路面。"
       },
       {
         "src": "/marathon/images/athlete-portraits/14523268-worlds.webp",
@@ -165,7 +169,8 @@
       676,
       573
     ],
-    "name": "杨绍辉"
+    "name": "杨绍辉",
+    "hideFigureCredits": true
   },
   "14913625": {
     "figures": [
@@ -180,8 +185,9 @@
         "src": "/marathon/images/athlete-portraits/14913625-wuxi-running.webp",
         "alt": "2026年无锡马拉松赛道上的毛金虎，胸前号码布印有姓名。",
         "caption": "2026年无锡马拉松赛道上的毛金虎，胸前号码布印有姓名。",
-        "credit": "图中水印 @绝对伏特加 · 用户提供",
-        "afterBlock": 20
+        "credit": "用户提供 · 原图署名 @绝对伏特加",
+        "afterBlock": 20,
+        "derivativeNote": "裁去含水印的底边。"
       },
       {
         "src": "/marathon/images/athlete-portraits/14913625-wuxi-finish.webp",
@@ -221,19 +227,61 @@
       1010,
       1184
     ],
-    "name": "毛金虎"
+    "name": "毛金虎",
+    "hideFigureCredits": true
   },
   "14430085": {
-    "figures": [],
-    "photoReports": [
+    "figures": [
       {
-        "label": "吴向东在巴黎奥运会马拉松赛道上",
-        "url": "https://www.thepaper.cn/newsDetail_forward_28372261",
-        "credit": "澎湃新闻"
+        "src": "/marathon/images/athlete-portraits/14430085-track-training.webp",
+        "caption": "吴向东在田径场上，双手撑膝，身后是红色跑道。",
+        "alt": "吴向东在田径场上，双手撑膝，身后是红色跑道。",
+        "credit": "用户提供",
+        "afterBlock": 4
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14430085-orange-running.webp",
+        "caption": "吴向东在公路赛道上，身穿橙白背心，姓名印在号码布上。",
+        "alt": "吴向东在公路赛道上，身穿橙白背心，姓名印在号码布上。",
+        "credit": "用户提供",
+        "afterBlock": 13
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14430085-shanghai-running.webp",
+        "caption": "吴向东在上海马拉松赛道上，身穿玫红色比赛服。",
+        "alt": "吴向东在上海马拉松赛道上，身穿玫红色比赛服。",
+        "credit": "用户提供",
+        "afterBlock": 20
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14430085-berlin-2026.webp",
+        "caption": "2026年柏林马拉松，吴向东在勃兰登堡门前冲线，成绩为2小时07分55秒。",
+        "alt": "2026年柏林马拉松，吴向东在勃兰登堡门前冲线，成绩为2小时07分55秒。",
+        "credit": "用户提供",
+        "afterBlock": 27
       }
     ],
+    "photoReports": [
+      {
+        "label": "吴向东赛后回顾巴黎奥运会马拉松",
+        "url": "https://www.thepaper.cn/newsDetail_forward_28372261"
+      },
+      {
+        "label": "2026年柏林马拉松正式成绩",
+        "url": "https://worldathletics.org/competition/calendar-results/results/7235580?eventId=10229634"
+      }
+    ],
+    "avatar": "/marathon/images/athlete-portraits/14430085-portrait.webp",
+    "avatarCredit": "用户提供的第四张赛场照片，裁取上半身",
+    "status": "user-supplied",
+    "crop": [
+      151,
+      241,
+      602,
+      692
+    ],
     "name": "吴向东",
-    "status": "reported-image"
+    "hideFigureCredits": true
   },
   "14694073": {
     "figures": [
