@@ -959,28 +959,142 @@
     "hideFigureCredits": true
   },
   "14750662": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14750662-shenyang.webp",
+        "alt": "2019年沈阳世锦赛国内选拔赛，彭建华在男子10000米比赛中冲线。",
+        "caption": "2019年沈阳世锦赛国内选拔赛，彭建华在男子10000米比赛中冲线。",
+        "credit": "新华社潘昱龙摄 · 用户提供",
+        "afterBlock": 8,
+        "sourceUrl": "https://www.toutiao.com/group/6720824283746009611/"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750662-changsha-finish.webp",
+        "alt": "2019年长沙马拉松，彭建华在雨中跑向终点。",
+        "caption": "2019年长沙马拉松，彭建华在雨中跑向终点。",
+        "credit": "华声在线",
+        "afterBlock": 9,
+        "sourceUrl": "https://hunan.voc.com.cn/article/201910/201910280900555990.html",
+        "derivativeNote": "采用同场另一帧，裁去下缘水印。"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750662-xuzhou-finish.webp",
+        "alt": "2021年徐州奥运会选拔赛，彭建华以2小时11分16秒第一个冲过终点。",
+        "caption": "2021年徐州奥运会选拔赛，彭建华以2小时11分16秒第一个冲过终点。",
+        "credit": "用户提供",
+        "afterBlock": 15,
+        "sourceUrl": "https://m.thepaper.cn/newsDetail_forward_12158732"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750662-olympics.webp",
+        "alt": "彭建华身穿中国队队服，参加在札幌举行的东京奥运会男子马拉松。",
+        "caption": "彭建华身穿中国队队服，参加在札幌举行的东京奥运会男子马拉松。",
+        "credit": "新华社档案照 · 用户提供",
+        "afterBlock": 18,
+        "sourceUrl": "https://www.toutiao.com/group/7012254073042764324/"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14750662-national-games.webp",
+        "alt": "第十四届全运会男子马拉松，彭建华身穿蓝色江西队服在雨中比赛。",
+        "caption": "第十四届全运会男子马拉松，彭建华身穿蓝色江西队服在雨中比赛。",
+        "credit": "用户提供",
+        "afterBlock": 19
+      }
+    ],
     "photoReports": [
       {
-        "label": "彭建华的半程马拉松纪录报道",
-        "url": "https://tv.cctv.com/2022/12/18/VIDEBHSdzJn9ZUEW1qdjOAJg221218.shtml",
-        "credit": "央视体育"
+        "label": "新华社 · 沈阳男子万米比赛现场图集",
+        "url": "https://www.toutiao.com/group/6720824283746009611/"
+      },
+      {
+        "label": "央视体育 · 2021徐州奥运选拔赛赛况",
+        "url": "https://sports.cctv.com/2021/04/11/ARTIf5JGGJN51znRH3YtEbPO210411.shtml"
       }
+    ],
+    "avatar": "/marathon/images/athlete-portraits/14750662-portrait.webp",
+    "avatarCredit": "新华社潘昱龙摄 · 用户提供的第二张，使用同帧高清原图裁取头肩像",
+    "status": "user-supplied",
+    "crop": [
+      1347,
+      65,
+      2159,
+      877
     ],
     "name": "彭建华",
-    "status": "reported-image"
+    "hideFigureCredits": true,
+    "avatarSourceUrl": "https://www.toutiao.com/group/6720824283746009611/"
   },
   "14811588": {
-    "figures": [],
-    "photoReports": [
+    "figures": [
       {
-        "label": "苏飞在二青会男子5000米决赛冲线后",
-        "url": "https://sports.cctv.com/2019/08/17/VIDEeo7J7m0ZFl1Fq4f3c5dq190817.shtml",
-        "credit": "央视体育 · 二青会比赛画面"
+        "src": "/marathon/images/athlete-portraits/14811588-chongqing-track.webp",
+        "alt": "2025年重庆全国田径大奖赛第三站，苏飞以14分07秒99拿下男子5000米冠军。",
+        "caption": "2025年重庆全国田径大奖赛第三站，苏飞以14分07秒99拿下男子5000米冠军。",
+        "credit": "新华社黄伟摄 · 用户提供",
+        "afterBlock": 14,
+        "sourceUrl": "https://h.xinhuaxmt.com/vh512/share/12540531?channel=jrtt"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14811588-chongqing-close.webp",
+        "alt": "苏飞在重庆赛场佩戴1714号号码布，身穿宁夏队队服。",
+        "caption": "苏飞在重庆赛场佩戴1714号号码布，身穿宁夏队队服。",
+        "credit": "新华社黄伟摄 · 用户提供",
+        "afterBlock": 14,
+        "sourceUrl": "https://h.xinhuaxmt.com/vh512/share/12540531?channel=jrtt",
+        "derivativeNote": "裁去右侧水印区域。"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14811588-seoul-race.webp",
+        "alt": "2026年首尔马拉松，苏飞身穿中国队队服，号码是22。",
+        "caption": "2026年首尔马拉松，苏飞身穿中国队队服，号码是22。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 17,
+        "derivativeNote": "裁去上缘水印。"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14811588-seoul-finish.webp",
+        "alt": "首尔马拉松终点路段，苏飞以2小时10分06秒刷新个人最佳。",
+        "caption": "首尔马拉松终点路段，苏飞以2小时10分06秒刷新个人最佳。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 18,
+        "sourceUrl": "https://www.toutiao.com/group/7618522870569828914/",
+        "derivativeNote": "裁去封面文字和右缘署名。"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14811588-yulin-track.webp",
+        "alt": "2026年全国田径大奖赛榆林总决赛，苏飞夺得男子5000米冠军。",
+        "caption": "2026年全国田径大奖赛榆林总决赛，苏飞夺得男子5000米冠军。",
+        "credit": "新华社李一博摄 · 用户提供",
+        "afterBlock": 23,
+        "sourceUrl": "https://h.xinhuaxmt.com/vh512/share/13203587?channel=jrtt"
       }
     ],
+    "photoReports": [
+      {
+        "label": "新华社 · 苏飞在重庆夺得男子5000米冠军",
+        "url": "https://h.xinhuaxmt.com/vh512/share/12540531?channel=jrtt"
+      },
+      {
+        "label": "98跑 · 苏飞首尔马拉松赛后专访",
+        "url": "https://www.toutiao.com/group/7618522870569828914/"
+      },
+      {
+        "label": "2026年全国田径大奖赛榆林总决赛赛况",
+        "url": "https://m.toutiao.com/article/7664827288931844648/"
+      }
+    ],
+    "avatar": "/marathon/images/athlete-portraits/14811588-portrait.webp",
+    "avatarCredit": "新华社李一博摄 · 用户提供的第三张榆林赛场照片，裁取头肩像",
+    "status": "user-supplied",
+    "crop": [
+      969,
+      200,
+      1739,
+      970
+    ],
     "name": "苏飞",
-    "status": "reported-image"
+    "hideFigureCredits": true,
+    "avatarSourceUrl": "https://h.xinhuaxmt.com/vh512/share/13203587?channel=jrtt"
   },
   "14693572": {
     "figures": [],
