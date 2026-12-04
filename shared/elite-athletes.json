@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 21
+    "withPhotos": 22
   },
   "sources": [
     {
@@ -3969,10 +3969,10 @@
       ],
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
-      "verificationNote": "姓名以世界田联公开登记为准，中文姓名与照片持续核验。",
-      "nameVerificationStatus": "chinese_display_pending_crosscheck",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "verificationNote": "中文姓名通过世界田联、赛事报道和有本人号码布的参赛影像交叉核验。",
+      "nameVerificationStatus": "cross_checked_chinese_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14811588-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -4271,7 +4271,9 @@
         "body": "苏飞（Fei SU）出生于2001年5月13日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2024年12月1日，苏飞在上海马拉松跑出2:12:12。2025赛季的年度最佳为2:12:41，取得于2025年3月23日的无锡马拉松。\n\n## 2026赛季\n\n苏飞在2026年1月11日的厦门马拉松跑出2:15:37，获得第12名。他在2026年3月15日的首尔马拉松跑出2:10:06，获得第16名。他在2026年10月18日的北京马拉松跑出2:15:10，获得第41名。在全马之外，2026年7月19日的全国田径大奖赛，他以31:54.65完成10000米，获得第1名；2026年8月16日的全国田径锦标赛，他以14:23.77完成5000米，获得第10名。\n\n## 从其他距离看长跑履历\n\n苏飞的5000米个人最佳为14:00.99，取得于2025年4月28日的嘉兴。他的3000米障碍个人最佳为8:47.41，取得于2025年4月29日的嘉兴。他的10000米个人最佳为29:36.90，取得于2025年4月30日的嘉兴。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "新华社李一博摄 · 用户提供的第三张榆林赛场照片，裁取头肩像",
+      "avatarSourceUrl": "https://h.xinhuaxmt.com/vh512/share/13203587?channel=jrtt"
     },
     {
       "id": "athlete-15086453",
