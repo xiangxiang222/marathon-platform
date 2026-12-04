@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 19
+    "withPhotos": 20
   },
   "sources": [
     {
@@ -3475,10 +3475,10 @@
       ],
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
-      "verificationNote": "姓名以世界田联公开登记为准，中文姓名与照片持续核验。",
-      "nameVerificationStatus": "chinese_display_pending_crosscheck",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "verificationNote": "中文姓名及成绩由世界田联档案和西藏自治区体育局报道交叉核验。",
+      "nameVerificationStatus": "cross_checked_chinese_reporting",
+      "avatar": "/marathon/images/athlete-portraits/15136844-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "5000米",
@@ -3685,7 +3685,9 @@
         "body": "扎西次仁（Ciren ZHAXI）出生于1999年2月13日，参加男子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2024年3月24日，扎西次仁在无锡马拉松跑出2:12:17。2025赛季的年度最佳为2:10:47，取得于2025年2月24日的大阪马拉松。\n\n从2024赛季到2025赛季，他把全马年度最佳从2:12:17提高到2:10:47，缩短了1分30秒。\n\n## 2026赛季\n\n扎西次仁在2026年3月22日的无锡马拉松跑出2:09:43，获得第9名。他在2026年10月18日的北京马拉松跑出2:11:13，获得第10名。在全马之外，2026年5月30日的全国田径大奖赛，他以30:07.40完成10000米，获得第5名；2026年8月12日的全国田径锦标赛，他以30:02.97完成10000米，获得第10名。\n\n## 从其他距离看长跑履历\n\n扎西次仁的5000米个人最佳为14:24.94，取得于2025年7月11日的榆林。他的半程马拉松个人最佳为1:02:39，取得于2026年3月15日的眉山。他的10000米个人最佳为29:58.47，取得于2026年4月19日的郑州。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "avatarSourceUrl": "https://huacheng.gz-cmc.com/pages/2025/12/21/061da417c0da4fc8b75509aecd712b1a.html",
+      "photoSourceTitle": "用户提供的第二张照片，广州日报新花城记者高鹤涛摄，裁取头肩像"
     },
     {
       "id": "athlete-15073011",
