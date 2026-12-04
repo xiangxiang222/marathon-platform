@@ -840,16 +840,68 @@
     ]
   },
   "15136844": {
-    "figures": [],
-    "photoReports": [
+    "figures": [
       {
-        "label": "扎西次仁赢得眉山仁寿半程马拉松",
-        "url": "https://www.chinanews.com.cn/tp/2024/02-25/10169580.shtml",
-        "credit": "刘忠俊／中国新闻网"
+        "src": "/marathon/images/athlete-portraits/15136844-altitude-training.webp",
+        "alt": "扎西次仁在高原训练。",
+        "caption": "扎西次仁在高原训练。",
+        "credit": "跑野大爆炸",
+        "afterBlock": 2,
+        "sourceUrl": "https://m.hupu.com/bbs/637834021.html"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15136844-guangzhou-finish.webp",
+        "alt": "2025年广州马拉松，扎西次仁以2小时14分06秒获得全场季军、中国籍男子第一。",
+        "caption": "2025年广州马拉松，扎西次仁以2小时14分06秒获得全场季军、中国籍男子第一。",
+        "credit": "南方+ · 用户提供",
+        "afterBlock": 17,
+        "sourceUrl": "https://news.southcn.com/node_041c82d55b/7ed58f7cf2.shtml",
+        "derivativeNote": "裁去右侧水印区域，保留冲线动作和号码布。"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15136844-road-race.webp",
+        "alt": "扎西次仁跑过2026年无锡马拉松的终点路段。",
+        "caption": "扎西次仁跑过2026年无锡马拉松的终点路段。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 21,
+        "derivativeNote": "裁去上缘水印。",
+        "sourceUrl": "https://m.163.com/dy/article/KOMUI4OQ052994R0.html"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15136844-lanzhou-team.webp",
+        "alt": "2026年兰州马拉松赛后，扎西次仁（左）与次仁措姆、索朗才仁合影。",
+        "caption": "2026年兰州马拉松赛后，扎西次仁（左）与次仁措姆、索朗才仁合影。",
+        "credit": "西藏日报 · 格桑次仁摄",
+        "afterBlock": 25,
+        "sourceUrl": "https://www.xzxw.com/xw/xzyw/2026-05/24/content_6845301.html"
       }
     ],
+    "photoReports": [
+      {
+        "label": "跑野大爆炸的扎西次仁人物采访",
+        "url": "https://m.hupu.com/bbs/637834021.html"
+      },
+      {
+        "label": "广州日报的扎西次仁赛后采访与比赛影像",
+        "url": "https://huacheng.gz-cmc.com/pages/2025/12/21/061da417c0da4fc8b75509aecd712b1a.html"
+      },
+      {
+        "label": "西藏日报的兰州马拉松赛场照片",
+        "url": "https://www.xzxw.com/xw/xzyw/2026-05/24/content_6845301.html"
+      }
+    ],
+    "avatar": "/marathon/images/athlete-portraits/15136844-portrait.webp",
+    "avatarSourceUrl": "https://huacheng.gz-cmc.com/pages/2025/12/21/061da417c0da4fc8b75509aecd712b1a.html",
+    "avatarCredit": "用户提供的第二张照片，广州日报新花城记者高鹤涛摄，裁取头肩像",
+    "status": "user-supplied",
+    "crop": [
+      327,
+      16,
+      637,
+      326
+    ],
     "name": "扎西次仁",
-    "status": "reported-image"
+    "hideFigureCredits": true
   },
   "15073011": {
     "figures": [],
