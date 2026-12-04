@@ -903,16 +903,60 @@
     "hideFigureCredits": true
   },
   "15073011": {
-    "figures": [],
-    "photoReports": [
+    "figures": [
       {
-        "label": "解云策在天津马拉松最后几秒领先蒋发坤",
-        "url": "https://tv.cctv.com/2026/10/25/VIDEbrgxWCQAyDNhHOz3LiS4261025.shtml",
-        "credit": "央视体育 · 赛事转播画面"
+        "src": "/marathon/images/athlete-portraits/15073011-beijing-race.webp",
+        "alt": "2026年北京马拉松赛道上，解云策胸前的号码是176。",
+        "caption": "2026年北京马拉松赛道上，解云策胸前的号码是176。",
+        "credit": "用户提供",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15073011-beijing-podium.webp",
+        "alt": "全国马拉松锦标赛男子领奖台，陈天宇居中，蒋发坤在左，解云策在右。",
+        "caption": "全国马拉松锦标赛男子领奖台，陈天宇居中，蒋发坤在左，解云策在右。",
+        "credit": "天津市体育局 · 用户提供",
+        "afterBlock": 19,
+        "sourceUrl": "https://www.toutiao.com/group/7698738540443664947/"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15073011-beijing-trophy.webp",
+        "alt": "在北京获得全国马拉松锦标赛男子季军后，解云策手持奖杯。",
+        "caption": "在北京获得全国马拉松锦标赛男子季军后，解云策手持奖杯。",
+        "credit": "98跑 · 用户提供",
+        "afterBlock": 21,
+        "derivativeNote": "裁除画面左缘水印。"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15073011-tianjin-finish.webp",
+        "alt": "解云策举起双臂冲过2026年天津马拉松终点，以2小时16分02秒夺冠。",
+        "caption": "解云策举起双臂冲过2026年天津马拉松终点，以2小时16分02秒夺冠。",
+        "credit": "用户提供",
+        "afterBlock": 24
       }
     ],
+    "photoReports": [
+      {
+        "label": "天津市体育局 · 解云策在北京夺得全国马拉松锦标赛男子季军",
+        "url": "https://ty.tj.gov.cn/jmty/zhzx/202610/t20261020_7636920.html"
+      },
+      {
+        "label": "央视体育 · 天津马拉松夺冠影像",
+        "url": "https://tv.cctv.com/2026/10/25/VIDEbrgxWCQAyDNhHOz3LiS4261025.shtml"
+      }
+    ],
+    "avatar": "/marathon/images/athlete-portraits/15073011-portrait.webp",
+    "avatarSourceUrl": "https://www.toutiao.com/group/7698738540443664947/",
+    "avatarCredit": "天津市体育局报道配图 · 用户提供的第二张，从右侧裁取头肩像",
+    "status": "user-supplied",
+    "crop": [
+      700,
+      46,
+      1002,
+      348
+    ],
     "name": "解云策",
-    "status": "reported-image"
+    "hideFigureCredits": true
   },
   "14750662": {
     "figures": [],
