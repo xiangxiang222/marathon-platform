@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 20
+    "withPhotos": 21
   },
   "sources": [
     {
@@ -3726,10 +3726,10 @@
       ],
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
-      "verificationNote": "",
+      "verificationNote": "中文姓名采用天津市体育局与北京马拉松组委会发布的“解云策”。",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/15073011-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -3928,7 +3928,9 @@
       "nameSource": {
         "title": "中国新闻网 · 2026天津马拉松赛后报道",
         "url": "https://www.chinanews.com.cn/ty/2026/10-25/10720816.shtml"
-      }
+      },
+      "avatarSourceUrl": "https://www.toutiao.com/group/7698738540443664947/",
+      "photoSourceTitle": "天津市体育局报道配图 · 用户提供的第二张，从右侧裁取头肩像"
     },
     {
       "id": "athlete-14811588",
