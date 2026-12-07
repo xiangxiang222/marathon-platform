@@ -1,0 +1,470 @@
+{
+  "asOf": "2026-12-07",
+  "activityWindowStart": "2024-12-07",
+  "pbSourceUrl": "https://worldathletics.org/records/all-time-toplists/road-running/marathon/outdoor/women/senior?regionType=countries&region=chn&bestResultsOnly=true&maxResultsByCountry=all&firstDay=1899-12-31&lastDay=2026-12-07&page=1&topListView=all",
+  "exclusions": {
+    "14264959": {
+      "status": "retired",
+      "detail": "2018年长春马拉松赛后本人确认已退役。2026年仍参加哈尔滨马拉松。",
+      "sourceUrl": "https://m.sohu.com/news/a/233116258_406982/"
+    },
+    "14266777": {
+      "status": "retired",
+      "detail": "2016年访谈确认专业退役后以大众跑者身份参加马拉松。",
+      "sourceUrl": "https://wap.xinmin.cn/content/29725184.html"
+    },
+    "14264209": {
+      "status": "retired",
+      "detail": "2024年赛事报道及本人访谈确认2015年退役。退役后仍参加路跑。",
+      "sourceUrl": "https://www.cqtl.cn/news/detail/99236060"
+    },
+    "14265419": {
+      "status": "no_recent_marathon_finish",
+      "detail": "窗口内世界田联收录2024年扬州10公里成绩，未查到近期全马完赛。",
+      "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7220209?eventId=10229537"
+    }
+  },
+  "athletes": [
+    {
+      "worldAthleticsId": "14693572",
+      "name": "张德顺",
+      "nameEn": "Deshun ZHANG",
+      "birthDate": "1996-02-21",
+      "personalBest": "2:20:53",
+      "pbDate": "2025-03-02",
+      "pbVenue": "Tokyo (JPN)",
+      "allTimeRank": "3",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/deshun-zhang-14693572",
+      "activityEvidence": [
+        {
+          "competition": "Shanghai Marathon, Shanghai",
+          "mark": "2:32:59",
+          "date": "2026-12-06",
+          "discipline": "全程马拉松",
+          "position": "8",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14663881",
+      "name": "次仁措姆",
+      "nameEn": "Cuomu CIREN",
+      "birthDate": "1997-08-27",
+      "personalBest": "2:23:48",
+      "pbDate": "2026-10-18",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "10",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/cuomu-ciren-14663881",
+      "activityEvidence": [
+        {
+          "competition": "Shanghai Marathon, Shanghai",
+          "mark": "2:26:14",
+          "date": "2026-12-06",
+          "discipline": "全程马拉松",
+          "position": "4",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14752711",
+      "name": "路颖",
+      "nameEn": "Ying LU",
+      "birthDate": "1997-10-13",
+      "personalBest": "2:24:24",
+      "pbDate": "2026-10-18",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "14",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/ying-lu-14752711",
+      "activityEvidence": [
+        {
+          "competition": "Nanjing Marathon, Nanjing",
+          "mark": "2:26:47",
+          "date": "2026-11-22",
+          "discipline": "全程马拉松",
+          "position": "2",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7238737?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14702479",
+      "name": "李美珍",
+      "nameEn": "Meizhen LI",
+      "birthDate": "1999-01-03",
+      "personalBest": "2:25:06",
+      "pbDate": "2026-03-22",
+      "pbVenue": "Wuxi (CHN)",
+      "allTimeRank": "20",
+      "profileUrl": "https://worldathletics.org/athletes/china/meizhen-li-14702479",
+      "activityEvidence": [
+        {
+          "competition": "Lanzhou Marathon, Lanzhou",
+          "mark": "2:40:46",
+          "date": "2026-05-24",
+          "discipline": "全程马拉松",
+          "position": "8",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235588?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14714417",
+      "name": "夏雨雨",
+      "nameEn": "Yuyu XIA",
+      "birthDate": "1998-03-01",
+      "personalBest": "2:25:45",
+      "pbDate": "2024-03-10",
+      "pbVenue": "Nagoya (JPN)",
+      "allTimeRank": "23",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/yuyu-xia-14714417",
+      "activityEvidence": [
+        {
+          "competition": "Hangzhou Marathon, Hangzhou",
+          "mark": "2:35:10",
+          "date": "2026-11-01",
+          "discipline": "全程马拉松",
+          "position": "5",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235594?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14811652",
+      "name": "吴冰",
+      "nameEn": "Bing WU",
+      "birthDate": "2001-07-20",
+      "personalBest": "2:26:01",
+      "pbDate": "2025-03-30",
+      "pbVenue": "Jiaxing (CHN)",
+      "allTimeRank": "28",
+      "profileUrl": "https://worldathletics.org/athletes/china/bing-wu-14811652",
+      "activityEvidence": [
+        {
+          "competition": "Shanghai Marathon, Shanghai",
+          "mark": "2:32:41",
+          "date": "2026-12-06",
+          "discipline": "全程马拉松",
+          "position": "7",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14376349",
+      "name": "李芷萱",
+      "nameEn": "Zhixuan LI",
+      "birthDate": "1994-03-23",
+      "personalBest": "2:26:15",
+      "pbDate": "2019-03-10",
+      "pbVenue": "Nagoya (JPN)",
+      "allTimeRank": "30",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/zhixuan-li-14376349",
+      "activityEvidence": [
+        {
+          "competition": "Tokyo Marathon, Tokyo",
+          "mark": "2:26:53",
+          "date": "2026-03-01",
+          "discipline": "全程马拉松",
+          "position": "13",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7236397?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14334270",
+      "name": "丁常琴",
+      "nameEn": "Changqin DING",
+      "birthDate": "1991-11-27",
+      "personalBest": "2:26:29",
+      "pbDate": "2026-03-22",
+      "pbVenue": "Wuxi (CHN)",
+      "allTimeRank": "31",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/changqin-ding-14334270",
+      "activityEvidence": [
+        {
+          "competition": "Nanjing Marathon, Nanjing",
+          "mark": "2:28:20",
+          "date": "2026-11-22",
+          "discipline": "全程马拉松",
+          "position": "5",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7238737?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14702490",
+      "name": "白丽",
+      "nameEn": "Li BAI",
+      "birthDate": "1996-03-30",
+      "personalBest": "2:26:33",
+      "pbDate": "2023-03-19",
+      "pbVenue": "Wuxi (CHN)",
+      "allTimeRank": "32",
+      "profileUrl": "https://worldathletics.org/athletes/china/li-bai-14702490",
+      "activityEvidence": [
+        {
+          "competition": "Xi'an Marathon, Xi'an",
+          "mark": "2:46:36",
+          "date": "2026-10-18",
+          "discipline": "全程马拉松",
+          "position": "13",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7236089?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14488655",
+      "name": "张新艳",
+      "nameEn": "Xinyan ZHANG",
+      "birthDate": "1994-02-09",
+      "personalBest": "2:26:56",
+      "pbDate": "2022-04-17",
+      "pbVenue": "Hangzhou (CHN)",
+      "allTimeRank": "38",
+      "profileUrl": "https://worldathletics.org/athletes/china/xinyan-zhang-14488655",
+      "activityEvidence": [
+        {
+          "competition": "C&D Xiamen Marathon, Xiamen",
+          "mark": "2:47:48",
+          "date": "2026-01-11",
+          "discipline": "全程马拉松",
+          "position": "15",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235565?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14607905",
+      "name": "李丹",
+      "nameEn": "Dan LI",
+      "birthDate": "1995-05-01",
+      "personalBest": "2:26:59",
+      "pbDate": "2020-11-29",
+      "pbVenue": "Nanjing (CHN)",
+      "allTimeRank": "40",
+      "profileUrl": "https://worldathletics.org/athletes/china/dan-li-14607905",
+      "activityEvidence": [
+        {
+          "competition": "Bank of China Beijing Marathon, Beijing",
+          "mark": "2:37:38",
+          "date": "2026-10-18",
+          "discipline": "全程马拉松",
+          "position": "30",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235591?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14913613",
+      "name": "徐冰洁",
+      "nameEn": "Bingjie XU",
+      "birthDate": "2003-01-30",
+      "personalBest": "2:27:11",
+      "pbDate": "2025-03-23",
+      "pbVenue": "Wuxi (CHN)",
+      "allTimeRank": "43",
+      "profileUrl": "https://worldathletics.org/athletes/china/bingjie-xu-14913613",
+      "activityEvidence": [
+        {
+          "competition": "Xi'an Marathon, Xi'an",
+          "mark": "2:33:35",
+          "date": "2026-10-18",
+          "discipline": "全程马拉松",
+          "position": "4",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7236089?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14977274",
+      "name": "马秀珍",
+      "nameEn": "XiuZhen MA",
+      "birthDate": "2000-07-05",
+      "personalBest": "2:27:12",
+      "pbDate": "2026-03-22",
+      "pbVenue": "Wuxi (CHN)",
+      "allTimeRank": "44",
+      "profileUrl": "https://worldathletics.org/athletes/china/xiuzhen-ma-14977274",
+      "activityEvidence": [
+        {
+          "competition": "Wuxi Marathon, Wuxi",
+          "mark": "2:27:12",
+          "date": "2026-03-22",
+          "discipline": "全程马拉松",
+          "position": "5",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235574?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "15123187",
+      "name": "朱卿",
+      "nameEn": "Qing ZHU",
+      "birthDate": "1996-01-19",
+      "personalBest": "2:27:26",
+      "pbDate": "2026-10-18",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "45",
+      "profileUrl": "https://worldathletics.org/athletes/china/qing-zhu-15123187",
+      "activityEvidence": [
+        {
+          "competition": "Shanghai Marathon, Shanghai",
+          "mark": "2:30:02",
+          "date": "2026-12-06",
+          "discipline": "全程马拉松",
+          "position": "6",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14265279",
+      "name": "孙腊梅",
+      "nameEn": "Lamei SUN",
+      "birthDate": "1991-01-04",
+      "personalBest": "2:27:55",
+      "pbDate": "2012-11-25",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "50",
+      "profileUrl": "https://worldathletics.org/athletes/china/lamei-sun-14265279",
+      "activityEvidence": [
+        {
+          "competition": "Shantou Marathon, Shantou",
+          "mark": "3:03:45",
+          "date": "2024-12-22",
+          "discipline": "全程马拉松",
+          "position": "8",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7208724?eventId=10229534",
+          "checkedAt": "2026-12-07",
+          "remark": "UNC"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14908056",
+      "name": "刘敏",
+      "nameEn": "Min LIU",
+      "birthDate": "1997-12-22",
+      "personalBest": "2:28:16",
+      "pbDate": "2025-03-23",
+      "pbVenue": "Wuxi (CHN)",
+      "allTimeRank": "55",
+      "profileUrl": "https://worldathletics.org/athletes/china/min-liu-14908056",
+      "activityEvidence": [
+        {
+          "competition": "Bank of China Beijing Marathon, Beijing",
+          "mark": "2:32:10",
+          "date": "2026-10-18",
+          "discipline": "全程马拉松",
+          "position": "14",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235591?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14534952",
+      "name": "许双双",
+      "nameEn": "Shuangshuang XU",
+      "birthDate": "1996-04-06",
+      "personalBest": "2:28:25",
+      "pbDate": "2026-10-18",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "56",
+      "profileUrl": "https://worldathletics.org/athletes/athlete=14534952",
+      "activityEvidence": [
+        {
+          "competition": "Bank of China Beijing Marathon, Beijing",
+          "mark": "2:28:25",
+          "date": "2026-10-18",
+          "discipline": "全程马拉松",
+          "position": "7",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235591?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14647951",
+      "name": "郑小倩",
+      "nameEn": "Xiaoqian ZHENG",
+      "birthDate": "1996-08-15",
+      "personalBest": "2:28:45",
+      "pbDate": "2026-02-22",
+      "pbVenue": "Osaka (JPN)",
+      "allTimeRank": "59",
+      "profileUrl": "https://worldathletics.org/athletes/athlete=14647951",
+      "activityEvidence": [
+        {
+          "competition": "Hangzhou Marathon, Hangzhou",
+          "mark": "2:34:00",
+          "date": "2026-11-01",
+          "discipline": "全程马拉松",
+          "position": "4",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235594?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14893307",
+      "name": "沈妮",
+      "nameEn": "Ni SHEN",
+      "birthDate": "1998-11-29",
+      "personalBest": "2:28:47",
+      "pbDate": "2024-11-03",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "60",
+      "profileUrl": "https://worldathletics.org/athletes/athlete=14893307",
+      "activityEvidence": [
+        {
+          "competition": "Shijiazhuang Marathon, Shijiazhuang",
+          "mark": "2:38:46",
+          "date": "2026-03-29",
+          "discipline": "全程马拉松",
+          "position": "3",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7237041?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "worldAthleticsId": "14983614",
+      "name": "杨以婷",
+      "nameEn": "Yiting YANG",
+      "birthDate": "2004-03-15",
+      "personalBest": "2:28:47",
+      "pbDate": "2026-10-18",
+      "pbVenue": "Beijing (CHN)",
+      "allTimeRank": "60",
+      "profileUrl": "https://worldathletics.org/athletes/pr-of-china/yiting-yang-14983614",
+      "activityEvidence": [
+        {
+          "competition": "Bank of China Beijing Marathon, Beijing",
+          "mark": "2:28:47",
+          "date": "2026-10-18",
+          "discipline": "全程马拉松",
+          "position": "8",
+          "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235591?eventId=10229534",
+          "checkedAt": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}
