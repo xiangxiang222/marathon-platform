@@ -9,7 +9,7 @@
     "requestedPerGender": 100,
     "men": 100,
     "women": 100,
-    "withPhotos": 22
+    "withPhotos": 27
   },
   "sources": [
     {
@@ -24942,8 +24942,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14334270.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14334270-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -25074,8 +25074,7 @@
       "sourceRank": "5",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2024/04/21/VIDEriL6evB76h3emjPXI5hL240421.shtml",
-      "photoSourceTitle": "[田径]丁常琴获得青岛马拉松女子组冠军",
+      "photoSourceTitle": "中国新闻网水印 · 用户提供，裁取赛场头像",
       "biographySections": [
         {
           "id": "overview",
@@ -25945,14 +25944,18 @@
         {
           "title": "World Athletics · Qing ZHU个人资料",
           "url": "https://worldathletics.org/athletes/pr-of-china/qing-zhu-15123187"
+        },
+        {
+          "title": "中文姓名交叉来源 · 朱卿",
+          "url": "https://www.chinanews.com.cn/ty/2026/01-18/10554193.shtml"
         }
       ],
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
-      "verificationNote": "姓名以世界田联公开登记为准，中文姓名与照片持续核验。",
-      "nameVerificationStatus": "chinese_display_pending_crosscheck",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "verificationNote": "中文姓名经公开赛事报道核对，英文姓名沿用世界田联登记。",
+      "nameVerificationStatus": "cross_checked_chinese_reporting",
+      "avatar": "/marathon/images/athlete-portraits/15123187-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "半程马拉松",
@@ -26140,7 +26143,8 @@
         "body": "朱卿（Qing ZHU）出生于1996年1月19日，参加女子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2023年12月31日，朱卿在深圳马拉松跑出2:48:15。2024年，她在深圳马拉松的年度最佳为2:36:26。2025赛季的年度最佳为2:30:28，取得于2025年3月2日的重庆马拉松。\n\n从2023赛季到2025赛季，她把全马年度最佳从2:48:15提高到2:30:28，缩短了17分47秒。\n\n## 2026赛季\n\n朱卿在2026年1月18日的重庆马拉松跑出2:28:53，获得第3名。她在2026年10月18日的北京马拉松跑出2:27:26，获得第4名。在全马之外，2026年3月29日的石家庄半程马拉松，她以1:11:52完成半程马拉松，获得第1名。\n\n## 从其他距离看长跑履历\n\n朱卿的半程马拉松个人最佳为1:11:52，取得于2026年3月29日的石家庄。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的朱卿视频画面，裁取头肩像"
     },
     {
       "id": "athlete-14714417",
@@ -26185,8 +26189,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14714417.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14714417-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "1500米",
@@ -26291,8 +26295,7 @@
       "sourceRank": "9",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2024/03/11/VIDEbRkBj75qHQuVVmKANSbk240311.shtml",
-      "photoSourceTitle": "[田径]夏雨雨达标巴黎奥运会",
+      "photoSourceTitle": "清华大学体育代表队肖像 · 用户提供，裁取头像",
       "biographySections": [
         {
           "id": "overview",
@@ -29967,7 +29970,7 @@
       "birthDate": "2003-01-30",
       "sourceRank": "22",
       "id": "athlete-14913613",
-      "name": "Bingjie XU",
+      "name": "徐冰洁",
       "type": "athlete",
       "seasonYear": 2026,
       "rank": 22,
@@ -30032,13 +30035,13 @@
         }
       ],
       "bio": "中国女子马拉松选手，2026赛季已取得2:31:10的有效全马成绩，列本次中国籍女子榜第22；比赛日期2026-09-27，地点Taiyuan (CHN)。已收录全马个人最佳2:27:11。",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
-      "nameVerificationStatus": "official_romanized_name",
+      "avatar": "/marathon/images/athlete-portraits/14913613-portrait.webp",
+      "photoStatus": "identified_portrait",
+      "nameVerificationStatus": "cross_checked_chinese_reporting",
       "verificationStatus": "verified",
       "verifiedAt": "2026-11-12",
       "personalDetailsCheckedAt": "2026-11-12",
-      "verificationNote": "姓名以世界田联公开登记为准，中文姓名与照片持续核验。",
+      "verificationNote": "中文姓名经公开赛事报道核对，英文姓名沿用世界田联登记。",
       "sources": [
         {
           "title": "World Athletics · 2026中国女子全马赛季榜",
@@ -30047,6 +30050,10 @@
         {
           "title": "World Athletics · Bingjie XU个人资料",
           "url": "https://worldathletics.org/athletes/pr-of-china/bingjie-xu-14913613"
+        },
+        {
+          "title": "中文姓名交叉来源 · 徐冰洁",
+          "url": "https://tyj.henan.gov.cn/2025/09-22/3228935.html"
         }
       ],
       "highlights": [
@@ -30063,7 +30070,7 @@
         {
           "id": "overview",
           "title": "运动员简介",
-          "body": "Bingjie XU是中国女子长跑选手，出生于2003-01-30。2026赛季以2:31:10进入本次中国籍女子全程马拉松成绩榜第22位，该成绩于2026-09-27在Taiyuan (CHN)取得，当场名次为第5名。全马个人最佳为2:27:11，创造时间是2025-03-23，比赛地点为无锡。",
+          "body": "徐冰洁是中国女子长跑选手，出生于2003-01-30。2026赛季以2:31:10进入本次中国籍女子全程马拉松成绩榜第22位，该成绩于2026-09-27在Taiyuan (CHN)取得，当场名次为第5名。全马个人最佳为2:27:11，创造时间是2025-03-23，比赛地点为无锡。",
           "sourceUrl": "https://worldathletics.org/athletes/pr-of-china/bingjie-xu-14913613"
         },
         {
@@ -30278,10 +30285,11 @@
       "article": {
         "title": "Bingjie XU：长跑之路与赛场履历",
         "lead": "Bingjie XU是中国女子长跑运动员。2026赛季，她在Taiyuan (CHN)跑出2:31:10，位列中国籍女子全马赛季榜第22。全程马拉松个人最佳为2:27:11。",
-        "body": "Bingjie XU出生于2003年1月30日，参加女子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2023年9月24日，Bingjie XU在衡水湖马拉松跑出2:32:33。2024年，她在北京马拉松的年度最佳为2:34:02。2025赛季的年度最佳为2:27:11，取得于2025年3月23日的无锡马拉松。\n\n从2023赛季到2025赛季，她把全马年度最佳从2:32:33提高到2:27:11，缩短了5分22秒。\n\n## 2026赛季\n\nBingjie XU在2026年1月11日的厦门马拉松跑出2:32:30，获得第8名。她在2026年9月27日的太原马拉松跑出2:31:10，获得第5名。她在2026年10月18日的西安马拉松跑出2:33:35，获得第4名。在全马之外，2026年7月11日的全国中长跑比赛，她以17:28.51完成5000米，获得第11名；2026年7月12日的全国中长跑比赛，她以36:19.00完成10000米，获得第6名。\n\n## 从其他距离看长跑履历\n\nBingjie XU的10000米个人最佳为34:09.49，取得于2023年4月8日的成都。她的半程马拉松个人最佳为1:10:39，取得于2025年2月23日的眉山。她的5000米个人最佳为16:16.03，取得于2025年4月28日的嘉兴。",
+        "body": "徐冰洁出生于2003年1月30日，参加女子长跑与公路跑比赛。\n\n## 全程马拉松的进阶\n\n2023年9月24日，徐冰洁在衡水湖马拉松跑出2:32:33。2024年，她在北京马拉松的年度最佳为2:34:02。2025赛季的年度最佳为2:27:11，取得于2025年3月23日的无锡马拉松。\n\n从2023赛季到2025赛季，她把全马年度最佳从2:32:33提高到2:27:11，缩短了5分22秒。\n\n## 2026赛季\n\n徐冰洁在2026年1月11日的厦门马拉松跑出2:32:30，获得第8名。她在2026年9月27日的太原马拉松跑出2:31:10，获得第5名。她在2026年10月18日的西安马拉松跑出2:33:35，获得第4名。在全马之外，2026年7月11日的全国中长跑比赛，她以17:28.51完成5000米，获得第11名；2026年7月12日的全国中长跑比赛，她以36:19.00完成10000米，获得第6名。\n\n## 从其他距离看长跑履历\n\n徐冰洁的10000米个人最佳为34:09.49，取得于2023年4月8日的成都。她的半程马拉松个人最佳为1:10:39，取得于2025年2月23日的眉山。她的5000米个人最佳为16:16.03，取得于2025年4月28日的嘉兴。",
         "version": 1,
         "updatedAt": "2026-11-12"
-      }
+      },
+      "photoSourceTitle": "用户提供的徐冰洁室外肖像，裁取头肩像"
     },
     {
       "worldAthleticsId": "15084891",
