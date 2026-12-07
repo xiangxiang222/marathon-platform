@@ -1436,26 +1436,52 @@
   "14714417": {
     "figures": [
       {
-        "src": "/marathon/images/athletes/14714417.jpg",
-        "alt": "夏雨雨达标巴黎奥运会。",
-        "caption": "夏雨雨达标巴黎奥运会。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2024/03/11/VIDEbRkBj75qHQuVVmKANSbk240311.shtml",
-        "afterBlock": 6
+        "src": "/marathon/images/athlete-portraits/14714417-beijing-2022.webp",
+        "alt": "夏雨雨戴墨镜和白手套，举起双臂冲过红色终点带。",
+        "caption": "2022年北京马拉松，夏雨雨冲线夺冠。",
+        "credit": "用户提供",
+        "afterBlock": 11
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14714417-chengdu-half-2023.webp",
+        "alt": "身穿中国队服的夏雨雨在半马终点举起右拳。",
+        "caption": "2023年成都大运会女子半马，夏雨雨在冲线时举拳。",
+        "credit": "新华社记者李京 摄 · 用户提供",
+        "afterBlock": 14
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14714417-paris-2024.webp",
+        "alt": "夏雨雨戴白色帽子和墨镜，身穿中国队服，跑过巴黎奥运会马拉松赛道旁的观众。",
+        "caption": "夏雨雨在巴黎奥运会女子马拉松比赛中。",
+        "credit": "新华社水印 · 用户提供",
+        "afterBlock": 16
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14714417-chengdu-track-2023.webp",
+        "alt": "夏雨雨在雨中的红色跑道上举起右拳。",
+        "caption": "2023年成都大运会，夏雨雨在女子万米决赛的终点庆祝。",
+        "credit": "用户提供",
+        "afterBlock": 1
       }
     ],
-    "photoReports": [],
-    "avatar": "/marathon/images/athlete-portraits/14714417.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2024/03/11/VIDEbRkBj75qHQuVVmKANSbk240311.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
-    "crop": [
-      143,
-      7,
-      196,
-      60
+    "photoReports": [
+      {
+        "label": "夏雨雨达标巴黎奥运会",
+        "url": "https://tv.cctv.com/2024/03/11/VIDEbRkBj75qHQuVVmKANSbk240311.shtml",
+        "credit": "央视体育"
+      }
     ],
-    "name": "夏雨雨"
+    "avatar": "/marathon/images/athlete-portraits/14714417-portrait.webp",
+    "avatarCredit": "清华大学体育代表队肖像 · 用户提供，裁取头像",
+    "name": "夏雨雨",
+    "status": "user-supplied",
+    "crop": [
+      90,
+      110,
+      990,
+      1010
+    ],
+    "hideFigureCredits": true
   },
   "14811652": {
     "figures": [],
@@ -1484,12 +1510,34 @@
   "14334270": {
     "figures": [
       {
-        "src": "/marathon/images/athletes/14334270.jpg",
-        "alt": "丁常琴获得青岛马拉松女子组冠军。",
-        "caption": "丁常琴获得青岛马拉松女子组冠军。",
-        "credit": "央视体育",
-        "sourceUrl": "https://tv.cctv.com/2024/04/21/VIDEriL6evB76h3emjPXI5hL240421.shtml",
-        "afterBlock": 4
+        "src": "/marathon/images/athlete-portraits/14334270-weining-half-2025.webp",
+        "alt": "丁常琴戴白色帽子，抬起右臂冲过威宁半程马拉松终点。",
+        "caption": "2025年威宁半程马拉松，丁常琴用1小时19分39秒获得女子冠军，刷新赛会纪录。",
+        "credit": "威宁发布／贵州省体育局 · 用户提供",
+        "sourceUrl": "https://tyj.guizhou.gov.cn/xwdt/szty/202508/t20250824_88512239.html",
+        "afterBlock": 16
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14334270-chongqing-2025.webp",
+        "alt": "身穿紫红色背心的丁常琴冲过蓝色终点计时毯。",
+        "caption": "2025年重庆马拉松，丁常琴获得国内女子组第一。",
+        "credit": "新华社记者黄伟 摄 · 用户提供",
+        "sourceUrl": "https://www.news.cn/sports/20250302/649ac1b7129444199ad3ac47af7bbfa6/c.html",
+        "afterBlock": 15
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14334270-changjiahui-half-2024.webp",
+        "alt": "丁常琴举着赛会纪录牌，身旁计时牌显示1:10:47。",
+        "caption": "2024年重庆（长嘉汇）半程马拉松，丁常琴以1小时10分47秒刷新女子赛会纪录。",
+        "credit": "百度百科水印 · 用户提供",
+        "afterBlock": 14
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14334270-guangzhou-2025.webp",
+        "alt": "丁常琴披着国旗，在广州马拉松终点举起印有数字1和5的红色名次牌。",
+        "caption": "2025年广州马拉松，丁常琴获得中国籍女子第一、女子全场第五。",
+        "credit": "用户提供",
+        "afterBlock": 17
       }
     ],
     "photoReports": [
@@ -1497,19 +1545,29 @@
         "label": "丁常琴在重庆10公里精英赛冲线",
         "url": "https://www.chinanews.com.cn/ty/2025/11-29/10523552.shtml",
         "credit": "赛事组委会／中国新闻网"
+      },
+      {
+        "label": "丁常琴在2024年青岛马拉松夺冠",
+        "url": "https://tv.cctv.com/2024/04/21/VIDEriL6evB76h3emjPXI5hL240421.shtml",
+        "credit": "央视体育"
+      },
+      {
+        "label": "丁常琴在2025年重庆马拉松冲线",
+        "url": "https://www.news.cn/sports/20250302/649ac1b7129444199ad3ac47af7bbfa6/c.html",
+        "credit": "黄伟／新华社"
       }
     ],
-    "avatar": "/marathon/images/athlete-portraits/14334270.webp",
-    "avatarSourceUrl": "https://tv.cctv.com/2024/04/21/VIDEriL6evB76h3emjPXI5hL240421.shtml",
-    "avatarCredit": "央视体育",
-    "status": "existing-editorial-image",
+    "avatar": "/marathon/images/athlete-portraits/14334270-portrait.webp",
+    "avatarCredit": "中国新闻网水印 · 用户提供，裁取赛场头像",
+    "name": "丁常琴",
+    "status": "user-supplied",
     "crop": [
-      166,
-      34,
-      219,
-      87
+      175,
+      0,
+      700,
+      525
     ],
-    "name": "丁常琴"
+    "hideFigureCredits": true
   },
   "14702490": {
     "figures": [],
@@ -1548,7 +1606,29 @@
     "status": "reported-image"
   },
   "14913613": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14913613-hengshui-after-2025.webp",
+        "alt": "终点带缠在徐冰洁腰间，她双手靠近腕表站在蓝色终点区域。",
+        "caption": "2025年衡水湖马拉松，徐冰洁冲线后在终点处停下。",
+        "credit": "头条 @跑步吧水印 · 用户提供",
+        "afterBlock": 17
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913613-track.webp",
+        "alt": "徐冰洁戴白帽、穿浅紫色外套，在红色跑道上训练。",
+        "caption": "徐冰洁在跑道上训练。",
+        "credit": "用户提供",
+        "afterBlock": 4
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14913613-hengshui-finish-2025.webp",
+        "alt": "身穿河南队蓝色背心的徐冰洁冲过衡水湖马拉松终点带。",
+        "caption": "2025年衡水湖马拉松暨全国马拉松锦标赛第二站，徐冰洁率先冲线，获得女子冠军。",
+        "credit": "用户提供",
+        "afterBlock": 16
+      }
+    ],
     "photoReports": [
       {
         "label": "徐冰洁在2025年无锡马拉松终点",
@@ -1556,8 +1636,17 @@
         "credit": "无锡马拉松、汇跑赛事／无锡市人民政府网站"
       }
     ],
+    "avatar": "/marathon/images/athlete-portraits/14913613-portrait.webp",
+    "avatarCredit": "用户提供的徐冰洁室外肖像，裁取头肩像",
     "name": "徐冰洁",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "crop": [
+      100,
+      60,
+      980,
+      940
+    ],
+    "hideFigureCredits": true
   },
   "14977274": {
     "figures": [
@@ -1587,7 +1676,36 @@
     "name": "马秀珍"
   },
   "15123187": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/15123187-race-finish.webp",
+        "alt": "朱卿身穿黄色背心、戴墨镜，跑过终点附近的计时毯。",
+        "caption": "朱卿跑过计时毯（资料照）。",
+        "credit": "用户提供",
+        "afterBlock": 8
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15123187-chongqing-medal-2026.webp",
+        "alt": "朱卿披着红白相间的旗帜，与工作人员走过终点区域。",
+        "caption": "2026年重庆马拉松结束后，朱卿披旗走过终点区域。",
+        "credit": "微博 @朱卿_马拉松水印 · 用户提供",
+        "afterBlock": 11
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15123187-race-medal.webp",
+        "alt": "朱卿手拿墨镜，胸前挂着印有数字3的蓝色女子组名次牌。",
+        "caption": "朱卿赛后挂着女子组名次牌（资料照）。",
+        "credit": "用户提供",
+        "afterBlock": 17
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/15123187-chongqing-course-2026.webp",
+        "alt": "朱卿佩戴A30051号号码布，穿着橙红色背心在重庆马拉松赛道上奔跑。",
+        "caption": "朱卿在2026年重庆马拉松赛道上。",
+        "credit": "重庆马拉松、重马体育水印 · 用户提供",
+        "afterBlock": 10
+      }
+    ],
     "photoReports": [
       {
         "label": "朱卿在重庆马拉松颁奖仪式上",
@@ -1595,8 +1713,17 @@
         "credit": "何蓬磊／中新社"
       }
     ],
+    "avatar": "/marathon/images/athlete-portraits/15123187-portrait.webp",
+    "avatarCredit": "用户提供的朱卿视频画面，裁取头肩像",
     "name": "朱卿",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "crop": [
+      0,
+      62,
+      262,
+      324
+    ],
+    "hideFigureCredits": true
   },
   "14265279": {
     "figures": [],
