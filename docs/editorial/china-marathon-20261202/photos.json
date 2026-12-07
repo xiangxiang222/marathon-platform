@@ -1205,16 +1205,73 @@
     "name": "白雪"
   },
   "14663881": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14663881-doha.webp",
+        "alt": "多哈世锦赛夜间赛道上，次仁措姆身穿红色中国队服，胸前号码布印有 CIREN。",
+        "caption": "2019年多哈田径世锦赛女子马拉松，次仁措姆跑出3小时01分56秒，获得第33名。",
+        "credit": "新华社记者王婧嫱 摄 · 用户提供",
+        "afterBlock": 9
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14663881-lhasa.webp",
+        "alt": "次仁措姆戴着哈达，在布达拉宫前举起粉色的拉萨半程马拉松奖牌。",
+        "caption": "2021年拉萨半程马拉松，次仁措姆在布达拉宫广场完赛，夺得女子冠军。",
+        "credit": "中新社记者赵朗 摄 · 用户提供",
+        "sourceUrl": "https://www.chinanews.com.cn/ty/2021/10-16/9588222.shtml",
+        "afterBlock": 10
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14663881-asiad.webp",
+        "alt": "爱知·名古屋亚运会女子马拉松终点，身穿红色中国队服的次仁措姆举起双拳。",
+        "caption": "2026年爱知·名古屋亚运会，次仁措姆以2小时27分43秒摘得女子马拉松银牌。",
+        "credit": "新华社发（吕小炜摄） · 用户提供",
+        "afterBlock": 24,
+        "sourceUrl": "https://www.news.cn/sports/20260926/5a8db03aee3b4ce6825400cebcc33a81/c.html"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14663881-beijing.webp",
+        "alt": "北京马拉松冲线后，身穿白色背心的次仁措姆举着红色终点带。",
+        "caption": "2026年北京马拉松，次仁措姆以2小时23分48秒获得女子亚军，并拿下全国马拉松锦标赛女子冠军。",
+        "credit": "新华社记者雒圆 摄 · 用户提供",
+        "sourceUrl": "https://www.news.cn/sports/20261019/d936630c9865470dbb3fe127cae79f8a/c.html",
+        "afterBlock": 27
+      }
+    ],
     "photoReports": [
+      {
+        "label": "中新社拍摄的2021年拉萨半程马拉松赛后照片",
+        "url": "https://www.chinanews.com.cn/ty/2021/10-16/9588222.shtml",
+        "credit": "赵朗／中新社"
+      },
+      {
+        "label": "新华社拍摄的次仁措姆亚运会夺银及赛后照片",
+        "url": "https://www.news.cn/sports/20260926/5a8db03aee3b4ce6825400cebcc33a81/c.html",
+        "credit": "新华社发（吕小炜摄）"
+      },
+      {
+        "label": "新华社拍摄次仁措姆冲过北京马拉松终点后的画面",
+        "url": "https://www.news.cn/sports/20261019/d936630c9865470dbb3fe127cae79f8a/c.html",
+        "credit": "雒圆／新华社"
+      },
       {
         "label": "次仁措姆与路颖在北京马拉松终点合影",
         "url": "https://www.chinanews.com.cn/ty/2026/10-18/10716599.shtml",
         "credit": "刘星晨／中国新闻网"
       }
     ],
+    "avatar": "/marathon/images/athlete-portraits/14663881-portrait.webp",
+    "avatarCredit": "新华社发（吕小炜摄） · 用户提供的名古屋亚运会赛后照片，裁取头肩像",
+    "status": "user-supplied",
+    "crop": [
+      350,
+      45,
+      670,
+      365
+    ],
     "name": "次仁措姆",
-    "status": "reported-image"
+    "hideFigureCredits": true,
+    "avatarSourceUrl": "https://www.news.cn/sports/20260926/5a8db03aee3b4ce6825400cebcc33a81/c.html"
   },
   "14264209": {
     "figures": [

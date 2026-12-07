@@ -23877,8 +23877,10 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "",
-      "photoStatus": "awaiting_verified_public_photo",
+      "avatar": "/marathon/images/athlete-portraits/14663881-portrait.webp",
+      "photoStatus": "identified_portrait",
+      "avatarSourceUrl": "https://www.news.cn/sports/20260926/5a8db03aee3b4ce6825400cebcc33a81/c.html",
+      "photoSourceTitle": "新华社发（吕小炜摄） · 用户提供的次仁措姆头像",
       "personalRecords": [
         {
           "discipline": "1500米",
