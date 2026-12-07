@@ -1313,8 +1313,45 @@
     "status": "reported-image"
   },
   "14752711": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14752711-race.webp",
+        "alt": "白帽红衣的路颖佩戴204号号码布，跑过赛道上的计时毯。",
+        "caption": "路颖佩戴204号号码布跑过计时毯（资料照）。",
+        "credit": "用户提供",
+        "afterBlock": 4,
+        "sourceUrl": "https://m.toutiao.com/article/7591102746620494399/"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14752711-lanzhou.webp",
+        "alt": "身穿蓝色队服的路颖在兰州马拉松赛道上奔跑，号码布上印有兰州银行。",
+        "caption": "路颖在兰州马拉松赛道上。",
+        "credit": "用户提供",
+        "afterBlock": 17
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14752711-taiyuan-2026.webp",
+        "alt": "路颖身穿黄色背心，在太原马拉松终点附近张开双臂。",
+        "caption": "2026年太原马拉松，路颖以2小时29分45秒获女子第三、中国籍女子第一。",
+        "credit": "新华社记者杨晨光 摄 · 用户提供",
+        "afterBlock": 19,
+        "sourceUrl": "https://www.toutiao.com/article/7690142373377557033/"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14752711-beijing-2026.webp",
+        "alt": "路颖身穿蓝色队服，在北京马拉松终点前奔跑。",
+        "caption": "2026年北京马拉松，路颖以2小时24分24秒获得女子季军，刷新个人全马最好成绩。",
+        "credit": "新华社记者雒圆 摄 · 用户提供",
+        "sourceUrl": "https://www.news.cn/sports/20261019/d936630c9865470dbb3fe127cae79f8a/c.html",
+        "afterBlock": 22
+      }
+    ],
     "photoReports": [
+      {
+        "label": "新华社拍摄的2026年北京马拉松终点",
+        "url": "https://www.news.cn/sports/20261019/d936630c9865470dbb3fe127cae79f8a/c.html",
+        "credit": "雒圆／新华社"
+      },
       {
         "label": "路颖与次仁措姆在北京马拉松终点合影",
         "url": "https://www.chinanews.com.cn/ty/2026/10-18/10716599.shtml",
@@ -1326,11 +1363,52 @@
         "credit": "郑开马拉松组委会／中国新闻网"
       }
     ],
+    "avatar": "/marathon/images/athlete-portraits/14752711-portrait.webp",
+    "avatarCredit": "用户提供的路颖室外肖像，裁取头肩像",
     "name": "路颖",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "crop": [
+      200,
+      25,
+      800,
+      625
+    ],
+    "hideFigureCredits": true
   },
   "14702479": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14702479-track-2024.webp",
+        "alt": "李美珍佩戴紫色号码布，在全国田径大奖赛场边向镜头致意。",
+        "caption": "2024年全国田径大奖赛，李美珍在场边向镜头致意。",
+        "credit": "用户提供",
+        "afterBlock": 11
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14702479-xiamen-race.webp",
+        "alt": "身穿橙色背心的李美珍在厦门马拉松赛道上奔跑，号码布可见赛事冠名和姓名。",
+        "caption": "李美珍在厦门马拉松赛道上（资料照）。",
+        "credit": "受访者供图／厦门日报 · 用户提供",
+        "sourceUrl": "https://www.toutiao.com/article/7598749186980348470/",
+        "afterBlock": 13
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14702479-xiamen-2026.webp",
+        "alt": "李美珍展示2026年厦门马拉松的女子全场第五与中国籍女子第一名次牌。",
+        "caption": "2026年厦门马拉松，李美珍以2小时27分24秒获得女子第五、中国籍女子第一。",
+        "credit": "新华社记者魏培全 摄 · 用户提供",
+        "afterBlock": 16,
+        "sourceUrl": "https://h.xinhuaxmt.com/vh512/share/12918750?channel=jrtt"
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14702479-yangzhou-2026.webp",
+        "alt": "李美珍在2026年东亚半程马拉松锦标赛赛后，向镜头竖起双拇指。",
+        "caption": "2026年东亚半程马拉松锦标赛在扬州举行，李美珍以1小时10分37秒获得女子亚军。",
+        "credit": "新华社记者刘臻睿 摄 · 用户提供",
+        "afterBlock": 19,
+        "sourceUrl": "https://h.xinhuaxmt.com/vh512/share/13028152?channel=jrtt"
+      }
+    ],
     "photoReports": [
       {
         "label": "李美珍在厦门马拉松赛后展示成绩",
@@ -1343,8 +1421,17 @@
         "credit": "厦门工学院／中国新闻网"
       }
     ],
+    "avatar": "/marathon/images/athlete-portraits/14702479-portrait.webp",
+    "avatarCredit": "用户提供的李美珍赛前肖像，裁取头肩像",
     "name": "李美珍",
-    "status": "reported-image"
+    "status": "user-supplied",
+    "crop": [
+      102,
+      155,
+      662,
+      715
+    ],
+    "hideFigureCredits": true
   },
   "14714417": {
     "figures": [
