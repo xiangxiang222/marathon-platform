@@ -1097,16 +1097,73 @@
     "avatarSourceUrl": "https://h.xinhuaxmt.com/vh512/share/13203587?channel=jrtt"
   },
   "14693572": {
-    "figures": [],
+    "figures": [
+      {
+        "src": "/marathon/images/athlete-portraits/14693572-hangzhou-start.webp",
+        "alt": "杭州亚运会女子马拉松开跑前，张德顺佩戴55号号码布，举起双手向观众致意。",
+        "caption": "2023年杭州亚运会女子马拉松开跑前，张德顺举起双手向观众致意。",
+        "credit": "新华社记者江汉 摄 · 用户提供",
+        "sourceUrl": "https://news.ifeng.com/c/8Td0jZlksJE",
+        "afterBlock": 16
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14693572-hangzhou-finish.webp",
+        "alt": "张德顺在杭州亚运会女子马拉松赛后张开双臂，身披国旗。",
+        "caption": "以2小时27分55秒获得杭州亚运会女子马拉松银牌后，张德顺披着国旗庆祝。",
+        "credit": "新华社记者江汉 摄 · 用户提供",
+        "sourceUrl": "https://news.sohu.com/a/725878049_162758",
+        "afterBlock": 17
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14693572-xiamen.webp",
+        "alt": "张德顺身穿绿色背心，在2024年厦门马拉松终点举起右拳。",
+        "caption": "2024年厦门马拉松，张德顺以2小时26分53秒冲线，获女子第三名、国内女子第一名。",
+        "credit": "厦门马拉松赛事组委会供图 · 新华社发布 · 用户提供",
+        "sourceUrl": "https://k.sina.com.cn/article_1699432410_654b47da020016jpj.html",
+        "afterBlock": 18
+      },
+      {
+        "src": "/marathon/images/athlete-portraits/14693572-national-games.webp",
+        "alt": "十五运会女子马拉松终点，张德顺张开双臂冲过蓝色终点带。",
+        "caption": "2025年11月15日，代表云南队的张德顺以2小时30分20秒卫冕全运会女子马拉松冠军。",
+        "credit": "新华社记者丁汀 摄 · 用户提供",
+        "sourceUrl": "https://www.news.cn/sports/20251115/9ea7e31b7488485088230132cddbd23d/c.html",
+        "afterBlock": 26
+      }
+    ],
     "photoReports": [
       {
         "label": "张德顺在仁寿半程马拉松打破全国纪录",
         "url": "https://www.chinanews.com.cn/tp/2024/02-25/10169580.shtml",
         "credit": "刘忠俊／中国新闻网"
+      },
+      {
+        "label": "新华社记录张德顺获得杭州亚运会女子马拉松银牌",
+        "url": "https://news.sohu.com/a/725878049_162758",
+        "credit": "新华社"
+      },
+      {
+        "label": "新华社记录2024年厦门马拉松赛场",
+        "url": "https://www.news.cn/sports/20240107/316159d036ff4e859d5a1af165640b03/c.html",
+        "credit": "新华社"
+      },
+      {
+        "label": "新华社记录张德顺在十五运会女子马拉松冲线卫冕",
+        "url": "https://www.news.cn/sports/20251115/9ea7e31b7488485088230132cddbd23d/c.html",
+        "credit": "新华社"
       }
     ],
+    "avatar": "/marathon/images/athlete-portraits/14693572-portrait.webp",
+    "avatarCredit": "用户提供的中国队服肖像，裁取上半身",
+    "status": "user-supplied",
+    "crop": [
+      0,
+      0,
+      300,
+      300
+    ],
     "name": "张德顺",
-    "status": "reported-image"
+    "hideFigureCredits": true
   },
   "14264959": {
     "figures": [],

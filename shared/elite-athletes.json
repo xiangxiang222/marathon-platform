@@ -23521,8 +23521,8 @@
       "verifiedAt": "2026-11-12",
       "verificationNote": "",
       "nameVerificationStatus": "cross_checked_chinese_reporting",
-      "avatar": "/marathon/images/athletes/14693572.jpg",
-      "photoStatus": "verified_public_reporting",
+      "avatar": "/marathon/images/athlete-portraits/14693572-portrait.webp",
+      "photoStatus": "identified_portrait",
       "personalRecords": [
         {
           "discipline": "5000米",
@@ -23683,8 +23683,7 @@
       "sourceRank": "1",
       "seasonYear": 2026,
       "personalDetailsCheckedAt": "2026-11-12",
-      "avatarSourceUrl": "https://tv.cctv.com/2021/09/26/VIDElf3H3AyOLeaOvNIcsCD3210926.shtml",
-      "photoSourceTitle": "[全运会]张德顺女子马拉松夺冠 收获个人第二金",
+      "photoSourceTitle": "用户提供的张德顺头像",
       "biographySections": [
         {
           "id": "overview",

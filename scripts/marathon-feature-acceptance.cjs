@@ -39,11 +39,13 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
    ['解云策', '15073011', 4],
    ['彭建华', '14750662', 5],
    ['苏飞', '14811588', 5],
+   ['张德顺', '14693572', 4, '女子'],
  ];
- for (const [name, athleteId, photoCount] of suppliedProfiles) {
+ for (const [name, athleteId, photoCount, genderLabel] of suppliedProfiles) {
    const page = await browser.newPage({viewport:{width:390,height:900}});
    page.on('pageerror',error=>report.errors.push(error.message));
    await page.goto(base+'/news?tab=athlete',{waitUntil:'networkidle'});
+   if (genderLabel) await page.getByRole('button',{name:genderLabel,exact:true}).click();
    const row = page.locator('.person-row').filter({has:page.getByRole('heading',{name,exact:true})});
    const expectedPortrait = '/'+athleteId+'-portrait.webp';
    assert.ok((await row.locator('img').getAttribute('src')).endsWith(expectedPortrait));
