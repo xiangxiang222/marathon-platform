@@ -20,9 +20,6 @@ const athletes=roster.athletes.map(r=>{
  assert.ok(a?.article?.body||a?.body,`Missing reviewed article: ${r.name} (${id})`);
  assert.ok((r.activityEvidence||[]).some(e=>e.date>='2024-11-17'&&e.date<=AS_OF&&e.mark!=='DNS'),`Missing activity: ${r.name}`);
  const base={...(oldById.get(id)||{})};
- // The existing Zhang Deshun thumbnail is a group shot without an individual
- // identity marker; retain it in the legacy library, not as this portrait.
- if(id==='14693572'){base.avatar='';base.photoStatus='awaiting_identifiable_portrait';delete base.avatarSourceUrl;delete base.photoSourceTitle;}
  const article={...(a.article||{title:a.title,lead:a.lead,body:a.body})};
  article.body=article.body.replace(/〔(\d+)〕/g,'[S$1]').replace(/\[(\d+)\]/g,'[S$1]');article.version=3;article.updatedAt=AS_OF;
  article.characterCount=(article.body.match(/[\p{Script=Han}]/gu)||[]).length;
