@@ -30,6 +30,11 @@
 .journal-edition .section-caption .caption-title { flex: 1; font-family: var(--sans); font-weight: 650; color: var(--ink); font-size: 1.3125rem; line-height: 1.4; }
 .athlete-journal .athlete-season { margin: 3px 0 7px; color: var(--text-secondary); }
 .athlete-controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.division-tabs { display: flex; gap: 8rpx; margin: 0 0 16rpx; }
+.division-tabs button { flex: 1; margin: 0; padding: 0 6rpx; min-height: 72rpx; font-size: .9em; border-radius: 24rpx; color: var(--text-secondary); background: var(--subtle-bg); }
+.division-tabs button.on { color: var(--on-brand, #fff); background: var(--brand); font-weight: 600; }
+.division-tabs button::after { border: 0; }
+.division-caption { margin: 0 0 16rpx; color: var(--text-secondary); font-size: .85em; }
 .athlete-journal .gender-tabs { width: auto; gap: 2px; margin: 0; }
 .athlete-journal .gender-tabs button { flex: none; width: 54px; min-height: 38px; border: 0; border-radius: 2px; background: transparent; color: var(--text-secondary); }
 .athlete-journal .gender-tabs .on { color: #fff; background: #30322f; font-weight: 600; }

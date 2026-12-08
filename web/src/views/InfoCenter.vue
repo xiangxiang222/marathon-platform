@@ -44,9 +44,17 @@
         <details v-if="meta.rankingNotice" class="ranking-note">
           <summary>入选与排名口径<span v-if="meta.asOf"> · {{ meta.asOf }}</span></summary>
           <p>{{ meta.rankingNotice }}</p><p v-if="meta.activityRule">{{ meta.activityRule }}</p>
+          <p v-if="candidateScope">{{ candidateScope }}</p>
         </details>
       </div>
-      <div v-if="tab === 'athlete'" class="gender-tabs" aria-label="运动员性别"><button v-for="g in genders" :key="g.id" :class="{on:gender===g.id}" :aria-pressed="gender===g.id" type="button" @click="setGender(g.id)">{{ g.label }}</button></div>
+      <div v-if="tab === 'athlete'" class="athlete-filters">
+        <div class="gender-tabs division-tabs" role="group" aria-label="榜单组别">
+          <button v-for="entry in divisions" :key="entry.id" :class="{on:division===entry.id}" :aria-pressed="division===entry.id" type="button" @click="setAthleteFilter('division', entry.id)">{{ entry.label }}</button>
+        </div>
+        <div class="gender-tabs athlete-genders" role="group" aria-label="运动员性别">
+          <button v-for="entry in genders" :key="entry.id" :class="{on:gender===entry.id}" :aria-pressed="gender===entry.id" type="button" @click="setAthleteFilter('gender', entry.id)">{{ entry.label }}</button>
+        </div>
+      </div>
       <div v-if="tab === 'pacer'" class="pacer-race-filter"><label for="pacer-race">配速赛事</label><select id="pacer-race" :value="raceId" @change="setRace($event.target.value)"><option value="">全部赛事</option><option v-for="race in raceFilters" :key="race.id" :value="race.id">{{ race.name }} · {{ race.count }} 位</option></select><label for="pacer-target">完赛目标</label><select id="pacer-target" v-model="targetTime" @change="setTarget"><option value="">全部目标</option><option v-for="time in targetTimes" :key="time" :value="time">{{ time }}</option></select><button v-if="raceId || query || targetTime" type="button" @click="resetPacerFilters">重置</button></div>
       <div v-if="message" class="journal-state" role="alert"><span class="state-icon" aria-hidden="true">!</span><b>内容暂时无法加载</b><p>{{ message }}</p><button type="button" @click="load">重新加载</button></div>
       <div v-else-if="!ready" class="journal-state" role="status"><span class="loading-dot" aria-hidden="true"></span>正在加载内容…</div>
@@ -54,10 +62,10 @@
         <div class="journal-list">
         <router-link v-for="(row,index) in listedRows" :key="row.id" :to="rowLink(row)" :class="['journal-row', { 'person-row': isProfile }]">
           <template v-if="isProfile">
-            <span v-if="tab === 'athlete'" class="person-number" aria-hidden="true">{{ row.editorialOrigin === 'manual' && !row.seasonRank && !row.rank ? '—' : String(row.pbRank || row.seasonRank || row.rank || (page - 1) * 20 + index + 1).padStart(2,'0') }}</span>
+            <span v-if="tab === 'athlete'" class="person-number" :aria-label="athleteRankLabel(row, index)">{{ athleteRank(row, index) }}</span>
             <span class="person-portrait"><span aria-hidden="true">{{ row.name.slice(0,1) }}</span><img v-if="row.avatar || row.photo" :src="row.avatar || row.photo" :alt="row.name + '头像'" loading="lazy" @error="$event.target.hidden = true" /></span>
-            <div class="person-copy"><span class="row-kicker">{{ tab === 'pacer' ? (row.gender==='women'?'女子 · ':row.gender==='men'?'男子 · ':'')+'官方配速员' : (row.gender==='women'?'女子':'男子')+' · '+(row.editorialOrigin === 'manual' ? '运动员档案' : row.feature ? '人物专题 · PB榜' : (row.seasonYear || meta.seasonYear || currentYear)+'赛季') }}</span><h3>{{ row.name }}</h3><p v-if="tab !== 'pacer'" :class="{'feature-theme':row.feature}">{{ row.feature?.theme || row.seasonEventName || row.eventName || row.bio }}</p><template v-else><div v-if="row.raceBadges?.length" class="race-badges"><span v-for="(badge,bindex) in row.raceBadges" :key="badge.raceId + '-' + bindex" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '名单记录' }}</span></div><p v-else>{{ pacerRaceLabel(row) }}</p><p v-if="row.verifiedPacerRaceNames?.length" class="verified-race-label">曾任官兔 · {{ row.verifiedPacerRaceNames.join('、') }}</p></template></div>
-            <div class="person-time"><b>{{ tab === 'pacer' ? pacerTarget(row) || '查看任务' : row.feature ? row.personalBest : row.seasonBest || row.personalBestDisplay || row.personalBest }}</b><small>{{ tab === 'pacer' ? pacerTimeLabel(row) : row.feature ? '全马 PB' : row.seasonBest ? '赛季最佳' : '全马 PB' }}</small></div><span class="row-arrow" aria-hidden="true">›</span>
+            <div class="person-copy"><span class="row-kicker">{{ tab === 'pacer' ? (row.gender==='women'?'女子 · ':row.gender==='men'?'男子 · ':'')+'官方配速员' : athleteKicker(row) }}</span><h3>{{ row.name }}</h3><p v-if="tab !== 'pacer'" :class="{'feature-theme':row.feature}">{{ row.feature?.theme || (division ? row.divisionRanking?.venue : row.seasonEventName) || row.eventName || row.bio }}</p><template v-else><div v-if="row.raceBadges?.length" class="race-badges"><span v-for="(badge,bindex) in row.raceBadges" :key="badge.raceId + '-' + bindex" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '名单记录' }}</span></div><p v-else>{{ pacerRaceLabel(row) }}</p><p v-if="row.verifiedPacerRaceNames?.length" class="verified-race-label">曾任官兔 · {{ row.verifiedPacerRaceNames.join('、') }}</p></template></div>
+            <div class="person-time"><b>{{ tab === 'pacer' ? pacerTarget(row) || '查看任务' : athleteTime(row) }}</b><small>{{ tab === 'pacer' ? pacerTimeLabel(row) : athleteTimeLabel(row) }}</small></div><span class="row-arrow" aria-hidden="true">›</span>
           </template>
           <template v-else>
             <time v-if="newsTheme && tab==='race' && row.raceDate" class="dispatch-date" :datetime="row.raceDate"><b>{{ row.raceDate.slice(8) }}</b><span>{{ row.raceDate.slice(0,7) }}</span></time>
@@ -67,6 +75,13 @@
         </router-link>
         </div>
         <div v-if="!rows.length && newsTheme && !query && tab==='club'" class="journal-state"><b>还没有公开的跑团来稿</b><p>已发布的团练记录、参赛手记会出现在这里。</p><router-link to="/clubs">逛逛跑团 ↗</router-link></div>
+        <div v-else-if="!rows.length && tab === 'athlete' && division" class="journal-state">
+          <b>{{ query ? '本组未找到相关运动员' : `暂无${genderLabel}${divisionLabel}上榜` }}</b>
+          <p v-if="meta.asOf">统计截至 <time :datetime="meta.asOf">{{ meta.asOf }}</time>。</p>
+          <p v-if="coverageCount !== undefined">目前已核实的{{ genderLabel }}{{ divisionLabel }}上榜人数为 {{ coverageCount }} 位。</p>
+          <p v-if="candidateScope">{{ candidateScope }}</p>
+          <p v-if="query">可换一个姓名或清除搜索关键词。</p>
+        </div>
         <div v-else-if="!rows.length" class="journal-state"><span class="state-icon" aria-hidden="true">＋</span><b>{{ query ? '还没找到相关内容' : clubId ? '还没有发布跑团资讯' : isProfile ? '人物资料正在整理' : '这个栏目还没有新内容' }}</b><p>{{ query ? '换一个关键词试试。' : clubId ? '分享团练心得、赛事回顾或公众号好文。' : '稍后再来看看，或先逛逛其他栏目。' }}</p><router-link v-if="clubId && canManage" :to="'/clubs/'+clubId+'/news/manage'">发布第一篇</router-link><router-link v-else-if="tab === 'race'" :to="query ? { path: '/', query: { q: query } } : '/calendar'">去赛历查这场比赛</router-link><router-link v-else-if="!isProfile && !clubId" to="/news?tab=athlete">浏览运动员档案</router-link></div>
         <Pager :page="page" :pages="pages" @update:page="turnPage" />
       </template>
@@ -109,13 +124,20 @@ function loadPreviews(){
   }));
 }
 const genders=[{id:'men',label:'男子'},{id:'women',label:'女子'}];
+const divisions=[{id:'',label:'总榜'},{id:'professional',label:'专业组'},{id:'amateur',label:'大众跑者'}];
 const clubId=computed(()=>route.params.id||'');
 const tab=computed(()=>clubId.value?'club':tabs.some(t=>t.id===route.query.tab)?route.query.tab:'all');
 const newsTheme=computed(()=>clubId.value ? null : sections[tab.value]);
 const newsCover=computed(()=>import.meta.env.BASE_URL+'images/news-journal/'+tab.value+'.jpg');
 const isProfile=computed(()=>['athlete','pacer'].includes(tab.value));
-const rows=ref([]),page=ref(1),pages=ref(1),total=ref(0),ready=ref(false),message=ref(''),gender=ref('men'),draftQuery=ref(''),query=ref(''),meta=ref({}),clubName=ref(''),canManage=ref(false);
+const division=computed(()=>tab.value==='athlete' && divisions.some(entry=>entry.id===route.query.division) ? route.query.division : '');
+const gender=computed(()=>tab.value==='athlete' && route.query.gender==='women' ? 'women' : 'men');
+const divisionLabel=computed(()=>divisions.find(entry=>entry.id===division.value).label);
+const genderLabel=computed(()=>genders.find(entry=>entry.id===gender.value).label);
+const rows=ref([]),page=ref(1),pages=ref(1),total=ref(0),ready=ref(false),message=ref(''),draftQuery=ref(''),query=ref(''),meta=ref({}),clubName=ref(''),canManage=ref(false);
 const raceId=ref(''),raceFilters=ref([]),targetTime=ref(''),targetTimes=ref([]);
+const candidateScope=computed(()=>meta.value.candidateScope);
+const coverageCount=computed(()=>meta.value.coverage?.[gender.value]);
 const leadArticle=computed(()=>newsTheme.value && ['all','race'].includes(tab.value) && page.value===1 && !query.value ? rows.value[0] : null);
 const listedRows=computed(()=>leadArticle.value ? rows.value.slice(1) : rows.value);
 const sectionHeading=computed(()=>{
@@ -135,13 +157,22 @@ async function load(){const seq=++requestId;ready.value=false;message.value='';r
 if(isProfile.value)path='/content/profiles?type='+tab.value+(tab.value==='athlete'?'&collection=china-marathon&gender='+gender.value:raceId.value?'&raceId='+encodeURIComponent(raceId.value):'');
 else if(tab.value==='race')path='/news?';
 else path='/content/articles?'+(clubId.value?'clubId='+encodeURIComponent(clubId.value):tab.value==='all'?'':'category='+tab.value);
+if(tab.value==='athlete' && division.value)path+='&division='+division.value;
 if(tab.value==='pacer' && targetTime.value)path+='&targetTime='+encodeURIComponent(targetTime.value);
 const d=await api(path+(path.endsWith('?')?'':'&')+'page='+page.value+'&pageSize=20&q='+encodeURIComponent(query.value));if(seq!==requestId)return;
 rows.value=d.profiles||d.articles||d.news||[];total.value=d.total||0;pages.value=d.pages||1;page.value=d.page||1;meta.value=d.meta||{};if(tab.value==='pacer'){raceFilters.value=d.meta?.raceFilters||[];targetTimes.value=d.meta?.targetTimes||[];}
 }catch(e){if(seq===requestId)message.value='请稍后再试，或切换其他栏目继续浏览。';}finally{if(seq===requestId)ready.value=true;}}
 function search(){query.value=draftQuery.value.trim();page.value=1;load();}
 function turnPage(n){page.value=n;load();}
-function setGender(v){gender.value=v;page.value=1;load();}
+function setAthleteFilter(key,value){
+  const active=key==='division' ? division.value : gender.value;
+  if(value===active)return;
+  const nextQuery={...route.query};
+  if(value && value!=='men')nextQuery[key]=value;
+  else delete nextQuery[key];
+  delete nextQuery.page;
+  return router.push({query:nextQuery});
+}
 function setRace(value){
   const nextQuery={...route.query};
   if(value)nextQuery.raceId=value;
@@ -154,7 +185,40 @@ function resetPacerFilters(){
   if(raceId.value)setRace('');
   else load();
 }
-function rowLink(r){return isProfile.value?'/news/profiles/'+r.id:tab.value==='race'?'/news/'+r.id:'/news/articles/'+r.id;}
+function rowLink(row){
+  if(tab.value==='athlete'){
+    return {path:'/news/profiles/'+row.id,query:{
+      division:division.value || undefined,
+      gender:gender.value==='women' ? 'women' : undefined,
+    }};
+  }
+  return isProfile.value?'/news/profiles/'+row.id:tab.value==='race'?'/news/'+row.id:'/news/articles/'+row.id;
+}
+function athleteRank(row,index){
+  if(division.value)return row.divisionRank ? String(row.divisionRank).padStart(2,'0') : '—';
+  if(row.editorialOrigin==='manual' && !row.seasonRank && !row.rank)return '—';
+  return String(row.pbRank || row.seasonRank || row.rank || (page.value-1)*20+index+1).padStart(2,'0');
+}
+function athleteRankLabel(row,index){
+  const rank=athleteRank(row,index);
+  return rank==='—' ? undefined : `第 ${Number(rank)} 名`;
+}
+function athleteKicker(row){
+  const label=row.gender==='women' ? '女子' : '男子';
+  if(division.value)return `${label} · ${divisionLabel.value}`;
+  if(row.editorialOrigin==='manual')return `${label} · 运动员档案`;
+  return `${label} · ${row.feature ? '人物专题 · PB榜' : (row.seasonYear || meta.value.seasonYear || currentYear)+'赛季'}`;
+}
+function athleteTime(row){
+  if(division.value)return row.divisionRanking?.mark || row.personalBestDisplay || row.personalBest || '—';
+  return row.feature ? row.personalBest : row.seasonBest || row.personalBestDisplay || row.personalBest;
+}
+function athleteTimeLabel(row){
+  const isSeason=!division.value && !row.feature && row.seasonBest;
+  const date=division.value ? row.divisionRanking?.date || row.eventDate : isSeason ? row.seasonEventDate : row.eventDate;
+  const year=/^(\d{4})/.exec(date || '')?.[1];
+  return [isSeason ? '赛季最佳' : '全马 PB',year].filter(Boolean).join(' · ');
+}
 function pacerTarget(row) {
   if (raceId.value || targetTime.value) {
     const assignment=row.assignments?.find(item=>(!raceId.value || String(item.raceId)===raceId.value || item.raceProfileId===raceId.value) && (!targetTime.value || item.targetTime===targetTime.value));
@@ -171,7 +235,7 @@ function categoryName(v){return ({industry:'业界观察',club:'跑团来稿',st
 function authorLabel(row){return row.rights==='digest'?'跑圈编辑部':row.category==='club'&&row.rights==='original'?(row.authorName||row.author||row.clubName||row.source||''):'';}
 let disposed=false;
 const linkedRace=computed(()=>tab.value==='pacer' && typeof route.query.raceId==='string' ? route.query.raceId : '');
-watch([tab,clubId,linkedRace],([nextTab,nextClub,nextRace],previous)=>{
+watch([tab,clubId,linkedRace,division,gender],([nextTab,nextClub,nextRace],previous)=>{
   if(!previous || nextTab!==previous[0] || nextClub!==previous[1]){
     query.value='';draftQuery.value='';raceFilters.value=[];
   }
@@ -186,3 +250,18 @@ if(clubId.value)api('/clubs/'+clubId.value).then(d=>{if(disposed)return;clubName
 <style scoped src="../journal.css"></style>
 <style scoped src="../athlete-journal.css"></style>
 <style scoped src="../news-journal.css"></style>
+<style scoped>
+.athlete-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 8px 0 12px;
+}
+.athlete-filters .gender-tabs { margin: 0; }
+.athlete-filters .division-tabs { width: min(100%, 340px); }
+.athlete-filters .athlete-genders { width: min(100%, 184px); }
+.athlete-filters button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+</style>

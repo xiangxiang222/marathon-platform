@@ -6,6 +6,7 @@ const { likeParams } = require('./search-like');
 const { peopleEdition, reviewedPacerRosters } = require('./runner-workflow-people');
 const { toPacerPeople } = require('./pacer-people');
 const { installProfiles, mountProfiles, publicDataset, publicOne } = require('./content-profiles');
+const { divisions, parseDivision, divisionProfile } = require('./athlete-divisions');
 
 function installContent(db) {
   installProfiles(db);
@@ -107,6 +108,9 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
     if(type!=='athlete')return data;
     const feature=readProfileData('athleteFeature',{includeUnranked:true}), byId=new Map(data.profiles.map(p=>[p.id,p]));
     for(const p of feature.profiles)byId.set(p.id,{...byId.get(p.id),...p});
+    for (const athlete of divisions.athletes) {
+      if (!byId.has(athlete.profileId)) byId.set(athlete.profileId, divisionProfile(athlete));
+    }
     return {...data,profiles:[...byId.values()]};
   }
   mountProfiles(app,{root,getDb,requireAdmin,readBase:editorialBase});
@@ -186,11 +190,13 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
   app.get(root + '/content/profiles', (req,res) => {
     const types = ['athlete','pacer'].includes(req.query.type) ? [req.query.type] : ['athlete','pacer'];
     const featureRequested=types.length===1&&types[0]==='athlete'&&req.query.collection==='china-marathon';
+    const division = featureRequested ? parseDivision(req.query.division) : '';
     const datasets = types.map(type=>{
+      if (division) return divisions.list(division, publicDataset(getDb(), type, editorialBase(type)).profiles);
       const base=readProfileData(featureRequested?'athleteFeature':type),data=publicDataset(getDb(),type,base);
       if(featureRequested){
         const ids=new Set(base.profiles.map(p=>p.id));
-        data.profiles=data.profiles.filter(p=>ids.has(p.id));
+        data.profiles=data.profiles.filter(p=>ids.has(p.id)).map(profile => divisions.enrich(profile, false));
         if (['men','women'].includes(req.query.gender)) {
           data.meta.asOf = data.meta.rankingDates?.[req.query.gender] || data.meta.asOf;
         }
@@ -213,17 +219,33 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
       meta.targetTimes=[...new Set(allProfiles.flatMap(p=>(p.assignments||[]).filter(inRace).map(a=>a.targetTime)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
       meta.selectedRaceId=raceId;
     }
-    const rows = allProfiles.filter(p => (!req.query.gender || p.gender === req.query.gender) && (!(raceId||target) || p.type==='pacer'&&(p.assignments||[]).some(a=>inRace(a)&&(!target||a.targetTime===target))) && (!q || [p.name,p.nameEn,p.bio,p.article?.body,...(p.targetTimes||[]),...(p.assignments||[]).flatMap(a=>[a.raceName,a.targetTime,a.city]), ...(p.pacerGroups || []).flatMap(g => [g.label,g.targetTime,...(g.names || [])])].join(' ').toLowerCase().includes(q)));
+    const rows = allProfiles.filter(profile => {
+      if (req.query.gender && profile.gender !== req.query.gender) return false;
+      if ((raceId || target) && (profile.type !== 'pacer'
+        || !(profile.assignments || []).some(a => inRace(a) && (!target || a.targetTime === target)))) return false;
+      if (!q) return true;
+      const names = [profile.name, profile.nameEn];
+      const searchable = division ? names : [
+        ...names, profile.bio, profile.article?.body, ...(profile.targetTimes || []),
+        ...(profile.assignments || []).flatMap(a => [a.raceName, a.targetTime, a.city]),
+        ...(profile.pacerGroups || []).flatMap(g => [g.label, g.targetTime, ...(g.names || [])]),
+      ];
+      return searchable.join(' ').toLowerCase().includes(q);
+    });
     const page = slicePage(rows, { page:1,pageSize:20,...req.query });
     res.json({ profiles:page.rows,total:page.total,page:page.page,pages:page.pages,pageSize:page.pageSize,meta });
   });
   app.get(root + '/content/profiles/:id', (req,res) => {
     const editorial=publicOne(getDb(),req.params.id,editorialBase);
     if(editorial===null)return fail(res,404,'没有这份人物档案');
-    if(editorial)return res.json(editorial);
+    if(editorial)return res.json({...editorial,profile:divisions.enrich(editorial.profile)});
     for (const type of ['athleteFeature','athlete','pacer','pacerRace','privatePacer','historicalAthlete']) {
       const data = publicDataset(getDb(),type==='athleteFeature'?'athlete':type,readProfileData(type,{includeUnranked:true})), profile = data.profiles.find(p => p.id === req.params.id);
-      if (profile) return res.json({ profile,meta:data.meta });
+      if (profile) return res.json({ profile:divisions.enrich(profile),meta:data.meta });
+    }
+    const candidate = divisions.athletes.find(athlete => athlete.profileId === req.params.id);
+    if (candidate) {
+      return res.json({ profile: divisions.enrich(divisionProfile(candidate)), meta: {} });
     }
     fail(res,404,'没有这份人物档案');
   });

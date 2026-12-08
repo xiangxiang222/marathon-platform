@@ -4,7 +4,9 @@ const Database=require('better-sqlite3');
 const express=require('express'),request=require('supertest');
 const {mountContent}=require('../src/content');
 const {installProfiles,publicDataset}=require('../src/content-profiles');
+const { buildDivisionEdition } = require('../src/athlete-divisions');
 const feature=require('../../shared/china-marathon-feature.json');
+const edition = require('../../shared/china-marathon-divisions.json');
 const root=path.resolve(__dirname,'../..'),seconds=s=>s.split(':').reduce((n,v)=>n*60+Number(v),0);
 test('dated PB collection has 40 evidence-linked identities and keeps activity separate from PB validity',()=>{
  assert.equal(feature.athletes.length,40);
@@ -67,4 +69,123 @@ test('unranked women retain their public story links without appearing on the PB
 
 test('prose edits and withdrawals respect the dated collection result evidence',()=>{
  const db=new Database(':memory:');try{installProfiles(db);const base=feature.athletes[0];db.prepare('INSERT INTO content_profiles(id,type,origin,public_state,published_patch,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)').run(base.id,'athlete','collected','published',JSON.stringify({personalBest:'2:00:00',gender:'women',article:{title:'编辑修订',body:'编辑补充正文'}}),'test','2026-11-17','2026-11-17');const publicProfile=publicDataset(db,'athlete',{meta:{},profiles:[base]}).profiles[0];assert.equal(publicProfile.article.title,'编辑修订');assert.equal(publicProfile.personalBest,base.personalBest);assert.equal(publicProfile.gender,base.gender);assert.equal(publicProfile.pbRank,base.pbRank);db.prepare("UPDATE content_profiles SET public_state='archived' WHERE id=?").run(base.id);assert.equal(publicDataset(db,'athlete',{meta:{},profiles:[base]}).profiles.length,0);}finally{db.close();}
+});
+
+test('division rankings use cutoff-day identity, recent full finishes and stable tied places', () => {
+  const profile = (index, overrides = {}) => ({
+    profileId: 'athlete-test-' + index,
+    gender: 'women',
+    status: 'amateur',
+    identity: { asOf: '2026-12-08' },
+    pb: { mark: '2:59:00', date: '2026-09-0' + (index % 9 + 1) },
+    activity: { date: '2026-11-01' },
+    ...overrides,
+  });
+  const rows = [
+    profile(1, { pb: { mark: '2:50:00', date: '2026-01-01' } }),
+    profile(2, { pb: { mark: '2:50:00', date: '2025-12-01' } }),
+    ...Array.from({ length: 9 }, (_, index) => profile(index + 3)),
+    profile(20, { status: 'transition' }),
+    profile(21, { activity: { date: '2024-12-07' } }),
+    profile(22, { identity: { asOf: '2026-12-08', effectiveFrom: '2027-01-01' } }),
+  ];
+  const data = buildDivisionEdition({ ...edition, athletes: rows });
+  const publicProfiles = rows.map(row => ({ id: row.profileId, gender: row.gender }));
+  const result = data.list('amateur', publicProfiles);
+  assert.equal(result.meta.coverage.women, 10);
+  assert.deepEqual(result.profiles.slice(0, 3).map(row => [row.id, row.divisionRank]),
+    [['athlete-test-2', 1], ['athlete-test-1', 1], ['athlete-test-9', 3]]);
+  assert.ok(!result.profiles.some(row => Number(row.id.split('-').at(-1)) >= 20));
+  const filtered = data.list('amateur', publicProfiles.filter(row => row.id !== 'athlete-test-2'));
+  assert.equal(filtered.profiles[0].divisionRank, 1);
+  assert.equal(filtered.profiles[1].divisionRank, 3);
+  assert.equal(filtered.meta.coverage.women, 9);
+  assert.equal(data.enrich({ id: 'athlete-test-20' }).competitionIdentity.status, 'transition');
+  assert.equal(data.enrich({ id: 'athlete-test-20' }).divisionRanking, undefined);
+});
+
+test('published division lists expose audited evidence and preserve old links and rank during search', async () => {
+  const db = new Database(':memory:');
+  installProfiles(db);
+  const app = express();
+  mountContent(app, { BASE: '/marathon', getDb: () => db, userFrom: () => null, requireAdmin: () => false });
+  const endpoint = '/marathon/api/content/profiles';
+  const params = { type: 'athlete', collection: 'china-marathon' };
+  const candidates = new Set();
+  const reviewed = new Map();
+  for (const row of edition.athletes) {
+    assert.ok(!reviewed.has(row.profileId), row.name);
+    reviewed.set(row.profileId, row);
+  }
+  const athleticsIds = edition.athletes.flatMap(row => row.worldAthleticsId ? [row.worldAthleticsId] : []);
+  assert.equal(new Set(athleticsIds).size, athleticsIds.length);
+  try {
+    for (const division of ['professional', 'amateur']) {
+      for (const gender of ['men', 'women']) {
+        const { body: list } = await request(app).get(endpoint).query({ ...params, division, gender }).expect(200);
+        assert.ok(list.total > 0, division + ' ' + gender);
+        assert.equal(list.meta.coverage[gender], list.total);
+        assert.equal(list.meta.selectedDivision, division);
+        assert.equal(list.meta.asOf, edition.asOf);
+        assert.ok(list.meta.candidateScope);
+        for (const row of list.profiles) {
+          assert.ok(!candidates.has(row.id), row.id);
+          candidates.add(row.id);
+          assert.equal(row.gender, gender);
+          assert.equal(row.competitionIdentity.status, division);
+          assert.match(row.competitionIdentity.sourceUrl, /^https:\/\//);
+          assert.match(row.divisionRanking.sourceUrl, /^https:\/\//);
+          assert.equal(row.divisionRank, row.divisionRanking.rank);
+          const entry = reviewed.get(row.id);
+          for (const result of [entry.pb, entry.activity]) {
+            assert.match(result.mark, /^\d:[0-5]\d:[0-5]\d$/);
+            assert.match(result.date, /^\d{4}-\d{2}-\d{2}$/);
+            assert.match(result.sourceUrl, /^https:\/\//);
+          }
+          assert.ok(entry.activity.date >= edition.activityWindowStart && entry.activity.date <= edition.asOf);
+        }
+        if (list.total > 1) {
+          const { body: next } = await request(app).get(endpoint).query({ ...params, division, gender, pageSize: 1, page: 2 }).expect(200);
+          assert.equal(next.profiles[0].id, list.profiles[1].id);
+          assert.equal(next.profiles[0].divisionRank, list.profiles[1].divisionRank);
+        }
+        const last = list.profiles.at(-1);
+        const { body: search } = await request(app).get(endpoint).query({ ...params, division, gender, q: last.name, pageSize: 1 }).expect(200);
+        assert.equal(search.profiles[0].id, last.id);
+        assert.equal(search.profiles[0].divisionRank, last.divisionRank);
+        assert.equal(search.meta.coverage[gender], list.total);
+        const { body: { profile } } = await request(app).get(endpoint + '/' + last.id).expect(200);
+        assert.deepEqual(profile.divisionRanking, last.divisionRanking);
+      }
+    }
+    const { body: { total, profiles } } = await request(app).get(endpoint).query({ ...params, gender: 'women', division: 'unsupported' }).expect(200);
+    assert.equal(total, 20);
+    const zhu = profiles.find(row => row.name === '朱卿');
+    assert.equal(zhu.pbRank, 14);
+    assert.equal(zhu.personalBest, '2:27:26');
+    assert.equal(zhu.competitionIdentity.status, 'transition');
+    assert.ok(!candidates.has(zhu.id));
+
+    const { body: { profile: he } } = await request(app).get(endpoint + '/athlete-14862415').expect(200);
+    assert.equal(he.name, '何巫呷');
+    assert.equal(he.personalBest, he.divisionRanking.mark);
+    assert.equal(he.personalRecords.find(record => record.discipline === '全程马拉松').mark, he.personalBest);
+    if (he.article) assert.doesNotMatch(he.article.body, /个人最佳.{0,15}2:38:30/);
+    const { body: { profile: li } } = await request(app).get(endpoint + '/athlete-14326996').expect(200);
+    assert.equal(li.name, '李子成');
+    assert.equal(li.divisionRanking.mark, '2:11:49');
+    assert.match(li.competitionIdentity.pbIdentityLabel, /山东省体工队/);
+
+    const { body: before } = await request(app).get(endpoint).query({ ...params, division: 'professional', gender: 'men' }).expect(200);
+    const first = before.profiles[0];
+    db.prepare('INSERT INTO content_profiles(id,type,origin,public_state,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?)')
+      .run(first.id, 'athlete', 'collected', 'archived', 'test', edition.asOf, edition.asOf);
+    const { body: after } = await request(app).get(endpoint).query({ ...params, division: 'professional', gender: 'men' }).expect(200);
+    assert.equal(after.total, before.total - 1);
+    assert.deepEqual(after.profiles.map(row => [row.id, row.divisionRank]),
+      before.profiles.slice(1).map(row => [row.id, row.divisionRank]));
+    await request(app).get(endpoint + '/' + first.id).expect(404);
+  } finally {
+    db.close();
+  }
 });

@@ -128,6 +128,41 @@ async function main() {
     assert.equal(url.searchParams.get('q'), '张 德顺&');
     const shared = f.page.onShareAppMessage(); assert.match(shared.path, /tab=athlete/);
   });
+  await check('Split rankings keep their original placement, coverage and shared filter', async () => {
+    const f = fixture();
+    f.setReply(() => Promise.resolve({
+      profiles: [{ ...woman, pbRank: 2, divisionRank: 5, divisionRanking: { mark: '2:27:00', date: '2026-10-03' } }],
+      total: 1, page: 1, pages: 1,
+      meta: { asOf: '2026-12-08', coverage: { men: 3, women: 6, total: 9 }, candidateScope: '核查范围' },
+    }));
+    f.page.onLoad({ tab: 'athlete', gender: 'women', division: 'amateur' });
+    f.page.onShow();
+    await settle();
+    assert.match(f.requests().at(-1).url, /gender=women&division=amateur/);
+    assert.equal(f.page.data.rows[0].number, '05');
+    assert.equal(f.page.data.rows[0].divisionPbDate, '2026');
+    assert.equal(f.page.data.divisionCount, 6);
+    assert.match(f.page.onShareAppMessage().path, /gender=women&division=amateur/);
+    f.page.setData({ page: 2 });
+    await f.page.setDivision(event({ division: 'professional' }));
+    assert.match(f.requests().at(-1).url, /division=professional&page=1/);
+    await f.page.setDivision(event({ division: '' }));
+    assert.doesNotMatch(f.requests().at(-1).url, /division=/);
+
+    const detail = fixture('detail');
+    const identitySource = 'https://example.org/official-interview';
+    detail.setReply(() => Promise.resolve({ profile: {
+      ...woman,
+      competitionIdentity: { status: 'amateur', label: '大众跑者', sourceUrl: identitySource },
+      divisionRanking: { division: 'amateur', rank: 5 },
+    } }));
+    detail.page.onLoad({ type: 'profile', id: woman.id, gender: 'women', division: 'amateur' });
+    await settle();
+    assert.match(detail.page.data.backUrl, /tab=athlete&gender=women&division=amateur/);
+    assert.doesNotMatch(detail.page.onShareAppMessage().path, /division=/);
+    detail.page.copyPhotoLink(event({ url: identitySource }));
+    assert.equal(detail.clipboard.at(-1), identitySource);
+  });
   await check('Only the newest list request may update rows or report an error; unload ignores pending results', async () => {
     const f = fixture(), first = deferred(), second = deferred(); let index = 0;
     f.setReply(() => (++index === 1 ? first : second).promise); f.page.setData({ tab: 'athlete', isProfile: true });

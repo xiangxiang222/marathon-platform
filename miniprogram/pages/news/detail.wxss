@@ -26,6 +26,10 @@
 .pacer-reader .profile-hero{border-color:var(--brand)}
 .runner-reader .profile-name,.runner-reader .detail-title{font-family:var(--sans);font-size:calc(70rpx + var(--font-delta, 0px));line-height:1.22}
 .runner-reader .pb-panel{margin-top:20rpx;padding:0;border:0}
+.competition-identity { display: grid; gap: 8rpx; margin: 24rpx 0; padding: 16rpx 22rpx; border: 1px solid var(--border); border-radius: 20rpx; font-size: .9em; color: var(--text-secondary); }
+.competition-identity > view:first-child { font-weight: 600; color: var(--text); }
+.competition-identity button { margin: 0; padding: 0; text-align: left; font-size: .94em; color: var(--brand); background: transparent; line-height: 1.5; }
+.competition-identity button::after { border: 0; }
 .runner-reader .pb-panel>text:last-child{font:italic calc(58rpx + var(--font-delta, 0px)) var(--sans);color:var(--brand)}
 .pacer-reader .pb-panel>text:last-child{color:var(--brand)}
 .runner-reader .profile-portrait{border-radius:3rpx}

@@ -24,6 +24,35 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  for(const figure of await photos.all()){const img=figure.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(image=>image.decode());assert.ok(await img.getAttribute('alt'));assert.match(await figure.locator('figcaption a').first().getAttribute('href'),/^https?:/);}
  await page.locator('.profile-portrait img').evaluate(img=>img.decode());assert.equal(await page.locator('.source-box,.inline-citation').count(),0);assert.ok(await page.locator('.article-contents a').count()>0);await page.getByRole('button',{name:'收藏档案',exact:true}).click();assert.equal(await page.getByRole('button',{name:'已收藏',exact:true}).getAttribute('aria-pressed'),'true');await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'已收藏',exact:true}).waitFor();await page.locator('.chapter-index summary').click();await page.locator('.article-contents a').first().click();assert.ok((await page.evaluate(()=>location.hash)).includes('#chapter-'));const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(overflow.scroll<=width+1,JSON.stringify(overflow));await page.screenshot({path:path.join(OUT,'profile-'+width+'.png'),fullPage:true});report.screenshots.push('women-'+width+'.png','profile-'+width+'.png');await ctx.close();}
  assert.deepEqual(report.errors,[]);report.checks.push('320/390/1440px list, gender switch, full reader without research citations, TOC, persistent bookmark and no horizontal overflow');
+ const split = await get('/content/profiles?type=athlete&collection=china-marathon&gender=women&division=amateur');
+ const runner = split.profiles.at(-1);
+ assert.ok(runner);
+ const rankingPage = await browser.newPage({ viewport: { width: 390, height: 900 } });
+ rankingPage.on('pageerror', error => report.errors.push(error.message));
+ await rankingPage.goto(base+'/news?tab=athlete&gender=women&division=amateur', { waitUntil: 'networkidle' });
+ assert.equal(await rankingPage.getByRole('button', { name: '大众跑者', exact: true }).getAttribute('aria-pressed'), 'true');
+ assert.equal(await rankingPage.locator('.person-row').count(), split.total);
+ const row = rankingPage.locator('.person-row').filter({ has: rankingPage.getByRole('heading', { name: runner.name, exact: true }) });
+ const search = rankingPage.getByRole('textbox', { name: '搜索运动员姓名' });
+ await search.fill(runner.name);
+ await search.press('Enter');
+ await rankingPage.waitForFunction(() => document.querySelectorAll('.person-row').length === 1);
+ assert.equal(Number(await row.locator('.person-number').textContent()), runner.divisionRank);
+ assert.match(await row.locator('.person-time').innerText(), new RegExp(runner.divisionRanking.mark));
+ await row.click();
+ const facts = rankingPage.locator('.competition-facts');
+ await facts.waitFor();
+ assert.match(await facts.innerText(), new RegExp(runner.competitionIdentity.label));
+ assert.equal(await facts.getByRole('link', { name: '核对成绩' }).getAttribute('href'), runner.divisionRanking.sourceUrl);
+ await rankingPage.getByRole('link', { name: /女子大众跑者第/ }).click();
+ await rankingPage.waitForURL(url => url.searchParams.get('division') === 'amateur' && url.searchParams.get('gender') === 'women');
+ await rankingPage.getByRole('button', { name: '专业组', exact: true }).click();
+ await rankingPage.waitForURL(url => url.searchParams.get('division') === 'professional');
+ await rankingPage.locator('.person-row').first().waitFor();
+ await rankingPage.screenshot({ path: path.join(OUT, 'professional-women-390.png') });
+ report.screenshots.push('professional-women-390.png');
+ await rankingPage.close();
+ report.checks.push('Division deep links, search keeps audited ranks, source links and return to the selected board');
  const suppliedProfiles = [
    ['丰配友', '14913520', 4],
    ['何杰', '14795227', 4],
