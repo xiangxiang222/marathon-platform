@@ -295,7 +295,13 @@
         "src": "/marathon/images/athlete-portraits/14920920-programming.webp",
         "afterBlock": 2
       }
-    ]
+    ],
+    "portrait": {
+      "src": "/marathon/images/athlete-portraits/14920920-portrait.webp",
+      "sourceUrl": "https://m.thepaper.cn/baijiahao_25208870",
+      "credit": "厦门日报／澎湃新闻转载",
+      "alt": "黄雪梅戴着透明镜片的圆框眼镜，在奖杯和奖牌前微笑。"
+    }
   },
   "athlete-14865815": {
     "title": "黄菲，午饭以前跑完这一程",
@@ -615,7 +621,13 @@
         "src": "/marathon/images/athlete-portraits/15181486-jining-2026.webp",
         "afterBlock": 20
       }
-    ]
+    ],
+    "portrait": {
+      "src": "/marathon/images/athlete-portraits/15181486-portrait.webp",
+      "sourceUrl": "https://m.163.com/dy/article/JFC70SOH05564V6S.html",
+      "credit": "女子跑步／网易号，原报道未单列摄影者",
+      "alt": "孙艳君戴着透明镜片眼镜，身穿浅绿色运动背心，正面微笑。"
+    }
   },
   "athlete-amateur-wang-le": {
     "title": "王乐，消防站门前的路",
