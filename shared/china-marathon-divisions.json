@@ -772,6 +772,199 @@
         "mark": "2:34:00",
         "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235594?eventId=10229534"
       }
+    },
+    {
+      "profileId": "athlete-men-3",
+      "worldAthleticsId": "14523268",
+      "name": "杨绍辉",
+      "gender": "men",
+      "status": "professional",
+      "identity": {
+        "label": "云南省呈贡体育训练基地专业运动员",
+        "sourceTitle": "云南日报 · 杨绍辉谈在呈贡基地训练 16 年及训练保障",
+        "sourceUrl": "https://ynrb-wap.yndaily.com/news_details.html?from=web&eid=1e33287be8f48273",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:07:09",
+        "date": "2023-12-03",
+        "venue": "福冈国际马拉松",
+        "sourceUrl": "https://www.fukuoka-international-marathon.jp/wp-content/uploads/2024/05/a0c665395a40efd958dd4ff68c166ec0.pdf"
+      },
+      "activity": {
+        "date": "2026-12-06",
+        "mark": "2:12:42",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229634"
+      }
+    },
+    {
+      "profileId": "athlete-men-6",
+      "worldAthleticsId": "14694073",
+      "name": "陈天宇",
+      "gender": "men",
+      "status": "professional",
+      "identity": {
+        "label": "专业马拉松运动员，曾由中国田径队派遣参赛",
+        "sourceTitle": "中国田径协会 · 中国田径队派陈天宇参加亚洲马拉松锦标赛",
+        "sourceUrl": "https://www.athletics.org.cn/news/marathon/2025/0403/646070.html",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:08:11",
+        "date": "2023-10-29",
+        "venue": "北京马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7191912?eventId=10229634"
+      },
+      "activity": {
+        "date": "2026-10-18",
+        "mark": "2:09:09",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235591?eventId=10229634"
+      }
+    },
+    {
+      "profileId": "athlete-14811588",
+      "worldAthleticsId": "14811588",
+      "name": "苏飞",
+      "gender": "men",
+      "status": "professional",
+      "identity": {
+        "label": "宁夏田径队中长跑马拉松组运动员",
+        "sourceTitle": "宁夏日报 · 宁夏体育运动训练管理中心确认苏飞代表宁夏队参加全国田径大奖赛",
+        "sourceUrl": "https://szb.nxrb.cn/nxrb/pc/con/202607/24/content_207317.html",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:10:06",
+        "date": "2026-03-15",
+        "venue": "首尔马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235569?eventId=10229634"
+      },
+      "activity": {
+        "date": "2026-12-06",
+        "mark": "2:15:49",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229634"
+      }
+    },
+    {
+      "profileId": "athlete-14893307",
+      "worldAthleticsId": "14893307",
+      "name": "沈妮",
+      "gender": "women",
+      "status": "professional",
+      "identity": {
+        "label": "湖北省田径队运动员",
+        "sourceTitle": "NuclearKitty 女子跑团 · 2026 春季选手近况及石鹏访谈",
+        "sourceUrl": "https://www.toutiao.com/article/7633751042895528490/",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:28:47",
+        "date": "2024-11-03",
+        "venue": "北京马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7207358?eventId=10229534"
+      },
+      "activity": {
+        "date": "2026-03-29",
+        "mark": "2:38:46",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7237041?eventId=10229534"
+      }
+    },
+    {
+      "profileId": "athlete-14796252",
+      "worldAthleticsId": "14796252",
+      "name": "张珊珊",
+      "gender": "women",
+      "status": "professional",
+      "identity": {
+        "label": "贵州省田径队运动员",
+        "sourceTitle": "贵州省体育局 · 贵州健儿在全国田径大奖赛第 2 站斩获 3 银 1 铜",
+        "sourceUrl": "https://share.eyesnews.cn/news/news-news_detail-news_id-11515117160821.html",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:29:43",
+        "date": "2026-03-22",
+        "venue": "无锡马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235574?eventId=10229534"
+      },
+      "activity": {
+        "date": "2026-10-18",
+        "mark": "2:33:46",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235591?eventId=10229534"
+      }
+    },
+    {
+      "profileId": "athlete-14801514",
+      "worldAthleticsId": "14801514",
+      "name": "姚妙",
+      "gender": "women",
+      "status": "professional",
+      "identity": {
+        "label": "独立职业跑者，兼跑越野和公路马拉松",
+        "sourceTitle": "时尚 COSMO · 姚妙讲述离开专业队后的职业道路",
+        "sourceUrl": "https://www.toutiao.com/article/7657169012509377039/",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:30:13",
+        "date": "2025-11-30",
+        "venue": "上海马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7222085?eventId=10229534"
+      },
+      "activity": {
+        "date": "2026-12-06",
+        "mark": "2:33:00",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229534"
+      }
+    },
+    {
+      "profileId": "athlete-15058844",
+      "worldAthleticsId": "15058844",
+      "name": "冯丹",
+      "gender": "women",
+      "status": "professional",
+      "identity": {
+        "label": "河南省中长跑队注册运动员",
+        "sourceTitle": "NuclearKitty 女子跑团 · 冯丹注册河南并加入专业队",
+        "sourceUrl": "https://www.toutiao.com/article/7629171865373688372/",
+        "asOf": "2026-12-08",
+        "effectiveFrom": "2026-01-01"
+      },
+      "pb": {
+        "mark": "2:30:22",
+        "date": "2026-10-18",
+        "venue": "西安马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7236089?eventId=10229534"
+      },
+      "activity": {
+        "date": "2026-10-18",
+        "mark": "2:30:22",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7236089?eventId=10229534"
+      }
+    },
+    {
+      "profileId": "athlete-15181486",
+      "worldAthleticsId": "15181486",
+      "name": "孙艳君",
+      "gender": "women",
+      "status": "amateur",
+      "identity": {
+        "label": "保险公司销售人员、业余跑者",
+        "sourceTitle": "南方都市报 · 孙艳君谈本职工作与业余马拉松",
+        "sourceUrl": "https://m.mp.oeeee.com/a/BAAFRD0000202601091506684.html",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:44:26",
+        "date": "2026-03-22",
+        "venue": "武汉马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7238456?eventId=10229534"
+      },
+      "activity": {
+        "date": "2026-10-18",
+        "mark": "2:47:31",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235592?eventId=10229534"
+      }
     }
   ]
 }

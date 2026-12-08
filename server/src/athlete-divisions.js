@@ -1,8 +1,9 @@
 'use strict';
 
 const edition = require('../../shared/china-marathon-divisions.json');
+const stories = require('../../shared/china-marathon-division-profiles.json');
 const labels = { professional: '专业组', amateur: '大众跑者' };
-const limits = { professional: 20, amateur: 10 };
+const divisionLimit = 20;
 const genders = ['men', 'women'];
 
 function parseDivision(value) {
@@ -29,7 +30,7 @@ function buildDivisionEdition(data) {
           && (!athlete.identity.effectiveFrom || athlete.identity.effectiveFrom <= data.asOf))
         .sort((a, b) => seconds(a.pb.mark) - seconds(b.pb.mark) || a.pb.date.localeCompare(b.pb.date)
           || a.profileId.localeCompare(b.profileId))
-        .slice(0, limits[division]);
+        .slice(0, divisionLimit);
 
       let rank;
       rankedIds.forEach((athlete, index) => {
@@ -76,7 +77,7 @@ function buildDivisionEdition(data) {
       meta: {
         selectedDivision: division,
         asOf: data.asOf,
-        rankingNotice: labels[division] + '按榜单截止日的身份分组，以获认可的全马个人最好枪声成绩排序，同成绩并列。',
+        rankingNotice: labels[division] + '按榜单截止日的身份分组。男子、女子各列最多 ' + divisionLimit + ' 位，以获认可的全马个人最好枪声成绩排序，同成绩并列。',
         activityRule: '分榜要求在 ' + data.activityWindowStart + ' 至 ' + data.asOf + ' 至少完赛一场正式全马。',
         candidateScope: data.candidateScope,
         coverage: { men: publicIds.men.length, women: publicIds.women.length, total: rows.length },
@@ -90,7 +91,8 @@ function buildDivisionEdition(data) {
 function updateSeasonProfile(profile, athlete, ranking) {
   const { mark, date, venue, sourceUrl } = ranking;
   if (profile.personalBest === mark && profile.eventDate === date) return profile;
-  const hasGeneratedStory = profile.biographySource === 'world_athletics_records' && !profile.editorialOrigin;
+  const hasGeneratedStory = profile.biographySource === 'world_athletics_records'
+    && !profile.editorialOrigin && !profile.article?.editorial;
   return {
     ...profile,
     ...(hasGeneratedStory ? { bio: divisionProfile(athlete).bio, article: undefined } : {}),
@@ -126,5 +128,36 @@ function divisionProfile(athlete) {
   };
 }
 
+function withDivisionStory(profile) {
+  const story = stories[profile.id];
+  if (!story || profile.feature) return profile;
+  const { title, lead, body, updatedAt, version, figures, portrait, photoReports } = story;
+  const sources = [...(profile.sources || [])];
+  let nextSource = 1 + Math.max(0, ...sources.map(source => Number(source.id?.slice(1)) || 0));
+  const sourceIds = story.sources.map(({ label, url }) => {
+    const existing = sources.find(source => source.url === url && source.id);
+    if (existing) return existing.id;
+    const id = 'S' + nextSource++;
+    sources.push({ id, title: label, url, retrievedAt: updatedAt });
+    return id;
+  });
+  return {
+    ...profile,
+    ...(portrait ? {
+      avatar: portrait.src, avatarSourceUrl: portrait.sourceUrl,
+      photoSourceTitle: portrait.credit, photoStatus: 'identified_portrait',
+    } : {}),
+    bio: lead,
+    sources,
+    article: {
+      title, lead, updatedAt, version, sourceIds, editorial: true,
+      figures: figures || [],
+      photoReports: photoReports || [],
+      body: body.replace(/\[S(\d+)\]/g, (reference, index) => '[' + (sourceIds[index - 1] || reference.slice(1, -1)) + ']'),
+      characterCount: (body.match(/\p{Script=Han}/gu) || []).length,
+    },
+  };
+}
+
 const divisions = buildDivisionEdition(edition);
-module.exports = { buildDivisionEdition, parseDivision, divisions, divisionProfile };
+module.exports = { buildDivisionEdition, parseDivision, divisions, divisionProfile, withDivisionStory };
