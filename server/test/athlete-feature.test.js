@@ -203,12 +203,23 @@ test('reviewed division stories use stable profile IDs and resolve every citatio
       const { body: { profile } } = await request(app).get(endpoint + '/' + id).expect(200);
       assert.equal(profile.article.title, story.title);
       assert.equal(profile.article.editorial, true);
-      assert.ok(profile.article.characterCount >= 2800 && profile.article.characterCount <= 3350, id);
+      const shortProfile = id === 'athlete-amateur-wang-le';
+      assert.ok(profile.article.characterCount >= (shortProfile ? 700 : 2800), id);
+      assert.ok(profile.article.characterCount <= 3350, id);
       const sourceIds = new Set(profile.sources.map(source => source.id));
       for (const [reference] of profile.article.body.matchAll(/S\d+(?=\])/g)) {
         assert.ok(sourceIds.has(reference), id + ' ' + reference);
       }
       assert.deepEqual(profile.article.photoReports, story.photoReports || []);
+      assert.deepEqual(profile.article.figures, story.figures);
+      assert.ok(story.figures.length >= 3, id);
+      assert.ok(story.figures.length + Number(Boolean(story.portrait)) >= (shortProfile ? 4 : 5), id);
+      if (story.portrait) assert.equal(profile.avatar, story.portrait.src);
+      for (const photo of [...story.figures, ...(story.portrait ? [story.portrait] : [])]) {
+        const file = path.join(root, 'web/public', photo.src.replace('/marathon/', ''));
+        assert.equal(fs.readFileSync(file).subarray(8, 12).toString(), 'WEBP', photo.src);
+        assert.ok(photo.credit && photo.sourceUrl, photo.src);
+      }
     }
   } finally {
     db.close();

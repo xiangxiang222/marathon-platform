@@ -21,7 +21,7 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  await page.locator('.profile-article-lead').waitFor();
  assert.equal(await page.getByText('现役全马 PB 榜',{exact:true}).count(),0);
  const photos=page.locator('.story-figure');assert.equal(await photos.count(),2);
- for(const figure of await photos.all()){const img=figure.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(image=>image.decode());assert.ok(await img.getAttribute('alt'));assert.match(await figure.locator('figcaption a').first().getAttribute('href'),/^https?:/);}
+ for(const figure of await photos.all()){const img=figure.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(image=>image.decode());assert.ok(await img.getAttribute('alt'));assert.equal(await figure.locator('figcaption a').count(),0);}
  await page.locator('.profile-portrait img').evaluate(img=>img.decode());assert.equal(await page.locator('.source-box,.inline-citation').count(),0);assert.ok(await page.locator('.article-contents a').count()>0);await page.getByRole('button',{name:'收藏档案',exact:true}).click();assert.equal(await page.getByRole('button',{name:'已收藏',exact:true}).getAttribute('aria-pressed'),'true');await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'已收藏',exact:true}).waitFor();await page.locator('.chapter-index summary').click();await page.locator('.article-contents a').first().click();assert.ok((await page.evaluate(()=>location.hash)).includes('#chapter-'));const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(overflow.scroll<=width+1,JSON.stringify(overflow));await page.screenshot({path:path.join(OUT,'profile-'+width+'.png'),fullPage:true});report.screenshots.push('women-'+width+'.png','profile-'+width+'.png');await ctx.close();}
  assert.deepEqual(report.errors,[]);report.checks.push('320/390/1440px list, gender switch, full reader without research citations, TOC, persistent bookmark and no horizontal overflow');
  const split = await get('/content/profiles?type=athlete&collection=china-marathon&gender=women&division=amateur');
@@ -43,8 +43,9 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  const facts = rankingPage.locator('.competition-facts');
  await facts.waitFor();
  assert.match(await facts.innerText(), new RegExp(runner.competitionIdentity.label));
- assert.equal(await facts.getByRole('link', { name: '核对成绩' }).getAttribute('href'), runner.divisionRanking.sourceUrl);
- await rankingPage.getByRole('link', { name: /女子大众跑者第/ }).click();
+ assert.match(await facts.innerText(), /女子大众跑者第/);
+ assert.equal(await facts.getByRole('link').count(), 0);
+ await rankingPage.getByRole('link', { name: /返回资讯列表/ }).click();
  await rankingPage.waitForURL(url => url.searchParams.get('division') === 'amateur' && url.searchParams.get('gender') === 'women');
  await rankingPage.getByRole('button', { name: '专业组', exact: true }).click();
  await rankingPage.waitForURL(url => url.searchParams.get('division') === 'professional');
@@ -52,7 +53,7 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  await rankingPage.screenshot({ path: path.join(OUT, 'professional-women-390.png') });
  report.screenshots.push('professional-women-390.png');
  await rankingPage.close();
- report.checks.push('Division deep links, search keeps audited ranks, source links and return to the selected board');
+ report.checks.push('Division deep links, fixed ranks during search, and return to the selected board');
  const divisionStories = require('../shared/china-marathon-division-profiles.json');
  const reader = await browser.newPage({ viewport: { width: 390, height: 900 } });
  reader.on('pageerror', error => report.errors.push(error.message));
@@ -60,12 +61,25 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
    await reader.goto(base + '/news/profiles/' + id, { waitUntil: 'networkidle' });
    const article = reader.locator('.profile-article');
    assert.equal(await article.locator('h2').textContent(), story.title);
-   assert.ok(await article.locator('.md-h2').count() >= 8);
+   const chapters = story.body.split('\n').filter(line => line.startsWith('## '));
+   assert.equal(await article.locator('.md-h2').count(), chapters.length);
    await reader.getByRole('button', { name: '收藏档案', exact: true }).waitFor();
-   assert.equal(await article.locator('.story-photo-report a').count(), story.photoReports?.length || 0);
+   assert.equal(await reader.locator('.journal-detail a[href^="http"], .story-photo-report').count(), 0);
+   const photos = article.locator('.story-figure img');
+   assert.equal(await photos.count(), story.figures.length);
+   for (const image of await photos.all()) {
+     await image.scrollIntoViewIfNeeded();
+     await image.evaluate(photo => photo.decode());
+     assert.ok(await image.getAttribute('alt'));
+   }
+   if (story.portrait) {
+     const avatar = reader.locator('.profile-portrait img');
+     assert.equal(await avatar.getAttribute('src'), story.portrait.src);
+     await avatar.evaluate(photo => photo.decode());
+   }
  }
  await reader.close();
- report.checks.push('New division stories have canonical links, reading controls and photo references');
+ report.checks.push('Amateur profiles render inline photos without source links');
  const suppliedProfiles = [
    ['丰配友', '14913520', 4],
    ['何杰', '14795227', 4],
