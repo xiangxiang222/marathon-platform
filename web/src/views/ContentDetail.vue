@@ -46,9 +46,9 @@
         </div>
         <div v-if="isPacerPerson && item.verifiedPacerRaceNames?.length" class="verified-races"><span>曾任官兔</span><b v-for="name in item.verifiedPacerRaceNames" :key="name">{{ name }}</b></div>
         <div v-if="isPacerPerson && raceBadges.length" class="race-badges profile-race-badges"><span v-for="(badge,index) in raceBadges" :key="badge.raceId + '-' + index" :class="{provisional:badge.status==='provisional'}">{{ badge.label || badge.raceName }} · {{ badge.status==='provisional' ? '入选公示' : badge.statusLabel || '名单记录' }}</span></div>
-        <template v-if="item.feature">
-          <div class="feature-byline">赛道人物 · {{ profileArticle.updatedAt || item.feature.asOf }} 更新 · 约 {{ readingMinutes }} 分钟</div>
-          <p v-if="!item.reader" class="feature-question">{{ item.feature.centralQuestion }}</p>
+        <template v-if="item.feature || profileArticle.editorial">
+          <div class="feature-byline">赛道人物 · {{ profileArticle.updatedAt || item.feature?.asOf }} 更新 · 约 {{ readingMinutes }} 分钟</div>
+          <p v-if="item.feature?.centralQuestion && !item.reader" class="feature-question">{{ item.feature.centralQuestion }}</p>
           <div class="reader-actions"><button type="button" @click="toggleSaved" :aria-pressed="saved">{{ saved ? '已收藏' : '收藏档案' }}</button><button type="button" @click="shareProfile">分享人物</button><span role="status">{{ actionMessage }}</span></div>
           <details v-if="contents.length" class="chapter-index"><summary>本文目录 · {{ contents.length }} 节</summary><nav class="article-contents" aria-label="文章目录"><a v-for="entry in contents" :key="entry.i" :href="'#chapter-'+entry.i">{{ entry.text }}</a></nav></details>
 
@@ -70,7 +70,7 @@
               </figure>
             </template>
           </div>
-          <p v-for="report in profileArticle.photoReports" :key="report.url" class="story-photo-report"><a :href="report.url" target="_blank" rel="noopener noreferrer">{{ report.label }} ↗</a></p>
+          <p v-for="report in profileArticle.photoReports" :key="report.label + report.url" class="story-photo-report"><a :href="report.url" target="_blank" rel="noopener noreferrer">{{ report.label }} ↗</a></p>
         </section>
         <section v-if="item.birthDate || item.placeOfBirth || item.team" class="profile-section"><h2>个人资料</h2><div v-if="item.birthDate" class="profile-fact"><span>出生日期</span><b>{{ item.birthDate }}</b></div><div v-if="item.placeOfBirth" class="profile-fact"><span>籍贯</span><b>{{ item.placeOfBirth }}</b></div><div v-if="item.team" class="profile-fact"><span>所属队伍</span><b>{{ item.team }}</b></div></section>
         <template v-if="isPacerPerson">

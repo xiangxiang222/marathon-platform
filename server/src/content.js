@@ -6,7 +6,7 @@ const { likeParams } = require('./search-like');
 const { peopleEdition, reviewedPacerRosters } = require('./runner-workflow-people');
 const { toPacerPeople } = require('./pacer-people');
 const { installProfiles, mountProfiles, publicDataset, publicOne } = require('./content-profiles');
-const { divisions, parseDivision, divisionProfile } = require('./athlete-divisions');
+const { divisions, parseDivision, divisionProfile, withDivisionStory } = require('./athlete-divisions');
 
 function installContent(db) {
   installProfiles(db);
@@ -111,7 +111,7 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
     for (const athlete of divisions.athletes) {
       if (!byId.has(athlete.profileId)) byId.set(athlete.profileId, divisionProfile(athlete));
     }
-    return {...data,profiles:[...byId.values()]};
+    return {...data,profiles:[...byId.values()].map(withDivisionStory)};
   }
   mountProfiles(app,{root,getDb,requireAdmin,readBase:editorialBase});
   function fail(res, code, error) { return res.status(code).json({ error }); }
@@ -241,11 +241,11 @@ function mountContent(app, { BASE, getDb, userFrom, requireAdmin }) {
     if(editorial)return res.json({...editorial,profile:divisions.enrich(editorial.profile)});
     for (const type of ['athleteFeature','athlete','pacer','pacerRace','privatePacer','historicalAthlete']) {
       const data = publicDataset(getDb(),type==='athleteFeature'?'athlete':type,readProfileData(type,{includeUnranked:true})), profile = data.profiles.find(p => p.id === req.params.id);
-      if (profile) return res.json({ profile:divisions.enrich(profile),meta:data.meta });
+      if (profile) return res.json({ profile: divisions.enrich(withDivisionStory(profile)), meta: data.meta });
     }
     const candidate = divisions.athletes.find(athlete => athlete.profileId === req.params.id);
     if (candidate) {
-      return res.json({ profile: divisions.enrich(divisionProfile(candidate)), meta: {} });
+      return res.json({ profile: divisions.enrich(withDivisionStory(divisionProfile(candidate))), meta: {} });
     }
     fail(res,404,'没有这份人物档案');
   });

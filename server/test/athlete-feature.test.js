@@ -7,6 +7,7 @@ const {installProfiles,publicDataset}=require('../src/content-profiles');
 const { buildDivisionEdition } = require('../src/athlete-divisions');
 const feature=require('../../shared/china-marathon-feature.json');
 const edition = require('../../shared/china-marathon-divisions.json');
+const divisionStories = require('../../shared/china-marathon-division-profiles.json');
 const root=path.resolve(__dirname,'../..'),seconds=s=>s.split(':').reduce((n,v)=>n*60+Number(v),0);
 test('dated PB collection has 40 evidence-linked identities and keeps activity separate from PB validity',()=>{
  assert.equal(feature.athletes.length,40);
@@ -84,24 +85,24 @@ test('division rankings use cutoff-day identity, recent full finishes and stable
   const rows = [
     profile(1, { pb: { mark: '2:50:00', date: '2026-01-01' } }),
     profile(2, { pb: { mark: '2:50:00', date: '2025-12-01' } }),
-    ...Array.from({ length: 9 }, (_, index) => profile(index + 3)),
-    profile(20, { status: 'transition' }),
-    profile(21, { activity: { date: '2024-12-07' } }),
-    profile(22, { identity: { asOf: '2026-12-08', effectiveFrom: '2027-01-01' } }),
+    ...Array.from({ length: 23 }, (_, index) => profile(index + 3)),
+    profile(30, { status: 'transition' }),
+    profile(31, { activity: { date: '2024-12-07' } }),
+    profile(32, { identity: { asOf: '2026-12-08', effectiveFrom: '2027-01-01' } }),
   ];
   const data = buildDivisionEdition({ ...edition, athletes: rows });
   const publicProfiles = rows.map(row => ({ id: row.profileId, gender: row.gender }));
   const result = data.list('amateur', publicProfiles);
-  assert.equal(result.meta.coverage.women, 10);
+  assert.equal(result.meta.coverage.women, 20);
   assert.deepEqual(result.profiles.slice(0, 3).map(row => [row.id, row.divisionRank]),
-    [['athlete-test-2', 1], ['athlete-test-1', 1], ['athlete-test-9', 3]]);
-  assert.ok(!result.profiles.some(row => Number(row.id.split('-').at(-1)) >= 20));
+    [['athlete-test-2', 1], ['athlete-test-1', 1], ['athlete-test-18', 3]]);
+  assert.ok(!result.profiles.some(row => Number(row.id.split('-').at(-1)) >= 30));
   const filtered = data.list('amateur', publicProfiles.filter(row => row.id !== 'athlete-test-2'));
   assert.equal(filtered.profiles[0].divisionRank, 1);
   assert.equal(filtered.profiles[1].divisionRank, 3);
-  assert.equal(filtered.meta.coverage.women, 9);
-  assert.equal(data.enrich({ id: 'athlete-test-20' }).competitionIdentity.status, 'transition');
-  assert.equal(data.enrich({ id: 'athlete-test-20' }).divisionRanking, undefined);
+  assert.equal(filtered.meta.coverage.women, 19);
+  assert.equal(data.enrich({ id: 'athlete-test-30' }).competitionIdentity.status, 'transition');
+  assert.equal(data.enrich({ id: 'athlete-test-30' }).divisionRanking, undefined);
 });
 
 test('published division lists expose audited evidence and preserve old links and rank during search', async () => {
@@ -185,6 +186,30 @@ test('published division lists expose audited evidence and preserve old links an
     assert.deepEqual(after.profiles.map(row => [row.id, row.divisionRank]),
       before.profiles.slice(1).map(row => [row.id, row.divisionRank]));
     await request(app).get(endpoint + '/' + first.id).expect(404);
+  } finally {
+    db.close();
+  }
+});
+
+test('reviewed division stories use stable profile IDs and resolve every citation', async () => {
+  const db = new Database(':memory:');
+  installProfiles(db);
+  const app = express();
+  mountContent(app, { BASE: '/marathon', getDb: () => db, userFrom: () => null, requireAdmin: () => false });
+  const endpoint = '/marathon/api/content/profiles';
+  try {
+    for (const [id, story] of Object.entries(divisionStories)) {
+      assert.ok(edition.athletes.some(row => row.profileId === id), id);
+      const { body: { profile } } = await request(app).get(endpoint + '/' + id).expect(200);
+      assert.equal(profile.article.title, story.title);
+      assert.equal(profile.article.editorial, true);
+      assert.ok(profile.article.characterCount >= 2800 && profile.article.characterCount <= 3350, id);
+      const sourceIds = new Set(profile.sources.map(source => source.id));
+      for (const [reference] of profile.article.body.matchAll(/S\d+(?=\])/g)) {
+        assert.ok(sourceIds.has(reference), id + ' ' + reference);
+      }
+      assert.deepEqual(profile.article.photoReports, story.photoReports || []);
+    }
   } finally {
     db.close();
   }

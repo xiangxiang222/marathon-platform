@@ -53,6 +53,19 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
  report.screenshots.push('professional-women-390.png');
  await rankingPage.close();
  report.checks.push('Division deep links, search keeps audited ranks, source links and return to the selected board');
+ const divisionStories = require('../shared/china-marathon-division-profiles.json');
+ const reader = await browser.newPage({ viewport: { width: 390, height: 900 } });
+ reader.on('pageerror', error => report.errors.push(error.message));
+ for (const [id, story] of Object.entries(divisionStories)) {
+   await reader.goto(base + '/news/profiles/' + id, { waitUntil: 'networkidle' });
+   const article = reader.locator('.profile-article');
+   assert.equal(await article.locator('h2').textContent(), story.title);
+   assert.ok(await article.locator('.md-h2').count() >= 8);
+   await reader.getByRole('button', { name: '收藏档案', exact: true }).waitFor();
+   assert.equal(await article.locator('.story-photo-report a').count(), story.photoReports?.length || 0);
+ }
+ await reader.close();
+ report.checks.push('New division stories have canonical links, reading controls and photo references');
  const suppliedProfiles = [
    ['丰配友', '14913520', 4],
    ['何杰', '14795227', 4],
