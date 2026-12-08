@@ -79,7 +79,7 @@ async function main(){fs.mkdirSync(OUT,{recursive:true});server=await new Promis
    }
  }
  await reader.close();
- report.checks.push('Amateur profiles render inline photos without source links');
+ report.checks.push('Professional and amateur editorial profiles render inline photos without source links');
  const suppliedProfiles = [
    ['丰配友', '14913520', 4],
    ['何杰', '14795227', 4],
