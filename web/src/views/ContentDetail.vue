@@ -7,8 +7,34 @@
       <template v-if="isProfile">
         <div class="profile-hero">
           <div class="profile-identity"><div class="profile-hero-copy"><p class="detail-kicker">{{ isOfficialPacer || isPacerPerson ? '赛事官方配速员' : item.type === 'pacer' ? '私人带跑' : '中国马拉松运动员' }}</p><h1>{{ item.name }}</h1><p v-if="item.nameEn" class="profile-en">{{ item.nameEn }}</p><a v-if="!item.avatar && profileArticle.photoReports?.length" class="portrait-report" :href="profileArticle.photoReports[0].url" target="_blank" rel="noopener noreferrer">查看{{ item.name }}的现场影像 ↗</a></div><div class="profile-portrait"><span aria-hidden="true">{{ isOfficialPacer ? '官兔' : item.name.slice(0,1) }}</span><img v-if="item.avatar || item.photo || (isOfficialPacer && item.coverUrl)" :src="item.avatar || item.photo || item.coverUrl" :alt="item.name + '照片'" @error="$event.target.hidden = true" /></div></div>
-          <div class="pb-panel"><span>{{ isPacerPerson ? '官方配速 · 完赛目标' : isOfficialPacer ? (item.edition || '') + ' · 配速组别' : item.feature ? '全程马拉松 · PB' : item.seasonBest ? (item.seasonYear || meta.seasonYear || currentYear)+'赛季 · 最佳成绩' : '全程马拉松 · PB' }}</span><b>{{ isPacerPerson ? item.primaryTargetTime || item.targetTimes?.[0] || '官兔' : isOfficialPacer ? item.groupCount ? item.groupCount + ' 个配速组' : '官兔' : item.feature ? item.personalBest : item.seasonBest || item.personalBestDisplay || item.personalBest || '—' }}</b></div>
+          <div class="pb-panel"><span>{{ isPacerPerson ? '官方配速 · 完赛目标' : isOfficialPacer ? (item.edition || '') + ' · 配速组别' : athleteResultLabel }}</span><b>{{ isPacerPerson ? item.primaryTargetTime || item.targetTimes?.[0] || '官兔' : isOfficialPacer ? item.groupCount ? item.groupCount + ' 个配速组' : '官兔' : athleteResult }}</b></div>
         </div>
+        <dl v-if="identity || divisionRanking" class="competition-facts">
+          <div v-if="identity">
+            <dt>参赛身份</dt>
+            <dd>
+              <b>{{ identity.label }}</b>
+              <small v-if="identity.asOf || identity.effectiveFrom">
+                <template v-if="identity.asOf">核验截至 <time :datetime="identity.asOf">{{ identity.asOf }}</time></template>
+                <template v-if="identity.effectiveFrom">{{ identity.asOf ? ' · ' : '' }}生效日期 <time :datetime="identity.effectiveFrom">{{ identity.effectiveFrom }}</time></template>
+              </small>
+              <a v-if="identitySource" class="identity-source" :href="identitySource" target="_blank" rel="noopener noreferrer">{{ identity.sourceTitle || '身份核验来源' }} ↗</a>
+            </dd>
+          </div>
+          <div v-if="identity?.pbIdentityLabel">
+            <dt>创下 PB 时的身份</dt>
+            <dd><b>{{ identity.pbIdentityLabel }}</b></dd>
+          </div>
+          <div v-if="divisionRanking">
+            <dt>全马 PB 分榜</dt>
+            <dd>
+              <router-link :to="divisionRankingLink">{{ divisionRankingLabel }}第 {{ divisionRanking.rank }} 名</router-link>
+              <small v-if="divisionRanking.mark || divisionRanking.date">{{ [divisionRanking.mark, divisionRanking.venue, divisionRanking.date].filter(Boolean).join(' · ') }}</small>
+              <a v-if="divisionRanking.sourceUrl" class="identity-source" :href="divisionRanking.sourceUrl" target="_blank" rel="noopener noreferrer">核对成绩 ↗</a>
+              <small v-if="divisionRanking.asOf">统计截至 <time :datetime="divisionRanking.asOf">{{ divisionRanking.asOf }}</time></small>
+            </dd>
+          </div>
+        </dl>
         <p v-if="item.reader?.intro && !item.article?.figures" class="runner-intro">{{ item.reader.intro }}</p>
         <div v-if="item.reader?.marks?.length" class="runner-marks" aria-label="全马成绩拾页">
           <div v-for="mark in item.reader.marks" :key="mark.date+mark.mark"><small>{{ mark.label }}</small><b>{{ mark.mark }}</b><span>{{ mark.venue }} · {{ mark.date }}</span></div>
@@ -89,6 +115,32 @@ const isOfficialPacer=computed(()=>item.value?.profileKind==='official_pacer_rac
 const isPacerPerson=computed(()=>item.value?.profileKind==='official_pacer_person');
 const assignments=computed(()=>item.value?.assignments||[]);
 const raceBadges=computed(()=>item.value?.raceBadges||[]);
+const rankingLabels={professional:'专业组',amateur:'大众跑者'};
+const identity=computed(()=>item.value?.competitionIdentity);
+const identitySource=computed(()=>{
+  const source=identity.value?.sourceUrl;
+  return /^https?:\/\/[^\s]+$/i.test(source || '') ? source : '';
+});
+const divisionRanking=computed(()=>{
+  const ranking=item.value?.divisionRanking;
+  return ranking?.rank && Object.hasOwn(rankingLabels,ranking.division) ? ranking : null;
+});
+const divisionRankingLabel=computed(()=> (item.value?.gender==='women' ? '女子' : '男子')+rankingLabels[divisionRanking.value?.division]);
+const divisionRankingLink=computed(()=>({path:'/news',query:{
+  tab:'athlete',
+  division:divisionRanking.value?.division,
+  gender:item.value?.gender==='women' ? 'women' : undefined,
+}}));
+const athleteResultLabel=computed(()=>item.value?.feature || divisionRanking.value || !item.value?.seasonBest
+  ? '全程马拉松 · PB'
+  : (item.value.seasonYear || meta.value.seasonYear || currentYear)+'赛季 · 最佳成绩');
+const athleteResult=computed(()=>{
+  const athlete=item.value;
+  if(!athlete)return '—';
+  if(athlete.feature)return athlete.personalBest || '—';
+  if(divisionRanking.value)return divisionRanking.value.mark || athlete.personalBestDisplay || athlete.personalBest || '—';
+  return athlete.seasonBest || athlete.personalBestDisplay || athlete.personalBest || '—';
+});
 const profileArticle=computed(()=>item.value?.article?.body?item.value.article:{title:'认识 '+(item.value?.name||''),lead:'',body:item.value?.bio||''});
 const profileBlocks = computed(() => {
   const article = profileArticle.value;
@@ -98,7 +150,17 @@ const profileBlocks = computed(() => {
 const blocks=computed(()=>parseGuide(item.value?.body));
 const highlights=computed(()=>item.value?.careerHighlights||item.value?.highlights||[]);
 const authorLabel=computed(()=>item.value?.rights==='digest'?'跑圈编辑部':item.value?.category==='club'&&item.value?.rights==='original'?(item.value.authorName||item.value.author||item.value.clubName||item.value.source||''):'');
-const backLink=computed(()=>isProfile.value?'/news?tab='+(item.value?.type||'athlete'):item.value?.clubId?'/clubs/'+item.value.clubId+'/news':'/news');
+const backLink=computed(()=>{
+  if(!isProfile.value)return item.value?.clubId?'/clubs/'+item.value.clubId+'/news':'/news';
+  const tab=item.value?.type || 'athlete';
+  if(tab!=='athlete')return {path:'/news',query:{tab}};
+  const division=route.query.division;
+  return {path:'/news',query:{
+    tab,
+    division:typeof division==='string' && Object.hasOwn(rankingLabels,division) ? division : undefined,
+    gender:route.query.gender==='women' ? 'women' : undefined,
+  }};
+});
 function categoryName(t){return({industry:'业界观察',club:'跑团来稿',stories:'跑者故事'})[t]||'跑圈资讯';}
 let ticket=0,disposed=false;
 async function load(){const seq=++ticket;message.value='';item.value=null;try{const d=await api('/content/'+(isProfile.value?'profiles/':'articles/')+encodeURIComponent(route.params.id));if(disposed||seq!==ticket)return;item.value=d.profile||d.article;meta.value=d.meta||{};saved.value=savedIds().includes(item.value?.id);}catch(e){if(!disposed&&seq===ticket)message.value='请稍后重试，或返回资讯列表浏览其他内容。';}}
