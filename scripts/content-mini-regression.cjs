@@ -160,8 +160,10 @@ async function main() {
     await settle();
     assert.match(detail.page.data.backUrl, /tab=athlete&gender=women&division=amateur/);
     assert.doesNotMatch(detail.page.onShareAppMessage().path, /division=/);
-    detail.page.copyPhotoLink(event({ url: identitySource }));
-    assert.equal(detail.clipboard.at(-1), identitySource);
+    assert.equal(detail.page.data.isAthlete, true);
+    const template = fs.readFileSync(path.join(mini, 'pages/news/detail.wxml'), 'utf8');
+    assert.doesNotMatch(template, /复制成绩来源|competitionIdentity\.sourceUrl/);
+    assert.match(template, /!isAthlete && photo\.sourceUrl/);
   });
   await check('Only the newest list request may update rows or report an error; unload ignores pending results', async () => {
     const f = fixture(), first = deferred(), second = deferred(); let index = 0;
@@ -249,9 +251,15 @@ async function main() {
     assert.equal(photo.src, 'https://runner.example/marathon/images/athlete-portraits/123-race.webp');
     assert.equal(f.page.data.profileBlocks.filter(b => b.figures?.length).length, 1);
     f.page.previewStoryPhoto(event({src:photo.src})); assert.equal(f.calls.at(-1).current, photo.src);
-    f.page.copyPhotoLink(event({url:photo.sourceUrl})); assert.equal(f.clipboard.at(-1), photo.sourceUrl);
+    assert.equal(photo.sourceUrl, personArticle.figures[0].sourceUrl);
+    assert.equal(f.clipboard.length, 0);
     assert.equal(f.page.data.highlights[0].position, '1'); assert.equal(f.page.data.backUrl, '/pages/news/news?tab=athlete');
-    const markup = fs.readFileSync(path.join(mini, 'pages/news/detail.wxml'), 'utf8'); assert.ok(markup.indexOf('class="profile-article"') < markup.indexOf('个人最好成绩'));
+    const markup = fs.readFileSync(path.join(mini, 'pages/news/detail.wxml'), 'utf8');
+    assert.ok(markup.indexOf('class="profile-article"') < markup.indexOf('个人最好成绩'));
+    assert.ok(markup.includes('webp="{{true}}" src="{{photo.src}}"'));
+    assert.ok(markup.includes('webp="{{true}}" src="{{item.avatar || item.photo || item.coverUrl}}"'));
+    const listing = fs.readFileSync(path.join(mini, 'pages/news/news.wxml'), 'utf8');
+    assert.ok(listing.includes('webp="{{true}}" src="{{item.avatar || item.photo}}"'));
   });
   await check('Pacer people show written articles and distinguish provisional selection from previous service', async () => {
     const person = { id: 'official-pacer-test', type: 'pacer', profileKind: 'official_pacer_person', name: '测试兔', gender: 'men', personalBest: '2:35:20', primaryTargetTime: '3:00', targetTimes: ['3:00', '3:15'], raceCount: 2, verifiedPacerRaceNames: ['2025上海马拉松'], raceBadges: [{ raceId: 'bj', raceName: '2026北京马拉松', label: '2026北马', status: 'provisional', statusLabel: '初步公示' }, { raceId: 'sh', label: '2025上马', status: 'published', statusLabel: '曾任官兔' }], assignments: [

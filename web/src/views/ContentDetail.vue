@@ -6,7 +6,7 @@
     <article v-else class="journal-detail">
       <template v-if="isProfile">
         <div class="profile-hero">
-          <div class="profile-identity"><div class="profile-hero-copy"><p class="detail-kicker">{{ isOfficialPacer || isPacerPerson ? '赛事官方配速员' : item.type === 'pacer' ? '私人带跑' : '中国马拉松运动员' }}</p><h1>{{ item.name }}</h1><p v-if="item.nameEn" class="profile-en">{{ item.nameEn }}</p><a v-if="!item.avatar && profileArticle.photoReports?.length" class="portrait-report" :href="profileArticle.photoReports[0].url" target="_blank" rel="noopener noreferrer">查看{{ item.name }}的现场影像 ↗</a></div><div class="profile-portrait"><span aria-hidden="true">{{ isOfficialPacer ? '官兔' : item.name.slice(0,1) }}</span><img v-if="item.avatar || item.photo || (isOfficialPacer && item.coverUrl)" :src="item.avatar || item.photo || item.coverUrl" :alt="item.name + '照片'" @error="$event.target.hidden = true" /></div></div>
+          <div class="profile-identity"><div class="profile-hero-copy"><p class="detail-kicker">{{ isOfficialPacer || isPacerPerson ? '赛事官方配速员' : item.type === 'pacer' ? '私人带跑' : '中国马拉松运动员' }}</p><h1>{{ item.name }}</h1><p v-if="item.nameEn" class="profile-en">{{ item.nameEn }}</p><a v-if="!isAthlete && !item.avatar && profileArticle.photoReports?.length" class="portrait-report" :href="profileArticle.photoReports[0].url" target="_blank" rel="noopener noreferrer">查看{{ item.name }}的现场影像 ↗</a></div><div class="profile-portrait"><span aria-hidden="true">{{ isOfficialPacer ? '官兔' : item.name.slice(0,1) }}</span><img v-if="item.avatar || item.photo || (isOfficialPacer && item.coverUrl)" :src="item.avatar || item.photo || item.coverUrl" :alt="item.name + '照片'" @error="$event.target.hidden = true" /></div></div>
           <div class="pb-panel"><span>{{ isPacerPerson ? '官方配速 · 完赛目标' : isOfficialPacer ? (item.edition || '') + ' · 配速组别' : athleteResultLabel }}</span><b>{{ isPacerPerson ? item.primaryTargetTime || item.targetTimes?.[0] || '官兔' : isOfficialPacer ? item.groupCount ? item.groupCount + ' 个配速组' : '官兔' : athleteResult }}</b></div>
         </div>
         <dl v-if="identity || divisionRanking" class="competition-facts">
@@ -18,7 +18,6 @@
                 <template v-if="identity.asOf">核验截至 <time :datetime="identity.asOf">{{ identity.asOf }}</time></template>
                 <template v-if="identity.effectiveFrom">{{ identity.asOf ? ' · ' : '' }}生效日期 <time :datetime="identity.effectiveFrom">{{ identity.effectiveFrom }}</time></template>
               </small>
-              <a v-if="identitySource" class="identity-source" :href="identitySource" target="_blank" rel="noopener noreferrer">{{ identity.sourceTitle || '身份核验来源' }} ↗</a>
             </dd>
           </div>
           <div v-if="identity?.pbIdentityLabel">
@@ -28,9 +27,8 @@
           <div v-if="divisionRanking">
             <dt>全马 PB 分榜</dt>
             <dd>
-              <router-link :to="divisionRankingLink">{{ divisionRankingLabel }}第 {{ divisionRanking.rank }} 名</router-link>
+              <b>{{ divisionRankingLabel }}第 {{ divisionRanking.rank }} 名</b>
               <small v-if="divisionRanking.mark || divisionRanking.date">{{ [divisionRanking.mark, divisionRanking.venue, divisionRanking.date].filter(Boolean).join(' · ') }}</small>
-              <a v-if="divisionRanking.sourceUrl" class="identity-source" :href="divisionRanking.sourceUrl" target="_blank" rel="noopener noreferrer">核对成绩 ↗</a>
               <small v-if="divisionRanking.asOf">统计截至 <time :datetime="divisionRanking.asOf">{{ divisionRanking.asOf }}</time></small>
             </dd>
           </div>
@@ -64,13 +62,19 @@
                 <figcaption>
                   {{ photo.caption }}
                   <template v-if="!profileArticle.hideFigureCredits">
-                    <a v-if="photo.sourceUrl" :href="photo.sourceUrl" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a><span v-else>{{ photo.credit }}</span><a v-if="photo.licenseUrl" :href="photo.licenseUrl" target="_blank" rel="noopener noreferrer"> · {{ photo.license }}</a><span v-if="photo.derivativeNote"> · {{ photo.derivativeNote }}</span>
+                    <a v-if="!isAthlete && photo.sourceUrl" :href="photo.sourceUrl" target="_blank" rel="noopener noreferrer">{{ photo.credit }}</a>
+                    <span v-else>{{ photo.credit }}</span>
+                    <a v-if="!isAthlete && photo.licenseUrl" :href="photo.licenseUrl" target="_blank" rel="noopener noreferrer"> · {{ photo.license }}</a>
+                    <span v-else-if="photo.license"> · {{ photo.license }}</span>
+                    <span v-if="photo.derivativeNote"> · {{ photo.derivativeNote }}</span>
                   </template>
                 </figcaption>
               </figure>
             </template>
           </div>
-          <p v-for="report in profileArticle.photoReports" :key="report.label + report.url" class="story-photo-report"><a :href="report.url" target="_blank" rel="noopener noreferrer">{{ report.label }} ↗</a></p>
+          <template v-if="!isAthlete">
+            <p v-for="report in profileArticle.photoReports" :key="report.label + report.url" class="story-photo-report"><a :href="report.url" target="_blank" rel="noopener noreferrer">{{ report.label }} ↗</a></p>
+          </template>
         </section>
         <section v-if="item.birthDate || item.placeOfBirth || item.team" class="profile-section"><h2>个人资料</h2><div v-if="item.birthDate" class="profile-fact"><span>出生日期</span><b>{{ item.birthDate }}</b></div><div v-if="item.placeOfBirth" class="profile-fact"><span>籍贯</span><b>{{ item.placeOfBirth }}</b></div><div v-if="item.team" class="profile-fact"><span>所属队伍</span><b>{{ item.team }}</b></div></section>
         <template v-if="isPacerPerson">
@@ -111,26 +115,18 @@ function toggleSaved(){try{const ids=new Set(savedIds());if(ids.has(item.value.i
 async function shareProfile(){const data={title:profileArticle.value.title,url:window.location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url);actionMessage.value='链接已复制';}}catch(e){if(e.name!=='AbortError')actionMessage.value='可复制浏览器地址分享';}}
 const currentYear=Number(new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Asia/Shanghai'}).format(new Date()));
 const isProfile=computed(()=>route.path.includes('/profiles/'));
+const isAthlete=computed(()=>item.value?.type==='athlete');
 const isOfficialPacer=computed(()=>item.value?.profileKind==='official_pacer_race');
 const isPacerPerson=computed(()=>item.value?.profileKind==='official_pacer_person');
 const assignments=computed(()=>item.value?.assignments||[]);
 const raceBadges=computed(()=>item.value?.raceBadges||[]);
 const rankingLabels={professional:'专业组',amateur:'大众跑者'};
 const identity=computed(()=>item.value?.competitionIdentity);
-const identitySource=computed(()=>{
-  const source=identity.value?.sourceUrl;
-  return /^https?:\/\/[^\s]+$/i.test(source || '') ? source : '';
-});
 const divisionRanking=computed(()=>{
   const ranking=item.value?.divisionRanking;
   return ranking?.rank && Object.hasOwn(rankingLabels,ranking.division) ? ranking : null;
 });
 const divisionRankingLabel=computed(()=> (item.value?.gender==='women' ? '女子' : '男子')+rankingLabels[divisionRanking.value?.division]);
-const divisionRankingLink=computed(()=>({path:'/news',query:{
-  tab:'athlete',
-  division:divisionRanking.value?.division,
-  gender:item.value?.gender==='women' ? 'women' : undefined,
-}}));
 const athleteResultLabel=computed(()=>item.value?.feature || divisionRanking.value || !item.value?.seasonBest
   ? '全程马拉松 · PB'
   : (item.value.seasonYear || meta.value.seasonYear || currentYear)+'赛季 · 最佳成绩');

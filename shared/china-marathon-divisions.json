@@ -706,11 +706,11 @@
       "worldAthleticsId": "14920319",
       "name": "张水华",
       "gender": "women",
-      "status": "unverified",
+      "status": "professional",
       "identity": {
-        "label": "离开医院后仍参加马拉松，职业身份待核",
-        "sourceTitle": "央视网 · 离职后的张水华专访",
-        "sourceUrl": "https://people.cctv.com/2026/01/19/ARTIF8Ys8uZtVxVScOLj4onK260119.shtml",
+        "label": "离开护士岗位后全职训练与参赛",
+        "sourceTitle": "界面新闻 · 张水华谈从护士转为全职马拉松跑者",
+        "sourceUrl": "https://www.jiemian.com/article/15376432.html",
         "asOf": "2026-12-08"
       },
       "pb": {
@@ -964,6 +964,101 @@
         "date": "2026-10-18",
         "mark": "2:47:31",
         "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235592?eventId=10229534"
+      }
+    },
+    {
+      "profileId": "athlete-15113654",
+      "worldAthleticsId": "15113654",
+      "name": "李政跃",
+      "gender": "men",
+      "status": "professional",
+      "identity": {
+        "label": "职业马拉松跑者",
+        "sourceTitle": "澎湃新闻 · 李政跃谈职业参赛和收入",
+        "sourceUrl": "https://m.thepaper.cn/newsDetail_forward_32327038",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:12:36",
+        "date": "2025-05-11",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7220595?eventId=10229634",
+        "venue": "大连马拉松"
+      },
+      "activity": {
+        "mark": "2:16:27",
+        "date": "2026-01-11",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235565?eventId=10229634"
+      }
+    },
+    {
+      "profileId": "athlete-15177934",
+      "worldAthleticsId": "15177934",
+      "name": "温敏",
+      "gender": "men",
+      "status": "professional",
+      "identity": {
+        "label": "职业马拉松跑者、跑步训练营教练",
+        "sourceTitle": "澎湃新闻 · 温敏谈职业参赛及经营训练营",
+        "sourceUrl": "https://m.thepaper.cn/newsDetail_forward_32327038",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:18:56",
+        "date": "2025-09-21",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7231966?eventId=10229634",
+        "venue": "衡水湖马拉松暨全国马拉松锦标赛"
+      },
+      "activity": {
+        "mark": "2:24:57",
+        "date": "2026-12-06",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235577?eventId=10229634"
+      }
+    },
+    {
+      "profileId": "athlete-amateur-wang-le",
+      "name": "王乐",
+      "gender": "men",
+      "status": "amateur",
+      "identity": {
+        "label": "石嘴山市消防救援支队专职消防员，工作之余参赛",
+        "sourceTitle": "宁夏消防 · 王乐谈从宁夏田径队到消防岗位及业余参赛",
+        "sourceUrl": "https://m.toutiao.com/article/7641894311118537216/",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:22:02",
+        "date": "2026-05-17",
+        "venue": "宁夏银川马拉松",
+        "sourceUrl": "https://yc.xcmsports.com/information/detail/2062826264937451522"
+      },
+      "activity": {
+        "date": "2026-05-17",
+        "mark": "2:22:02",
+        "sourceUrl": "https://yc.xcmsports.com/information/detail/2062826264937451522"
+      }
+    },
+    {
+      "profileId": "athlete-15139229",
+      "worldAthleticsId": "15139229",
+      "name": "房博",
+      "gender": "men",
+      "status": "professional",
+      "identity": {
+        "label": "职业马拉松跑者，兼营跑步自媒体",
+        "sourceTitle": "98跑 · 房博谈职业转型、驻训及跑步自媒体工作",
+        "sourceUrl": "https://m.toutiao.com/article/7632549719017636358/",
+        "asOf": "2026-12-08"
+      },
+      "pb": {
+        "mark": "2:13:31",
+        "date": "2026-03-29",
+        "venue": "石家庄马拉松",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7237041?eventId=10229634"
+      },
+      "activity": {
+        "mark": "2:21:51",
+        "date": "2026-08-30",
+        "sourceUrl": "https://worldathletics.org/competition/calendar-results/results/7235579?eventId=10229634"
       }
     }
   ]
